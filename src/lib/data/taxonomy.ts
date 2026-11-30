@@ -131,6 +131,18 @@ export const CATEGORIES = [
       en: 'Networks of experienced entrepreneurs and managers who support founders and teams through mentoring and growth programmes.',
     },
   },
+  {
+    key: 'events',
+    family: 'personal',
+    source: ['EVENTI', 'EVENTS'],
+    color: '#6FCFBF',
+    label: { it: 'Eventi', en: 'Events' },
+    short: { it: 'Eventi', en: 'Events' },
+    definition: {
+      it: 'Eventi per aspiranti founder e innovatori, come gli Startup Weekend, in cui si formano team e si sviluppano idee di impresa.',
+      en: 'Events for aspiring founders and innovators, such as Startup Weekends, where teams form and business ideas take shape.',
+    },
+  },
   // ── Environmental enablers
   {
     key: 'institution',
@@ -256,7 +268,7 @@ export const categoryLabel = (key: CategoryKey, locale: Locale) => CATEGORY_BY_K
  */
 export const CATEGORY_FAMILIES = [
   { key: 'financial', icon: 'coins', color: '#C2410C', categories: ['vc', 'angels', 'regional-finance', 'cvc', 'crowdfunding', 'family-office', 'banks'] },
-  { key: 'personal', icon: 'book', color: '#0B8A78', categories: ['university', 'training', 'mentors'] },
+  { key: 'personal', icon: 'book', color: '#0B8A78', categories: ['university', 'training', 'mentors', 'events'] },
   { key: 'environmental', icon: 'landmark', color: '#1E6B3A', categories: ['institution', 'media', 'associations'] },
   { key: 'business', icon: 'rocket', color: '#1F5FBF', categories: ['incubator', 'venture-builder', 'startup-studio'] },
 ] as const satisfies readonly { key: string; icon: string; color: string; categories: readonly CategoryKey[] }[];

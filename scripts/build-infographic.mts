@@ -190,7 +190,7 @@ async function build(locale: 'it' | 'en') {
           }
           lines.forEach((l, li) =>
             svg.push(
-              `<text x="${tx + TILE_W / 2}" y="${ty + TILE_H / 2 + (li - (lines.length - 1) / 2) * 22 + 7}" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" fill="#14304f">${esc(l.length > 20 ? l.slice(0, 19) + '…' : l)}</text>`,
+              `<text x="${tx + TILE_W / 2}" y="${ty + TILE_H / 2 + (li - (lines.length - 1) / 2) * 22 + 7}" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" fill="#14304f">${esc(l.length > 17 ? l.slice(0, 16).trimEnd() + '…' : l)}</text>`,
             ),
           );
         }

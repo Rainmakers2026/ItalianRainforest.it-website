@@ -121,7 +121,7 @@ const it = {
       environmental: 'Ambientali',
     },
     familiesDefinition: {
-      personal: 'Fanno crescere le persone: corsi universitari pubblici, percorsi formativi privati e gruppi di mentor per chi fa impresa.',
+      personal: 'Fanno crescere le persone: corsi universitari pubblici, percorsi formativi privati, gruppi di mentor ed eventi per chi fa impresa.',
       business: 'Fanno nascere e crescere le imprese: incubatori e acceleratori, venture builder e startup studio.',
       financial: 'Portano capitale alle startup: venture capital, business angel network, finanziarie regionali, corporate venture capital, crowdfunding, family office e banche per startup.',
       environmental: 'Creano il contesto: istituzioni, media e associazioni di categoria che tengono insieme l’ecosistema.',

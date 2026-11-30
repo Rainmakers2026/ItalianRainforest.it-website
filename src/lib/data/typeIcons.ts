@@ -25,6 +25,8 @@ export const TYPE_ICON: Record<CategoryKey, string> = {
   training: 'M3 5.5c3-1 6-.8 9 1.2 3-2 6-2.2 9-1.2v13c-3-1-6-.8-9 1.2-3-2-6-2.2-9-1.2v-13ZM12 6.7v13',
   // sprout: growing people
   mentors: 'M12 21v-8m0 0c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5Zm0 2.5c0-3.2-2.5-5.5-6-5.5 0 3.2 2.5 5.5 6 5.5Z',
+  // calendar
+  events: 'M4 5.5h16V20H4zM4 9.5h16M8 3.5v4M16 3.5v4M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 16.5h.01M12 16.5h.01',
   // institution
   institution: 'M3 21h18M5 21V10.5m4.67 10.5V10.5m4.66 10.5V10.5M19 21V10.5M2 10.5 12 4l10 6.5',
   // megaphone

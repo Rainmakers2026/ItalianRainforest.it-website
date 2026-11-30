@@ -1,5 +1,5 @@
 {
- "_about": "Player type of the site (16 types in 4 kinds of enablers, see src/lib/data/taxonomy.ts), always ONE per player, derived from MAIN TYPE only (SECONDARY TYPE is never used). \"rename\" maps MAIN TYPE values of the export to the site taxonomy; \"byName\" (matched on the normalised company name) refines single organisations into the sub-types the export has no value for (startup studio, regional finance, banks, universities, mentors). Never applied to MAIN TYPE = STARTUP, which is excluded first. Applied by scripts/import-irf-csv.mjs; the export value is kept in \"MAIN TYPE (EXPORT)\". To be validated by Rainmakers.",
+ "_about": "Player type of the site (17 types in 4 kinds of enablers, see src/lib/data/taxonomy.ts), always ONE per player, derived from MAIN TYPE only (SECONDARY TYPE is never used). \"rename\" maps MAIN TYPE values of the export to the site taxonomy; \"byName\" (matched on the normalised company name) refines single organisations into the sub-types the export has no value for (startup studio, regional finance, banks, universities, mentors, events). Never applied to MAIN TYPE = STARTUP, which is excluded first. Applied by scripts/import-irf-csv.mjs; the export value is kept in \"MAIN TYPE (EXPORT)\". To be validated by Rainmakers.",
  "rename": {
   "INCUBATOR/ACCELERATOR": "INCUBATOR/ACCELERATOR",
   "PST": "INCUBATOR/ACCELERATOR",
@@ -140,6 +140,51 @@
   ],
   "Le Village by CA": [
    "BANCHE PER STARTUP"
+  ],
+  "Startup Weekend Bari": [
+   "EVENTI"
+  ],
+  "Startup Weekend Bolzano": [
+   "EVENTI"
+  ],
+  "Startup Weekend L’Aquila": [
+   "EVENTI"
+  ],
+  "Startup Weekend Mantova": [
+   "EVENTI"
+  ],
+  "Startup Weekend Milano": [
+   "EVENTI"
+  ],
+  "Startup Weekend Padova": [
+   "EVENTI"
+  ],
+  "Startup Weekend Palermo": [
+   "EVENTI"
+  ],
+  "Startup Weekend Pavia (activators Pavia APS)": [
+   "EVENTI"
+  ],
+  "Startup Weekend Pescara": [
+   "EVENTI"
+  ],
+  "Startup Weekend Roma": [
+   "EVENTI"
+  ],
+  "Startup Weekend Savona": [
+   "EVENTI"
+  ],
+  "Startup Weekend Siena": [
+   "EVENTI"
+  ],
+  "Startup Weekend Verona": [
+   "EVENTI"
+  ],
+  "Techstars Startup Weekend Reggio Emilia": [
+   "EVENTI"
+  ],
+  "Techstars Startup Weekend Rimini 2026": [
+   "EVENTI"
   ]
  }
 }

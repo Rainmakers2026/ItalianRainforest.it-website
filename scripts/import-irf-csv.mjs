@@ -261,7 +261,7 @@ for (const [key, r] of seen) {
 // ---------- player type (data/source/player-type-overrides.json) ----------
 // One type per player, from MAIN TYPE: "rename" maps the export value to the site's
 // taxonomy; "byName" refines single organisations into the sub-types the export has no
-// value for (startup studio, regional finance, banks, universities, mentors). Never
+// value for (startup studio, regional finance, banks, universities, mentors, events). Never
 // applied to startups (already excluded above), never more than one type.
 const typeMap = JSON.parse(await readFile(path.join(root, 'data/source/player-type-overrides.json'), 'utf8'));
 const byName = new Map(Object.entries(typeMap.byName).map(([k, v]) => [normName(k), Array.isArray(v) ? v[0] : v]));

@@ -123,7 +123,7 @@ const en: Dictionary = {
       environmental: 'Environmental',
     },
     familiesDefinition: {
-      personal: 'They grow people: public university programmes, private training and mentor groups for entrepreneurs.',
+      personal: 'They grow people: public university programmes, private training, mentor groups and events for entrepreneurs.',
       business: 'They start and grow companies: incubators and accelerators, venture builders and startup studios.',
       financial: 'They bring capital to startups: venture capital, business angel networks, regional financial agencies, corporate venture capital, crowdfunding, family offices and banks for startups.',
       environmental: 'They shape the context: institutions, media and trade associations that hold the ecosystem together.',
