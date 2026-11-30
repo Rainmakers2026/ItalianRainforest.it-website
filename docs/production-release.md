@@ -7,7 +7,7 @@
 - Migrations 06 and 07 applied (MCP read-only check: columns, constraints, RLS, grants).
 - QA test records deleted (`supabase/sql/maintenance/cleanup_qa_test_records_2026-11-26.sql`).
 - Brevo: RADAR list (separate from GOCCE), double opt-in template, IT / EN welcome templates,
-  sender italianrainforest@rainmakers.it authenticated, attributes, marketing webhook (bearer).
+  sender info@italianrainforest.org authenticated, attributes, marketing webhook (bearer).
 - **GOCCE isolation verified** with a test contact subscribed to both lists: RADAR unsubscribe
   leaves GOCCE subscribed; a RADAR re-subscription does not clear a GOCCE unsubscription / block.
 - Airtable: `npm run airtable:schema-check` → 0 fields to fix (three tables).

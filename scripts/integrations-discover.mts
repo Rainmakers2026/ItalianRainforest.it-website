@@ -40,8 +40,8 @@ else {
   const senders = await brevo<{ senders?: { id: number; name: string; email: string; active: boolean }[] }>('/v3/senders');
   console.log('  senders (id · name · email · active):');
   for (const s of senders?.senders ?? []) console.log(`    ${s.id} · ${s.name} · ${s.email} · ${s.active ? 'active' : 'NOT active'}`);
-  const radarSender = (senders?.senders ?? []).find((s) => s.email.toLowerCase() === 'italianrainforest@rainmakers.it');
-  console.log(`  required sender italianrainforest@rainmakers.it: ${radarSender ? (radarSender.active ? `present and active (name "${radarSender.name}")` : 'present but NOT active') : 'MISSING'}`);
+  const radarSender = (senders?.senders ?? []).find((s) => s.email.toLowerCase() === 'info@italianrainforest.org');
+  console.log(`  required sender info@italianrainforest.org: ${radarSender ? (radarSender.active ? `present and active (name "${radarSender.name}")` : 'present but NOT active') : 'MISSING'}`);
   type Tpl = { id: number; name: string; isActive: boolean; tag?: string; subject?: string; htmlContent?: string; sender?: { name?: string; email?: string }; replyTo?: string };
   const all = await brevo<{ templates?: Tpl[] }>('/v3/smtp/templates?limit=100&offset=0');
   console.log('  templates (id · name · active · subject · sender · reply-to · uses DOIurl):');

@@ -213,7 +213,7 @@ worst the visitor receives a second confirmation email for the same cycle (same 
 ## 5d. Setup commands
 
 - `npm run integrations:discover` — read-only: Brevo lists, senders (checks
-  italianrainforest@rainmakers.it), templates (sender, reply-to, `{{ params.DOIurl }}`),
+  info@italianrainforest.org), templates (sender, reply-to, `{{ params.DOIurl }}`),
   attributes, webhooks; Airtable tables, their ids by exact name, field-type check of the three
   tables. `-- --apply` writes the MISSING Airtable table ids to `.env.local` (never overwrites).
 - `npm run airtable:schema-check` — the field table of the three tables (exit 1 if fixes needed).
