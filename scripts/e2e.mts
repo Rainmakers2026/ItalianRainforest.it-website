@@ -272,7 +272,7 @@ try {
   check(players.every((p) => p.categories.length === 1), 'MAIN TYPE is the only classification (one type per player)');
   check(leaks(playersText).length === 0 && reservedNameLeaks(playersText).length === 0, '/api/players: no reserved name or value', leaks(playersText).slice(0, 3).join(', '));
 
-  const pages = ['/it', '/en', '/it/embed/map', '/it/embed/database', '/en/embed/map', '/sitemap.xml', '/robots.txt', '/it/privacy'];
+  const pages = ['/it', '/en', '/it/embed/map', '/it/embed/database', '/en/embed/map', '/sitemap.xml', '/robots.txt', '/it/privacy', '/it/news', '/en/news'];
   const scripts = new Set<string>();
   for (const p of pages) {
     const res = await fetch(BASE + p);

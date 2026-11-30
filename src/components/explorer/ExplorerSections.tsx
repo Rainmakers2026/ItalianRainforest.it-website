@@ -7,6 +7,7 @@ import { DatabaseExplorer } from './DatabaseExplorer';
 import { ExplorerProvider, useExplorer, type ExplorerStrings } from './ExplorerProvider';
 import { ExplorerShell } from './ExplorerShell';
 import { MapExplorer } from './MapExplorer';
+import { LicenseNote } from '../LicenseNote';
 import { LeadGate } from './LeadGate';
 import { PlayerDetail } from './PlayerDetail';
 import { ShareEmbed } from './ShareEmbed';
@@ -75,6 +76,9 @@ function UnifiedExplorer() {
           </>
         )}
       </div>
+      <p className="mt-6 text-sm text-white/80">
+        <LicenseNote locale={locale} linkClassName="text-white decoration-white/40 hover:decoration-white" />
+      </p>
     </>
   );
 }

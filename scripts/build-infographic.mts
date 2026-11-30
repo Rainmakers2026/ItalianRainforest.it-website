@@ -11,6 +11,7 @@ import { buildPublicDataset, type Lookups, type RawRecord } from '../src/lib/dat
 import { CATEGORY_BY_KEY, CATEGORY_FAMILIES, type CategoryKey } from '../src/lib/data/taxonomy.ts';
 import itDict from '../src/lib/i18n/dictionaries/it.ts';
 import enDict from '../src/lib/i18n/dictionaries/en.ts';
+import { licenseText } from '../src/lib/license.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 type Logo = { src: string; onLight?: string | null; w: number; h: number; tone: 'light' | 'dark' };
@@ -125,7 +126,15 @@ async function build(locale: 'it' | 'en') {
     y = layoutFamily(panels, top);
     allPanels.push({ family: { key: 'other', color: '#6B7690' } as never, panels, top: top - 70 });
   }
-  const H = y + 150;
+  // Licence: the same sentence as the site, with the link to the official licence, wrapped.
+  const licenseLines: string[] = [''];
+  for (const word of licenseText(locale).split(' ')) {
+    const last = licenseLines[licenseLines.length - 1]!;
+    if (last && (last + ' ' + word).length > 230) licenseLines.push(word);
+    else licenseLines[licenseLines.length - 1] = last ? last + ' ' + word : word;
+  }
+  const LICENSE_LINE = 40;
+  const H = y + 150 + licenseLines.length * LICENSE_LINE;
 
   // Header
   svg.push(`<rect width="${W}" height="${H}" fill="#ffffff"/>`);
@@ -190,7 +199,13 @@ async function build(locale: 'it' | 'en') {
   }
   const date = new Date(snap.exportDate).toLocaleDateString(locale === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   svg.push(
-    `<text x="${M}" y="${H - 60}" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#6b7690">${esc(`italianrainforest.it · ${t.hero.cardUpdated.replace('{date}', date)} · ${t.infographic.note}`)}</text>`,
+    `<text x="${M}" y="${H - 60 - licenseLines.length * LICENSE_LINE}" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#6b7690">${esc(`italianrainforest.it · ${t.hero.cardUpdated.replace('{date}', date)} · ${t.infographic.note}`)}</text>`,
+  );
+
+  licenseLines.forEach((line, i) =>
+    svg.push(
+      `<text x="${M}" y="${H - 60 - (licenseLines.length - 1 - i) * LICENSE_LINE}" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#6b7690">${esc(line)}</text>`,
+    ),
   );
 
   const base = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${svg.join('')}</svg>`)).png().toBuffer();

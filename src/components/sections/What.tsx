@@ -4,6 +4,7 @@ import type { Dictionary } from '@/lib/i18n';
 import { rich } from '@/lib/i18n/rich';
 import { Icon } from '../ui/Icon';
 import { CategoriesWheel } from './CategoriesWheel';
+import { LicenseNote } from '../LicenseNote';
 import { SectionHeader } from './SectionHeader';
 
 /**
@@ -25,7 +26,9 @@ export function What({ t, locale, stats }: { t: Dictionary['what']; locale: Loca
         <CategoriesWheel counts={stats.categoryCounts} familyCounts={stats.familyCounts} locale={locale} t={t} />
         <p className="reveal mt-10 flex items-start gap-2 text-[0.9375rem] text-white/85">
           <Icon name="info" size={18} className="mt-0.5 shrink-0 text-sky" />
-          <span>{rich(t.license)}</span>
+          <span>
+            <LicenseNote locale={locale} linkClassName="text-white decoration-white/40 hover:decoration-white" />
+          </span>
         </p>
       </div>
     </section>

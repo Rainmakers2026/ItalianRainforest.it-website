@@ -7,8 +7,10 @@ import { activeFilterCount, serializeFilters } from '@/lib/filters';
 import { formatDate, formatNumber } from '@/lib/i18n/config';
 import { fmt } from '@/lib/i18n';
 import type { LeadProfile } from '@/lib/lead-profile';
+import { licenseText } from '@/lib/license';
 import { SITE } from '@/lib/site';
 import { newRequestId, originOf, pageLocale, recordGatedEvent, type Origin } from '@/lib/submission';
+import { LicenseNote } from '../LicenseNote';
 import { Dialog } from '../ui/Dialog';
 import { Icon, type IconName } from '../ui/Icon';
 import { useExplorer, type LeadReason } from './ExplorerProvider';
@@ -137,7 +139,7 @@ export function useDownloads(section: 'map' | 'database') {
     return parts.length ? parts.join(' · ') : t.map.exportAll;
   };
   const footer = () =>
-    `${SITE.url.replace(/^https?:\/\//, '')} · ${fmt(t.explorer.updated, { date: formatDate(updatedAt) })} · copyleft, non-commercial`;
+    `${SITE.url.replace(/^https?:\/\//, '')} · ${fmt(t.explorer.updated, { date: formatDate(updatedAt) })} · CC BY 4.0`;
 
   const renderMap = async () => {
     const map = mapRef.current;
@@ -148,6 +150,7 @@ export function useDownloads(section: 'map' | 'database') {
       subtitle: filterSummary(),
       legend,
       footer: `${footer()} · © ISTAT / openpolis · Natural Earth · MapLibre`,
+      license: licenseText(locale),
     });
   };
 
@@ -170,6 +173,7 @@ export function useDownloads(section: 'map' | 'database') {
         title: `Italian Rainforest — ${fmt(t.explorer.results, { n: formatNumber(rows.rows.length, locale) })}`,
         subtitle: filterSummary(),
         footer: footer(),
+        license: licenseText(locale),
       };
       const pdf = await exportMapPdf(png, rows, meta);
       // 3. The PDF exists: recorded (EVENT, MAP_PDF) before it is handed over; no file if this fails.
@@ -471,6 +475,9 @@ export function DatabaseDownload() {
         <p className="mt-4 flex items-start gap-1.5 text-xs text-subtle">
           <Icon name="info" size={14} className="mt-0.5 shrink-0" />
           {c.note}
+        </p>
+        <p className="mt-2 text-xs text-subtle">
+          <LicenseNote locale={locale} linkClassName="text-muted hover:text-ink" />
         </p>
 
         <div className="mt-5 flex flex-wrap justify-end gap-2">

@@ -2,7 +2,7 @@ import type { Locale } from '@/lib/i18n/config';
 import type { Dictionary } from '@/lib/i18n';
 import { SITE } from '@/lib/site';
 import { Logo } from './Logo';
-import { OutboundLink } from './OutboundLink';
+import { LicenseNote } from './LicenseNote';
 import { Icon } from './ui/Icon';
 
 /** Light footer with the blue logo, the community channels and the legal lines. */
@@ -15,6 +15,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary['footer'] 
     ['#faq', t.nav.faq],
     ['#contacts', t.contacts],
     ['#newsletter', t.nav.newsletter],
+    ['/news', t.nav.news],
   ] as const;
   return (
     <footer className="border-t border-line bg-white text-muted">
@@ -22,16 +23,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary['footer'] 
         <div>
           <Logo tone="blue" size={46} />
           <p className="mt-4 max-w-sm text-[0.9375rem] text-ink">{t.tagline}</p>
-          <p className="mt-2 text-sm">
-            <OutboundLink
-              href={SITE.rainmakers.url}
-              event="rainmakers_outbound"
-              props={{ placement: 'footer' }}
-              className="font-bold text-savoia-700 underline decoration-savoia/30 underline-offset-4 hover:decoration-savoia"
-            >
-              {t.initiative}
-            </OutboundLink>
-          </p>
+          <p className="mt-2 text-sm font-bold text-savoia-700">{t.initiative}</p>
         </div>
 
         <nav aria-label="Footer" className="text-sm">
@@ -61,17 +53,15 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary['footer'] 
               <Icon name="telegram" size={16} />
               {t.telegram}
             </a>
-            <a href={`mailto:${SITE.email}`} className="btn btn-outline btn-sm">
-              <Icon name="mail" size={16} />
-              {t.newsletter}
-            </a>
           </div>
         </div>
       </div>
       <div className="border-t border-line">
+        <p className="container-irf pt-5 text-[0.8125rem] text-subtle">
+          <LicenseNote locale={locale} linkClassName="text-muted decoration-line hover:text-ink" />
+        </p>
         <div className="container-irf flex flex-col gap-2 py-5 text-[0.8125rem] text-subtle md:flex-row md:items-center md:justify-between">
           <p>{t.copyright}</p>
-          <p>{t.license}</p>
           <p className="flex gap-4">
             <a href={`/${locale}/privacy`} className="hover:text-ink">
               {t.privacy}

@@ -1,6 +1,5 @@
 import type { Dictionary } from '@/lib/i18n';
 import { SITE } from '@/lib/site';
-import { SuggestLink } from '../forms/UpdateForm';
 import { OutboundLink } from '../OutboundLink';
 import { Icon, type IconName } from '../ui/Icon';
 
@@ -51,26 +50,6 @@ export function Contact({ t }: { t: Dictionary['contact'] }) {
           </dl>
         </div>
         <ul className="reveal grid content-start gap-3" data-reveal="right">
-          <li>
-            <SuggestLink type="new" className={tile}>
-              <Row icon="plus" label={t.actions.suggest} />
-            </SuggestLink>
-          </li>
-          <li>
-            <SuggestLink type="correction" className={tile}>
-              <Row icon="reset" label={t.actions.correct} />
-            </SuggestLink>
-          </li>
-          <li>
-            <a href="#map-embed" className={tile}>
-              <Row icon="code" label={t.actions.embed} />
-            </a>
-          </li>
-          <li>
-            <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(t.collaborateSubject)}`} className={tile}>
-              <Row icon="mail" label={t.actions.collaborate} />
-            </a>
-          </li>
           <li>
             <OutboundLink href={SITE.rainmakers.url} event="rainmakers_outbound" props={{ placement: 'contact' }} className={tile}>
               <Row icon="external" label={t.actions.rainmakers} />

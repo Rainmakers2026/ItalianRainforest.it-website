@@ -141,8 +141,6 @@ const it = {
     wheelCenter: 'abilitatori',
     wheelHint: 'Anello interno: i quattro tipi di abilitatori. Anello esterno: le tipologie di player. Clicca per vederle sulla mappa.',
     hoverHint: 'Passa sopra un abilitatore per leggerne la definizione e i numeri.',
-    license:
-      'Si ricorda che i contenuti di questo sito sono distribuiti secondo **licenza copyleft** e quindi possono essere utilizzati liberamente ma non a scopi di lucro.',
   },
   forWhom: {
     title: 'PER CHI',
@@ -351,7 +349,6 @@ const it = {
   download: {
     title: 'Scarica i dati',
     lead: 'Riceverai un file {format} con i {n} risultati filtrati. Contiene solo dati pubblici: i contatti diretti non sono inclusi.',
-    license: 'I dati sono distribuiti con licenza copyleft per uso non commerciale.',
     preparing: 'Preparazione del file…',
     success: 'Download avviato. Grazie!',
     error: 'Download non riuscito. Riprova tra poco.',
@@ -428,7 +425,6 @@ const it = {
     email: 'La tua email',
     submit: 'Invia segnalazione',
     success: 'Grazie! La segnalazione è arrivata: la verificheremo prima della pubblicazione.',
-    orEmail: 'Contattaci per segnalare un aggiornamento al database. {email}',
     errors: { org: 'Indica il nome dell’organizzazione.', details: 'Aggiungi qualche dettaglio (almeno 10 caratteri).' },
   },
   infographic: {
@@ -462,7 +458,7 @@ const it = {
       },
       {
         q: 'I dati sono gratuiti?',
-        a: 'Sì. I contenuti sono distribuiti con licenza copyleft e si possono usare liberamente per scopi non commerciali. Navigare e filtrare mappa e database è libero; per scaricare i dati in CSV, JSON o PDF basta una registrazione gratuita, una sola volta. Per usi commerciali scrivi a {email}.',
+        a: 'Sì. I contenuti di questo sito sono distribuiti secondo la licenza Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0) e possono essere liberamente utilizzati, condivisi e modificati, anche a fini commerciali, a condizione che venga citata la fonte (Italian Rainforest), indicata la licenza e segnalata ogni eventuale modifica. Navigare e filtrare mappa e database è libero; per scaricare i dati in CSV o Excel basta una registrazione gratuita, una sola volta.',
       },
       {
         q: 'Posso embeddare mappa o database sul mio sito?',
@@ -503,13 +499,8 @@ const it = {
     eyebrow: 'Contatti',
     title: 'Contattaci',
     actions: {
-      suggest: 'Segnala un player',
-      correct: 'Correggi un dato',
-      embed: 'Incorpora la mappa',
-      collaborate: 'Collabora con il progetto',
       rainmakers: 'Scopri Rainmakers',
     },
-    collaborateSubject: 'Collaborazione Italian Rainforest',
     emailLabel: 'Email',
     community: 'Community',
     communityText: 'Unisciti ai canali della community Italian Rainforest: nuovi player, aggiornamenti della mappa ed eventi dell’ecosistema.',
@@ -519,12 +510,10 @@ const it = {
     tagline: 'L’ecosistema italiano dell’innovazione, in una mappa, un database e un’infografica.',
     initiative: 'Creato da Rainmakers e dai suoi partner',
     explore: 'Esplora',
-    nav: { why: 'Perché', map: 'Mappa e database', infographic: 'Infografica', partners: 'Partner', faq: 'FAQ', newsletter: 'RAINFOREST RADAR' },
+    nav: { why: 'Perché', map: 'Mappa e database', infographic: 'Infografica', partners: 'Partner', faq: 'FAQ', newsletter: 'RAINFOREST RADAR', news: 'News' },
     communityTitle: 'Community',
     communityText: 'Resta in contatto con rainmaker e abilitatori dell’innovazione sui canali della community.',
     telegram: 'Canale Telegram',
-    newsletter: 'Scrivici',
-    license: 'Dati aperti in licenza copyleft — uso non commerciale.',
     copyright: '© Italian Rainforest. Tutti i diritti riservati.',
     privacy: 'Privacy',
     contacts: 'Contatti',
@@ -556,6 +545,7 @@ const it = {
     privacyLink: 'informativa privacy',
     consentNewsletter: 'Desidero iscrivermi a RAINFOREST RADAR, la newsletter di Italian Rainforest.',
     cta: 'Iscriviti a RAINFOREST RADAR',
+    newsCta: 'Leggi le news',
     sending: 'Invio…',
     microcopy: 'Iscrizione gratuita. Puoi disiscriverti in qualsiasi momento.',
     successTitle: 'Controlla la tua casella di posta!',
@@ -573,6 +563,15 @@ const it = {
       pending: { title: 'Conferma in corso', text: 'Stiamo completando la verifica della tua iscrizione. Se hai bisogno di aiuto scrivici a {email}.' },
       invalid: { title: 'Link non valido o scaduto', text: 'Il link di conferma non è più valido. Iscriviti di nuovo qui sotto per riceverne uno nuovo.' },
     },
+  },
+  news: {
+    metaTitle: 'News — Italian Rainforest',
+    description: 'Le news di Italian Rainforest: aggiornamenti della mappatura e novità dall’ecosistema italiano dell’innovazione. Iscriviti a RAINFOREST RADAR.',
+    eyebrow: 'RAINFOREST RADAR',
+    title: 'News',
+    lead: 'Aggiornamenti della mappatura e novità dall’ecosistema italiano dell’innovazione.',
+    empty: 'Le prime news saranno pubblicate qui a breve. Iscriviti a RAINFOREST RADAR per riceverle via email.',
+    back: 'Torna alla home',
   },
   privacy: {
     title: 'Informativa privacy',

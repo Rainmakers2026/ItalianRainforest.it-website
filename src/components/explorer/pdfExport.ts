@@ -15,6 +15,8 @@ export type PdfMeta = {
   title: string;
   subtitle: string;
   footer: string;
+  /** The content licence sentence with the link to the official licence. */
+  license: string;
 };
 
 const CP1252_EXTRA = new Set('€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ'.split(''));
@@ -71,8 +73,10 @@ function footers(doc: import('jspdf').jsPDF, meta: PdfMeta) {
   const h = doc.internal.pageSize.getHeight();
   for (let i = 1; i <= n; i++) {
     doc.setPage(i);
-    doc.setFont('helvetica', 'normal').setFontSize(7.5).setTextColor(120, 128, 145);
-    doc.text(toWinAnsi(meta.footer), 12, h - 7, { maxWidth: w - 40 });
+    doc.setFont('helvetica', 'normal').setFontSize(6).setTextColor(120, 128, 145);
+    doc.text(doc.splitTextToSize(toWinAnsi(meta.license), w - 24) as string[], 12, h - 14);
+    doc.setFontSize(7.5);
+    doc.text(toWinAnsi(meta.footer), 12, h - 6, { maxWidth: w - 40 });
     doc.text(`${i} / ${n}`, w - 12, h - 7, { align: 'right' });
   }
 }
@@ -82,7 +86,7 @@ const WIDTH: Record<string, number> = { 'COMPANY NAME': 34, 'SHORT DESCRIPTION':
 function table(doc: import('jspdf').jsPDF, autoTable: typeof import('jspdf-autotable').autoTable, t: PdfTable, meta: PdfMeta, startY: number) {
   autoTable(doc, {
     startY,
-    margin: { left: 12, right: 12, top: 30, bottom: 14 },
+    margin: { left: 12, right: 12, top: 30, bottom: 20 },
     head: [t.columns.map(toWinAnsi)],
     body: t.rows.map((r) => r.map((v) => toWinAnsi(v ?? ''))),
     styles: { font: 'helvetica', fontSize: 6, cellPadding: 1.2, textColor: [30, 40, 60], overflow: 'linebreak', lineColor: [225, 230, 240], lineWidth: 0.1 },
@@ -110,7 +114,7 @@ export async function exportMapPdf(mapPng: Blob, rows: PdfTable, meta: PdfMeta):
   });
   const props = doc.getImageProperties(dataUrl);
   const w = doc.internal.pageSize.getWidth() - 24;
-  const hMax = doc.internal.pageSize.getHeight() - 30 - 16;
+  const hMax = doc.internal.pageSize.getHeight() - 30 - 22;
   const scale = Math.min(w / props.width, hMax / props.height);
   const iw = props.width * scale;
   const ih = props.height * scale;

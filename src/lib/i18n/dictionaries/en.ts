@@ -143,8 +143,6 @@ const en: Dictionary = {
     wheelCenter: 'enablers',
     wheelHint: 'Inner ring: the four kinds of enablers. Outer ring: the player types. Click to see them on the map.',
     hoverHint: 'Hover over an enabler to read its definition and numbers.',
-    license:
-      'Please note that the content of this website is distributed under a **copyleft license** and can therefore be freely used, provided it is not for profit.',
   },
   forWhom: {
     title: 'FOR WHOM',
@@ -353,7 +351,6 @@ const en: Dictionary = {
   download: {
     title: 'Download the data',
     lead: 'You’ll get a {format} file with the {n} filtered results. It only contains public data: direct contacts are not included.',
-    license: 'The data is shared under a copyleft licence for non-commercial use.',
     preparing: 'Preparing the file…',
     success: 'Download started. Thank you!',
     error: 'Download failed. Please try again shortly.',
@@ -430,7 +427,6 @@ const en: Dictionary = {
     email: 'Your email',
     submit: 'Send suggestion',
     success: 'Thank you! We’ve received your suggestion and will review it before publishing.',
-    orEmail: 'Contact us to suggest an update to the database. {email}',
     errors: { org: 'Please enter the organisation name.', details: 'Please add a few details (at least 10 characters).' },
   },
   infographic: {
@@ -464,7 +460,7 @@ const en: Dictionary = {
       },
       {
         q: 'Is the data free to use?',
-        a: 'Yes. The content is shared under a copyleft licence and can be reused freely for non-commercial purposes. Browsing and filtering the map and database is open; downloading the data as CSV, JSON or PDF only takes a free, one-time sign-up. For commercial use, write to {email}.',
+        a: 'Yes. The content of this website is distributed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence and may be freely used, shared and adapted, including for commercial purposes, provided that the source (Italian Rainforest) is credited, the licence is indicated and any changes are noted. Browsing and filtering the map and database is open; downloading the data as CSV or Excel only takes a free, one-time sign-up.',
       },
       {
         q: 'Can I embed the map or database on my site?',
@@ -505,13 +501,8 @@ const en: Dictionary = {
     eyebrow: 'Contact',
     title: 'Contact us',
     actions: {
-      suggest: 'Suggest an organisation',
-      correct: 'Correct data',
-      embed: 'Embed the map',
-      collaborate: 'Collaborate',
       rainmakers: 'Discover Rainmakers',
     },
-    collaborateSubject: 'Italian Rainforest collaboration',
     emailLabel: 'Email',
     community: 'Community',
     communityText: 'Join the Italian Rainforest community channels: new players, map updates and ecosystem events.',
@@ -521,12 +512,10 @@ const en: Dictionary = {
     tagline: 'Italy’s innovation ecosystem in a map, a database and an infographic.',
     initiative: 'Created by Rainmakers and its partners',
     explore: 'Explore',
-    nav: { why: 'Why', map: 'Map & database', infographic: 'Infographic', partners: 'Partners', faq: 'FAQ', newsletter: 'RAINFOREST RADAR' },
+    nav: { why: 'Why', map: 'Map & database', infographic: 'Infographic', partners: 'Partners', faq: 'FAQ', newsletter: 'RAINFOREST RADAR', news: 'News' },
     communityTitle: 'Community',
     communityText: 'Stay in touch with rainmakers and innovation enablers on the community channels.',
     telegram: 'Telegram channel',
-    newsletter: 'Write to us',
-    license: 'Open data under copyleft license — non-commercial use.',
     copyright: '© Italian Rainforest. All rights reserved.',
     privacy: 'Privacy',
     contacts: 'Contact',
@@ -556,6 +545,7 @@ const en: Dictionary = {
     privacyLink: 'privacy notice',
     consentNewsletter: 'I would like to subscribe to RAINFOREST RADAR, the Italian Rainforest newsletter.',
     cta: 'Subscribe to RAINFOREST RADAR',
+    newsCta: 'Read the news',
     sending: 'Sending…',
     microcopy: 'Free subscription. Unsubscribe at any time.',
     successTitle: 'Check your inbox!',
@@ -573,6 +563,15 @@ const en: Dictionary = {
       pending: { title: 'Confirmation in progress', text: 'We are completing the check of your subscription. If you need help, write to {email}.' },
       invalid: { title: 'Invalid or expired link', text: 'This confirmation link is no longer valid. Subscribe again below to get a new one.' },
     },
+  },
+  news: {
+    metaTitle: 'News — Italian Rainforest',
+    description: 'Italian Rainforest news: mapping updates and what’s new in Italy’s innovation ecosystem. Subscribe to RAINFOREST RADAR.',
+    eyebrow: 'RAINFOREST RADAR',
+    title: 'News',
+    lead: 'Mapping updates and what’s new in Italy’s innovation ecosystem.',
+    empty: 'The first news will be published here soon. Subscribe to RAINFOREST RADAR to get them by email.',
+    back: 'Back to home',
   },
   privacy: {
     title: 'Privacy notice',

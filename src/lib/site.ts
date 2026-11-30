@@ -6,7 +6,7 @@ export const SITE = {
   name: 'Italian Rainforest',
   // TODO(owner): confirm the production domain.
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.italianrainforest.it').replace(/\/$/, ''),
-  email: 'info@italianrainforest.org',
+  email: 'info@italianrainforest.it',
   // TODO(owner): community channels. Telegram is a placeholder until the channel exists
   // (set NEXT_PUBLIC_TELEGRAM_URL). No WhatsApp references any more.
   community: {

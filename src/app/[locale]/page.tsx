@@ -86,6 +86,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
         <ForWhom t={t.forWhom} locale={locale} />
         <Who t={t.who} />
         <Partners t={t.partners} locale={locale} closeLabel={t.a11y.close} />
+        <Newsletter t={t.newsletter} lead={t.lead} locale={locale} newsHref={`/${locale}/news`} />
         <LazyExplorer
           locale="en"
           t={explorerStrings}
@@ -118,7 +119,6 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
         />
         <Proof t={t.proof} locale={locale} />
         <Contact t={t.contact} />
-        <Newsletter t={t.newsletter} lead={t.lead} locale={locale} />
       </main>
       <Footer locale={locale} t={t.footer} />
       <RevealObserver />

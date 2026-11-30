@@ -5,6 +5,8 @@ export type MapExportMeta = {
   subtitle: string;
   legend: { label: string; color: string; count: string }[];
   footer: string;
+  /** The content licence sentence with the link to the official licence, wrapped under the legend. */
+  license: string;
 };
 
 /**
@@ -41,7 +43,15 @@ export function exportMapPng(map: MLMap, meta: MapExportMeta): Promise<Blob> {
           x += w;
         }
         const legendH = meta.legend.length ? y + 24 * dpr : 0;
-        const footerH = pad + legendH + 34 * dpr;
+        probe.font = `500 ${11 * dpr}px ${font}`;
+        const licenseLines: string[] = [''];
+        for (const word of meta.license.split(' ')) {
+          const next = licenseLines[licenseLines.length - 1] ? `${licenseLines[licenseLines.length - 1]} ${word}` : word;
+          if (probe.measureText(next).width > W - pad * 2 && licenseLines[licenseLines.length - 1]) licenseLines.push(word);
+          else licenseLines[licenseLines.length - 1] = next;
+        }
+        const lineH = 15 * dpr;
+        const footerH = pad + legendH + licenseLines.length * lineH + 34 * dpr;
 
         const out = document.createElement('canvas');
         out.width = W;
@@ -81,6 +91,7 @@ export function exportMapPng(map: MLMap, meta: MapExportMeta): Promise<Blob> {
         }
         ctx.fillStyle = '#6b7690';
         ctx.font = `500 ${11 * dpr}px ${font}`;
+        licenseLines.forEach((line, i) => ctx.fillText(line, pad, top + footerH - 14 * dpr - (licenseLines.length - i) * lineH));
         ctx.fillText(meta.footer, pad, top + footerH - 14 * dpr, W - pad * 2);
 
         out.toBlob((b) => (b ? resolve(b) : reject(new Error('PNG encoding failed'))), 'image/png');

@@ -3,8 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { getUtm, track } from '@/lib/analytics';
 import type { Locale } from '@/lib/i18n/config';
-import { fmt, type Dictionary } from '@/lib/i18n';
-import { SITE } from '@/lib/site';
+import type { Dictionary } from '@/lib/i18n';
 import { newRequestId, originOf } from '@/lib/submission';
 import { Icon } from '../ui/Icon';
 import {
@@ -196,19 +195,7 @@ export function UpdateForm({ t, lead, locale }: { t: Dictionary['update']; lead:
         <button type="submit" className="btn btn-primary" disabled={sending} aria-busy={sending}>
           {sending ? lead.sending : t.submit}
         </button>
-        <a href={`mailto:${SITE.email}`} className="text-sm font-semibold text-muted underline underline-offset-4 hover:text-ink">
-          {fmt(t.orEmail, { email: SITE.email })}
-        </a>
       </div>
     </form>
-  );
-}
-
-/** Link that scrolls to the form and preselects a type. */
-export function SuggestLink({ type, className, children }: { type: Kind; className?: string; children: React.ReactNode }) {
-  return (
-    <a href="#update" className={className} onClick={() => openSuggest({ type, organization: '', cta: `contact_${type}` })}>
-      {children}
-    </a>
   );
 }

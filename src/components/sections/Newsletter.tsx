@@ -38,10 +38,22 @@ function Radar() {
 }
 
 /**
- * RAINFOREST RADAR — the official Italian Rainforest newsletter (#newsletter), last section
- * before the footer. Two columns on desktop (editorial text | sign-up form), stacked on mobile.
+ * RAINFOREST RADAR — the official Italian Rainforest newsletter (#newsletter): on the home page
+ * after the partners (with a link to the news page) and on the news page. Two columns on
+ * desktop (editorial text | sign-up form), stacked on mobile.
  */
-export function Newsletter({ t, lead, locale }: { t: Dictionary['newsletter']; lead: Dictionary['lead']; locale: Locale }) {
+export function Newsletter({
+  t,
+  lead,
+  locale,
+  newsHref,
+}: {
+  t: Dictionary['newsletter'];
+  lead: Dictionary['lead'];
+  locale: Locale;
+  /** Link to the news page; omitted on the news page itself. */
+  newsHref?: string;
+}) {
   return (
     <section id="newsletter" aria-labelledby="newsletter-title" className="on-dark section section-dark relative isolate overflow-hidden">
       <Radar />
@@ -66,6 +78,12 @@ export function Newsletter({ t, lead, locale }: { t: Dictionary['newsletter']; l
             ))}
           </ul>
           <p className="mt-7 max-w-xl border-l-2 border-sky/60 pl-4 text-sm text-white/75">{t.giveback}</p>
+          {newsHref && (
+            <a href={newsHref} className="btn btn-ghost-dark btn-sm mt-7">
+              {t.newsCta}
+              <Icon name="arrowRight" size={16} />
+            </a>
+          )}
         </div>
         <div className="reveal" data-reveal="right">
           <NewsletterForm t={t} lead={lead} locale={locale} />
