@@ -5,14 +5,15 @@ type Text = Record<Locale, string>;
 export type Partner = {
   key: string;
   name: string;
-  url: string;
+  /** Website, type and description are shown only when known (never invented). */
+  url?: string;
   logo: string;
   /** Logo intrinsic size (public/partners, trimmed). */
   w: number;
   h: number;
-  kind: Text;
+  kind?: Text;
   since?: number;
-  description: Text;
+  description?: Text;
 };
 
 /**
@@ -87,5 +88,14 @@ export const PARTNERS: Partner[] = [
       it: 'Media di riferimento per il mondo PMI e corporate interessate all’innovazione.',
       en: 'The reference media outlet for SMEs and corporates interested in innovation.',
     },
+  },
+  {
+    // Logo provided by Rainmakers (upscaled to 1280 px, transparent corners). Website,
+    // type and description to be provided.
+    key: 'junior-jedi',
+    name: 'Junior Jedi',
+    logo: '/partners/junior-jedi.webp',
+    w: 1280,
+    h: 1280,
   },
 ];

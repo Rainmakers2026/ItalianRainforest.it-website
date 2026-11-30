@@ -45,10 +45,12 @@ export function PartnerGrid({
               aria-label={fmt(t.open, { name: p.name })}
               className="lift card group relative flex h-32 w-full flex-col items-center justify-center gap-2 p-5"
             >
-              <img src={p.logo} alt="" width={p.w} height={p.h} loading="lazy" decoding="async" className="max-h-14 w-auto max-w-[85%] object-contain" />
-              <span className="text-[0.6875rem] font-bold tracking-[0.12em] text-subtle uppercase opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                {p.kind[locale]}
-              </span>
+              <img src={p.logo} alt="" width={p.w} height={p.h} loading="lazy" decoding="async" className={`${p.w / p.h < 1.5 ? 'max-h-[5.5rem]' : 'max-h-14'} w-auto max-w-[85%] object-contain`} />
+              {p.kind && (
+                <span className="text-[0.6875rem] font-bold tracking-[0.12em] text-subtle uppercase opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                  {p.kind[locale]}
+                </span>
+              )}
             </button>
           </li>
         ))}
@@ -62,9 +64,13 @@ export function PartnerGrid({
         {current && (
           <div className="grid gap-5">
             <div className="flex items-start justify-between gap-4">
-              <span className="inline-flex w-fit items-center rounded-full bg-savoia-50 px-3 py-1 text-xs font-bold text-savoia-700">
-                {current.kind[locale]}
-              </span>
+              {current.kind ? (
+                <span className="inline-flex w-fit items-center rounded-full bg-savoia-50 px-3 py-1 text-xs font-bold text-savoia-700">
+                  {current.kind[locale]}
+                </span>
+              ) : (
+                <span />
+              )}
               <button
                 type="button"
                 onClick={close}
@@ -75,39 +81,45 @@ export function PartnerGrid({
               </button>
             </div>
             <div className="flex h-28 items-center justify-center rounded-2xl bg-mist px-6">
-              <img src={current.logo} alt={current.name} width={current.w} height={current.h} className="max-h-20 w-auto max-w-full object-contain" />
+              <img src={current.logo} alt={current.name} width={current.w} height={current.h} className={`${current.w / current.h < 1.5 ? 'max-h-24' : 'max-h-20'} w-auto max-w-full object-contain`} />
             </div>
             <div>
               <h3 id="partner-title" className="text-xl font-extrabold text-navy">
                 {current.name}
               </h3>
-              <p className="mt-2 leading-relaxed text-muted">{current.description[locale]}</p>
+              {current.description && <p className="mt-2 leading-relaxed text-muted">{current.description[locale]}</p>}
             </div>
-            <dl className="grid gap-2 border-t border-line pt-4 text-sm">
-              <div className="flex justify-between gap-4">
-                <dt className="font-semibold text-subtle">{t.kindLabel}</dt>
-                <dd className="text-right font-bold text-ink">{current.kind[locale]}</dd>
-              </div>
+            <dl className="grid gap-2 border-t border-line pt-4 text-sm empty:hidden">
+              {current.kind && (
+                <div className="flex justify-between gap-4">
+                  <dt className="font-semibold text-subtle">{t.kindLabel}</dt>
+                  <dd className="text-right font-bold text-ink">{current.kind[locale]}</dd>
+                </div>
+              )}
               {current.since && (
                 <div className="flex justify-between gap-4">
                   <dt className="font-semibold text-subtle">{t.sinceLabel}</dt>
                   <dd className="text-right font-bold text-ink tabular-nums">{current.since}</dd>
                 </div>
               )}
-              <div className="flex justify-between gap-4">
-                <dt className="font-semibold text-subtle">{t.websiteLabel}</dt>
-                <dd className="truncate text-right font-bold text-ink">{new URL(current.url).hostname.replace(/^www\./, '')}</dd>
-              </div>
+              {current.url && (
+                <div className="flex justify-between gap-4">
+                  <dt className="font-semibold text-subtle">{t.websiteLabel}</dt>
+                  <dd className="truncate text-right font-bold text-ink">{new URL(current.url).hostname.replace(/^www\./, '')}</dd>
+                </div>
+              )}
             </dl>
-            <OutboundLink
-              href={current.url}
-              event="partner_outbound"
-              props={{ partner: current.key }}
-              className="btn btn-primary w-full justify-center"
-            >
-              {t.visit}
-              <Icon name="external" size={16} />
-            </OutboundLink>
+            {current.url && (
+              <OutboundLink
+                href={current.url}
+                event="partner_outbound"
+                props={{ partner: current.key }}
+                className="btn btn-primary w-full justify-center"
+              >
+                {t.visit}
+                <Icon name="external" size={16} />
+              </OutboundLink>
+            )}
           </div>
         )}
       </Dialog>
