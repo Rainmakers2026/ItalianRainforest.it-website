@@ -176,8 +176,9 @@ export function How({ t, players, locale }: { t: Dictionary['how']; players: num
               <p className="mt-5 border-t border-line pt-4 text-[0.9375rem] leading-relaxed text-muted">{t.focusText}</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <a href={`/infographic/italian-rainforest-infografica-${locale}.png`} download className="btn btn-primary w-fit">
-                <Icon name="download" size={18} />
+              {/* Anchor, not a download: the files are downloaded only from the sections at the bottom. */}
+              <a href="#infographic" className="btn btn-primary w-fit">
+                <Icon name="grid" size={18} />
                 {t.cta}
               </a>
               <ExploreLink query={`region=${FOCUS_REGION}`} className="btn btn-light w-fit">
