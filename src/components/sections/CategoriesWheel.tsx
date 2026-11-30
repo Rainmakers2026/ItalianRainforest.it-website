@@ -156,7 +156,13 @@ export function CategoriesWheel({
     const c = CATEGORY_BY_KEY[active.key];
     const n = segs.find((s) => s.key === active.key)?.count ?? 0;
     const fam = familyOf(active.key);
-    box = { title: c.label[locale], text: c.definition[locale], color: c.color, meta: fam ? familyName(fam) : '', query: `category=${active.key}` };
+    box = {
+      title: c.label[locale],
+      text: c.definition[locale],
+      color: c.color,
+      meta: fam ? familyName(fam) : '',
+      query: `category=${active.key}`,
+    };
     centre = { value: nf.format(n), label: c.short[locale] };
   } else if (active?.kind === 'family') {
     const f = families.find((x) => x.key === active.key)!;
@@ -187,34 +193,35 @@ export function CategoriesWheel({
   });
 
   return (
-    <div ref={root} className="reveal mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-12" onMouseLeave={() => touched && setActive(null)}>
-      <div className="min-w-0">
-        {/* Description of what is under the pointer — above the chart. */}
-        <div aria-live="polite" className="glass min-h-[8.75rem] p-5 sm:p-6">
-          {box ? (
-            <div key={box.title} className="fade-in grid gap-2 sm:grid-cols-[1fr_auto] sm:items-start sm:gap-6">
-              <div>
-                <p className="flex items-center gap-2.5 text-lg font-black">
-                  <span className="size-3 shrink-0 rounded-[4px]" style={{ background: box.color }} aria-hidden="true" />
-                  {box.title}
-                </p>
-                <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-white/85">{box.text}</p>
-                {box.meta && <p className="mt-2 text-[0.8125rem] font-bold text-sky">{box.meta}</p>}
-              </div>
-              <ExploreLink query={box.query} className="btn btn-light btn-sm w-fit">
-                {t.explore}
-                <Icon name="arrowRight" size={16} />
-              </ExploreLink>
+    <div ref={root} className="reveal mt-10" onMouseLeave={() => touched && setActive(null)}>
+      {/* Description of what is under the pointer — above the chart and the list. */}
+      <div aria-live="polite" className="glass min-h-[8.75rem] p-5 sm:p-6">
+        {box ? (
+          <div key={box.title} className="fade-in grid gap-2 sm:grid-cols-[1fr_auto] sm:items-start sm:gap-6">
+            <div>
+              <p className="flex items-center gap-2.5 text-lg font-black">
+                <span className="size-3 shrink-0 rounded-[4px]" style={{ background: box.color }} aria-hidden="true" />
+                {box.title}
+              </p>
+              <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-white/85">{box.text}</p>
+              {box.meta && <p className="mt-2 text-[0.8125rem] font-bold text-sky">{box.meta}</p>}
             </div>
-          ) : (
-            <p className="flex items-center gap-2 text-[0.9375rem] text-white/80">
-              <Icon name="info" size={18} className="text-sky" />
-              {t.hoverHint}
-            </p>
-          )}
-        </div>
+            <ExploreLink query={box.query} className="btn btn-light btn-sm w-fit">
+              {t.explore}
+              <Icon name="arrowRight" size={16} />
+            </ExploreLink>
+          </div>
+        ) : (
+          <p className="flex items-center gap-2 text-[0.9375rem] text-white/80">
+            <Icon name="info" size={18} className="text-sky" />
+            {t.hoverHint}
+          </p>
+        )}
+      </div>
 
-        <figure className="mx-auto mt-6 w-full max-w-[34rem]">
+      {/* Chart and the four kinds of enablers side by side, the list centred on the chart. */}
+      <div className="mt-6 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-12">
+        <figure className="mx-auto w-full max-w-[34rem] min-w-0">
           <svg ref={svgRef} viewBox="0 0 520 520" className="h-auto w-full overflow-visible" role="group" aria-label={t.categoriesTitle}>
             <defs>
               <radialGradient id="cw-core" cx="50%" cy="40%" r="60%">
@@ -241,9 +248,21 @@ export function CategoriesWheel({
                     className="transition-[transform,opacity] duration-300"
                     opacity={on ? 1 : 0.5}
                   >
-                    <path d={arc(R_CAT[0], R_CAT[1], s.a0 + PAD, s.a1 - PAD)} fill={c.color} stroke={hot ? '#ffffff' : 'none'} strokeWidth={2} />
+                    <path
+                      d={arc(R_CAT[0], R_CAT[1], s.a0 + PAD, s.a1 - PAD)}
+                      fill={c.color}
+                      stroke={hot ? '#ffffff' : 'none'}
+                      strokeWidth={2}
+                    />
                     <path id={id} d={labelPath((R_CAT[0] + R_CAT[1]) / 2, s.a0 + PAD, s.a1 - PAD, 12)} fill="none" />
-                    <text data-fit={id} data-sizes="13,12,11,10" fill="#ffffff" fontWeight="700" pointerEvents="none" style={{ visibility: 'hidden' }}>
+                    <text
+                      data-fit={id}
+                      data-sizes="13,12,11,10"
+                      fill="#ffffff"
+                      fontWeight="700"
+                      pointerEvents="none"
+                      style={{ visibility: 'hidden' }}
+                    >
                       <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">
                         {c.short[locale]}
                       </textPath>
@@ -260,14 +279,32 @@ export function CategoriesWheel({
               return (
                 <g
                   key={f.key}
-                  {...sliceProps({ kind: 'family', key: f.key }, `${familyName(f.key)}: ${nf.format(f.players)}`, `category=${f.cats.map((c) => c.key).join(',')}`)}
+                  {...sliceProps(
+                    { kind: 'family', key: f.key },
+                    `${familyName(f.key)}: ${nf.format(f.players)}`,
+                    `category=${f.cats.map((c) => c.key).join(',')}`,
+                  )}
                   transform={hot ? outward(f.a0, f.a1, POP - 2) : undefined}
                   className="transition-[transform,opacity] duration-300"
                   opacity={famOn(f.key) ? 1 : 0.5}
                 >
-                  <path d={arc(R_FAM[0], R_FAM[1], f.a0 + PAD, f.a1 - PAD)} fill={f.color} stroke="#ffffff" strokeOpacity={0.55} strokeWidth={1.2} />
+                  <path
+                    d={arc(R_FAM[0], R_FAM[1], f.a0 + PAD, f.a1 - PAD)}
+                    fill={f.color}
+                    stroke="#ffffff"
+                    strokeOpacity={0.55}
+                    strokeWidth={1.2}
+                  />
                   <path id={id} d={labelPath((R_FAM[0] + R_FAM[1]) / 2, f.a0 + PAD, f.a1 - PAD, 12)} fill="none" />
-                  <text data-fit={id} data-sizes="12.5,11.5,10.5" fill="#ffffff" fontWeight="800" letterSpacing="0.6" pointerEvents="none" style={{ visibility: 'hidden' }}>
+                  <text
+                    data-fit={id}
+                    data-sizes="12.5,11.5,10.5"
+                    fill="#ffffff"
+                    fontWeight="800"
+                    letterSpacing="0.6"
+                    pointerEvents="none"
+                    style={{ visibility: 'hidden' }}
+                  >
                     <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">
                       {(f.key === 'other' ? t.otherGroup : t.familiesShort[f.key as FamilyKey]).toUpperCase()}
                     </textPath>
@@ -278,7 +315,17 @@ export function CategoriesWheel({
 
             {/* Centre: the numbers */}
             <circle cx={C} cy={C} r={R_FAM[0] - 6} fill="url(#cw-core)" stroke="#ffffff" strokeOpacity="0.25" />
-            <text key={centre.value + centre.label} x={C} y={C + 6} textAnchor="middle" fill="#ffffff" fontSize="46" fontWeight="900" className="fade-in" letterSpacing="-1.5">
+            <text
+              key={centre.value + centre.label}
+              x={C}
+              y={C + 6}
+              textAnchor="middle"
+              fill="#ffffff"
+              fontSize="46"
+              fontWeight="900"
+              className="fade-in"
+              letterSpacing="-1.5"
+            >
               {centre.value}
             </text>
             <text x={C} y={C + 32} textAnchor="middle" fill="#9fe3f5" fontSize="13.5" fontWeight="700">
@@ -287,37 +334,40 @@ export function CategoriesWheel({
           </svg>
           <figcaption className="mt-3 text-center text-[0.8125rem] text-white/70">{t.wheelHint}</figcaption>
         </figure>
-      </div>
 
-      {/* The four-way split only; numbers on hover/focus. */}
-      <ul className="grid content-start gap-3 lg:pt-1" aria-label={t.categoriesTitle}>
-        {four.map((f) => {
-          const on = activeFamily === f.key;
-          return (
-            <li key={f.key}>
-              <button
-                type="button"
-                onMouseEnter={() => focus({ kind: 'family', key: f.key })}
-                onFocus={() => focus({ kind: 'family', key: f.key })}
-                onClick={() => focus({ kind: 'family', key: f.key })}
-                className={`group flex w-full items-center gap-4 rounded-2xl px-4 py-4 text-left ring-1 transition-colors duration-300 ${on ? 'bg-white/[0.14] ring-white/40' : 'bg-white/[0.05] ring-white/10 hover:bg-white/[0.1]'}`}
-              >
-                <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl text-white shadow-[0_10px_22px_-12px_rgb(0_0_0/0.6)]" style={{ background: f.color }}>
-                  <Icon name={f.icon} size={28} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[1.0625rem] font-bold">{t.families[f.key as FamilyKey]}</span>
+        {/* The four-way split only; numbers on hover/focus. */}
+        <ul className="grid gap-3" aria-label={t.categoriesTitle}>
+          {four.map((f) => {
+            const on = activeFamily === f.key;
+            return (
+              <li key={f.key}>
+                <button
+                  type="button"
+                  onMouseEnter={() => focus({ kind: 'family', key: f.key })}
+                  onFocus={() => focus({ kind: 'family', key: f.key })}
+                  onClick={() => focus({ kind: 'family', key: f.key })}
+                  className={`group flex w-full items-center gap-4 rounded-2xl px-4 py-4 text-left ring-1 transition-colors duration-300 ${on ? 'bg-white/[0.14] ring-white/40' : 'bg-white/[0.05] ring-white/10 hover:bg-white/[0.1]'}`}
+                >
                   <span
-                    className={`block text-[0.8125rem] font-semibold text-sky tabular-nums transition-[opacity,max-height] duration-300 ${on ? 'max-h-6 opacity-100' : 'max-h-0 opacity-0 group-hover:max-h-6 group-hover:opacity-100'}`}
+                    className="flex size-14 shrink-0 items-center justify-center rounded-2xl text-white shadow-[0_10px_22px_-12px_rgb(0_0_0/0.6)]"
+                    style={{ background: f.color }}
                   >
-                    {fmt(t.familyCount, { n: nf.format(f.players) })} · {fmt(t.typesCount, { n: f.cats.length })}
+                    <Icon name={f.icon} size={28} />
                   </span>
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[1.0625rem] font-bold">{t.families[f.key as FamilyKey]}</span>
+                    <span
+                      className={`block text-[0.8125rem] font-semibold text-sky tabular-nums transition-[opacity,max-height] duration-300 ${on ? 'max-h-6 opacity-100' : 'max-h-0 opacity-0 group-hover:max-h-6 group-hover:opacity-100'}`}
+                    >
+                      {fmt(t.familyCount, { n: nf.format(f.players) })} · {fmt(t.typesCount, { n: f.cats.length })}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </div>
   );
 }
