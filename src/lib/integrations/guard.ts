@@ -13,10 +13,11 @@ import 'server-only';
  *                                  empty = nothing leaves (fail closed).
  *   INTEGRATIONS_SYNC_NOT_BEFORE   ISO date: rows created before it are never processed
  *                                  (keeps pre-existing records out of test runs).
- *   NEWSLETTER_WELCOME_ENABLED     "true" to send welcome emails (off by default: STEP 2).
+ *   NEWSLETTER_WELCOME_ENABLED     "true" to send the RAINFOREST RADAR welcome (off by default).
+ *   SIGNUP_WELCOME_ENABLED         "true" to send the SIGNUP welcome (off by default).
  */
 
-export type Flow = 'airtable' | 'brevo_signup' | 'brevo_radar' | 'welcome';
+export type Flow = 'airtable' | 'brevo_signup' | 'brevo_radar' | 'welcome' | 'welcome_signup';
 
 const env = (k: string) => process.env[k]?.trim() ?? '';
 
@@ -59,6 +60,7 @@ function tooOld(createdAt: string | null | undefined): boolean {
 export function outboundAllowed(flow: Flow, email: string, createdAt?: string | null): boolean {
   if (disabled(flow)) return false;
   if (flow === 'welcome' && env('NEWSLETTER_WELCOME_ENABLED').toLowerCase() !== 'true') return false;
+  if (flow === 'welcome_signup' && env('SIGNUP_WELCOME_ENABLED').toLowerCase() !== 'true') return false;
   if (!allowlisted(email)) return false;
   return !tooOld(createdAt);
 }
@@ -70,5 +72,6 @@ export function guardSummary() {
     allowlist: env('INTEGRATIONS_EMAIL_ALLOWLIST') ? 'set' : env('VERCEL_ENV') === 'preview' ? 'missing (preview: closed)' : 'none',
     notBefore: env('INTEGRATIONS_SYNC_NOT_BEFORE') || null,
     welcome: env('NEWSLETTER_WELCOME_ENABLED').toLowerCase() === 'true',
+    signupWelcome: env('SIGNUP_WELCOME_ENABLED').toLowerCase() === 'true',
   };
 }

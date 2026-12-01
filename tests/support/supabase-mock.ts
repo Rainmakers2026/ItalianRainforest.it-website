@@ -165,6 +165,22 @@ export const SCHEMA = {
     external_event_id: {},
     details: {},
   },
+  /** 10_signup_welcome_emails.sql: one SIGNUP welcome per email (claim before sending). */
+  signup_welcome_emails: {
+    id: { default: uuid },
+    created_at: { default: now },
+    email: req,
+    source_table: { required: true, values: ['download_registrations', 'sharing_is_caring_registrations', 'database_update_requests'] },
+    source_id: req,
+    template_id: req,
+    status: { default: () => 'CLAIMED', values: ['CLAIMED', 'SENT', 'RETRY', 'AMBIGUOUS'] },
+    brevo_message_id: {},
+    attempts: { default: () => 0 },
+    last_error: {},
+    next_attempt_at: {},
+    claimed_at: { default: now },
+    sent_at: {},
+  },
 } satisfies Record<string, Table>;
 /** Unique constraints (besides the primary key). */
 const UNIQUE: Record<string, ((r: Row) => unknown)[]> = {
@@ -173,6 +189,7 @@ const UNIQUE: Record<string, ((r: Row) => unknown)[]> = {
   download_registrations: [(r) => r.request_id],
   newsletter_subscribers: [(r) => String(r.email).trim().toLowerCase()],
   newsletter_consent_events: [(r) => r.request_id, (r) => r.external_event_id],
+  signup_welcome_emails: [(r) => r.email],
 };
 export type TableName = keyof typeof SCHEMA;
 const COLUMNS: Record<string, Table> = SCHEMA;
