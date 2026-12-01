@@ -59,37 +59,38 @@ const en: Dictionary = {
     definition:
       '**Italian Rainforest** was created to make the Italian innovation ecosystem more transparent, open, interconnected and, overall, more aware and better than an ecosystem lacking these features.',
     paragraphs: [
-      'It is a **giveback initiative from Rainmakers** to its national ecosystem because we strongly believe in the **“ubuntu”** philosophy in the world of startups and innovation: **I am because we are.**',
-      'Our “why” is **“To save our nation in one generation through impact, entrepreneurship and innovation.”** And change also comes through our giveback initiative with **Italian Rainforest**.',
+      'It began as a **giveback initiative from Rainmakers** to its national ecosystem and immediately became a **collective effort of all the enablers of the Italian Rainforest**, whom we warmly thank, because we all strongly believe in the **“ubuntu”** philosophy in the world of startups and innovation: **I am because we are.**',
     ],
-    pillarsTitle: 'All the support a founder needs, in one place',
+    pillarsTitle: 'All the awareness a founder or an enabler, Italian or international, needs, in one place',
     pillars: [
       {
         icon: 'users',
         title: 'Personal enablers',
-        text: 'Courses, empowerment programmes, media and networks to stay informed, grow and find fellow travellers.',
+        text: 'University courses, empowerment programmes and events to learn, meet, grow and find fellow travellers.',
       },
       {
         icon: 'coins',
         title: 'Financial enablers',
-        text: 'Venture capital, corporate VC, business angels, crowdfunding platforms, family offices and regional financial agencies: who invests, and where.',
+        text: 'Venture capital, corporate VC, business angels, crowdfunding platforms, family offices, regional financial agencies: who invests, and where.',
       },
       {
         icon: 'building',
         title: 'Business enablers',
         text: 'Incubators, accelerators, venture builders, venture clients, coworking spaces and science parks where ideas grow.',
       },
-      { icon: 'landmark', title: 'Environmental enablers', text: 'Institutions and associations backing entrepreneurs.' },
+      {
+        icon: 'landmark',
+        title: 'Environmental enablers',
+        text: 'Institutions, associations backing entrepreneurs and media to stay informed and build an entrepreneurial culture.',
+      },
     ],
-    quote: 'To save our nation in one generation through impact, entrepreneurship and innovation.',
-    quoteBy: 'Our “why”',
     visualAlt:
       'Italy as a glowing network: the ecosystem’s players, small umbrellas from north to south, connected to each other and to partners abroad, backed by the community in the foreground.',
   },
   how: {
     title: 'HOW',
     accent: 'WE DO IT',
-    line: 'The **Italian Rainforest** mapping is built **collaboratively**, with the support of the whole Italian Rainforest.',
+    line: 'The **Italian Rainforest** mapping is built **collaboratively**, with the support of the whole Italian innovation ecosystem.',
     text: 'Any player in the Rainforest can request, through a form, that a player is added or its details updated, whether or not it is already mapped on this site: our team checks the request and then updates the data.',
     example: 'Example',
     region: 'Region',
@@ -106,7 +107,7 @@ const en: Dictionary = {
     title: 'WHAT',
     accent: 'WE DO',
     lead: 'The Italian Rainforest comes in three tools: a **map**, a **database** and an **infographic**.',
-    text: 'It is an **open, always up-to-date** mapping that anyone can share: with **two lines of code** you can add the map and the database to your company or personal website.',
+    text: 'It is an **open, always up-to-date** mapping that anyone can share: with **two lines of code** the map and the database can be added to any company or personal website.',
     categoriesTitle: 'The Rainforest categories',
     categoriesLead:
       'Every organisation has at least one player type. Player types are grouped into four kinds of enablers: personal, business, financial and environmental.',
@@ -125,7 +126,8 @@ const en: Dictionary = {
     familiesDefinition: {
       personal: 'They grow people: public university programmes, private training, mentor groups and events for entrepreneurs.',
       business: 'They start and grow companies: incubators and accelerators, venture builders and startup studios.',
-      financial: 'They bring capital to startups: venture capital, business angel networks, regional financial agencies, corporate venture capital, crowdfunding, family offices and banks for startups.',
+      financial:
+        'They bring capital to startups: venture capital, business angel networks, regional financial agencies, corporate venture capital, crowdfunding, family offices and banks for startups.',
       environmental: 'They shape the context: institutions, media and trade associations that hold the ecosystem together.',
     },
     upcoming: {
@@ -168,13 +170,13 @@ const en: Dictionary = {
     ],
     centre: 'Entrepreneur',
     imageAlt:
-      'Concentric circles diagram: the entrepreneur at the centre, surrounded by personal enablers (formal and informal education, mentors and advisors), financial enablers (equity investors, banks, government programmes and grants, micro-SME finance and crowdfunding), business enablers (professional services, incubators, networking associations) and environmental enablers (regulatory framework, infrastructure, media and culture, lobbies and entrepreneurial organisations).',
+      'Concentric circles diagram: the entrepreneur at the centre, surrounded by personal enablers (formal and informal education, mentors and advisors), business enablers (professional services, incubators, networking associations), financial enablers (equity investors, banks, government programmes and grants, micro-SME finance and crowdfunding) and environmental enablers (regulatory framework, infrastructure, media and culture, lobbies and entrepreneurial organisations).',
   },
   who: {
     title: 'ABOUT',
     accent: 'US',
     paragraphs: [
-      '**Italian Rainforest**, initially launched as a **CSR activity by Rainmakers**, has become an institutional initiative thanks to the sponsorship and support of our partners.',
+      '**Italian Rainforest**, initially launched as a **CSR activity by Rainmakers**, quickly became an institutional initiative thanks to the sponsorship and support of our partners.',
       'If you want to embed our map and database on your website, or if your country wishes to implement a project similar to Italian Rainforest, contact us here.',
     ],
     abroad: 'If your country also wishes to implement a project similar to Italian Rainforest,',
@@ -341,10 +343,14 @@ const en: Dictionary = {
       cancel: 'Cancel',
     },
     formats: {
-      csv: 'CSV', csvHint: 'UTF-8, for Excel and Google Sheets',
-      xlsx: 'Excel (XLSX)', xlsxHint: 'For Excel and Google Sheets',
-      mapPng: 'Map (PNG)', mapPngHint: 'Image of the current view',
-      mapPdf: 'Map + list (PDF)', mapPdfHint: 'Map and filtered players',
+      csv: 'CSV',
+      csvHint: 'UTF-8, for Excel and Google Sheets',
+      xlsx: 'Excel (XLSX)',
+      xlsxHint: 'For Excel and Google Sheets',
+      mapPng: 'Map (PNG)',
+      mapPngHint: 'Image of the current view',
+      mapPdf: 'Map + list (PDF)',
+      mapPdfHint: 'Map and filtered players',
     },
     caption: 'Players of Italy’s innovation ecosystem',
   },
@@ -512,7 +518,15 @@ const en: Dictionary = {
     tagline: 'Italy’s innovation ecosystem in a map, a database and an infographic.',
     initiative: 'Created by Rainmakers and its partners',
     explore: 'Explore',
-    nav: { why: 'Why', map: 'Map & database', infographic: 'Infographic', partners: 'Partners', faq: 'FAQ', newsletter: 'RAINFOREST RADAR', news: 'News' },
+    nav: {
+      why: 'Why',
+      map: 'Map & database',
+      infographic: 'Infographic',
+      partners: 'Partners',
+      faq: 'FAQ',
+      newsletter: 'RAINFOREST RADAR',
+      news: 'News',
+    },
     communityTitle: 'Community',
     communityText: 'Stay in touch with rainmakers and innovation enablers on the community channels.',
     telegram: 'Telegram channel',
@@ -526,7 +540,8 @@ const en: Dictionary = {
     title: 'RAINFOREST RADAR',
     headline: 'Your radar on the Italian innovation ecosystem.',
     intro: 'No innovator grows alone.',
-    description: 'RAINFOREST RADAR helps you discover, explore and understand the Italian innovation ecosystem, making it more transparent, open and interconnected.',
+    description:
+      'RAINFOREST RADAR helps you discover, explore and understand the Italian innovation ecosystem, making it more transparent, open and interconnected.',
     benefitsTitle: 'Through our newsletter, you can:',
     benefits: [
       'Stay up to date with the evolution of the Italian innovation ecosystem.',
@@ -534,7 +549,8 @@ const en: Dictionary = {
       'Identify potential partners, resources and collaboration opportunities.',
       'Follow the development of Italian Rainforest and contribute to its growth.',
     ],
-    giveback: 'A Rainmakers giveback initiative for Italy, built on the belief that every innovator’s success also depends on the ability of the entire ecosystem to thrive.',
+    giveback:
+      'A Rainmakers giveback initiative for Italy, built on the belief that every innovator’s success also depends on the ability of the entire ecosystem to thrive.',
     formLabel: 'Subscribe to RAINFOREST RADAR',
     firstName: 'First name',
     lastName: 'Last name',
@@ -560,8 +576,14 @@ const en: Dictionary = {
     status: {
       confirmed: { title: 'Subscription confirmed!', text: 'Welcome to RAINFOREST RADAR.' },
       already: { title: 'Already confirmed', text: 'Your RAINFOREST RADAR subscription is already active.' },
-      pending: { title: 'Confirmation in progress', text: 'We are completing the check of your subscription. If you need help, write to {email}.' },
-      invalid: { title: 'Invalid or expired link', text: 'This confirmation link is no longer valid. Subscribe again below to get a new one.' },
+      pending: {
+        title: 'Confirmation in progress',
+        text: 'We are completing the check of your subscription. If you need help, write to {email}.',
+      },
+      invalid: {
+        title: 'Invalid or expired link',
+        text: 'This confirmation link is no longer valid. Subscribe again below to get a new one.',
+      },
     },
   },
   news: {

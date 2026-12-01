@@ -48,13 +48,6 @@ export function Why({ t, stats }: { t: Dictionary['why']; stats: DatasetStats })
             </li>
           ))}
         </ul>
-
-        <blockquote className="reveal mx-auto mt-20 max-w-4xl text-center">
-          <p className="text-[clamp(1.6rem,1.1rem+2vw,2.6rem)] leading-[1.15] font-light tracking-[-0.02em] text-ink text-balance">
-            “{t.quote}”
-          </p>
-          <footer className="mt-4 text-sm font-bold tracking-wide text-savoia">— {t.quoteBy}</footer>
-        </blockquote>
       </div>
     </section>
   );

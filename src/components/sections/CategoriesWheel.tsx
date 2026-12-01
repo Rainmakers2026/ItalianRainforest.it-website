@@ -103,9 +103,7 @@ export function CategoriesWheel({
     const totalPlayers = Object.values(familyCounts).reduce((s, n) => s + n, 0);
     return { segs, families, total: totalPlayers || sum };
   }, [counts, familyCounts]);
-  // Right-hand list in a fixed order (the ring keeps its own order).
-  const LIST_ORDER = ['personal', 'business', 'financial', 'environmental'];
-  const four = families.filter((f) => f.key !== 'other').sort((a, b) => LIST_ORDER.indexOf(a.key) - LIST_ORDER.indexOf(b.key));
+  const four = families.filter((f) => f.key !== 'other');
   const tour = useMemo(() => segs.map((s) => s.key), [segs]);
 
   // Ring labels: shrink until they fit their arc, hide when they still don't.

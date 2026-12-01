@@ -57,37 +57,38 @@ const it = {
     definition:
       'Italian Rainforest **nasce per rendere l’ecosistema italiano dell’innovazione più trasparente, più aperto e interconnesso e in generale più autoconsapevole e migliore** rispetto ad un ecosistema senza queste caratteristiche.',
     paragraphs: [
-      'Nasce come **giveback di Rainmakers al proprio ecosistema nazionale ma diventa subito sforzo collettivo di tutti gli abilitatori della Rainforest italiana**, perché siamo profondamente convinti che nel mondo delle startup e dell’innovazione per ciascuno valga la filosofia **“ubuntu”**: **I am because we are.**',
-      'Il nostro “why” è **“Salvare la nostra Nazione in una sola generazione con impatto, imprenditoria e innovazione.”** e l’impatto passa anche dal nostro giveback all’Italia con **Italian Rainforest**.',
+      'Nasce come **giveback di Rainmakers al proprio ecosistema nazionale ma diventa subito sforzo collettivo di tutti gli abilitatori della Rainforest italiana**, che ringraziamo di cuore, perché siamo tutti profondamente convinti che nel mondo delle startup e dell’innovazione per ciascuno valga la filosofia **“ubuntu”**: **I am because we are.**',
     ],
-    pillarsTitle: 'Tutto il supporto che serve a un founder, in un unico posto',
+    pillarsTitle: 'Tutta la consapevolezza che serve a un founder o un abilitatore, italiano o straniero, in un unico posto',
     pillars: [
       {
         icon: 'users',
         title: 'Abilitatori personali',
-        text: 'Corsi, programmi di empowerment, media e network per informarsi, crescere e trovare compagni di strada.',
+        text: 'Corsi universitari, programmi di empowerment e eventi per formarsi, incontrarsi, crescere e trovare compagni di strada.',
       },
       {
         icon: 'coins',
         title: 'Abilitatori finanziari',
-        text: 'Venture capital, corporate VC, business angel, piattaforme di crowdfunding e family office, finanziarie regionali: chi investe e dove.',
+        text: 'Venture capital, corporate VC, business angel, piattaforme di crowdfunding, family office, finanziarie regionali: chi investe e dove.',
       },
       {
         icon: 'building',
         title: 'Abilitatori di business',
         text: 'Incubatori, acceleratori, venture builder, venture client, coworking e parchi scientifici dove far crescere un’idea.',
       },
-      { icon: 'landmark', title: 'Abilitatori ambientali', text: 'Istituzioni e associazioni che sostengono chi fa impresa.' },
+      {
+        icon: 'landmark',
+        title: 'Abilitatori ambientali',
+        text: 'Istituzioni, associazioni che sostengono chi fa impresa e media per informarsi e fare cultura d’impresa.',
+      },
     ],
-    quote: 'Salvare la nostra nazione in una sola generazione con impatto, imprenditoria e innovazione.',
-    quoteBy: 'Il nostro “why”',
     visualAlt:
       'L’Italia come una rete luminosa: i player dell’ecosistema, piccoli ombrelli da nord a sud, collegati tra loro e con partner all’estero, sostenuti dalla community in primo piano.',
   },
   how: {
     title: 'COME',
     accent: 'LO FACCIAMO',
-    line: 'La mappatura di **Italian Rainforest** nasce e si sviluppa in modo **partecipativo** con il supporto di tutta la Italian Rainforest.',
+    line: 'La mappatura di **Italian Rainforest** nasce e si sviluppa in modo **partecipativo** con il supporto di tutto l’ecosistema italiano dell’innovazione.',
     text: 'Ciascun player della Rainforest può richiedere l’aggiunta o la modifica dell’anagrafica di un player, mappato o non mappato su questo sito, attraverso un form: il nostro team, dopo aver verificato la richiesta, provvederà all’aggiornamento.',
     example: 'Esempio',
     region: 'Regione',
@@ -104,7 +105,7 @@ const it = {
     title: 'COSA',
     accent: 'FACCIAMO',
     lead: 'L’Italian Rainforest è rappresentata tramite tre strumenti: una **mappa**, un **database** e un **documento infografico**.',
-    text: 'È una mappatura **aperta e sempre aggiornata**, che chiunque può diffondere: con **due righe di codice** inserisci mappa e database sul sito della tua azienda o sul tuo sito personale.',
+    text: 'È una mappatura **aperta e sempre aggiornata**, che chiunque può diffondere: con **due righe di codice** si possono inserire mappa e database sul sito della propria azienda o sul proprio sito personale.',
     categoriesTitle: 'Le categorie della Rainforest',
     categoriesLead:
       'Ogni organizzazione appartiene ad almeno una tipologia di player. Le tipologie si raggruppano in quattro tipi di abilitatori: personali, di business, finanziari e ambientali.',
@@ -121,9 +122,11 @@ const it = {
       environmental: 'Ambientali',
     },
     familiesDefinition: {
-      personal: 'Fanno crescere le persone: corsi universitari pubblici, percorsi formativi privati, gruppi di mentor ed eventi per chi fa impresa.',
+      personal:
+        'Fanno crescere le persone: corsi universitari pubblici, percorsi formativi privati, gruppi di mentor ed eventi per chi fa impresa.',
       business: 'Fanno nascere e crescere le imprese: incubatori e acceleratori, venture builder e startup studio.',
-      financial: 'Portano capitale alle startup: venture capital, business angel network, finanziarie regionali, corporate venture capital, crowdfunding, family office e banche per startup.',
+      financial:
+        'Portano capitale alle startup: venture capital, business angel network, finanziarie regionali, corporate venture capital, crowdfunding, family office e banche per startup.',
       environmental: 'Creano il contesto: istituzioni, media e associazioni di categoria che tengono insieme l’ecosistema.',
     },
     upcoming: {
@@ -166,13 +169,13 @@ const it = {
     ],
     centre: 'Imprenditore',
     imageAlt:
-      'Schema a cerchi concentrici: al centro l’imprenditore; intorno abilitatori personali (formazione formale e informale, mentori), finanziari (investitori equity, banche, programmi governativi, finanza micro-PMI e crowdfunding), di business (servizi professionali, incubatori, associazioni di networking) e ambientali (quadro normativo, infrastrutture, media e cultura, lobby e organizzazioni imprenditoriali).',
+      'Schema a cerchi concentrici: al centro l’imprenditore; intorno abilitatori personali (formazione formale e informale, mentori), di business (servizi professionali, incubatori, associazioni di networking), finanziari (investitori equity, banche, programmi governativi, finanza micro-PMI e crowdfunding) e ambientali (quadro normativo, infrastrutture, media e cultura, lobby e organizzazioni imprenditoriali).',
   },
   who: {
     title: 'CHI',
     accent: 'SIAMO',
     paragraphs: [
-      '**Italian Rainforest**, nato come **attività di CSR di Rainmakers**, è diventata iniziativa istituzionale grazie al patrocinio e sostegno dei nostri partner.',
+      '**Italian Rainforest**, nato come **attività di CSR di Rainmakers**, è diventata subito iniziativa istituzionale grazie al patrocinio e sostegno dei nostri partner.',
       'Se volete embeddare la nostra mappa e database sul vostro sito o se la vostra nazione vuole implementare un progetto analogo a Italian Rainforest, contattateci qui.',
     ],
     abroad: 'Se anche la vostra nazione vuole implementare un progetto analogo a Italian Rainforest,',
@@ -339,10 +342,14 @@ const it = {
       cancel: 'Annulla',
     },
     formats: {
-      csv: 'CSV', csvHint: 'UTF-8, per Excel e Google Sheets',
-      xlsx: 'Excel (XLSX)', xlsxHint: 'Per Excel e Google Sheets',
-      mapPng: 'Mappa (PNG)', mapPngHint: 'Immagine della vista attuale',
-      mapPdf: 'Mappa + lista (PDF)', mapPdfHint: 'Mappa e player filtrati',
+      csv: 'CSV',
+      csvHint: 'UTF-8, per Excel e Google Sheets',
+      xlsx: 'Excel (XLSX)',
+      xlsxHint: 'Per Excel e Google Sheets',
+      mapPng: 'Mappa (PNG)',
+      mapPngHint: 'Immagine della vista attuale',
+      mapPdf: 'Mappa + lista (PDF)',
+      mapPdfHint: 'Mappa e player filtrati',
     },
     caption: 'Player dell’ecosistema italiano dell’innovazione',
   },
@@ -503,14 +510,23 @@ const it = {
     },
     emailLabel: 'Email',
     community: 'Community',
-    communityText: 'Unisciti ai canali della community Italian Rainforest: nuovi player, aggiornamenti della mappa ed eventi dell’ecosistema.',
+    communityText:
+      'Unisciti ai canali della community Italian Rainforest: nuovi player, aggiornamenti della mappa ed eventi dell’ecosistema.',
     communityCta: 'Unisciti su Telegram',
   },
   footer: {
     tagline: 'L’ecosistema italiano dell’innovazione, in una mappa, un database e un’infografica.',
     initiative: 'Creato da Rainmakers e dai suoi partner',
     explore: 'Esplora',
-    nav: { why: 'Perché', map: 'Mappa e database', infographic: 'Infografica', partners: 'Partner', faq: 'FAQ', newsletter: 'RAINFOREST RADAR', news: 'News' },
+    nav: {
+      why: 'Perché',
+      map: 'Mappa e database',
+      infographic: 'Infografica',
+      partners: 'Partner',
+      faq: 'FAQ',
+      newsletter: 'RAINFOREST RADAR',
+      news: 'News',
+    },
     communityTitle: 'Community',
     communityText: 'Resta in contatto con rainmaker e abilitatori dell’innovazione sui canali della community.',
     telegram: 'Canale Telegram',
@@ -560,13 +576,20 @@ const it = {
     status: {
       confirmed: { title: 'Iscrizione confermata!', text: 'Benvenuto in RAINFOREST RADAR.' },
       already: { title: 'Iscrizione già confermata', text: 'La tua iscrizione a RAINFOREST RADAR è già attiva.' },
-      pending: { title: 'Conferma in corso', text: 'Stiamo completando la verifica della tua iscrizione. Se hai bisogno di aiuto scrivici a {email}.' },
-      invalid: { title: 'Link non valido o scaduto', text: 'Il link di conferma non è più valido. Iscriviti di nuovo qui sotto per riceverne uno nuovo.' },
+      pending: {
+        title: 'Conferma in corso',
+        text: 'Stiamo completando la verifica della tua iscrizione. Se hai bisogno di aiuto scrivici a {email}.',
+      },
+      invalid: {
+        title: 'Link non valido o scaduto',
+        text: 'Il link di conferma non è più valido. Iscriviti di nuovo qui sotto per riceverne uno nuovo.',
+      },
     },
   },
   news: {
     metaTitle: 'News — Italian Rainforest',
-    description: 'Le news di Italian Rainforest: aggiornamenti della mappatura e novità dall’ecosistema italiano dell’innovazione. Iscriviti a RAINFOREST RADAR.',
+    description:
+      'Le news di Italian Rainforest: aggiornamenti della mappatura e novità dall’ecosistema italiano dell’innovazione. Iscriviti a RAINFOREST RADAR.',
     eyebrow: 'RAINFOREST RADAR',
     title: 'News',
     lead: 'Aggiornamenti della mappatura e novità dall’ecosistema italiano dell’innovazione.',

@@ -9,7 +9,16 @@ import type { Locale } from '@/lib/i18n/config';
  * the other when the figure enters the view, the outer orbit turns slowly, and
  * hovering a layer (or its legend entry) brings it forward. Reduced motion: static.
  */
-type Ring = { key: string; color: string; text: string; r0: number; r1: number; rot: number; label: Record<Locale, string>; parts: Record<Locale, string[]> };
+type Ring = {
+  key: string;
+  color: string;
+  text: string;
+  r0: number;
+  r1: number;
+  rot: number;
+  label: Record<Locale, string>;
+  parts: Record<Locale, string[]>;
+};
 
 const RINGS: Ring[] = [
   {
@@ -20,30 +29,36 @@ const RINGS: Ring[] = [
     r1: 124,
     rot: -40,
     label: { it: 'Abilitatori personali', en: 'Personal enablers' },
-    parts: { it: ['Formazione informale', 'Formazione formale', 'Mentori / Consulenti'], en: ['Informal education', 'Formal education', 'Mentors / Advisors'] },
+    parts: {
+      it: ['Formazione informale', 'Formazione formale', 'Mentori / Consulenti'],
+      en: ['Informal education', 'Formal education', 'Mentors / Advisors'],
+    },
   },
   {
-    key: 'financial',
+    key: 'business',
     color: '#4b61d1',
     text: '#ffffff',
     r0: 128,
     r1: 184,
     rot: -10,
-    label: { it: 'Abilitatori finanziari', en: 'Financial enablers' },
+    label: { it: 'Abilitatori di business', en: 'Business enablers' },
     parts: {
-      it: ['Investitori equity', 'Programmi governativi & sovvenzioni', 'Banche', 'Finanza Micro-PMI & Crowdfunding'],
-      en: ['Equity investors', 'Government programmes & grants', 'Banks', 'Micro-SME finance & crowdfunding'],
+      it: ['Servizi professionali', 'Associazioni di networking', 'Incubatori'],
+      en: ['Professional services', 'Networking associations', 'Incubators'],
     },
   },
   {
-    key: 'business',
+    key: 'financial',
     color: '#8a9ff0',
     text: '#0f2440',
     r0: 188,
     r1: 238,
     rot: 20,
-    label: { it: 'Abilitatori di business', en: 'Business enablers' },
-    parts: { it: ['Servizi professionali', 'Associazioni di networking', 'Incubatori'], en: ['Professional services', 'Networking associations', 'Incubators'] },
+    label: { it: 'Abilitatori finanziari', en: 'Financial enablers' },
+    parts: {
+      it: ['Investitori equity', 'Programmi governativi & sovvenzioni', 'Banche', 'Finanza Micro-PMI & Crowdfunding'],
+      en: ['Equity investors', 'Government programmes & grants', 'Banks', 'Micro-SME finance & crowdfunding'],
+    },
   },
   {
     key: 'environmental',
@@ -66,7 +81,7 @@ const pt = (r: number, a: number) => `${(C + r * Math.sin(a)).toFixed(2)} ${(C -
 const arc = (r0: number, r1: number, a0: number, a1: number) =>
   `M${pt(r1, a0)}A${r1} ${r1} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${pt(r1, a1)}L${pt(r0, a1)}A${r0} ${r0} 0 ${a1 - a0 > Math.PI ? 1 : 0} 0 ${pt(r0, a0)}Z`;
 function labelPath(r: number, a0: number, a1: number) {
-  const mid = (((a0 + a1) / 2) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+  const mid = ((((a0 + a1) / 2) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
   const bottom = mid > Math.PI / 2 && mid < (3 * Math.PI) / 2;
   const large = a1 - a0 > Math.PI ? 1 : 0;
   return bottom ? `M${pt(r + 4, a1)}A${r} ${r} 0 ${large} 0 ${pt(r + 4, a0)}` : `M${pt(r - 4, a0)}A${r} ${r} 0 ${large} 1 ${pt(r - 4, a1)}`;
@@ -117,7 +132,18 @@ export function EcosystemRings({ locale, alt, centre }: { locale: Locale; alt: s
           </filter>
         </defs>
         {/* Slowly turning orbit around the whole ecosystem. */}
-        <circle className="eco-orbit" cx={C} cy={C} r={298} fill="none" stroke="#4b61d1" strokeOpacity="0.35" strokeWidth="1.5" strokeDasharray="2 10" strokeLinecap="round" />
+        <circle
+          className="eco-orbit"
+          cx={C}
+          cy={C}
+          r={298}
+          fill="none"
+          stroke="#4b61d1"
+          strokeOpacity="0.35"
+          strokeWidth="1.5"
+          strokeDasharray="2 10"
+          strokeLinecap="round"
+        />
         <g filter="url(#eco-shadow)">
           {[...RINGS].reverse().map((ring) => {
             const i = RINGS.indexOf(ring);

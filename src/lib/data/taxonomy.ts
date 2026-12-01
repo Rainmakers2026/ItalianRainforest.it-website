@@ -266,11 +266,12 @@ export const categoryLabel = (key: CategoryKey, locale: Locale) => CATEGORY_BY_K
  * The four kinds of enablers (same model as the ecosystem infographic). "other" and
  * "unclassified" stay outside them. Labels live in the dictionaries (what.families).
  */
+// Order: personal, business, financial, environmental — the order in which a founder meets them.
 export const CATEGORY_FAMILIES = [
-  { key: 'financial', icon: 'coins', color: '#C2410C', categories: ['vc', 'angels', 'regional-finance', 'cvc', 'crowdfunding', 'family-office', 'banks'] },
   { key: 'personal', icon: 'book', color: '#0B8A78', categories: ['university', 'training', 'mentors', 'events'] },
-  { key: 'environmental', icon: 'landmark', color: '#1E6B3A', categories: ['institution', 'media', 'associations'] },
   { key: 'business', icon: 'rocket', color: '#1F5FBF', categories: ['incubator', 'venture-builder', 'startup-studio'] },
+  { key: 'financial', icon: 'coins', color: '#C2410C', categories: ['vc', 'angels', 'regional-finance', 'cvc', 'crowdfunding', 'family-office', 'banks'] },
+  { key: 'environmental', icon: 'landmark', color: '#1E6B3A', categories: ['institution', 'media', 'associations'] },
 ] as const satisfies readonly { key: string; icon: string; color: string; categories: readonly CategoryKey[] }[];
 export type FamilyKey = (typeof CATEGORY_FAMILIES)[number]['key'];
 export const FAMILY_BY_KEY = Object.fromEntries(CATEGORY_FAMILIES.map((f) => [f.key, f])) as Record<
