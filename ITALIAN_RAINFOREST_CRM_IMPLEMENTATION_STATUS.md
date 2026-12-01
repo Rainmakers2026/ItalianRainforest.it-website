@@ -9,7 +9,7 @@ Persistent checkpoint: read this first to resume. Architecture and rules:
   Vercel CLI (pushes to GitHub do not trigger a build). Stable Preview link:
   `https://italian-rainforest-it-website-git-preview-it-8179d9-rainmakers3.vercel.app` (alias moved
   to each new Preview deployment). Production untouched (old deployment `pqd533g5g`).
-- Supabase `qwdajoztlpisrzieziup`: MCP read-only. Migrations 01–05 applied; **06–10 not applied**.
+- Supabase `qwdajoztlpisrzieziup`: MCP read-only. Migrations 01–05 applied; **06–11 not applied** (11 = referent of the update form: until it is applied the "Aggiorna il database" form answers 503).
   14 rows, all QA test records (`test-irf-qa+…@example.com`). RLS on, no policy. pg_cron / pg_net
   available, not installed. No Edge Functions.
 - Airtable CRM token: valid, access to "IRF push da Supabase" only (permission create). Base id
@@ -37,13 +37,13 @@ Persistent checkpoint: read this first to resume. Architecture and rules:
 
 ## Blocked (owner action)
 
-1. Apply migrations 06 → 10 (SQL editor); Vault secret before 09.
+1. Apply migrations 06 → 11 (SQL editor); Vault secret before 09. 11 is needed by the update form (referent fields).
 2. `BREVO_API_KEY` in `.env.local`.
 3. Rotate the Airtable CRM token; Airtable field fixes in the UI.
 4. Read-only token for RAINMAKERS OS (+ `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE`, `AIRTABLE_VIEW`,
    `DATA_REVALIDATE_SECONDS=21600` for the 6-hour refresh).
 5. Test recipients (`INTEGRATIONS_EMAIL_ALLOWLIST`) and one cumulative authorization for real sends.
-6. Sender `info@italianrainforest.it` authenticated in Brevo (DKIM / DMARC: needs the domain DNS).
+6. Sender `info@italianrainforest.org` authenticated in Brevo (DKIM / DMARC: needs the domain DNS).
 7. Link of the RAINFOREST RADAR Google Doc (the reader opens documents by link, not folders).
 
 ## Next step

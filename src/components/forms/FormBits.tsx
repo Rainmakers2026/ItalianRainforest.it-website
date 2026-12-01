@@ -6,7 +6,7 @@ import { fmt, type Dictionary } from '@/lib/i18n';
 import { SITE } from '@/lib/site';
 
 export type LeadStrings = Dictionary['lead'];
-export type FormErrors = Partial<Record<'email' | 'consent' | 'org' | 'details' | 'form' | 'firstName' | 'lastName' | 'company', string>>;
+export type FormErrors = Partial<Record<'email' | 'consent' | 'org' | 'details' | 'form' | 'firstName' | 'lastName' | 'company' | 'phone', string>>;
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 

@@ -2,9 +2,14 @@ import type { Locale } from '@/lib/i18n/config';
 
 type Text = Record<Locale, string>;
 
+/** Content partners (associations, observatories, …) and media partners: shown in two groups. */
+export type PartnerGroup = 'content' | 'media';
+export const PARTNER_GROUPS: readonly PartnerGroup[] = ['content', 'media'];
+
 export type Partner = {
   key: string;
   name: string;
+  group: PartnerGroup;
   /** Website, type and description are shown only when known (never invented). */
   url?: string;
   logo: string;
@@ -23,6 +28,7 @@ export type Partner = {
 export const PARTNERS: Partner[] = [
   {
     key: 'innovup',
+    group: 'content',
     name: 'InnovUp',
     url: 'https://innovup.net/',
     logo: '/partners/innovup.webp',
@@ -37,6 +43,7 @@ export const PARTNERS: Partner[] = [
   },
   {
     key: 'italian-tech-alliance',
+    group: 'content',
     name: 'Italian Tech Alliance',
     url: 'https://www.italiantechalliance.com/',
     logo: '/partners/italian-tech-alliance.webp',
@@ -51,6 +58,7 @@ export const PARTNERS: Partner[] = [
   },
   {
     key: 'social-innovation-monitor',
+    group: 'content',
     name: 'Social Innovation Monitor',
     url: 'https://www.socialinnovationmonitor.com/',
     logo: '/partners/social-innovation-monitor.webp',
@@ -64,6 +72,7 @@ export const PARTNERS: Partner[] = [
   },
   {
     key: 'startupbusiness',
+    group: 'media',
     name: 'Startupbusiness',
     url: 'https://www.startupbusiness.it/',
     logo: '/partners/startupbusiness.webp',
@@ -78,6 +87,7 @@ export const PARTNERS: Partner[] = [
   },
   {
     key: 'economyup',
+    group: 'media',
     name: 'EconomyUp',
     url: 'https://www.economyup.it/',
     logo: '/partners/economyup.webp',
@@ -93,9 +103,12 @@ export const PARTNERS: Partner[] = [
     // Logo provided by Rainmakers (upscaled to 1280 px, transparent corners). Website,
     // type and description to be provided.
     key: 'junior-jedi',
+    group: 'content',
     name: 'Junior Jedi',
     logo: '/partners/junior-jedi.webp',
     w: 1280,
     h: 1280,
   },
 ];
+
+export const partnersOf = (group: PartnerGroup) => PARTNERS.filter((p) => p.group === group);

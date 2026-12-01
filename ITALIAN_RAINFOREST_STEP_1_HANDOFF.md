@@ -42,5 +42,5 @@ Read with `ITALIAN_RAINFOREST_CRM_INTEGRATIONS_AND_AUTOMATIONS.md`. No secret va
 
 ## Needed for STEP 2
 
-Brevo list / template ids, sender `info@italianrainforest.it` authenticated (DKIM / DMARC), the
+Brevo list / template ids, sender `info@italianrainforest.org` authenticated (DKIM / DMARC), the
 GOCCE isolation check (unsubscription behaviour), migrations applied, allowlist.

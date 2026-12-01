@@ -7,7 +7,8 @@ import { activeFilterCount, serializeFilters } from '@/lib/filters';
 import { formatDate, formatNumber } from '@/lib/i18n/config';
 import { fmt } from '@/lib/i18n';
 import type { LeadProfile } from '@/lib/lead-profile';
-import { licenseText } from '@/lib/license';
+import { noticeText } from '@/lib/license';
+import { usePageLocale } from '@/lib/usePageLocale';
 import { SITE } from '@/lib/site';
 import { newRequestId, originOf, pageLocale, recordGatedEvent, type Origin } from '@/lib/submission';
 import { LicenseNote } from '../LicenseNote';
@@ -138,8 +139,7 @@ export function useDownloads(section: 'map' | 'database') {
     ].filter(Boolean);
     return parts.length ? parts.join(' · ') : t.map.exportAll;
   };
-  const footer = () =>
-    `${SITE.url.replace(/^https?:\/\//, '')} · ${fmt(t.explorer.updated, { date: formatDate(updatedAt) })} · CC BY 4.0`;
+  const footer = () => `${SITE.url.replace(/^https?:\/\//, '')} · ${fmt(t.explorer.updated, { date: formatDate(updatedAt) })} · CC BY 4.0`;
 
   const renderMap = async () => {
     const map = mapRef.current;
@@ -150,7 +150,7 @@ export function useDownloads(section: 'map' | 'database') {
       subtitle: filterSummary(),
       legend,
       footer: `${footer()} · © ISTAT / openpolis · Natural Earth · MapLibre`,
-      license: licenseText(locale),
+      license: noticeText(pageLocale()),
     });
   };
 
@@ -158,7 +158,14 @@ export function useDownloads(section: 'map' | 'database') {
     gate('map_png', cta, async (p, a) => {
       const png = await renderMap();
       // Drawn in the browser: recorded only once the file exists, before it is handed over.
-      if (p) await recordGatedEvent(p, { reason: 'map_png', origin: a.origin, requestId: a.requestId, rowCount: results.length, filterQuery: query(false).toString() });
+      if (p)
+        await recordGatedEvent(p, {
+          reason: 'map_png',
+          origin: a.origin,
+          requestId: a.requestId,
+          rowCount: results.length,
+          filterQuery: query(false).toString(),
+        });
       saveBlob(png, `italian-rainforest-map-${today()}.png`);
       track('database_download_success', { format: 'png', rows: results.length });
     });
@@ -168,16 +175,26 @@ export function useDownloads(section: 'map' | 'database') {
       // 1. The map image first: if the map cannot be drawn, nothing is requested or recorded.
       const png = await renderMap();
       // 2. The list of the filtered players (not recorded by itself).
-      const [{ exportMapPdf }, rows] = await Promise.all([import('./pdfExport'), request('table', false, p, a).then((r) => r.json() as Promise<PdfTable>)]);
+      const [{ exportMapPdf }, rows] = await Promise.all([
+        import('./pdfExport'),
+        request('table', false, p, a).then((r) => r.json() as Promise<PdfTable>),
+      ]);
       const meta: PdfMeta = {
         title: `Italian Rainforest — ${fmt(t.explorer.results, { n: formatNumber(rows.rows.length, locale) })}`,
         subtitle: filterSummary(),
         footer: footer(),
-        license: licenseText(locale),
+        license: noticeText(pageLocale()),
       };
       const pdf = await exportMapPdf(png, rows, meta);
       // 3. The PDF exists: recorded (EVENT, MAP_PDF) before it is handed over; no file if this fails.
-      if (p) await recordGatedEvent(p, { reason: 'map_pdf', origin: a.origin, requestId: a.requestId, rowCount: rows.rows.length, filterQuery: query(false).toString() });
+      if (p)
+        await recordGatedEvent(p, {
+          reason: 'map_pdf',
+          origin: a.origin,
+          requestId: a.requestId,
+          rowCount: rows.rows.length,
+          filterQuery: query(false).toString(),
+        });
       saveBlob(pdf, `italian-rainforest-map-${today()}.pdf`);
       track('database_download_success', { format: 'map_pdf', rows: rows.rows.length });
     });
@@ -196,7 +213,9 @@ function StatusNote({ status, compact = false }: { status: Status; compact?: boo
       aria-live="polite"
       data-download-status={status}
       // Idle: visually hidden but kept in the accessibility tree, so the change is announced.
-      className={compact ? `basis-full text-right text-xs font-semibold ${status === 'idle' ? 'sr-only' : ''}` : 'text-[0.8125rem] font-semibold'}
+      className={
+        compact ? `basis-full text-right text-xs font-semibold ${status === 'idle' ? 'sr-only' : ''}` : 'text-[0.8125rem] font-semibold'
+      }
     >
       {status === 'busy' && (
         <span className="inline-flex items-center gap-1 text-muted">
@@ -266,7 +285,11 @@ function DownloadMenu({
       >
         <Icon name="download" size={16} />
         {label}
-        {count && <span className={`rounded-full px-1.5 text-xs tabular-nums ${primary ? 'bg-white/20' : 'bg-savoia-50 text-savoia-700'}`}>{count}</span>}
+        {count && (
+          <span className={`rounded-full px-1.5 text-xs tabular-nums ${primary ? 'bg-white/20' : 'bg-savoia-50 text-savoia-700'}`}>
+            {count}
+          </span>
+        )}
         <Icon name="chevronDown" size={15} className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
@@ -310,7 +333,13 @@ export function MapDownloads({ compact = false }: { compact?: boolean }) {
   // CTA = which menu (compact toolbar or panel) and which item.
   const at = compact ? 'toolbar_' : 'panel_';
   const filtered: MenuItem[] = [
-    { key: 'csv', label: f.csv, hint: f.csvHint, icon: 'download', run: () => d.data('csv', { reason: 'map_csv', cta: `${at}filtered_csv` }) },
+    {
+      key: 'csv',
+      label: f.csv,
+      hint: f.csvHint,
+      icon: 'download',
+      run: () => d.data('csv', { reason: 'map_csv', cta: `${at}filtered_csv` }),
+    },
     { key: 'xlsx', label: f.xlsx, hint: f.xlsxHint, icon: 'download', run: () => d.data('xlsx', { cta: `${at}filtered_xlsx` }) },
     { key: 'map-png', label: f.mapPng, hint: f.mapPngHint, icon: 'map', run: () => d.mapPng(`${at}filtered_map_png`) },
     { key: 'map-pdf', label: f.mapPdf, hint: f.mapPdfHint, icon: 'map', run: () => d.mapPdf(`${at}filtered_map_pdf`) },
@@ -367,14 +396,30 @@ function Choice({
   return (
     <label
       className={`flex items-start gap-3 rounded-2xl border px-4 py-3 transition-colors ${
-        disabled ? 'cursor-not-allowed border-line bg-mist/40 opacity-60' : checked ? 'cursor-pointer border-savoia bg-savoia-50' : 'cursor-pointer border-line hover:bg-mist/60'
+        disabled
+          ? 'cursor-not-allowed border-line bg-mist/40 opacity-60'
+          : checked
+            ? 'cursor-pointer border-savoia bg-savoia-50'
+            : 'cursor-pointer border-line hover:bg-mist/60'
       }`}
     >
-      <input type="radio" name={name} value={value} checked={checked} disabled={disabled} onChange={onChange} className="mt-1 size-4 accent-savoia" />
+      <input
+        type="radio"
+        name={name}
+        value={value}
+        checked={checked}
+        disabled={disabled}
+        onChange={onChange}
+        className="mt-1 size-4 accent-savoia"
+      />
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-2 font-bold text-ink">
           {title}
-          {badge && <span className="rounded-full bg-white px-2 text-xs font-semibold text-savoia-700 tabular-nums ring-1 ring-savoia-100">{badge}</span>}
+          {badge && (
+            <span className="rounded-full bg-white px-2 text-xs font-semibold text-savoia-700 tabular-nums ring-1 ring-savoia-100">
+              {badge}
+            </span>
+          )}
         </span>
         {hint && <span className="mt-0.5 block text-sm text-muted">{hint}</span>}
       </span>
@@ -390,6 +435,7 @@ function Choice({
  */
 export function DatabaseDownload() {
   const { t, filters, results, players, state, locale } = useExplorer();
+  const pageLang = usePageLocale(locale);
   const d = useDownloads('database');
   const c = t.database.downloadDialog;
   const [open, setOpen] = useState(false);
@@ -413,7 +459,13 @@ export function DatabaseDownload() {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <StatusNote status={d.status} />
-      <button type="button" className="btn btn-primary btn-sm min-h-10 gap-2 rounded-full px-4" onClick={openDialog} disabled={busy} aria-haspopup="dialog">
+      <button
+        type="button"
+        className="btn btn-primary btn-sm min-h-10 gap-2 rounded-full px-4"
+        onClick={openDialog}
+        disabled={busy}
+        aria-haspopup="dialog"
+      >
         <Icon name="download" size={16} />
         {t.database.downloadDatabase}
       </button>
@@ -467,8 +519,22 @@ export function DatabaseDownload() {
         <fieldset className="mt-5">
           <legend className="mb-2 text-xs font-bold tracking-wide text-subtle uppercase">{c.formatLabel}</legend>
           <div className="grid gap-2 sm:grid-cols-2">
-            <Choice name={formatName} value="csv" checked={format === 'csv'} onChange={() => setFormat('csv')} title={c.csv} hint={c.csvHint} />
-            <Choice name={formatName} value="xlsx" checked={format === 'xlsx'} onChange={() => setFormat('xlsx')} title={c.xlsx} hint={c.xlsxHint} />
+            <Choice
+              name={formatName}
+              value="csv"
+              checked={format === 'csv'}
+              onChange={() => setFormat('csv')}
+              title={c.csv}
+              hint={c.csvHint}
+            />
+            <Choice
+              name={formatName}
+              value="xlsx"
+              checked={format === 'xlsx'}
+              onChange={() => setFormat('xlsx')}
+              title={c.xlsx}
+              hint={c.xlsxHint}
+            />
           </div>
         </fieldset>
 
@@ -477,7 +543,7 @@ export function DatabaseDownload() {
           {c.note}
         </p>
         <p className="mt-2 text-xs text-subtle">
-          <LicenseNote locale={locale} linkClassName="text-muted hover:text-ink" />
+          <LicenseNote locale={pageLang} linkClassName="text-muted hover:text-ink" />
         </p>
 
         <div className="mt-5 flex flex-wrap justify-end gap-2">

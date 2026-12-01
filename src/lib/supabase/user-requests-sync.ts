@@ -24,7 +24,7 @@ const COLUMNS: Record<UserRequestTable, string> = {
   sharing_is_caring_registrations:
     'id, created_at, email, first_name, last_name, embed_kind, privacy_consent, newsletter_consent, entry_type, airtable_sync_status, airtable_sync_attempts',
   database_update_requests:
-    'id, created_at, email, change_type, organization_name, website, details, privacy_consent, newsletter_consent, airtable_sync_status, airtable_sync_attempts',
+    'id, created_at, email, first_name, last_name, change_type, organization_name, website, details, privacy_consent, newsletter_consent, airtable_sync_status, airtable_sync_attempts',
 };
 export const USER_REQUEST_TABLES = Object.keys(COLUMNS) as UserRequestTable[];
 

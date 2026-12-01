@@ -19,6 +19,46 @@ import {
 } from './FormBits';
 
 type Kind = 'new' | 'correction' | 'other';
+/** Same rule as the server (src/lib/leads.ts phoneSchema): optional +, digits and separators. */
+const PHONE_RE = /^\+?[0-9 ().\/-]{6,30}$/;
+
+/** A required text input of the referent block. */
+function TextField({
+  id,
+  name,
+  label,
+  error,
+  type = 'text',
+  ...rest
+}: {
+  id: string;
+  name: string;
+  label: string;
+  error?: string;
+  type?: string;
+  autoComplete?: string;
+  maxLength?: number;
+  placeholder?: string;
+}) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1 block text-sm font-bold text-navy">
+        {label}
+      </label>
+      <input
+        id={id}
+        name={name}
+        type={type}
+        required
+        className="field"
+        aria-invalid={error ? 'true' : undefined}
+        aria-describedby={error ? `${id}-err` : undefined}
+        {...rest}
+      />
+      <FieldError id={`${id}-err`}>{error}</FieldError>
+    </div>
+  );
+}
 /** `cta`: what opened the form (recorded as provenance), e.g. "contact_new". */
 export type SuggestDetail = { type?: Kind; organization?: string; cta?: string };
 
@@ -43,7 +83,7 @@ export function UpdateForm({ t, lead, locale }: { t: Dictionary['update']; lead:
   // One submission = one id: a retry after an error never creates a second request.
   const requestId = useRef('');
   const cta = useRef('update_form');
-  const ids = { org: useId(), web: useId(), det: useId(), type: useId() };
+  const ids = { org: useId(), web: useId(), det: useId(), type: useId(), first: useId(), last: useId(), phone: useId() };
 
   useEffect(() => {
     elapsed.reset();
@@ -68,11 +108,18 @@ export function UpdateForm({ t, lead, locale }: { t: Dictionary['update']; lead:
     e.preventDefault();
     const { email, consent, marketing, company_url, fd } = readCommon(e.currentTarget);
     const details = String(fd.get('details') ?? '').trim();
+    const firstName = String(fd.get('firstName') ?? '').trim();
+    const lastName = String(fd.get('lastName') ?? '').trim();
+    const phone = String(fd.get('phone') ?? '').trim();
+    const digits = phone.replace(/\D/g, '').length;
     const errs: FormErrors = {};
     if (!org.trim()) errs.org = t.errors.org;
     // Characters as the server and PostgreSQL count them (an emoji is one character).
     if ([...details].length < 10) errs.details = t.errors.details;
+    if (!firstName) errs.firstName = t.errors.firstName;
+    if (!lastName) errs.lastName = t.errors.lastName;
     if (!EMAIL_RE.test(email)) errs.email = lead.errors.email;
+    if (!PHONE_RE.test(phone) || digits < 6 || digits > 15) errs.phone = t.errors.phone;
     if (!consent) errs.consent = lead.errors.consent;
     setErrors(errs);
     if (Object.keys(errs).length) {
@@ -87,7 +134,10 @@ export function UpdateForm({ t, lead, locale }: { t: Dictionary['update']; lead:
       organization: org.trim(),
       website: String(fd.get('website') ?? '').trim(),
       details,
+      firstName,
+      lastName,
       email,
+      phone,
       consent: true,
       marketing,
       locale,
@@ -184,7 +234,31 @@ export function UpdateForm({ t, lead, locale }: { t: Dictionary['update']; lead:
         />
         <FieldError id={`${ids.det}-err`}>{errors.details}</FieldError>
       </div>
-      <EmailField t={lead} error={errors.email} label={t.email} />
+      <fieldset className="grid gap-4">
+        <legend className="mb-1 text-sm font-extrabold tracking-[0.08em] text-savoia-700 uppercase">{t.referent}</legend>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <TextField
+            id={ids.first}
+            name="firstName"
+            label={t.firstName}
+            autoComplete="given-name"
+            maxLength={100}
+            error={errors.firstName}
+          />
+          <TextField id={ids.last} name="lastName" label={t.lastName} autoComplete="family-name" maxLength={100} error={errors.lastName} />
+          <EmailField t={lead} error={errors.email} label={t.email} />
+          <TextField
+            id={ids.phone}
+            name="phone"
+            type="tel"
+            label={t.phone}
+            autoComplete="tel"
+            maxLength={30}
+            placeholder="+39 …"
+            error={errors.phone}
+          />
+        </div>
+      </fieldset>
       <ConsentFields t={lead} locale={locale} error={errors.consent} />
       {errors.form && (
         <p role="alert" className="rounded-lg bg-danger/10 px-3 py-2 text-sm font-semibold text-danger">

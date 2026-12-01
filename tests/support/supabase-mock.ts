@@ -63,7 +63,11 @@ export const SCHEMA = {
     organization_name: { required: true, chars: [1, 200] },
     website: { chars: [0, 300] },
     details: { required: true, chars: [10, 3000] },
+    // Referent (migration 11): nullable in SQL for the rows stored before it, always sent by the site.
+    first_name: { chars: [1, 100] },
+    last_name: { chars: [1, 100] },
     email: { required: true, chars: [3, 200] },
+    phone: { chars: [6, 30] },
     locale: { required: true, values: LOCALE },
     ...provenance,
     ...consents,

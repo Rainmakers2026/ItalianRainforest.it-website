@@ -40,7 +40,10 @@ const utm = z
 const slug = z.string().regex(/^[a-z0-9_]{1,60}$/);
 /** Where the submission comes from: the real page, the section and the CTA that opened it. */
 export const OriginSchema = z.object({
-  page: z.string().max(200).regex(/^\/[A-Za-z0-9/_.%-]*$/),
+  page: z
+    .string()
+    .max(200)
+    .regex(/^\/[A-Za-z0-9/_.%-]*$/),
   section: slug,
   cta: slug,
 });
@@ -60,6 +63,13 @@ const common = {
 };
 
 const personName = text(1, 100);
+/** Phone of the referent: digits with an optional leading +, spaces, dots, dashes, slashes, brackets; 6–15 digits. */
+export const phoneSchema = text(6, 30).refine(
+  (s) => /^\+?[0-9 ().\/-]+$/.test(s) && (s.match(/\d/g)?.length ?? 0) >= 6 && (s.match(/\d/g)?.length ?? 0) <= 15,
+  {
+    message: 'invalid phone',
+  },
+);
 const company = optionalText(160);
 /** Who the visitor is: collected once by the sign-up gate, then sent with every gated action. */
 const person = { firstName: personName, lastName: personName, referent: personName.optional(), company };
@@ -87,13 +97,21 @@ export const SignupSchema = z
     embedLocale: z.enum(['it', 'en']).optional(),
     /** Map files produced in the browser (PNG / PDF): rows in the view and active filters. */
     rowCount: z.number().int().min(0).max(1_000_000).optional(),
-    filterQuery: z.string().max(1000).regex(/^[\x21-\x7e]*$/).optional(),
+    filterQuery: z
+      .string()
+      .max(1000)
+      .regex(/^[\x21-\x7e]*$/)
+      .optional(),
   })
   .superRefine((v, ctx) => {
     if (v.reason === 'embed' && !v.embedKind) ctx.addIssue({ code: 'custom', path: ['embedKind'], message: 'required for the embed code' });
-    if (v.reason !== 'embed' && (v.embedKind || v.embedLocale)) ctx.addIssue({ code: 'custom', path: ['embedKind'], message: 'embed only' });
+    if (v.reason !== 'embed' && (v.embedKind || v.embedLocale))
+      ctx.addIssue({ code: 'custom', path: ['embedKind'], message: 'embed only' });
     if (v.entry === 'registration' && v.registrationId) ctx.addIssue({ code: 'custom', path: ['registrationId'], message: 'events only' });
-    if ((v.rowCount !== undefined || v.filterQuery !== undefined) && (v.entry !== 'event' || (v.reason !== 'map_png' && v.reason !== 'map_pdf')))
+    if (
+      (v.rowCount !== undefined || v.filterQuery !== undefined) &&
+      (v.entry !== 'event' || (v.reason !== 'map_png' && v.reason !== 'map_pdf'))
+    )
       ctx.addIssue({ code: 'custom', path: ['rowCount'], message: 'map file events only' });
   });
 /** Contact reveal from the player profile, for a signed-up visitor. */
@@ -108,6 +126,10 @@ export const SuggestionSchema = z.object({
   ...common,
   ...tracking,
   type: z.enum(['new', 'correction', 'other']),
+  // The referent (all mandatory): name, surname, email (common.email) and phone.
+  firstName: personName,
+  lastName: personName,
+  phone: phoneSchema,
   organization: text(1, 200),
   website: optionalText(300),
   details: text(10, 3000),

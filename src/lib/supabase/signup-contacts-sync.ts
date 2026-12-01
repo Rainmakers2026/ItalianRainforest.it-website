@@ -29,7 +29,7 @@ const SYNC = 'brevo_contact_id, brevo_sync_status, brevo_sync_attempts, brevo_ne
 const COLUMNS: Record<SignupTable, string> = {
   download_registrations: `id, created_at, email, first_name, last_name, entry_type, ${SYNC}`,
   sharing_is_caring_registrations: `id, created_at, email, first_name, last_name, entry_type, ${SYNC}`,
-  database_update_requests: `id, created_at, email, ${SYNC}`,
+  database_update_requests: `id, created_at, email, first_name, last_name, ${SYNC}`,
 };
 
 type Row = {
@@ -67,10 +67,9 @@ async function mark(table: SignupTable, id: string | number, values: Record<stri
 async function knownContact(email: string): Promise<{ id: string; named: boolean } | null> {
   let found: { id: string; named: boolean } | null = null;
   for (const table of SIGNUP_TABLES) {
-    const named = table !== 'database_update_requests';
     const { data, error } = await getSupabase()
       .from(table)
-      .select(named ? 'brevo_contact_id, first_name' : 'brevo_contact_id')
+      .select('brevo_contact_id, first_name')
       .eq('email', email)
       .eq('brevo_sync_status', 'SYNCED')
       .not('brevo_contact_id', 'is', null)
@@ -78,7 +77,7 @@ async function knownContact(email: string): Promise<{ id: string; named: boolean
     if (error) throw new Error(`Supabase ${table} failed (${error.code || 'network'})`);
     const r = (data as unknown as { brevo_contact_id: string; first_name?: string | null }[] | null)?.[0];
     if (!r) continue;
-    const withName = named && !!r.first_name?.trim();
+    const withName = !!r.first_name?.trim();
     if (!found || (withName && !found.named)) found = { id: String(r.brevo_contact_id), named: withName };
     if (found.named) break;
   }

@@ -3,6 +3,7 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { track } from '@/lib/analytics';
 import { formatNumber, type Locale } from '@/lib/i18n/config';
+import { usePageLocale } from '@/lib/usePageLocale';
 import { DatabaseExplorer } from './DatabaseExplorer';
 import { ExplorerProvider, useExplorer, type ExplorerStrings } from './ExplorerProvider';
 import { ExplorerShell } from './ExplorerShell';
@@ -26,6 +27,8 @@ export const viewFromHash = (hash: string): ExplorerView => (['#database', '#dat
 /** Map (default) and database in one place, behind the Map | Database switch. */
 function UnifiedExplorer() {
   const { t, state, results, locale } = useExplorer();
+  // Licence and disclaimer follow the page language (the explorer is in English on both home pages).
+  const pageLang = usePageLocale(locale);
   // Client-only component (loaded after hydration by LazyExplorer): reading the hash here is safe.
   const [view, setView] = useState<ExplorerView>(() => viewFromHash(window.location.hash));
   // The database mounts on first visit, then stays (sort, page and scroll survive switching).
@@ -77,7 +80,7 @@ function UnifiedExplorer() {
         )}
       </div>
       <p className="mt-6 text-sm text-white/80">
-        <LicenseNote locale={locale} linkClassName="text-white decoration-white/40 hover:decoration-white" />
+        <LicenseNote locale={pageLang} linkClassName="text-white decoration-white/40 hover:decoration-white" />
       </p>
     </>
   );

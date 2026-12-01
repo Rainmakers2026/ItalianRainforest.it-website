@@ -103,6 +103,9 @@ const upd = (extra: object = {}) => ({
   elapsed: 4000,
   company_url: '',
   type: 'new',
+  firstName: 'Ada',
+  lastName: 'Rossi',
+  phone: '+39 333 1234567',
   organization: 'Acme Ventures',
   website: '',
   details: 'A new venture capital fund in Milan.',
@@ -199,12 +202,11 @@ describe('Supabase → Brevo SIGNUP list', () => {
     expect(ext.brevo.contacts.size).toBe(1);
   });
 
-  it('an update request (no name) creates the contact without names; a later sign-up adds them', async () => {
+  it('an update request carries the referent name: the contact is created with it; a later sign-up is deduplicated', async () => {
     await post(suggest, '/api/suggest', upd());
-    expect(signupWrites()).toEqual([{ email: EMAIL, listIds: [SIGNUP], attributes: {} }]);
+    expect(signupWrites()).toEqual([{ email: EMAIL, listIds: [SIGNUP], attributes: { FIRSTNAME: 'Ada', LASTNAME: 'Rossi' } }]);
     await post(signup, '/api/signup', reg());
-    expect(signupWrites()).toHaveLength(2);
-    expect(signupWrites()[1]!.attributes).toEqual({ FIRSTNAME: 'Ada', LASTNAME: 'Rossi' });
+    expect(signupWrites()).toHaveLength(1);
     expect(ext.brevo.contacts.size).toBe(1);
     expect(db.tables.download_registrations[0]).toMatchObject({ brevo_sync_status: 'SYNCED', brevo_contact_id: '1000' });
   });

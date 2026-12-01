@@ -6,13 +6,13 @@ import { track } from '@/lib/analytics';
 import type { Dictionary } from '@/lib/i18n';
 import { fmt } from '@/lib/i18n';
 import type { Locale } from '@/lib/i18n/config';
-import type { Partner } from '@/lib/partners';
+import { PARTNER_GROUPS, type Partner } from '@/lib/partners';
 import { OutboundLink } from '../OutboundLink';
 import { Dialog, useLingering } from '../ui/Dialog';
 import { Icon } from '../ui/Icon';
 
 /**
- * Partner logos: each tile opens a card with the partner's profile (type, active
+ * Partner logos in two groups (content partners left, media partners right): each tile opens a card with the partner's profile (type, active
  * since, description) and a link to its website.
  */
 export function PartnerGrid({
@@ -32,33 +32,55 @@ export function PartnerGrid({
 
   return (
     <>
-      <ul className="reveal mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-        {partners.map((p) => (
-          <li key={p.key}>
-            <button
-              type="button"
-              onClick={() => {
-                setOpenKey(p.key);
-                track('partner_open', { partner: p.key });
-              }}
-              aria-haspopup="dialog"
-              aria-label={fmt(t.open, { name: p.name })}
-              className="lift card group relative flex h-32 w-full flex-col items-center justify-center gap-2 p-5"
-            >
-              <img src={p.logo} alt="" width={p.w} height={p.h} loading="lazy" decoding="async" className={`${p.w / p.h < 1.5 ? 'max-h-[5.5rem]' : 'max-h-14'} w-auto max-w-[85%] object-contain`} />
-              {p.kind && (
-                <span className="text-[0.6875rem] font-bold tracking-[0.12em] text-subtle uppercase opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                  {p.kind[locale]}
-                </span>
-              )}
-            </button>
-          </li>
-        ))}
-        <li className="flex h-32 flex-col items-center justify-center rounded-[var(--radius-card)] border border-dashed border-line-strong bg-sky-50/60 p-5 text-center">
-          <span className="text-sm font-extrabold text-savoia-700">{t.moreTitle}</span>
-          <span className="mt-1 text-sm text-subtle">{t.moreText}</span>
-        </li>
-      </ul>
+      {/* Content partners on the left, media partners on the right (aligned to the right edge). */}
+      <div className="reveal mt-12 grid gap-10 lg:grid-cols-[4fr_3fr] lg:gap-8">
+        {PARTNER_GROUPS.map((g) => {
+          const list = partners.filter((p) => p.group === g);
+          const media = g === 'media';
+          return (
+            <div key={g} className={media ? 'lg:text-right' : undefined}>
+              <h3 className="text-sm font-extrabold tracking-[0.14em] text-savoia-700 uppercase">{t.groups[g]}</h3>
+              <ul className={`mt-4 grid grid-cols-2 gap-4 ${media ? 'sm:grid-cols-3' : 'sm:grid-cols-4'}`}>
+                {list.map((p) => (
+                  <li key={p.key}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpenKey(p.key);
+                        track('partner_open', { partner: p.key });
+                      }}
+                      aria-haspopup="dialog"
+                      aria-label={fmt(t.open, { name: p.name })}
+                      className="lift card group relative flex h-32 w-full flex-col items-center justify-center gap-2 p-5"
+                    >
+                      <img
+                        src={p.logo}
+                        alt=""
+                        width={p.w}
+                        height={p.h}
+                        loading="lazy"
+                        decoding="async"
+                        className={`${p.w / p.h < 1.5 ? 'max-h-[5.5rem]' : 'max-h-14'} w-auto max-w-[85%] object-contain`}
+                      />
+                      {p.kind && (
+                        <span className="text-[0.6875rem] font-bold tracking-[0.12em] text-subtle uppercase opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                          {p.kind[locale]}
+                        </span>
+                      )}
+                    </button>
+                  </li>
+                ))}
+                {media && (
+                  <li className="flex h-32 flex-col items-center justify-center rounded-[var(--radius-card)] border border-dashed border-line-strong bg-sky-50/60 p-5 text-center">
+                    <span className="text-sm font-extrabold text-savoia-700">{t.moreTitle}</span>
+                    <span className="mt-1 text-sm text-subtle">{t.moreText}</span>
+                  </li>
+                )}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
 
       <Dialog open={!!openKey} onClose={close} closeLabel={closeLabel} labelledBy="partner-title" bare>
         {current && (
@@ -81,7 +103,13 @@ export function PartnerGrid({
               </button>
             </div>
             <div className="flex h-28 items-center justify-center rounded-2xl bg-mist px-6">
-              <img src={current.logo} alt={current.name} width={current.w} height={current.h} className={`${current.w / current.h < 1.5 ? 'max-h-24' : 'max-h-20'} w-auto max-w-full object-contain`} />
+              <img
+                src={current.logo}
+                alt={current.name}
+                width={current.w}
+                height={current.h}
+                className={`${current.w / current.h < 1.5 ? 'max-h-24' : 'max-h-20'} w-auto max-w-full object-contain`}
+              />
             </div>
             <div>
               <h3 id="partner-title" className="text-xl font-extrabold text-navy">

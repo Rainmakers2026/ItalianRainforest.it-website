@@ -140,7 +140,7 @@ switch (cmd) {
     const r = await brevo<{ id: number }>('POST', '/v3/emailCampaigns', {
       name: `RAINFOREST RADAR – ${a.id}`,
       subject: a.title,
-      sender: { name: 'Italian Rainforest', email: env.BREVO_FROM_EMAIL || 'info@italianrainforest.it' },
+      sender: { name: 'Italian Rainforest', email: env.BREVO_FROM_EMAIL || 'info@italianrainforest.org' },
       htmlContent: campaignHtml(a, `${siteUrl()}/${a.locale}/news/${a.id}`),
       recipients: { listIds: [listId] },
       tag: 'rainforest-radar',

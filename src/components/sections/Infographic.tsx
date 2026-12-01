@@ -4,6 +4,7 @@ import type { PublicPlayer } from '@/lib/data/schema';
 import { CATEGORY_BY_KEY, CATEGORY_FAMILIES, type CategoryKey } from '@/lib/data/taxonomy';
 import { HTML_LANG, type Locale } from '@/lib/i18n/config';
 import { fmt, type Dictionary } from '@/lib/i18n';
+import { PARTNER_GROUPS, partnersOf } from '@/lib/partners';
 import { OutboundLink } from '../OutboundLink';
 import { Icon, type IconName } from '../ui/Icon';
 import { SectionHeader } from './SectionHeader';
@@ -70,7 +71,19 @@ function Tile({ p, visit, color }: { p: Item; visit: string; color: string }) {
  * appears once, under its main type. The downloadable PNG is generated from the same
  * data by scripts/build-infographic.mts.
  */
-export function Infographic({ players, locale, t, families }: { players: PublicPlayer[]; locale: Locale; t: Dictionary['infographic']; families: Dictionary['what']['families'] }) {
+export function Infographic({
+  players,
+  locale,
+  t,
+  families,
+  partnerGroups,
+}: {
+  players: PublicPlayer[];
+  locale: Locale;
+  t: Dictionary['infographic'];
+  families: Dictionary['what']['families'];
+  partnerGroups: Dictionary['partners']['groups'];
+}) {
   const nf = new Intl.NumberFormat(HTML_LANG[locale]);
   // The public dataset is already the publishable perimeter: no filtering here.
   const listed = [...players].sort((a, b) => a.name.localeCompare(b.name, 'it', { sensitivity: 'base' }));
@@ -80,8 +93,20 @@ export function Infographic({ players, locale, t, families }: { players: PublicP
     byType.set(k, [...(byType.get(k) ?? []), p]);
   }
   const groups = [
-    ...CATEGORY_FAMILIES.map((f) => ({ key: f.key as string, label: families[f.key], color: f.color, icon: f.icon as IconName, types: f.categories as readonly CategoryKey[] })),
-    { key: 'other', label: CATEGORY_BY_KEY.other.label[locale], color: CATEGORY_BY_KEY.other.color, icon: 'grid' as IconName, types: ['other', 'unclassified'] as CategoryKey[] },
+    ...CATEGORY_FAMILIES.map((f) => ({
+      key: f.key as string,
+      label: families[f.key],
+      color: f.color,
+      icon: f.icon as IconName,
+      types: f.categories as readonly CategoryKey[],
+    })),
+    {
+      key: 'other',
+      label: CATEGORY_BY_KEY.other.label[locale],
+      color: CATEGORY_BY_KEY.other.color,
+      icon: 'grid' as IconName,
+      types: ['other', 'unclassified'] as CategoryKey[],
+    },
   ]
     .map((g) => ({ ...g, panels: g.types.map((k) => ({ key: k, items: byType.get(k) ?? [] })).filter((x) => x.items.length) }))
     .filter((g) => g.panels.length);
@@ -115,7 +140,11 @@ export function Infographic({ players, locale, t, families }: { players: PublicP
           {groups.map((g) => (
             <div key={g.key} className="reveal">
               <h3 className="flex items-center gap-2.5 text-lg font-black tracking-[0.06em] uppercase" style={{ color: g.color }}>
-                <span className="flex size-8 items-center justify-center rounded-lg text-white" style={{ background: g.color }} aria-hidden="true">
+                <span
+                  className="flex size-8 items-center justify-center rounded-lg text-white"
+                  style={{ background: g.color }}
+                  aria-hidden="true"
+                >
                   <Icon name={g.icon} size={17} />
                 </span>
                 {g.label}
@@ -151,6 +180,68 @@ export function Infographic({ players, locale, t, families }: { players: PublicP
             </div>
           ))}
         </div>
+        {/* Partners of the initiative: content partners on the left, media partners on the right. */}
+        <div className="reveal mt-12">
+          <h3 className="flex items-center gap-2.5 text-lg font-black tracking-[0.06em] text-savoia-700 uppercase">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-savoia-700 text-white" aria-hidden="true">
+              <Icon name="handshake" size={17} />
+            </span>
+            {t.partners}
+          </h3>
+          <div className="mt-6 flex flex-wrap justify-between gap-x-5 gap-y-8">
+            {PARTNER_GROUPS.map((g) => {
+              const list = partnersOf(g);
+              return (
+                <section
+                  key={g}
+                  aria-label={partnerGroups[g]}
+                  className="relative min-w-0 rounded-[28px] border-[3px] border-savoia-700 bg-white px-4 pt-7 pb-4"
+                  style={{ width: `min(100%, ${Math.max(list.length * 9 + 2.5, 16)}rem)`, flex: '0 1 auto' }}
+                >
+                  <h4 className="absolute -top-3.5 left-6 bg-white px-2.5 text-[0.9375rem] leading-none font-bold text-ink">
+                    {partnerGroups[g]}
+                  </h4>
+                  <ul className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-3">
+                    {list.map((p) => (
+                      <li key={p.key} className="flex h-16 items-center justify-center px-2">
+                        {p.url ? (
+                          <OutboundLink
+                            href={p.url}
+                            event="partner_outbound"
+                            props={{ partner: p.key, from: 'infographic' }}
+                            title={p.name}
+                            className="flex h-full w-full items-center justify-center"
+                          >
+                            <img
+                              src={p.logo}
+                              alt={p.name}
+                              width={p.w}
+                              height={p.h}
+                              loading="lazy"
+                              decoding="async"
+                              className={`${p.w / p.h < 1.5 ? 'max-h-14' : 'max-h-10'} w-auto max-w-full object-contain`}
+                            />
+                          </OutboundLink>
+                        ) : (
+                          <img
+                            src={p.logo}
+                            alt={p.name}
+                            width={p.w}
+                            height={p.h}
+                            loading="lazy"
+                            decoding="async"
+                            className={`${p.w / p.h < 1.5 ? 'max-h-14' : 'max-h-10'} w-auto max-w-full object-contain`}
+                          />
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
+        </div>
+
         <p className="reveal mt-10 flex items-start gap-2 text-sm text-subtle">
           <Icon name="info" size={16} className="mt-0.5 shrink-0" />
           {t.note}

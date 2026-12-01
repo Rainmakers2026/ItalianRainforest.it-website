@@ -576,6 +576,9 @@ try {
     company_url: '',
     elapsed: 5000,
     type: 'new',
+    firstName: 'E2E',
+    lastName: 'Tester',
+    phone: '+39 000 0000000',
     organization: 'E2E Example Hub',
     website: '',
     details: 'A fictitious player for the end-to-end test.',
@@ -882,7 +885,10 @@ try {
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(org, 'E2E Example Hub');
       org.dispatchEvent(new Event('input', { bubbles: true }));
       f.querySelector('[name=details]').value = 'The website of this fictitious player changed.';
+      f.querySelector('[name=firstName]').value = 'E2E';
+      f.querySelector('[name=lastName]').value = 'Referent';
       f.querySelector('[name=email]').value = 'e2e.update@example.com';
+      f.querySelector('[name=phone]').value = '+39 000 1234567';
       f.querySelector('[name=consent]').click();
     })()`);
     await wait(300);
@@ -893,6 +899,9 @@ try {
     check(
       u[0]?.change_type === 'CORRECTION' &&
         u[0]?.organization_name === 'E2E Example Hub' &&
+        u[0]?.first_name === 'E2E' &&
+        u[0]?.last_name === 'Referent' &&
+        u[0]?.phone === '+39 000 1234567' &&
         u[0]?.locale === 'en' &&
         u[0]?.page_section === 'update' &&
         u[0]?.cta === 'update_form',

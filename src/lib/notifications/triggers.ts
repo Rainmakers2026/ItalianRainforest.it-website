@@ -63,6 +63,8 @@ export function updateNotification(d: Suggestion): NotificationInput {
   return {
     kind: 'update',
     email: d.email,
+    firstName: d.firstName,
+    lastName: d.lastName,
     locale: d.locale,
     origin: d.origin,
     details: [
@@ -70,7 +72,10 @@ export function updateNotification(d: Suggestion): NotificationInput {
       ['Organizzazione interessata', d.organization],
       ['Sito web dell’organizzazione', d.website || null],
       ['Descrizione della richiesta', d.details],
-      ['Email del richiedente', d.email],
+      ['Nome referente', d.firstName],
+      ['Cognome referente', d.lastName],
+      ['Email referente', d.email],
+      ['Telefono referente', d.phone],
       ['Consenso newsletter Rainforest Radar', d.marketing ? 'Sì (in attesa di conferma double opt-in)' : 'No'],
     ],
   };

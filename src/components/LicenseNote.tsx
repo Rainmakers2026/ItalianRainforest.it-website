@@ -1,7 +1,10 @@
 import type { Locale } from '@/lib/i18n/config';
-import { LICENSE } from '@/lib/license';
+import { DATA_DISCLAIMER, LICENSE } from '@/lib/license';
 
-/** The content licence sentence, with the link to the official licence. Inherits colour and size. */
+/**
+ * The content licence sentence, with the link to the official licence, and right below it the
+ * data disclaimer. Inherits colour and size; valid inside a <p> or a <span>.
+ */
 export function LicenseNote({ locale, linkClassName = '' }: { locale: Locale; linkClassName?: string }) {
   const l = LICENSE[locale];
   return (
@@ -11,6 +14,7 @@ export function LicenseNote({ locale, linkClassName = '' }: { locale: Locale; li
         {l.name}
       </a>
       {l.after}
+      <span className="mt-1.5 block">{DATA_DISCLAIMER[locale]}</span>
     </>
   );
 }

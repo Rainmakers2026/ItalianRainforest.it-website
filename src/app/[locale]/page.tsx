@@ -70,7 +70,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
     a11y: tx.a11y,
   };
 
-  const stampDark = <StaticStamp updatedAt={stats.updatedAt} template={getDictionary("en").explorer.updated} dark />;
+  const stampDark = <StaticStamp updatedAt={stats.updatedAt} template={getDictionary('en').explorer.updated} dark />;
 
   return (
     <>
@@ -110,7 +110,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
             <UpdateForm t={t.update} lead={t.lead} locale={locale} />
           </div>
         </section>
-        <Infographic players={players} locale={locale} t={t.infographic} families={t.what.families} />
+        <Infographic players={players} locale={locale} t={t.infographic} families={t.what.families} partnerGroups={t.partners.groups} />
         <Faq
           t={t.faq}
           items={faq}

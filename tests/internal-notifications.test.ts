@@ -12,7 +12,7 @@ const SUPABASE_URL = 'http://127.0.0.1:54351';
 const MOCK = 'http://127.0.0.1:54352';
 const KEY = 'test-service-role-key-not-real-0123456789';
 const BREVO_KEY = 'xkeysib-notify-not-real';
-const INBOX = 'info@italianrainforest.it';
+const INBOX = 'info@italianrainforest.org';
 const db = createSupabaseMock(KEY);
 const ext = createIntegrationsMock({
   brevoKey: BREVO_KEY,
@@ -102,6 +102,9 @@ const upd = (extra: object = {}) => ({
   elapsed: 4000,
   company_url: '',
   type: 'new',
+  firstName: 'Ada',
+  lastName: 'Rossi',
+  phone: '+39 333 1234567',
   organization: 'Acme Ventures',
   website: 'https://acme.example',
   details: 'A new venture capital fund in Milan.',
@@ -224,6 +227,10 @@ describe('the five triggers', () => {
     expect(mails[0]!.text).toContain('Organizzazione interessata: Acme Ventures');
     expect(mails[0]!.text).toContain('Sito web dell’organizzazione: https://acme.example');
     expect(mails[1]!.text).toContain('Tipologia di aggiornamento: Correzione di un dato');
+    // The referent (all four fields mandatory in the form) is in the notification.
+    for (const line of ['Nome referente: Ada', 'Cognome referente: Rossi', 'Telefono referente: +39 333 1234567'])
+      expect(mails[0]!.text).toContain(line);
+    expect(mails[0]!.text).toMatch(/Email referente: \S+@/);
   });
 
   it('5 · RAINFOREST RADAR: a new request is announced as pending, never as a confirmed subscriber', async () => {

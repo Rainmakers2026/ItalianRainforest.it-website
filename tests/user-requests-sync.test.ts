@@ -17,7 +17,16 @@ const BASE = 'appUSERREQTEST001';
 const UR = 'tblUSERREQUESTS01';
 const CRON = 'test-cron-secret-0123456789abcdef';
 const db = createSupabaseMock(KEY);
-const ext = createIntegrationsMock({ brevoKey: 'unused', listId: 1, attributes: [], airtablePat: PAT, baseId: BASE, subscribersTable: 'tblNOTUSEDSUBS001', unsubscribersTable: 'tblNOTUSEDUNSU001', userRequestsTable: UR });
+const ext = createIntegrationsMock({
+  brevoKey: 'unused',
+  listId: 1,
+  attributes: [],
+  airtablePat: PAT,
+  baseId: BASE,
+  subscribersTable: 'tblNOTUSEDSUBS001',
+  unsubscribersTable: 'tblNOTUSEDUNSU001',
+  userRequestsTable: UR,
+});
 
 const ENV = {
   SUPABASE_URL,
@@ -33,11 +42,56 @@ const ENV = {
 const ORIGIN = 'http://localhost:3000';
 let ip = 0;
 const post = (route: { POST: (r: Request) => Promise<Response> }, path: string, body: unknown) =>
-  route.POST(new Request(`${ORIGIN}${path}`, { method: 'POST', headers: { 'content-type': 'application/json', host: 'localhost:3000', origin: ORIGIN, 'x-forwarded-for': `10.5.${Math.floor(++ip / 250)}.${ip % 250}` }, body: JSON.stringify(body) }));
+  route.POST(
+    new Request(`${ORIGIN}${path}`, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        host: 'localhost:3000',
+        origin: ORIGIN,
+        'x-forwarded-for': `10.5.${Math.floor(++ip / 250)}.${ip % 250}`,
+      },
+      body: JSON.stringify(body),
+    }),
+  );
 const id = () => crypto.randomUUID();
-const person = { firstName: 'Ada', lastName: 'Rossi', email: 'ada.requests@example.com', company: '', consent: true, locale: 'it', elapsed: 4000, company_url: '' };
-const reg = (extra: object = {}) => ({ ...person, marketing: false, reason: 'download_csv', entry: 'registration', requestId: id(), origin: { page: '/it', section: 'database', cta: 'dialog_all_csv' }, ...extra });
-const upd = (extra: object = {}) => ({ email: 'ada.requests@example.com', consent: true, marketing: true, locale: 'it', elapsed: 4000, company_url: '', type: 'correction', organization: 'Acme Ventures', website: 'https://acme.example', details: 'The address of the office has changed.', requestId: id(), origin: { page: '/it', section: 'update', cta: 'contact_correction' }, ...extra });
+const person = {
+  firstName: 'Ada',
+  lastName: 'Rossi',
+  email: 'ada.requests@example.com',
+  company: '',
+  consent: true,
+  locale: 'it',
+  elapsed: 4000,
+  company_url: '',
+};
+const reg = (extra: object = {}) => ({
+  ...person,
+  marketing: false,
+  reason: 'download_csv',
+  entry: 'registration',
+  requestId: id(),
+  origin: { page: '/it', section: 'database', cta: 'dialog_all_csv' },
+  ...extra,
+});
+const upd = (extra: object = {}) => ({
+  email: 'ada.requests@example.com',
+  consent: true,
+  marketing: true,
+  locale: 'it',
+  elapsed: 4000,
+  company_url: '',
+  type: 'correction',
+  firstName: 'Ada',
+  lastName: 'Rossi',
+  phone: '+39 333 1234567',
+  organization: 'Acme Ventures',
+  website: 'https://acme.example',
+  details: 'The address of the office has changed.',
+  requestId: id(),
+  origin: { page: '/it', section: 'update', cta: 'contact_correction' },
+  ...extra,
+});
 const records = () => ext.airtable.records[UR]!;
 const reconcileReq = () => new Request(`${ORIGIN}/api/newsletter/reconcile`, { headers: { authorization: `Bearer ${CRON}` } });
 
@@ -47,7 +101,8 @@ let download: typeof import('@/app/api/download/route');
 let reconcile: typeof import('@/app/api/newsletter/reconcile/route');
 
 beforeAll(async () => {
-  for (const k of ['LEAD_WEBHOOK_URL', 'AIRTABLE_LEADS_TOKEN', 'AIRTABLE_TOKEN', 'AIRTABLE_BASE_ID', 'BREVO_API_KEY']) delete process.env[k];
+  for (const k of ['LEAD_WEBHOOK_URL', 'AIRTABLE_LEADS_TOKEN', 'AIRTABLE_TOKEN', 'AIRTABLE_BASE_ID', 'BREVO_API_KEY'])
+    delete process.env[k];
   Object.assign(process.env, ENV);
   for (const level of ['info', 'error', 'warn', 'log'] as const) vi.spyOn(console, level).mockImplementation(() => {});
   vi.stubGlobal('fetch', async (input: string | URL | Request, init?: RequestInit) => {
@@ -93,8 +148,16 @@ describe('initial registrations and update requests → IRF - USERS REQUESTS', (
 
   it('map download → MAP DOWNLOAD; map / database embed → EMBED MAP / EMBED DATABASE', async () => {
     await post(signup, '/api/signup', reg({ reason: 'map_png', origin: { page: '/en', section: 'map', cta: 'panel_filtered_map_png' } }));
-    await post(signup, '/api/signup', reg({ reason: 'embed', embedKind: 'map', origin: { page: '/it', section: 'share_map', cta: 'unlock_button' } }));
-    await post(signup, '/api/signup', reg({ reason: 'embed', embedKind: 'database', origin: { page: '/it', section: 'share_database', cta: 'unlock_button' } }));
+    await post(
+      signup,
+      '/api/signup',
+      reg({ reason: 'embed', embedKind: 'map', origin: { page: '/it', section: 'share_map', cta: 'unlock_button' } }),
+    );
+    await post(
+      signup,
+      '/api/signup',
+      reg({ reason: 'embed', embedKind: 'database', origin: { page: '/it', section: 'share_database', cta: 'unlock_button' } }),
+    );
     expect(records().map((r) => r.fields.SOURCE)).toEqual(['MAP DOWNLOAD', 'EMBED MAP', 'EMBED DATABASE']);
     expect(records()[1]!.fields['SUPABASE ID']).toMatch(/^sharing_is_caring_registrations:/);
     expect(records().every((r) => !('REQUEST TYPE (DATABASE UPDATE ONLY)' in r.fields))).toBe(true);
@@ -113,18 +176,32 @@ describe('initial registrations and update requests → IRF - USERS REQUESTS', (
       'PRIVACY ACKNOWLEDGMENT': true,
       'NEWSLETTER CONSENT': true,
     });
-    expect(records()[0]!.fields['FIRST NAME']).toBeUndefined(); // the form asks for no name: nothing invented
+    // The referent's name is synced; the phone stays in Supabase (no PHONE field in Airtable).
+    expect(records()[0]!.fields).toMatchObject({ 'FIRST NAME': 'Ada', 'LAST NAME': 'Rossi' });
+    expect(JSON.stringify(records()[0]!.fields)).not.toContain('1234567');
     expect(row).toMatchObject({ airtable_sync_status: 'SYNCED' });
   });
 
   it('later downloads, map files and embed copies stay in Supabase only (SKIPPED)', async () => {
     const r = reg();
     await post(signup, '/api/signup', r);
-    await post(signup, '/api/signup', reg({ entry: 'event', registrationId: r.requestId, reason: 'map_png', rowCount: 10, filterQuery: 'scope=filtered' }));
+    await post(
+      signup,
+      '/api/signup',
+      reg({ entry: 'event', registrationId: r.requestId, reason: 'map_png', rowCount: 10, filterQuery: 'scope=filtered' }),
+    );
     await post(signup, '/api/signup', reg({ entry: 'event', registrationId: r.requestId, reason: 'embed', embedKind: 'map' }));
-    await post(download, '/api/download', { ...person, format: 'csv', query: 'scope=all', requestId: id(), origin: { page: '/it', section: 'database', cta: 'dialog_all_csv' } });
+    await post(download, '/api/download', {
+      ...person,
+      format: 'csv',
+      query: 'scope=all',
+      requestId: id(),
+      origin: { page: '/it', section: 'database', cta: 'dialog_all_csv' },
+    });
     expect(records()).toHaveLength(1);
-    const events = [...db.tables.download_registrations, ...db.tables.sharing_is_caring_registrations].filter((x) => x.entry_type === 'EVENT');
+    const events = [...db.tables.download_registrations, ...db.tables.sharing_is_caring_registrations].filter(
+      (x) => x.entry_type === 'EVENT',
+    );
     expect(events).toHaveLength(3);
     expect(events.every((e) => e.airtable_sync_status === 'SKIPPED')).toBe(true);
     // The reconciliation never picks them up either.
@@ -139,7 +216,12 @@ describe('initial registrations and update requests → IRF - USERS REQUESTS', (
     db.tables.database_update_requests[0]!.airtable_sync_status = 'PENDING';
     await reconcile.GET(reconcileReq());
     expect(records()).toHaveLength(1);
-    expect(records()[0]!.fields).toMatchObject({ 'REVIEW STATUS': 'APPROVED', STATUS: 'DONE', 'INTERNAL NOTES': 'Checked by the team', SOURCE: 'DATABASE UPDATE REQUEST' });
+    expect(records()[0]!.fields).toMatchObject({
+      'REVIEW STATUS': 'APPROVED',
+      STATUS: 'DONE',
+      'INTERNAL NOTES': 'Checked by the team',
+      SOURCE: 'DATABASE UPDATE REQUEST',
+    });
   });
 
   it('Airtable down: the submission still succeeds (Supabase is the source), ERROR + retry later', async () => {
@@ -170,7 +252,13 @@ describe('initial registrations and update requests → IRF - USERS REQUESTS', (
     delete process.env.AIRTABLE_USER_REQUESTS_TABLE_ID;
     await post(signup, '/api/signup', reg());
     expect(db.tables.download_registrations[0]).toMatchObject({ airtable_sync_status: 'PENDING' });
-    db.tables.download_registrations.push({ ...db.tables.download_registrations[0]!, id: id(), request_id: id(), email: 'test-irf-qa+x@example.com', airtable_sync_status: 'SKIPPED' });
+    db.tables.download_registrations.push({
+      ...db.tables.download_registrations[0]!,
+      id: id(),
+      request_id: id(),
+      email: 'test-irf-qa+x@example.com',
+      airtable_sync_status: 'SKIPPED',
+    });
     process.env.AIRTABLE_USER_REQUESTS_TABLE_ID = UR;
     const r = await (await reconcile.GET(reconcileReq())).json();
     expect(r.report.userRequestsSynced).toBe(1);

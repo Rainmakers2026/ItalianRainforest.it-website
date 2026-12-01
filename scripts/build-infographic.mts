@@ -11,7 +11,8 @@ import { buildPublicDataset, type Lookups, type RawRecord } from '../src/lib/dat
 import { CATEGORY_BY_KEY, CATEGORY_FAMILIES, type CategoryKey } from '../src/lib/data/taxonomy.ts';
 import itDict from '../src/lib/i18n/dictionaries/it.ts';
 import enDict from '../src/lib/i18n/dictionaries/en.ts';
-import { licenseText } from '../src/lib/license.ts';
+import { DATA_DISCLAIMER, licenseText } from '../src/lib/license.ts';
+import { PARTNER_GROUPS, partnersOf } from '../src/lib/partners.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 type Logo = { src: string; onLight?: string | null; w: number; h: number; tone: 'light' | 'dark' };
@@ -121,17 +122,37 @@ async function build(locale: 'it' | 'en') {
   }
   const rest = players.filter((p) => p.type === 'other' || p.type === 'unclassified');
   if (rest.length) {
-    const panels: Panel[] = [{ key: 'other', items: rest, cols: 1, x: 0, y: 0, w: 0, h: 0, title: `${CATEGORY_BY_KEY.other.label[locale]} · ${rest.length}` }];
+    const panels: Panel[] = [
+      { key: 'other', items: rest, cols: 1, x: 0, y: 0, w: 0, h: 0, title: `${CATEGORY_BY_KEY.other.label[locale]} · ${rest.length}` },
+    ];
     const top = y + 70;
     y = layoutFamily(panels, top);
     allPanels.push({ family: { key: 'other', color: '#6B7690' } as never, panels, top: top - 70 });
   }
-  // Licence: the same sentence as the site, with the link to the official licence, wrapped.
-  const licenseLines: string[] = [''];
-  for (const word of licenseText(locale).split(' ')) {
-    const last = licenseLines[licenseLines.length - 1]!;
-    if (last && (last + ' ' + word).length > 230) licenseLines.push(word);
-    else licenseLines[licenseLines.length - 1] = last ? last + ' ' + word : word;
+  // Partners of the initiative: two panels, content partners on the left, media partners on the right.
+  const P_TILE_W = 300;
+  const P_TILE_H = 120;
+  const partnerTop = y + 70;
+  // Right edge of the widest panel row above, so the media panel lines up with it.
+  const right = Math.max(...allPanels.flatMap((f) => f.panels.map((p) => p.x + p.w)));
+  const partnerPanels = PARTNER_GROUPS.map((g) => {
+    const items = partnersOf(g);
+    const title = t.partners.groups[g];
+    const w = Math.max(items.length * (P_TILE_W + GAP) - GAP + PAD * 4, title.length * 21 + 160);
+    return { g, items, title, w, x: g === 'media' ? right - w : M, y: partnerTop, h: P_TILE_H + PAD * 2 + HEAD - 18 };
+  });
+  y = partnerTop + Math.max(...partnerPanels.map((p) => p.h)) + 56;
+
+  // Licence: the same sentence as the site, with the link to the official licence, then the
+  // data disclaimer on its own lines; wrapped.
+  const licenseLines: string[] = [];
+  for (const text of [licenseText(locale), DATA_DISCLAIMER[locale]]) {
+    licenseLines.push('');
+    for (const word of text.split(' ')) {
+      const last = licenseLines[licenseLines.length - 1]!;
+      if (last && (last + ' ' + word).length > 230) licenseLines.push(word);
+      else licenseLines[licenseLines.length - 1] = last ? last + ' ' + word : word;
+    }
   }
   const LICENSE_LINE = 40;
   const H = y + 150 + licenseLines.length * LICENSE_LINE;
@@ -139,7 +160,9 @@ async function build(locale: 'it' | 'en') {
   // Header
   svg.push(`<rect width="${W}" height="${H}" fill="#ffffff"/>`);
   svg.push(`<rect x="0" y="0" width="${W}" height="18" fill="#4b61d1"/>`);
-  svg.push(`<text x="${M}" y="${M + 110}" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="132" fill="#14304f" letter-spacing="-3">ITALIAN RAINFOREST</text>`);
+  svg.push(
+    `<text x="${M}" y="${M + 110}" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="132" fill="#14304f" letter-spacing="-3">ITALIAN RAINFOREST</text>`,
+  );
   svg.push(
     `<text x="${M + 4}" y="${M + 178}" font-family="Arial, Helvetica, sans-serif" font-size="46" fill="#4b5876">${esc(t.infographic.lead)}</text>`,
   );
@@ -153,7 +176,9 @@ async function build(locale: 'it' | 'en') {
       const c = CATEGORY_BY_KEY[p.key];
       const title = `${c.label[locale]} · ${p.items.length}`;
       const titleW = title.length * 21 + 40;
-      svg.push(`<rect x="${p.x}" y="${p.y + 22}" width="${p.w}" height="${p.h - 22}" rx="40" fill="#ffffff" stroke="${c.color}" stroke-width="7"/>`);
+      svg.push(
+        `<rect x="${p.x}" y="${p.y + 22}" width="${p.w}" height="${p.h - 22}" rx="40" fill="#ffffff" stroke="${c.color}" stroke-width="7"/>`,
+      );
       svg.push(`<rect x="${p.x + 46}" y="${p.y}" width="${titleW}" height="46" fill="#ffffff"/>`);
       svg.push(
         `<text x="${p.x + 66}" y="${p.y + 36}" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="38" fill="#14304f">${esc(title)}</text>`,
@@ -197,7 +222,37 @@ async function build(locale: 'it' | 'en') {
       }
     }
   }
-  const date = new Date(snap.exportDate).toLocaleDateString(locale === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  svg.push(`<rect x="${M}" y="${partnerTop - 62}" width="14" height="44" rx="4" fill="#4b61d1"/>`);
+  svg.push(
+    `<text x="${M + 34}" y="${partnerTop - 24}" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="46" fill="#4b61d1" letter-spacing="1">${esc(t.infographic.partners.toUpperCase())}</text>`,
+  );
+  for (const p of partnerPanels) {
+    const titleW = p.title.length * 21 + 40;
+    svg.push(
+      `<rect x="${p.x}" y="${p.y + 22}" width="${p.w}" height="${p.h - 22}" rx="40" fill="#ffffff" stroke="#4b61d1" stroke-width="7"/>`,
+    );
+    svg.push(`<rect x="${p.x + 46}" y="${p.y}" width="${titleW}" height="46" fill="#ffffff"/>`);
+    svg.push(
+      `<text x="${p.x + 66}" y="${p.y + 36}" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="38" fill="#14304f">${esc(p.title)}</text>`,
+    );
+    const x0 = p.x + (p.w - (p.items.length * (P_TILE_W + GAP) - GAP)) / 2;
+    for (const [i, it] of p.items.entries()) {
+      const img = await sharp(path.join(root, 'public', it.logo))
+        .resize({ width: P_TILE_W - 20, height: P_TILE_H - 10, fit: 'inside' })
+        .png()
+        .toBuffer({ resolveWithObject: true });
+      composites.push({
+        input: img.data,
+        left: Math.round(x0 + i * (P_TILE_W + GAP) + (P_TILE_W - img.info.width) / 2),
+        top: Math.round(p.y + HEAD + 6 + (P_TILE_H - img.info.height) / 2),
+      });
+    }
+  }
+  const date = new Date(snap.exportDate).toLocaleDateString(locale === 'it' ? 'it-IT' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
   svg.push(
     `<text x="${M}" y="${H - 60 - licenseLines.length * LICENSE_LINE}" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#6b7690">${esc(`italianrainforest.it · ${t.hero.cardUpdated.replace('{date}', date)} · ${t.infographic.note}`)}</text>`,
   );
@@ -208,7 +263,9 @@ async function build(locale: 'it' | 'en') {
     ),
   );
 
-  const base = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${svg.join('')}</svg>`)).png().toBuffer();
+  const base = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${svg.join('')}</svg>`))
+    .png()
+    .toBuffer();
   const logo = await sharp(path.join(root, 'public/brand/irf-logo-blue.png')).resize({ height: 190 }).toBuffer({ resolveWithObject: true });
   composites.push({ input: logo.data, left: W - M - logo.info.width, top: M - 10 });
   await mkdir(path.join(root, 'public/infographic'), { recursive: true });
@@ -226,12 +283,19 @@ function pdfWithImage(jpeg: Buffer, w: number, h: number, title: string): Buffer
   const pw = ((w * 72) / 300).toFixed(2);
   const ph = ((h * 72) / 300).toFixed(2);
   const content = `q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;
-  const ascii = title.normalize('NFD').replace(/[^\x20-\x7e]/g, '').replace(/[()\\]/g, '');
+  const ascii = title
+    .normalize('NFD')
+    .replace(/[^\x20-\x7e]/g, '')
+    .replace(/[()\\]/g, '');
   const objs: (string | Buffer)[][] = [
     ['<< /Type /Catalog /Pages 2 0 R >>'],
     ['<< /Type /Pages /Kids [3 0 R] /Count 1 >>'],
     [`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`],
-    [`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`, jpeg, '\nendstream'],
+    [
+      `<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`,
+      jpeg,
+      '\nendstream',
+    ],
     [`<< /Length ${content.length} >>\nstream\n${content}\nendstream`],
     [`<< /Title (${ascii}) /Producer (Italian Rainforest) >>`],
   ];
@@ -240,7 +304,11 @@ function pdfWithImage(jpeg: Buffer, w: number, h: number, title: string): Buffer
   let len = parts[0]!.length;
   objs.forEach((o, i) => {
     offsets.push(len);
-    const chunk = Buffer.concat([Buffer.from(`${i + 1} 0 obj\n`), ...o.map((x) => (typeof x === 'string' ? Buffer.from(x, 'latin1') : x)), Buffer.from('\nendobj\n')]);
+    const chunk = Buffer.concat([
+      Buffer.from(`${i + 1} 0 obj\n`),
+      ...o.map((x) => (typeof x === 'string' ? Buffer.from(x, 'latin1') : x)),
+      Buffer.from('\nendobj\n'),
+    ]);
     parts.push(chunk);
     len += chunk.length;
   });

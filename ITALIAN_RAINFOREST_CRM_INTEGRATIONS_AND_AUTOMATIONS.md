@@ -12,7 +12,7 @@ Website forms ──► Supabase (system of record, 4 tables)
    │                 │      IRF - USERS REQUESTS · NEWSLETTER SUBSCRIBED USERS · NEWSLETTER UNSUBSCRIBED USERS
    │                 └─► Brevo (one-way)
    │                        LISTA SIGNUP CONTACTS ITALIAN RAINFOREST · LISTA NUOVI ISCRITTI A RAINFOREST RADAR (double opt-in)
-   └─► Brevo SMTP ──► info@italianrainforest.it  (5 internal notifications, direct from the backend)
+   └─► Brevo SMTP ──► info@italianrainforest.org  (5 internal notifications, direct from the backend)
 Supabase Cron (every 10 min) ──► /api/newsletter/reconcile (retries, late confirmations, missed webhooks)
 RAINMAKERS OS (read-only master) ──► data snapshot (npm run data:import) ──► public dataset
 ```
