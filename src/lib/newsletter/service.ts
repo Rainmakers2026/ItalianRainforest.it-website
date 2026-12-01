@@ -155,7 +155,16 @@ function consentText(form: SourceForm, locale: 'it' | 'en'): string {
 /** True when everything the dedicated form needs is configured (no write otherwise). */
 export const signupAvailable = () => !!brevoConfig() && !!tokenSecret() && !!privacyNoticeVersion();
 
-export async function subscribe(input: SubscribeInput, mode: 'dedicated' | 'optional'): Promise<SubscribeOutcome> {
+/**
+ * `info.newRequest` (optional, output): true when this submission is a NEW subscription request —
+ * a new address, or a voluntary re-subscription after an unsubscription. False for a repeated
+ * submission of a pending, subscribed or blocked address. Used by the internal notification only.
+ */
+export async function subscribe(
+  input: SubscribeInput,
+  mode: 'dedicated' | 'optional',
+  info?: { newRequest?: boolean },
+): Promise<SubscribeOutcome> {
   if (mode === 'dedicated' && !signupAvailable()) throw new NewsletterUnavailable('RAINFOREST RADAR signup not configured');
   const consentVersion = newsletterConsentVersion();
   const privacyVersion = privacyNoticeVersion();
@@ -217,6 +226,7 @@ export async function subscribe(input: SubscribeInput, mode: 'dedicated' | 'opti
   if (!fresh) return 'duplicate';
 
   if (sub.subscription_status === 'BLOCKED') return 'blocked';
+  if (info) info.newRequest = created || resubscribe;
   if (sub.subscription_status === 'SUBSCRIBED' && sub.double_opt_in_confirmed) {
     // Fill missing names only; the original consent stays as it is.
     const fill: Record<string, string> = {};

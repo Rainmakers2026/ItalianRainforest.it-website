@@ -206,3 +206,20 @@ Before every push, all of these pass (fix the cause, never weaken a test):
   welcome = possibly sent → never resent automatically.
 - Sync base id `appUNDlLcUVMhC31V`; setup with `npm run integrations:discover` (read-only).
   Production release: `docs/production-release.md` (approval required).
+
+## CRM integrations, outbound gate and internal notifications (P0, full text: `ITALIAN_RAINFOREST_CRM_INTEGRATIONS_AND_AUTOMATIONS.md`)
+
+- **Outbound gate** (`src/lib/integrations/guard.ts`) in front of Airtable, Brevo SIGNUP, Brevo
+  RADAR and the welcome emails: `INTEGRATIONS_DISABLED` (kill switch), `INTEGRATIONS_EMAIL_ALLOWLIST`
+  (**Preview without it: nothing leaves**), `INTEGRATIONS_SYNC_NOT_BEFORE`; welcome emails only with
+  `NEWSLETTER_WELCOME_ENABLED` / `SIGNUP_WELCOME_ENABLED` = `true`. Held rows stay PENDING.
+- **Brevo SIGNUP list** (`src/lib/supabase/signup-contacts-sync.ts`, migration 08): REGISTRATIONs and
+  update requests, one contact per email across the three tables, never the RADAR list, never the
+  blocklist. Airtable and Brevo independent; reconciliation every 10 min by Supabase Cron (09).
+- **Internal SMTP notifications** (`src/lib/notifications/*`): 5 triggers → `INTERNAL_NOTIFICATION_EMAIL`
+  via Brevo SMTP 587 STARTTLS, only after a NEW stored submission (inserted `request_id`), never for
+  EVENT rows / retries / known newsletter addresses; RADAR always announced as pending (double
+  opt-in). `[TEST PREVIEW]` subject prefix outside Production; kill switch
+  `INTERNAL_NOTIFICATIONS_DISABLED`. Tests use a fake transport; e2e disables SMTP — never a real send
+  from tests. Real test sends need explicit authorization each time.
+- Airtable sync base id is `appUNDlLcUVMhC31V` (lowercase l); tables NEWSLETTER SUBSCRIBED / UNSUBSCRIBED USERS.

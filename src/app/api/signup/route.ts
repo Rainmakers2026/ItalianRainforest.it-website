@@ -1,4 +1,6 @@
 import { clientKey, deliverLead, isSameOrigin, json, looksAutomated, rateLimited, SignupSchema, sinkConfigured } from '@/lib/leads';
+import { notifyInternal } from '@/lib/notifications/internal';
+import { radarNotification, signupNotification } from '@/lib/notifications/triggers';
 import { recordNewsletter, recordSignup, storeOptional, storeOrFail } from '@/lib/supabase/store';
 import { syncSignupContactByRequestId } from '@/lib/supabase/signup-contacts-sync';
 import { syncUserRequestByRequestId } from '@/lib/supabase/user-requests-sync';
@@ -22,28 +24,38 @@ export async function POST(req: Request) {
   // Pretend success to bots, store nothing.
   if (looksAutomated(data, data.entry === 'event' ? 'action' : 'form')) return json({ ok: true });
 
-  const failed = await storeOrFail('signup', () => recordSignup(data));
+  let isNew = false;
+  const failed = await storeOrFail('signup', async () => {
+    isNew = await recordSignup(data);
+  });
   if (failed) return failed;
 
-  if (data.entry === 'registration') {
+  // A retry / double submission of the same sign-up (same request id) is not a new registration.
+  if (data.entry === 'registration' && isNew) {
     // After the record is safe in Supabase, best effort and independent of each other:
     // IRF - USERS REQUESTS (Airtable) and the SIGNUP list (Brevo). Neither ever throws.
     const table = data.reason === 'embed' ? 'sharing_is_caring_registrations' : 'download_registrations';
     await Promise.all([syncUserRequestByRequestId(table, data.requestId), syncSignupContactByRequestId(table, data.requestId)]);
+    let newsletterRequest = false;
     if (data.marketing) {
-      await storeOptional('signup:newsletter', () =>
-        recordNewsletter({
-          email: data.email,
-          firstName: data.firstName,
-          lastName: data.lastName,
-          locale: data.locale,
-          sourceForm: data.reason === 'embed' ? 'EMBED_REQUEST' : 'DOWNLOAD_REGISTRATION',
-          requestId: data.requestId,
-          origin: data.origin,
-          utm: data.utm,
-        }),
-      );
+      newsletterRequest =
+        (await storeOptional('signup:newsletter', () =>
+          recordNewsletter({
+            email: data.email,
+            firstName: data.firstName,
+            lastName: data.lastName,
+            locale: data.locale,
+            sourceForm: data.reason === 'embed' ? 'EMBED_REQUEST' : 'DOWNLOAD_REGISTRATION',
+            requestId: data.requestId,
+            origin: data.origin,
+            utm: data.utm,
+          }),
+        )) === true;
     }
+    // Internal notifications (SMTP → INTERNAL_NOTIFICATION_EMAIL): awaited, never blocking.
+    await notifyInternal(signupNotification(data, data.marketing));
+    if (newsletterRequest)
+      await notifyInternal(radarNotification(data, data.reason === 'embed' ? 'Sharing is Caring' : 'Registrazione download'));
     // Optional extra destination (webhook): best effort, after the record is safe.
     if (sinkConfigured())
       await deliverLead({ kind: 'signup', ...data }).catch((err) => console.error('[signup] extra sink', (err as Error).message));

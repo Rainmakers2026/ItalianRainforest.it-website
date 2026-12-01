@@ -1,4 +1,6 @@
 import { clientKey, deliverLead, isSameOrigin, json, looksAutomated, rateLimited, sinkConfigured, SuggestionSchema } from '@/lib/leads';
+import { notifyInternal } from '@/lib/notifications/internal';
+import { radarNotification, updateNotification } from '@/lib/notifications/triggers';
 import { recordNewsletter, recordSuggestion, storeOptional, storeOrFail } from '@/lib/supabase/store';
 import { syncSignupContactByRequestId } from '@/lib/supabase/signup-contacts-sync';
 import { syncUserRequestByRequestId } from '@/lib/supabase/user-requests-sync';
@@ -17,26 +19,36 @@ export async function POST(req: Request) {
   const data = parsed.data;
   if (looksAutomated(data)) return json({ ok: true });
 
-  const failed = await storeOrFail('suggest', () => recordSuggestion(data));
+  let isNew = false;
+  const failed = await storeOrFail('suggest', async () => {
+    isNew = await recordSuggestion(data);
+  });
   if (failed) return failed;
+  // A retry / double submission of the same request (same request id): already handled.
+  if (!isNew) return json({ ok: true });
   // IRF - USERS REQUESTS (Airtable) and the SIGNUP list (Brevo): best effort, independent.
   await Promise.all([
     syncUserRequestByRequestId('database_update_requests', data.requestId),
     syncSignupContactByRequestId('database_update_requests', data.requestId),
   ]);
 
+  let newsletterRequest = false;
   if (data.marketing) {
-    await storeOptional('suggest:newsletter', () =>
-      recordNewsletter({
-        email: data.email,
-        locale: data.locale,
-        sourceForm: 'DATABASE_UPDATE_REQUEST',
-        requestId: data.requestId,
-        origin: data.origin,
-        utm: data.utm,
-      }),
-    );
+    newsletterRequest =
+      (await storeOptional('suggest:newsletter', () =>
+        recordNewsletter({
+          email: data.email,
+          locale: data.locale,
+          sourceForm: 'DATABASE_UPDATE_REQUEST',
+          requestId: data.requestId,
+          origin: data.origin,
+          utm: data.utm,
+        }),
+      )) === true;
   }
+  // Internal notifications (SMTP → INTERNAL_NOTIFICATION_EMAIL): one per new request, awaited.
+  await notifyInternal(updateNotification(data));
+  if (newsletterRequest) await notifyInternal(radarNotification(data, 'Aggiorna il database'));
   if (sinkConfigured())
     await deliverLead({ kind: 'suggestion', ...data }).catch((err) => console.error('[suggest] extra sink', (err as Error).message));
   return json({ ok: true });

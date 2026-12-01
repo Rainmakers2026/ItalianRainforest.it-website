@@ -49,9 +49,14 @@ const upper = <T extends string>(s: T) => s.toUpperCase() as Uppercase<T>;
 const origin = (o: { page: string; section: string; cta: string }) => ({ page_path: o.page, page_section: o.section, cta: o.cta });
 const utmOf = (u: Record<string, string> | undefined) => (u && Object.keys(u).length ? u : null);
 
-async function insertOnce(table: string, row: Record<string, unknown>): Promise<void> {
-  const { error } = await getSupabase().from(table).upsert(row, { onConflict: 'request_id', ignoreDuplicates: true, defaultToNull: false });
+/** Inserts once per request_id. Returns true only when a NEW row was written (false = a retry / double submission). */
+async function insertOnce(table: string, row: Record<string, unknown>): Promise<boolean> {
+  const { data, error } = await getSupabase()
+    .from(table)
+    .upsert(row, { onConflict: 'request_id', ignoreDuplicates: true, defaultToNull: false })
+    .select('id');
   if (error) throw new StoreError(table, error.code ?? '');
+  return Array.isArray(data) && data.length > 0;
 }
 
 type Signup = z.infer<typeof SignupSchema>;
@@ -61,7 +66,7 @@ type Suggestion = z.infer<typeof SuggestionSchema>;
 const FORMAT_OF: Partial<Record<DownloadReason, 'PNG' | 'PDF'>> = { map_png: 'PNG', map_pdf: 'PDF' };
 
 /** /api/signup: the one-time sign-up, or a later gated action (map PNG, embed copy). */
-export async function recordSignup(s: Signup): Promise<void> {
+export async function recordSignup(s: Signup): Promise<boolean> {
   const version = privacyVersion()!;
   const event = s.entry === 'event';
   const common = {
@@ -82,12 +87,11 @@ export async function recordSignup(s: Signup): Promise<void> {
     privacy_policy_version: version,
   };
   if (s.reason === 'embed') {
-    await insertOnce(TABLES.embeds, { ...common, embed_kind: upper(s.embedKind!), embed_locale: s.embedLocale ?? null });
-    return;
+    return insertOnce(TABLES.embeds, { ...common, embed_kind: upper(s.embedKind!), embed_locale: s.embedLocale ?? null });
   }
   // Map PNG / PDF events: the file exists (recorded by the browser just before saving it).
   const mapFile = event && s.filterQuery !== undefined;
-  await insertOnce(TABLES.downloads, {
+  return insertOnce(TABLES.downloads, {
     ...common,
     request_type: upper(s.reason),
     file_format: event ? (FORMAT_OF[s.reason] ?? null) : null,
@@ -129,8 +133,8 @@ export async function recordDownload(d: Download, rowCount: number): Promise<voi
 }
 
 /** /api/suggest: the proposed change, for moderation (nothing is published automatically). */
-export async function recordSuggestion(s: Suggestion): Promise<void> {
-  await insertOnce(TABLES.updates, {
+export async function recordSuggestion(s: Suggestion): Promise<boolean> {
+  return insertOnce(TABLES.updates, {
     request_id: s.requestId,
     change_type: upper(s.type),
     organization_name: s.organization,
@@ -154,9 +158,14 @@ export type NewsletterSource = 'EMBED_REQUEST' | 'DOWNLOAD_REGISTRATION' | 'DATA
  * (src/lib/newsletter/service.ts) — PENDING until a double opt-in, never a reactivation,
  * the original consent kept, every consent recorded in the history.
  */
-export async function recordNewsletter(n: Omit<SubscribeInput, 'sourceForm' | 'privacyAcknowledged'> & { sourceForm: NewsletterSource }) {
+export async function recordNewsletter(
+  n: Omit<SubscribeInput, 'sourceForm' | 'privacyAcknowledged'> & { sourceForm: NewsletterSource },
+): Promise<boolean> {
   // The other forms require the privacy acknowledgment ("Ho letto l'informativa…").
-  return subscribe({ ...n, privacyAcknowledged: true }, 'optional');
+  // Returns true when this is a NEW subscription request (for the internal notification).
+  const info: { newRequest?: boolean } = {};
+  await subscribe({ ...n, privacyAcknowledged: true }, 'optional', info);
+  return info.newRequest === true;
 }
 
 /** Known error messages carry only the service, the table and a code — never a value. */
@@ -191,11 +200,12 @@ export async function storeOrFail(label: string, write: () => Promise<void>): Pr
 }
 
 /** Optional write (newsletter): a failure is logged, the main submission stays successful. */
-export async function storeOptional(label: string, write: () => Promise<unknown>): Promise<void> {
-  if (!storeConfigured()) return;
+export async function storeOptional<T>(label: string, write: () => Promise<T>): Promise<T | undefined> {
+  if (!storeConfigured()) return undefined;
   try {
-    await write();
+    return await write();
   } catch (err) {
     console.error(`[${label}]`, describe(err));
+    return undefined;
   }
 }

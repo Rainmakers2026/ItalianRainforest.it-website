@@ -21,9 +21,23 @@ const LOCALE = ['it', 'en'] as const;
 const SYNC = ['PENDING', 'SYNCED', 'ERROR'] as const;
 /** 07_airtable_user_requests_sync.sql: the user-request tables also accept SKIPPED. */
 const AT_SYNC = ['PENDING', 'SYNCED', 'ERROR', 'SKIPPED'] as const;
-const atSync: Table = { airtable_record_id: {}, airtable_sync_status: { default: () => 'PENDING', values: AT_SYNC }, airtable_synced_at: {}, airtable_sync_error: {}, airtable_sync_attempts: { default: () => 0 }, airtable_next_attempt_at: {} };
+const atSync: Table = {
+  airtable_record_id: {},
+  airtable_sync_status: { default: () => 'PENDING', values: AT_SYNC },
+  airtable_synced_at: {},
+  airtable_sync_error: {},
+  airtable_sync_attempts: { default: () => 0 },
+  airtable_next_attempt_at: {},
+};
 /** 08_brevo_signup_contacts_sync.sql: Brevo SIGNUP list sync state on the same three tables. */
-const brevoSync: Table = { brevo_contact_id: {}, brevo_sync_status: { default: () => 'PENDING', values: AT_SYNC }, brevo_synced_at: {}, brevo_sync_error: {}, brevo_sync_attempts: { default: () => 0 }, brevo_next_attempt_at: {} };
+const brevoSync: Table = {
+  brevo_contact_id: {},
+  brevo_sync_status: { default: () => 'PENDING', values: AT_SYNC },
+  brevo_synced_at: {},
+  brevo_sync_error: {},
+  brevo_sync_attempts: { default: () => 0 },
+  brevo_next_attempt_at: {},
+};
 const ENTRY = ['REGISTRATION', 'EVENT'] as const;
 
 const provenance: Table = { page_path: req, page_section: req, cta: req, utm: {} };
@@ -36,7 +50,12 @@ const consents: Table = {
 
 export const SCHEMA = {
   database_update_requests: {
-    id: { default: (() => { let n = 0; return () => ++n; })() },
+    id: {
+      default: (() => {
+        let n = 0;
+        return () => ++n;
+      })(),
+    },
     created_at: { default: now },
     request_id: req,
     source: { default: () => 'ITALIAN RAINFOREST WEBSITE' },
@@ -145,7 +164,22 @@ export const SCHEMA = {
     created_at: { default: now },
     occurred_at: { default: now },
     subscriber_id: req,
-    event_type: { required: true, values: ['CONSENT_GIVEN', 'RESUBSCRIBE_REQUESTED', 'DOI_REQUESTED', 'DOI_REQUEST_FAILED', 'DOI_CLICKED', 'DOI_CONFIRMED', 'WELCOME_SENT', 'WELCOME_FAILED', 'UNSUBSCRIBED', 'EVENT_IGNORED', 'BLOCKED_ATTEMPT'] },
+    event_type: {
+      required: true,
+      values: [
+        'CONSENT_GIVEN',
+        'RESUBSCRIBE_REQUESTED',
+        'DOI_REQUESTED',
+        'DOI_REQUEST_FAILED',
+        'DOI_CLICKED',
+        'DOI_CONFIRMED',
+        'WELCOME_SENT',
+        'WELCOME_FAILED',
+        'UNSUBSCRIBED',
+        'EVENT_IGNORED',
+        'BLOCKED_ATTEMPT',
+      ],
+    },
     previous_status: { values: ['PENDING', 'SUBSCRIBED', 'UNSUBSCRIBED', 'BLOCKED'] },
     new_status: { values: ['PENDING', 'SUBSCRIBED', 'UNSUBSCRIBED', 'BLOCKED'] },
     source_form: { values: ['NEWSLETTER_SIGNUP', 'DOWNLOAD_REGISTRATION', 'EMBED_REQUEST', 'DATABASE_UPDATE_REQUEST'] },
@@ -202,7 +236,8 @@ export function createSupabaseMock(serviceKey: string) {
   /** Set to a table name (or "*") to make writes fail like an unavailable database. */
   const state = { failOn: null as string | null };
 
-  const pgError = (status: number, code: string, message: string) => Response.json({ code, message, details: null, hint: null }, { status });
+  const pgError = (status: number, code: string, message: string) =>
+    Response.json({ code, message, details: null, hint: null }, { status });
 
   /** PostgreSQL-like value checks: NUL in text (22P05), CHECK on length(btrim()) in characters (23514). */
   function checkText(name: string, col: Col, v: unknown): Response | null {
@@ -240,7 +275,10 @@ export function createSupabaseMock(serviceKey: string) {
         if (expr === 'is.null') return (r: Row) => r[col] === null || r[col] === undefined;
         if (expr === 'not.is.null') return (r: Row) => r[col] !== null && r[col] !== undefined;
         if (expr.startsWith('in.(')) {
-          const list = expr.slice(4, -1).split(',').map((s) => s.replace(/^"|"$/g, ''));
+          const list = expr
+            .slice(4, -1)
+            .split(',')
+            .map((s) => s.replace(/^"|"$/g, ''));
           return (r: Row) => list.includes(String(r[col]));
         }
         throw new Error(`mock: unsupported filter ${col}=${expr}`);
@@ -254,7 +292,8 @@ export function createSupabaseMock(serviceKey: string) {
       return (x < y ? -1 : x > y ? 1 : 0) * (dir === 'desc' ? -1 : 1);
     });
   };
-  const project = (r: Row, select: string | null) => (select && select !== '*' ? Object.fromEntries(select.split(',').map((c) => [c.trim(), r[c.trim()]])) : { ...r });
+  const project = (r: Row, select: string | null) =>
+    select && select !== '*' ? Object.fromEntries(select.split(',').map((c) => [c.trim(), r[c.trim()]])) : { ...r };
 
   async function handle(request: Request): Promise<Response> {
     const url = new URL(request.url);
@@ -291,6 +330,7 @@ export function createSupabaseMock(serviceKey: string) {
       const body = (await request.json()) as Row | Row[];
       const ignoreDup = (request.headers.get('prefer') ?? '').includes('resolution=ignore-duplicates');
       const onConflict = sp.get('on_conflict');
+      const inserted: Row[] = [];
       for (const input of Array.isArray(body) ? body : [body]) {
         const row = validate(table, input);
         if (row instanceof Response) {
@@ -309,8 +349,15 @@ export function createSupabaseMock(serviceKey: string) {
           return pgError(409, '23505', 'duplicate key value violates unique constraint');
         }
         rows.push(row);
+        inserted.push(row);
       }
       record(201, body);
+      // Prefer: return=representation (.insert / .upsert().select()) → only the rows really inserted.
+      if ((request.headers.get('prefer') ?? '').includes('return=representation'))
+        return Response.json(
+          inserted.map((r) => project(r, sp.get('select'))),
+          { status: 201 },
+        );
       return new Response(null, { status: 201 });
     }
 
@@ -325,7 +372,8 @@ export function createSupabaseMock(serviceKey: string) {
       for (const [name, v] of Object.entries(patch)) {
         const col = cols[name]!;
         if (v === null && col.required) return pgError(400, '23502', `null value in column "${name}"`);
-        if (v !== null && v !== undefined && col.values && !col.values.includes(String(v))) return pgError(400, '23514', `check constraint on "${name}"`);
+        if (v !== null && v !== undefined && col.values && !col.values.includes(String(v)))
+          return pgError(400, '23514', `check constraint on "${name}"`);
         const bad = checkText(name, col, v);
         if (bad) return bad;
       }
@@ -335,7 +383,8 @@ export function createSupabaseMock(serviceKey: string) {
       for (const r of hit) Object.assign(r, patch);
       record(hit.length ? 200 : 204, patch);
       // Prefer: return=representation (supabase-js .update().select()) → the updated rows.
-      if ((request.headers.get('prefer') ?? '').includes('return=representation')) return Response.json(hit.map((r) => project(r, sp.get('select'))));
+      if ((request.headers.get('prefer') ?? '').includes('return=representation'))
+        return Response.json(hit.map((r) => project(r, sp.get('select'))));
       return new Response(null, { status: 204 });
     }
 

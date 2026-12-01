@@ -1,5 +1,7 @@
 import { clientKey, isSameOrigin, json, looksAutomated, NewsletterSignupSchema, rateLimited } from '@/lib/leads';
 import { NewsletterUnavailable, signupAvailable, subscribe } from '@/lib/newsletter/service';
+import { notifyInternal } from '@/lib/notifications/internal';
+import { radarNotification } from '@/lib/notifications/triggers';
 import { storeConfigured } from '@/lib/supabase/store';
 
 /**
@@ -22,10 +24,24 @@ export async function POST(req: Request) {
     return json({ error: 'unavailable' }, 503);
   }
   try {
+    const info: { newRequest?: boolean } = {};
     await subscribe(
-      { email: d.email, firstName: d.firstName, lastName: d.lastName, locale: d.locale, sourceForm: 'NEWSLETTER_SIGNUP', privacyAcknowledged: true, origin: d.origin, utm: d.utm, requestId: d.requestId },
+      {
+        email: d.email,
+        firstName: d.firstName,
+        lastName: d.lastName,
+        locale: d.locale,
+        sourceForm: 'NEWSLETTER_SIGNUP',
+        privacyAcknowledged: true,
+        origin: d.origin,
+        utm: d.utm,
+        requestId: d.requestId,
+      },
       'dedicated',
+      info,
     );
+    // Internal notification only for a NEW request (never for a known pending / subscribed / blocked address).
+    if (info.newRequest) await notifyInternal(radarNotification(d, 'Form newsletter Rainforest Radar'));
     return json({ ok: true });
   } catch (err) {
     console.error('[newsletter]', err instanceof NewsletterUnavailable ? err.message : (err as Error).message);

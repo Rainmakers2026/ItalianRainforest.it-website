@@ -1,0 +1,130 @@
+# Italian Rainforest — CRM integrations and automations
+
+Reference for the whole system (status 2026-12-01). Detailed rules: `CLAUDE.md`, `docs/PRD.md`,
+`docs/newsletter.md`. Handoff of STEP 1: `ITALIAN_RAINFOREST_STEP_1_HANDOFF.md`.
+No secret value appears here: variables are listed by name only.
+
+## 1. Architecture
+
+```
+Website forms ──► Supabase (system of record, 4 tables)
+   │                 ├─► Airtable "IRF push da Supabase" (one-way)
+   │                 │      IRF - USERS REQUESTS · NEWSLETTER SUBSCRIBED USERS · NEWSLETTER UNSUBSCRIBED USERS
+   │                 └─► Brevo (one-way)
+   │                        LISTA SIGNUP CONTACTS ITALIAN RAINFOREST · LISTA NUOVI ISCRITTI A RAINFOREST RADAR (double opt-in)
+   └─► Brevo SMTP ──► info@italianrainforest.it  (5 internal notifications, direct from the backend)
+Supabase Cron (every 10 min) ──► /api/newsletter/reconcile (retries, late confirmations, missed webhooks)
+RAINMAKERS OS (read-only master) ──► data snapshot (npm run data:import) ──► public dataset
+```
+
+Every form is first stored in Supabase; only then do the outbound flows run. Airtable and
+Brevo are independent: one failing never blocks the other. Everything outbound passes the
+gate `src/lib/integrations/guard.ts`, except the internal SMTP notifications (own switch).
+
+## 2. Resources (non-secret ids)
+
+| Service | Resource | Id |
+|---|---|---|
+| Supabase | project | `qwdajoztlpisrzieziup` |
+| Airtable | base "IRF push da Supabase" | `appUNDlLcUVMhC31V` (lowercase **l** after `UND`) |
+| Airtable | IRF - USERS REQUESTS | `tblEqAtJKrziauUJd` |
+| Airtable | NEWSLETTER SUBSCRIBED USERS | `tblXKnrJbGj76bC91` |
+| Airtable | NEWSLETTER UNSUBSCRIBED USERS | `tbliqTuOPeHqo3g87` |
+| Airtable | RAINMAKERS OS master (read-only) | base `appvqTL4nbC6uzOQ6`, table `tblrIdWOLLeGADUuP`, view `viw9zAfFf5a1L1UzB` |
+| Brevo | lists / templates | not retrieved yet (`BREVO_API_KEY` missing) |
+| Vercel | project | `italian-rainforest-it-website` (team rainmakers3), Preview branch `preview/italianrainforest` |
+
+## 3. Flows
+
+| # | Flow | Trigger | Code | Idempotency | Retry |
+|---|---|---|---|---|---|
+| 1 | Forms → Supabase | POST `/api/signup`, `/api/download`, `/api/suggest`, `/api/newsletter` | `src/lib/supabase/store.ts` | unique `request_id` | — (503 if not stored) |
+| 2 | Supabase → Airtable IRF - USERS REQUESTS | after insert + cron | `src/lib/supabase/user-requests-sync.ts` | key `<table>:<id>` (upsert) | backoff 5 → 1440 min, 10 attempts |
+| 3 | Supabase → Brevo SIGNUP list | after insert + cron | `src/lib/supabase/signup-contacts-sync.ts` | one contact per email across the 3 tables | same backoff |
+| 4 | RAINFOREST RADAR double opt-in → SUBSCRIBED → Airtable / Brevo | form, signed link, webhook, cron | `src/lib/newsletter/service.ts` | per-email row, `doi_cycle_id`, event ids | see docs/newsletter.md |
+| 5 | Unsubscriptions Brevo → Supabase → Airtable | Brevo webhook (bearer) + cron | `src/app/api/newsletter/brevo-webhook` | `external_event_id` | cron |
+| 6 | Internal notifications → info@ | after a NEW stored submission | `src/lib/notifications/*` | inserted rows only (`request_id`) | none (see §6) |
+| 7 | Reconciliation | Supabase Cron every 10 min (`supabase/sql/09`) | `/api/newsletter/reconcile` (bearer) | — | flows run independently |
+
+EVENT rows (later downloads, map files, embed copies) are analytics only: `SKIPPED` for Airtable
+and Brevo, no notification.
+
+## 4. Mappings
+
+Supabase → Airtable: see `docs/newsletter.md` §5 / §5b (17 + 17 + 12 fields; REVIEW STATUS,
+STATUS, INTERNAL NOTES never written). Supabase → Brevo SIGNUP: `email` (normalised),
+`FIRSTNAME` / `LASTNAME` only when known (never blanked), list = `BREVO_SIGNUP_LIST_ID` only;
+blocklist and other lists never touched; a sign-up is not a newsletter consent.
+
+## 5. Outbound gate (`src/lib/integrations/guard.ts`)
+
+| Variable | Effect |
+|---|---|
+| `INTEGRATIONS_DISABLED` | `all` or a list: `airtable, brevo_signup, brevo_radar, welcome, welcome_signup` |
+| `INTEGRATIONS_EMAIL_ALLOWLIST` | test recipients (`a@b.it`, `@b.it`, `qa+*@b.it`). **Preview without it: nothing leaves.** |
+| `INTEGRATIONS_SYNC_NOT_BEFORE` | ISO date: older rows are never processed |
+| `NEWSLETTER_WELCOME_ENABLED` / `SIGNUP_WELCOME_ENABLED` | `true` to send the welcome emails (off by default) |
+
+Held rows stay PENDING and are processed once the gate opens. `/api/newsletter/reconcile`
+returns counts and the gate state only.
+
+## 6. Internal SMTP notifications (5 triggers)
+
+Backend → Brevo SMTP (`smtp-relay.brevo.com:587`, STARTTLS required) → `INTERNAL_NOTIFICATION_EMAIL`.
+Sender `BREVO_SMTP_FROM`, name "Italian Rainforest Website"; Reply-To = the visitor's validated
+email. Italian, HTML + plain text, Europe/Rome time, environment, page / section / CTA.
+Outside Production every subject starts with `[TEST PREVIEW]`.
+
+| Trigger | Route | When | Subject |
+|---|---|---|---|
+| Download filtered | `/api/signup` | new REGISTRATION, reason ≠ `download_bulk`, ≠ `embed` | Nuova registrazione – Download Filtered Database |
+| Download full | `/api/signup` | new REGISTRATION, reason `download_bulk` | Nuova registrazione – Download Full Database |
+| Sharing is Caring | `/api/signup` | new REGISTRATION, reason `embed` | Nuova registrazione – Sharing is Caring |
+| Aggiorna il database | `/api/suggest` | every new request | Nuova richiesta – Aggiornamento database |
+| RAINFOREST RADAR | `/api/newsletter`, and `/api/signup` / `/api/suggest` with consent | NEW request (new address or re-subscription) | Nuova richiesta di iscrizione – Rainforest Radar (always pending: double opt-in) |
+
+Not notified: invalid / automated submissions, retries and double clicks (same `request_id`),
+EVENT rows, known pending / subscribed / blocked newsletter addresses. Protection: route rate
+limits, honeypot + time check, cap of 30 notifications per 10 minutes per instance,
+kill switch `INTERNAL_NOTIFICATIONS_DISABLED=true`, fixed sender / recipient, escaped values.
+Limitation (no persistence, by design: no new table): a failed notification is logged
+(`[notify:<type>] failed (<code>)`) and not retried. The sign-up form does not carry the active
+filters, so the filtered notification states the selection type and format only.
+
+## 7. Environment variables (names only)
+
+Supabase: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `PRIVACY_POLICY_VERSION`, `NEWSLETTER_CONSENT_VERSION`.
+Airtable CRM: `AIRTABLE_SYNC_PAT`, `AIRTABLE_SYNC_BASE_ID`, `AIRTABLE_USER_REQUESTS_TABLE_ID`,
+`AIRTABLE_NEWSLETTER_SUBSCRIBERS_TABLE_ID`, `AIRTABLE_NEWSLETTER_UNSUBSCRIBERS_TABLE_ID`.
+Airtable master (read-only, separate token): `AIRTABLE_TOKEN`, `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE`, `AIRTABLE_VIEW`.
+Brevo API: `BREVO_API_KEY`, `BREVO_LIST_ID` (RADAR), `BREVO_SIGNUP_LIST_ID`, `BREVO_DOI_TEMPLATE_ID`,
+`BREVO_RADAR_WELCOME_TEMPLATE_ID` (or legacy `BREVO_WELCOME_TEMPLATE_ID_IT` / `_EN`),
+`BREVO_SIGNUP_TEMPLATE_ID`, `BREVO_CONTACT_ATTRIBUTES`, `BREVO_WEBHOOK_SECRET`.
+Brevo SMTP: `BREVO_SMTP_HOST`, `BREVO_SMTP_PORT`, `BREVO_SMTP_USER`, `BREVO_SMTP_PASSWORD`,
+`BREVO_SMTP_FROM`, `INTERNAL_NOTIFICATION_EMAIL`, `INTERNAL_NOTIFICATIONS_DISABLED`.
+Automations: `NEWSLETTER_TOKEN_SECRET`, `NEWSLETTER_CRON_SECRET`, gate variables (§5).
+
+## 8. Migrations (supabase/sql)
+
+| File | Content | Applied |
+|---|---|---|
+| 01–05 | base tables | yes |
+| 06 | RAINFOREST RADAR (history, DOI, Airtable state) | **no** |
+| 07 | IRF - USERS REQUESTS sync state | **no** |
+| 08 | Brevo SIGNUP sync state | **no** |
+| 09 | Supabase Cron for the reconciliation (needs the Vault secret first) | **no** |
+| 10 | SIGNUP welcome register (STEP 2, code not active yet) | **no** |
+
+The MCP connection is read-only: migrations are applied by the owner in the Supabase SQL
+editor, in order. Until 06 + 07 are applied, the newsletter form and the EVENT rows fail on
+Preview (columns / values unknown to the database).
+
+## 9. Operations
+
+- Stop everything outbound: `INTEGRATIONS_DISABLED=all` (Vercel Preview env) + redeploy;
+  stop the cron: `select cron.unschedule('irf-reconcile');`; stop SMTP notifications:
+  `INTERNAL_NOTIFICATIONS_DISABLED=true`.
+- Monitoring: Vercel logs (`[notify:…]`, `[brevo:signup]`, `[airtable:user-requests]`,
+  `[reconcile:…]`), `cron.job_run_details`, `net._http_response`, Supabase `*_sync_status = 'ERROR'`.
+- Checks: `npm run integrations:discover` (read-only ids, field types), `npm run airtable:schema-check`.
+- Preview → Production: see `docs/production-release.md` (approval required).
