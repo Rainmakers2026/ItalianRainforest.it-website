@@ -40,6 +40,7 @@ const ENV = {
   BREVO_API_BASE: `${MOCK}/brevo`,
   BREVO_LIST_ID: String(RADAR),
   BREVO_SIGNUP_LIST_ID: String(SIGNUP),
+  BREVO_SIGNUP_TEMPLATE_ID: '31',
   BREVO_DOI_TEMPLATE_ID: '11',
   BREVO_CONTACT_ATTRIBUTES: 'FIRSTNAME,LASTNAME,LANGUAGE,SUPABASE_ID,SOURCE,SOURCE_FORM',
   NEWSLETTER_TOKEN_SECRET: 'test-token-secret-0123456789abcdef0123456789',
@@ -55,6 +56,7 @@ const GATE = [
   'INTEGRATIONS_EMAIL_ALLOWLIST',
   'INTEGRATIONS_SYNC_NOT_BEFORE',
   'NEWSLETTER_WELCOME_ENABLED',
+  'SIGNUP_WELCOME_ENABLED',
 ];
 
 const ORIGIN = 'http://localhost:3000';
@@ -245,6 +247,82 @@ describe('Supabase → Brevo SIGNUP list', () => {
     expect(signupWrites()).toHaveLength(0);
     expect(ext.brevo.contactWrites).toHaveLength(0);
     expect(db.tables.download_registrations[0]).toMatchObject({ brevo_sync_status: 'PENDING' });
+  });
+});
+
+describe('WELCOME EMAIL - SIGNUP ITALIAN RAINFOREST', () => {
+  const welcomes = () => ext.brevo.emails.filter((e) => e.templateId === 31);
+
+  it('off by default: contact synced, no email, no claim', async () => {
+    await post(signup, '/api/signup', reg());
+    expect(db.tables.download_registrations[0]).toMatchObject({ brevo_sync_status: 'SYNCED' });
+    expect(welcomes()).toHaveLength(0);
+    expect(db.tables.signup_welcome_emails).toHaveLength(0);
+  });
+
+  it('enabled: one welcome per email, whatever the entry points and requests', async () => {
+    process.env.SIGNUP_WELCOME_ENABLED = 'true';
+    const r = reg();
+    await post(signup, '/api/signup', r);
+    expect(welcomes()).toEqual([{ templateId: 31, to: EMAIL, params: { FIRSTNAME: 'Ada' } }]);
+    expect(db.tables.signup_welcome_emails).toHaveLength(1);
+    expect(db.tables.signup_welcome_emails[0]).toMatchObject({
+      email: EMAIL,
+      status: 'SENT',
+      template_id: 31,
+      source_table: 'download_registrations',
+      attempts: 1,
+    });
+    expect(db.tables.signup_welcome_emails[0]!.brevo_message_id).toBeTruthy();
+    // Same sign-up again, later events, another entry point, update requests: no second welcome.
+    await post(signup, '/api/signup', r);
+    await post(
+      signup,
+      '/api/signup',
+      reg({ entry: 'event', registrationId: r.requestId, reason: 'map_png', rowCount: 3, filterQuery: 'scope=filtered' }),
+    );
+    await post(
+      signup,
+      '/api/signup',
+      reg({ reason: 'embed', embedKind: 'map', origin: { page: '/it', section: 'share_map', cta: 'unlock_button' } }),
+    );
+    await post(suggest, '/api/suggest', upd());
+    await reconcile.GET(reconcileReq());
+    expect(welcomes()).toHaveLength(1);
+    // Never the RADAR welcome / double opt-in without a newsletter consent.
+    expect(ext.brevo.doiRequests).toHaveLength(0);
+  });
+
+  it('a refused send (4xx) is retried by the reconciliation once due, still one email', async () => {
+    process.env.SIGNUP_WELCOME_ENABLED = 'true';
+    ext.brevo.fail.smtp = 3; // 429 three times: the client retries twice in-request
+    await post(signup, '/api/signup', reg());
+    const w = db.tables.signup_welcome_emails[0]!;
+    expect(w).toMatchObject({ status: 'RETRY', attempts: 1 });
+    expect(welcomes()).toHaveLength(0);
+    w.next_attempt_at = new Date(Date.now() - 1000).toISOString();
+    const body = await (await reconcile.GET(reconcileReq())).json();
+    expect(body.report).toMatchObject({ signupWelcomeSent: 1 });
+    expect(w).toMatchObject({ status: 'SENT', attempts: 2 });
+    expect(welcomes()).toHaveLength(1);
+  });
+
+  it('a lost answer (possibly sent) is AMBIGUOUS and never resent automatically', async () => {
+    process.env.SIGNUP_WELCOME_ENABLED = 'true';
+    ext.brevo.fail.smtpLost = 1;
+    await post(signup, '/api/signup', reg());
+    expect(db.tables.signup_welcome_emails[0]).toMatchObject({ status: 'AMBIGUOUS' });
+    await reconcile.GET(reconcileReq());
+    await post(suggest, '/api/suggest', upd());
+    expect(welcomes()).toHaveLength(1); // the one Brevo accepted before the answer was lost
+  });
+
+  it('Preview without the test allowlist: no welcome', async () => {
+    process.env.SIGNUP_WELCOME_ENABLED = 'true';
+    process.env.VERCEL_ENV = 'preview';
+    await post(signup, '/api/signup', reg());
+    expect(welcomes()).toHaveLength(0);
+    expect(db.tables.signup_welcome_emails).toHaveLength(0);
   });
 });
 

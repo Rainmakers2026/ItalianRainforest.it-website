@@ -6,6 +6,7 @@ import { applyDemoGeo, isGeoDemoEnabled } from './demo-geo';
 import { buildPublicDataset, readFields, type Lookups, type RawRecord } from './normalize';
 import type { Dataset } from './schema';
 import { MASTER_COLUMNS, validateExportSchema } from '@/lib/export';
+import { applyTypeOverrides } from './type-overrides';
 
 /**
  * Frontend code never talks to a data source directly: it asks a DataProvider.
@@ -72,7 +73,8 @@ export class AirtableReadOnlyProvider implements DataProvider {
     const columns = await readTableColumns(this.cfg);
     // Only the public allowlist is requested: reserved values are never fetched.
     const records = await readAllRecords(this.cfg, readFields(columns));
-    return { records, readAt: new Date().toISOString(), columns };
+    // Italian Rainforest type rules, exactly as the snapshot importer applies them.
+    return { records: applyTypeOverrides(records), readAt: new Date().toISOString(), columns };
   }
 }
 
@@ -119,7 +121,8 @@ async function load(): Promise<Cache> {
   } catch (err) {
     if (primary.name !== 'airtable') throw err;
     // Source temporarily unavailable: keep serving the last good copy or the snapshot.
-    if (cache) return cache;
+    // Back off for one TTL (no request storm against Airtable while it is down).
+    if (cache) return { ...cache, at: Date.now() };
     console.error('[data] Airtable unavailable, falling back to snapshot:', (err as Error).message);
     ({ records: raw, readAt } = await new SnapshotProvider().readRecords());
     source = 'snapshot';

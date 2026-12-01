@@ -1,0 +1,50 @@
+# Italian Rainforest — CRM implementation status (checkpoint)
+
+Persistent checkpoint: read this first to resume. Architecture and rules:
+`ITALIAN_RAINFOREST_CRM_INTEGRATIONS_AND_AUTOMATIONS.md`. Last update: 2026-12-01.
+
+## Verified facts (by API / CLI, not assumed)
+
+- Vercel project `prj_Hz2y1dGf8efRqmcYbLfXezWw50I6` (team rainmakers3); deploys are made with the
+  Vercel CLI (pushes to GitHub do not trigger a build). Stable Preview link:
+  `https://italian-rainforest-it-website-git-preview-it-8179d9-rainmakers3.vercel.app` (alias moved
+  to each new Preview deployment). Production untouched (old deployment `pqd533g5g`).
+- Supabase `qwdajoztlpisrzieziup`: MCP read-only. Migrations 01–05 applied; **06–10 not applied**.
+  14 rows, all QA test records (`test-irf-qa+…@example.com`). RLS on, no policy. pg_cron / pg_net
+  available, not installed. No Edge Functions.
+- Airtable CRM token: valid, access to "IRF push da Supabase" only (permission create). Base id
+  `appUNDlLcUVMhC31V` (lowercase l — docs and prompts with a capital I are wrong). Tables:
+  IRF - USERS REQUESTS `tblEqAtJKrziauUJd`, NEWSLETTER SUBSCRIBED USERS `tblXKnrJbGj76bC91`,
+  NEWSLETTER UNSUBSCRIBED USERS `tbliqTuOPeHqo3g87`. Field fixes needed (schema-check).
+  The token was shown in a screenshot: to be rotated.
+- Brevo SMTP: login and STARTTLS verified (`verify()`, nothing sent). Sender / delivery not verified.
+- Brevo API: **no `BREVO_API_KEY`** → lists, templates, senders, automations, GOCCE behaviour unknown.
+- Master RAINMAKERS OS: **no read token** (the CRM token has no access to `appvqTL4nbC6uzOQ6`).
+
+## Done (code + tests)
+
+| Phase | Item | Evidence |
+|---|---|---|
+| 4 | Website → Supabase (5 forms, REGISTRATION / EVENT, idempotent `request_id`) | unit + e2e (mock) |
+| 5 | 5 internal SMTP notifications | 14 tests (fake transport); Preview: configured, **switched off** |
+| 6–7 | Supabase → Airtable (user requests, newsletter) | tests (mock); real writes blocked by migrations + field fixes |
+| 8 | Supabase → Brevo SIGNUP list (one contact per email) | tests (mock) |
+| 9, 11 | RADAR double opt-in, Brevo list, Airtable, unsubscriptions (existing) | tests (mock) |
+| 10 | Welcome SIGNUP (transactional, register `signup_welcome_emails`, once per email, RETRY / AMBIGUOUS) and welcome RADAR (single bilingual template supported) — both off by default | 5 + existing tests |
+| 12 | Live master: type rules applied on the live path too (parity test: same types, same numbers, Eventi = 15); outage back-off | 3 tests |
+| 15 | Outbound gate, reconciliation (independent flows), Supabase Cron SQL | tests |
+
+## Blocked (owner action)
+
+1. Apply migrations 06 → 10 (SQL editor); Vault secret before 09.
+2. `BREVO_API_KEY` in `.env.local`.
+3. Rotate the Airtable CRM token; Airtable field fixes in the UI.
+4. Read-only token for RAINMAKERS OS (+ `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE`, `AIRTABLE_VIEW`,
+   `DATA_REVALIDATE_SECONDS=21600` for the 6-hour refresh).
+5. Test recipients (`INTEGRATIONS_EMAIL_ALLOWLIST`) and one cumulative authorization for real sends.
+6. Sender `info@italianrainforest.it` authenticated in Brevo (DKIM / DMARC: needs the domain DNS).
+7. Google Drive folder of Italian Rainforest (id / link) for the editorial workflow.
+
+## Next step
+
+Editorial workflow (NEWS + Brevo draft), then real tests once 1–5 are done.

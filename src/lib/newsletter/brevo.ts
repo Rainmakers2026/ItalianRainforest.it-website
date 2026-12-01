@@ -101,14 +101,14 @@ export const isActiveMember = (cfg: BrevoConfig, c: BrevoContact | null) =>
 
 /** Sends a saved template (welcome email). Returns Brevo's messageId. */
 export async function sendTemplate(
-  cfg: BrevoConfig,
-  p: { templateId: number; email: string; name: string; params: Record<string, string> },
+  cfg: Conn,
+  p: { templateId: number; email: string; name: string; params: Record<string, string>; tag?: string },
 ): Promise<string> {
   const { data } = await call<{ messageId?: string; messageIds?: string[] }>(cfg, 'POST', '/v3/smtp/email', {
     templateId: p.templateId,
     to: [{ email: p.email, ...(p.name ? { name: p.name } : {}) }],
     params: p.params,
-    tags: ['rainforest-radar-welcome'],
+    tags: [p.tag ?? 'rainforest-radar-welcome'],
   });
   return String(data?.messageId ?? data?.messageIds?.[0] ?? '').slice(0, 200);
 }

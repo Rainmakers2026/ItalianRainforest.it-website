@@ -3,6 +3,7 @@ import { outboundAllowed } from '../integrations/guard';
 import { BrevoError, upsertContactInList } from '../newsletter/brevo';
 import { brevoSignupConfig } from '../newsletter/config';
 import { getSupabase } from './server';
+import { sendSignupWelcome } from './signup-welcome';
 
 /**
  * Supabase → Brevo "LISTA SIGNUP CONTACTS ITALIAN RAINFOREST" (one-way; Supabase stays the source).
@@ -107,6 +108,8 @@ export async function syncSignupContactRow(table: SignupTable, row: Row): Promis
         brevo_sync_error: null,
         brevo_next_attempt_at: null,
       });
+      // Welcome: one per email (register), so a known contact is normally already welcomed.
+      await sendSignupWelcome(table, row);
       return 'deduplicated';
     }
     const id = await upsertContactInList(cfg, { email, listId: cfg.listId, attributes: { FIRSTNAME: first, LASTNAME: last } });
@@ -117,6 +120,8 @@ export async function syncSignupContactRow(table: SignupTable, row: Row): Promis
       brevo_sync_error: null,
       brevo_next_attempt_at: null,
     });
+    // In the SIGNUP list: "WELCOME EMAIL - SIGNUP ITALIAN RAINFOREST" (once per email; never throws).
+    await sendSignupWelcome(table, row);
     return 'synced';
   } catch (err) {
     const code = err instanceof BrevoError ? `${err.status} ${err.code}`.trim() : 'error';

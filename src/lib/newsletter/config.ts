@@ -45,7 +45,11 @@ export function brevoConfig(): BrevoConfig | null {
     baseUrl: apiBase('BREVO_API_BASE', 'https://api.brevo.com'),
     listId,
     doiTemplateId,
-    welcomeTemplateId: { it: posInt('BREVO_WELCOME_TEMPLATE_ID_IT'), en: posInt('BREVO_WELCOME_TEMPLATE_ID_EN') },
+    // One bilingual "WELCOME EMAIL - RAINFOREST RADAR" (BREVO_RADAR_WELCOME_TEMPLATE_ID), or legacy IT / EN templates.
+    welcomeTemplateId: {
+      it: posInt('BREVO_WELCOME_TEMPLATE_ID_IT') ?? posInt('BREVO_RADAR_WELCOME_TEMPLATE_ID'),
+      en: posInt('BREVO_WELCOME_TEMPLATE_ID_EN') ?? posInt('BREVO_RADAR_WELCOME_TEMPLATE_ID'),
+    },
     webhookSecret: env('BREVO_WEBHOOK_SECRET').length >= 24 ? env('BREVO_WEBHOOK_SECRET') : null,
     attributes: (env('BREVO_CONTACT_ATTRIBUTES') || 'FIRSTNAME,LASTNAME')
       .split(',')
@@ -59,7 +63,7 @@ export function brevoConfig(): BrevoConfig | null {
  * (download, embed) or sent an update request. Operational list, NOT the newsletter:
  * never the RAINFOREST RADAR list, never a consent to marketing.
  */
-export type BrevoSignupConfig = { apiKey: string; baseUrl: string; listId: number; attributes: string[] };
+export type BrevoSignupConfig = { apiKey: string; baseUrl: string; listId: number; attributes: string[]; welcomeTemplateId: number | null };
 
 export function brevoSignupConfig(): BrevoSignupConfig | null {
   const apiKey = env('BREVO_API_KEY');
@@ -70,6 +74,8 @@ export function brevoSignupConfig(): BrevoSignupConfig | null {
     apiKey,
     baseUrl: apiBase('BREVO_API_BASE', 'https://api.brevo.com'),
     listId,
+    // "WELCOME EMAIL - SIGNUP ITALIAN RAINFOREST" (one bilingual template).
+    welcomeTemplateId: posInt('BREVO_SIGNUP_TEMPLATE_ID'),
     attributes: (env('BREVO_CONTACT_ATTRIBUTES') || 'FIRSTNAME,LASTNAME')
       .split(',')
       .map((a) => a.trim().toUpperCase())

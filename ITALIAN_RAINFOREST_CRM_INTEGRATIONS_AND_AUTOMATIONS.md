@@ -91,6 +91,25 @@ Limitation (no persistence, by design: no new table): a failed notification is l
 (`[notify:<type>] failed (<code>)`) and not retried. The sign-up form does not carry the active
 filters, so the filtered notification states the selection type and format only.
 
+## 6b. Welcome emails
+
+| Welcome | Template (Brevo) | Variable | Trigger | Mechanism | Duplicates |
+|---|---|---|---|---|---|
+| SIGNUP ITALIAN RAINFOREST | WELCOME EMAIL - SIGNUP ITALIAN RAINFOREST (bilingual) | `BREVO_SIGNUP_TEMPLATE_ID` | contact synced to the SIGNUP list | transactional API (no Brevo automation) | register `signup_welcome_emails` (unique email, claim before send; RETRY on 4xx, AMBIGUOUS never resent) |
+| RAINFOREST RADAR | WELCOME EMAIL - RAINFOREST RADAR (bilingual) | `BREVO_RADAR_WELCOME_TEMPLATE_ID` | double opt-in confirmed | transactional API | `welcome_claimed_at` per confirmed cycle |
+
+Both off until `SIGNUP_WELCOME_ENABLED` / `NEWSLETTER_WELCOME_ENABLED` = `true`; never retroactive.
+Do NOT also create a Brevo list automation for the same welcome (it would send twice).
+
+## 6c. Live numbers (RAINMAKERS OS → website)
+
+`src/lib/data/provider.ts`: with `AIRTABLE_TOKEN` (read-only), `AIRTABLE_BASE_ID` = `appvqTL4nbC6uzOQ6`,
+`AIRTABLE_TABLE` = `tblrIdWOLLeGADUuP`, `AIRTABLE_VIEW` = `viw9zAfFf5a1L1UzB` the site reads the master live
+(allowlisted fields only, pagination, one shared cache, `DATA_REVALIDATE_SECONDS` = 21600 for 6 h, last
+good copy kept on errors, back-off) — no deploy needed. The Italian Rainforest type rules
+(`data/source/player-type-overrides.json`) are applied on the live path too
+(`src/lib/data/type-overrides.ts`, parity test). Without the token: the snapshot (`npm run data:import`).
+
 ## 7. Environment variables (names only)
 
 Supabase: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `PRIVACY_POLICY_VERSION`, `NEWSLETTER_CONSENT_VERSION`.
@@ -113,7 +132,7 @@ Automations: `NEWSLETTER_TOKEN_SECRET`, `NEWSLETTER_CRON_SECRET`, gate variables
 | 07 | IRF - USERS REQUESTS sync state | **no** |
 | 08 | Brevo SIGNUP sync state | **no** |
 | 09 | Supabase Cron for the reconciliation (needs the Vault secret first) | **no** |
-| 10 | SIGNUP welcome register (STEP 2, code not active yet) | **no** |
+| 10 | SIGNUP welcome register (unique email) | **no** |
 
 The MCP connection is read-only: migrations are applied by the owner in the Supabase SQL
 editor, in order. Until 06 + 07 are applied, the newsletter form and the EVENT rows fail on

@@ -5,6 +5,7 @@ import { bearerMatches } from '@/lib/newsletter/token';
 import { storeConfigured } from '@/lib/supabase/store';
 import { guardSummary } from '@/lib/integrations/guard';
 import { reconcileSignupContacts } from '@/lib/supabase/signup-contacts-sync';
+import { reconcileSignupWelcome } from '@/lib/supabase/signup-welcome';
 import { reconcileUserRequests } from '@/lib/supabase/user-requests-sync';
 
 /**
@@ -17,7 +18,12 @@ import { reconcileUserRequests } from '@/lib/supabase/user-requests-sync';
 async function run(req: Request) {
   if (!bearerMatches(req.headers.get('authorization'), cronSecret())) return json({ error: 'unauthorized' }, 401);
   if (!storeConfigured()) return json({ error: 'unavailable' }, 503);
-  const flows = { newsletter: reconcile, userRequests: reconcileUserRequests, signupContacts: reconcileSignupContacts };
+  const flows = {
+    newsletter: reconcile,
+    userRequests: reconcileUserRequests,
+    signupContacts: reconcileSignupContacts,
+    signupWelcome: reconcileSignupWelcome,
+  };
   const results = await Promise.allSettled(Object.values(flows).map((f) => f()));
   const report: Record<string, unknown> = {};
   const failed: string[] = [];
