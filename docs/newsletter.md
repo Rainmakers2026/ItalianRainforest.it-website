@@ -217,7 +217,7 @@ worst the visitor receives a second confirmation email for the same cycle (same 
   attributes, webhooks; Airtable tables, their ids by exact name, field-type check of the three
   tables. `-- --apply` writes the MISSING Airtable table ids to `.env.local` (never overwrites).
 - `npm run airtable:schema-check` — the field table of the three tables (exit 1 if fixes needed).
-- Sync base: **`appUNDILcUVMhC31V`** ("IRF push da Supabase"), already in `.env.local` and Vercel
+- Sync base: **`appUNDlLcUVMhC31V`** ("IRF push da Supabase"), already in `.env.local` and Vercel
   Preview as `AIRTABLE_SYNC_BASE_ID`.
 
 ## 6. Reconciliation and error handling

@@ -54,6 +54,29 @@ export function brevoConfig(): BrevoConfig | null {
   };
 }
 
+/**
+ * Brevo "LISTA SIGNUP CONTACTS ITALIAN RAINFOREST": the people who signed up on the site
+ * (download, embed) or sent an update request. Operational list, NOT the newsletter:
+ * never the RAINFOREST RADAR list, never a consent to marketing.
+ */
+export type BrevoSignupConfig = { apiKey: string; baseUrl: string; listId: number; attributes: string[] };
+
+export function brevoSignupConfig(): BrevoSignupConfig | null {
+  const apiKey = env('BREVO_API_KEY');
+  const listId = posInt('BREVO_SIGNUP_LIST_ID');
+  if (!apiKey || !listId) return null;
+  if (listId === posInt('BREVO_LIST_ID')) throw new Error('BREVO_SIGNUP_LIST_ID must not be the RAINFOREST RADAR list');
+  return {
+    apiKey,
+    baseUrl: apiBase('BREVO_API_BASE', 'https://api.brevo.com'),
+    listId,
+    attributes: (env('BREVO_CONTACT_ATTRIBUTES') || 'FIRSTNAME,LASTNAME')
+      .split(',')
+      .map((a) => a.trim().toUpperCase())
+      .filter((a) => /^[A-Z][A-Z0-9_]{0,49}$/.test(a)),
+  };
+}
+
 export type AirtableSyncConfig = {
   pat: string;
   baseUrl: string;
@@ -79,7 +102,8 @@ export function airtableSyncConfig(): AirtableSyncConfig | null {
   const subscribersTableId = env('AIRTABLE_NEWSLETTER_SUBSCRIBERS_TABLE_ID');
   const unsubscribersTableId = env('AIRTABLE_NEWSLETTER_UNSUBSCRIBERS_TABLE_ID');
   if (!pat || !baseId || !subscribersTableId || !unsubscribersTableId) return null;
-  if (!BASE_ID.test(baseId) || !TABLE_ID.test(subscribersTableId) || !TABLE_ID.test(unsubscribersTableId)) throw new Error('Airtable sync ids are not valid ids (app… / tbl…)');
+  if (!BASE_ID.test(baseId) || !TABLE_ID.test(subscribersTableId) || !TABLE_ID.test(unsubscribersTableId))
+    throw new Error('Airtable sync ids are not valid ids (app… / tbl…)');
   if (baseId === process.env.AIRTABLE_BASE_ID) throw new Error('AIRTABLE_SYNC_BASE_ID must not be the read-only Rainmakers OS data base');
   if (pat === process.env.AIRTABLE_TOKEN) throw new Error('AIRTABLE_SYNC_PAT must not be the read-only data token');
   const userRequests = env('AIRTABLE_USER_REQUESTS_TABLE_ID');

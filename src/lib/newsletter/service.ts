@@ -2,7 +2,16 @@ import 'server-only';
 import { randomUUID } from 'node:crypto';
 import { getDictionary } from '../i18n';
 import { getSupabase } from '../supabase/server';
-import { AirtableError, deleteRecord, findBySupabaseId, subscriberFields, unsubscriberFields, upsertBySupabaseId, type SubscriberRow } from './airtable';
+import {
+  AirtableError,
+  deleteRecord,
+  findBySupabaseId,
+  subscriberFields,
+  unsubscriberFields,
+  upsertBySupabaseId,
+  type SubscriberRow,
+} from './airtable';
+import { outboundAllowed } from '../integrations/guard';
 import { BrevoError, getContact, isActiveMember, requestDoubleOptIn, sendTemplate } from './brevo';
 import { airtableSyncConfig, brevoConfig, newsletterConsentVersion, privacyNoticeVersion, publicOrigin, tokenSecret } from './config';
 import { signConfirmToken, verifyConfirmToken } from './token';
@@ -74,7 +83,10 @@ async function findByEmail(email: string): Promise<Sub | null> {
   return (data?.[0] as Sub | undefined) ?? null;
 }
 async function patch(id: string, values: Record<string, unknown>, guard: Record<string, string | null> = {}): Promise<boolean> {
-  let q = sb().from(T_SUBS).update({ ...values, updated_at: now() }).eq('id', id);
+  let q = sb()
+    .from(T_SUBS)
+    .update({ ...values, updated_at: now() })
+    .eq('id', id);
   for (const [k, v] of Object.entries(guard)) q = v === null ? q.is(k, null) : q.eq(k, v);
   const { data, error } = await q.select('id');
   if (error) throw new DbError(T_SUBS, error.code);
@@ -90,7 +102,21 @@ type EventInput = {
   request_id?: string;
   external_event_id?: string;
   details?: Record<string, unknown>;
-} & Partial<Record<'source_form' | 'locale' | 'consent_text' | 'newsletter_consent_version' | 'privacy_notice_version' | 'page_path' | 'page_section' | 'cta' | 'channel' | 'reason', string | null>> &
+} & Partial<
+  Record<
+    | 'source_form'
+    | 'locale'
+    | 'consent_text'
+    | 'newsletter_consent_version'
+    | 'privacy_notice_version'
+    | 'page_path'
+    | 'page_section'
+    | 'cta'
+    | 'channel'
+    | 'reason',
+    string | null
+  >
+> &
   Partial<Record<'newsletter_consent' | 'privacy_acknowledged', boolean>> & { utm?: Record<string, string> | null };
 
 /** Appends a history row. Returns false when the same request / provider event was already recorded. */
@@ -204,10 +230,20 @@ export async function subscribe(input: SubscribeInput, mode: 'dedicated' | 'opti
     const upd: Record<string, unknown> = {};
     if (!sub.first_name && input.firstName) upd.first_name = input.firstName;
     if (!sub.last_name && input.lastName) upd.last_name = input.lastName;
-    if (input.privacyAcknowledged && !sub.privacy_acknowledged_at) Object.assign(upd, { privacy_acknowledged: true, privacy_acknowledged_at: at });
+    if (input.privacyAcknowledged && !sub.privacy_acknowledged_at)
+      Object.assign(upd, { privacy_acknowledged: true, privacy_acknowledged_at: at });
     // A voluntary re-subscription opens a NEW double opt-in cycle; the status stays
     // UNSUBSCRIBED until the new confirmation (no reactivation without double opt-in).
-    if (resubscribe) Object.assign(upd, { doi_cycle_id: randomUUID(), doi_requested_at: null, doi_clicked_at: null, welcome_claimed_at: null, brevo_sync_status: 'PENDING', brevo_sync_attempts: 0, brevo_next_attempt_at: null });
+    if (resubscribe)
+      Object.assign(upd, {
+        doi_cycle_id: randomUUID(),
+        doi_requested_at: null,
+        doi_clicked_at: null,
+        welcome_claimed_at: null,
+        brevo_sync_status: 'PENDING',
+        brevo_sync_attempts: 0,
+        brevo_next_attempt_at: null,
+      });
     else if (!sub.doi_cycle_id) upd.doi_cycle_id = randomUUID();
     if (Object.keys(upd).length) await patch(sub.id, upd);
     sub = (await load(sub.id))!;
@@ -226,6 +262,8 @@ export async function startDoubleOptIn(sub: Sub): Promise<boolean> {
   const cfg = brevoConfig();
   const secret = tokenSecret();
   if (!cfg || !secret || !sub.doi_cycle_id) return false;
+  // Gate (kill switch, Preview test allowlist): stays PENDING, nothing is sent.
+  if (!outboundAllowed('brevo_radar', sub.email, sub.created_at)) return false;
   const locale = sub.locale === 'en' ? 'en' : 'it';
   const link = `${publicOrigin()}/api/newsletter/confirm?l=${locale}&t=${signConfirmToken(secret, sub.id, sub.doi_cycle_id)}`;
   try {
@@ -241,13 +279,24 @@ export async function startDoubleOptIn(sub: Sub): Promise<boolean> {
         SOURCE_FORM: sub.source_form,
       },
     });
-    await patch(sub.id, { doi_requested_at: now(), brevo_sync_status: 'SYNCED', brevo_synced_at: now(), brevo_sync_error: null, brevo_next_attempt_at: null });
+    await patch(sub.id, {
+      doi_requested_at: now(),
+      brevo_sync_status: 'SYNCED',
+      brevo_synced_at: now(),
+      brevo_sync_error: null,
+      brevo_next_attempt_at: null,
+    });
     await event({ subscriber_id: sub.id, event_type: 'DOI_REQUESTED', details: { cycle: sub.doi_cycle_id } });
     return true;
   } catch (err) {
     const code = err instanceof BrevoError ? `${err.status} ${err.code}`.trim() : 'error';
     const attempts = (sub.brevo_sync_attempts ?? 0) + 1;
-    await patch(sub.id, { brevo_sync_status: 'ERROR', brevo_sync_error: code.slice(0, 80), brevo_sync_attempts: attempts, brevo_next_attempt_at: backoff(attempts) });
+    await patch(sub.id, {
+      brevo_sync_status: 'ERROR',
+      brevo_sync_error: code.slice(0, 80),
+      brevo_sync_attempts: attempts,
+      brevo_next_attempt_at: backoff(attempts),
+    });
     await event({ subscriber_id: sub.id, event_type: 'DOI_REQUEST_FAILED', details: { code: code.slice(0, 80), attempts } });
     log('doi', err);
     return false;
@@ -270,7 +319,12 @@ export async function confirm(token: string): Promise<ConfirmOutcome> {
   if (sub.subscription_status === 'SUBSCRIBED' && sub.double_opt_in_confirmed) return 'already';
   if (!sub.doi_clicked_at) {
     await patch(sub.id, { doi_clicked_at: now() });
-    await event({ subscriber_id: sub.id, event_type: 'DOI_CLICKED', external_event_id: `click:${t.cycleId}`, details: { cycle: t.cycleId } });
+    await event({
+      subscriber_id: sub.id,
+      event_type: 'DOI_CLICKED',
+      external_event_id: `click:${t.cycleId}`,
+      details: { cycle: t.cycleId },
+    });
   }
   return (await finalizeIfMember(sub, t.cycleId)) ? 'confirmed' : 'pending';
 }
@@ -289,11 +343,29 @@ async function finalizeIfMember(sub: Sub, cycleId: string): Promise<boolean> {
   const at = now();
   const won = await patch(
     sub.id,
-    { subscription_status: 'SUBSCRIBED', double_opt_in_confirmed: true, double_opt_in_confirmed_at: at, status_changed_at: at, brevo_contact_id: contact!.id, brevo_sync_status: 'SYNCED', brevo_synced_at: at, brevo_sync_error: null, airtable_sync_status: 'PENDING', airtable_next_attempt_at: null },
+    {
+      subscription_status: 'SUBSCRIBED',
+      double_opt_in_confirmed: true,
+      double_opt_in_confirmed_at: at,
+      status_changed_at: at,
+      brevo_contact_id: contact!.id,
+      brevo_sync_status: 'SYNCED',
+      brevo_synced_at: at,
+      brevo_sync_error: null,
+      airtable_sync_status: 'PENDING',
+      airtable_next_attempt_at: null,
+    },
     { doi_cycle_id: cycleId },
   );
   if (!won) return false;
-  await event({ subscriber_id: sub.id, event_type: 'DOI_CONFIRMED', previous_status: sub.subscription_status, new_status: 'SUBSCRIBED', external_event_id: `confirm:${cycleId}`, details: { cycle: cycleId } });
+  await event({
+    subscriber_id: sub.id,
+    event_type: 'DOI_CONFIRMED',
+    previous_status: sub.subscription_status,
+    new_status: 'SUBSCRIBED',
+    external_event_id: `confirm:${cycleId}`,
+    details: { cycle: cycleId },
+  });
   const fresh = (await load(sub.id))!;
   await sendWelcome(fresh).catch((err) => log('welcome', err));
   await syncAirtable(fresh).catch((err) => log('airtable', err));
@@ -309,6 +381,8 @@ export async function sendWelcome(sub: Sub): Promise<'sent' | 'skipped'> {
   const locale = sub.locale === 'en' ? 'en' : 'it';
   const templateId = cfg.welcomeTemplateId[locale];
   if (!templateId) return 'skipped'; // configured later → the reconciliation job sends it
+  // Off until NEWSLETTER_WELCOME_ENABLED=true (STEP 2), and always behind the gate.
+  if (!outboundAllowed('welcome', sub.email, sub.created_at)) return 'skipped';
   const claimed = await patch(sub.id, { welcome_claimed_at: now() }, { welcome_claimed_at: null, subscription_status: 'SUBSCRIBED' });
   if (!claimed) return 'skipped';
   try {
@@ -326,7 +400,11 @@ export async function sendWelcome(sub: Sub): Promise<'sent' | 'skipped'> {
     // have sent it — kept claimed (at most ONE welcome per cycle), flagged for a manual check.
     const definite = err instanceof BrevoError && err.status >= 400 && err.status < 500;
     if (definite) await patch(sub.id, { welcome_claimed_at: null });
-    await event({ subscriber_id: sub.id, event_type: 'WELCOME_FAILED', details: { code: err instanceof BrevoError ? `${err.status} ${err.code}` : 'error', retry: definite, ambiguous: !definite } });
+    await event({
+      subscriber_id: sub.id,
+      event_type: 'WELCOME_FAILED',
+      details: { code: err instanceof BrevoError ? `${err.status} ${err.code}` : 'error', retry: definite, ambiguous: !definite },
+    });
     throw err;
   }
 }
@@ -334,7 +412,16 @@ export async function sendWelcome(sub: Sub): Promise<'sent' | 'skipped'> {
 // ---------------------------------------------------------------------------------------
 // Brevo webhook (marketing "unsubscribe")
 // ---------------------------------------------------------------------------------------
-type BrevoEvent = { event?: string; email?: string; id?: number | string; list_id?: number[] | number; ts?: number; ts_event?: number; date?: string; key?: string };
+type BrevoEvent = {
+  event?: string;
+  email?: string;
+  id?: number | string;
+  list_id?: number[] | number;
+  ts?: number;
+  ts_event?: number;
+  date?: string;
+  key?: string;
+};
 
 export async function handleBrevoEvent(e: BrevoEvent): Promise<'unsubscribed' | 'ignored' | 'duplicate' | 'stale' | 'unknown_contact'> {
   const cfg = brevoConfig();
@@ -349,20 +436,55 @@ export async function handleBrevoEvent(e: BrevoEvent): Promise<'unsubscribed' | 
   const occurredAt = Number.isFinite(tsSec) && tsSec > 0 ? new Date(tsSec * 1000).toISOString() : now();
   const externalId = `brevo:unsubscribe:${e.id ?? ''}:${sub.id}:${Number.isFinite(tsSec) ? tsSec : occurredAt}`;
   if (sub.subscription_status === 'UNSUBSCRIBED' || sub.subscription_status === 'BLOCKED') {
-    return (await event({ subscriber_id: sub.id, event_type: 'EVENT_IGNORED', external_event_id: externalId, occurred_at: occurredAt, details: { reason: 'already_inactive' } })) ? 'ignored' : 'duplicate';
+    return (await event({
+      subscriber_id: sub.id,
+      event_type: 'EVENT_IGNORED',
+      external_event_id: externalId,
+      occurred_at: occurredAt,
+      details: { reason: 'already_inactive' },
+    }))
+      ? 'ignored'
+      : 'duplicate';
   }
   // Out of order: an event older than the last status change (e.g. a re-confirmation) is stale.
   if (Date.parse(occurredAt) < Date.parse(sub.status_changed_at)) {
-    return (await event({ subscriber_id: sub.id, event_type: 'EVENT_IGNORED', external_event_id: externalId, occurred_at: occurredAt, details: { reason: 'stale' } })) ? 'stale' : 'duplicate';
+    return (await event({
+      subscriber_id: sub.id,
+      event_type: 'EVENT_IGNORED',
+      external_event_id: externalId,
+      occurred_at: occurredAt,
+      details: { reason: 'stale' },
+    }))
+      ? 'stale'
+      : 'duplicate';
   }
-  const fresh = await event({ subscriber_id: sub.id, event_type: 'UNSUBSCRIBED', previous_status: sub.subscription_status, new_status: 'UNSUBSCRIBED', channel: 'BREVO', reason: null, occurred_at: occurredAt, external_event_id: externalId, details: { lists } });
+  const fresh = await event({
+    subscriber_id: sub.id,
+    event_type: 'UNSUBSCRIBED',
+    previous_status: sub.subscription_status,
+    new_status: 'UNSUBSCRIBED',
+    channel: 'BREVO',
+    reason: null,
+    occurred_at: occurredAt,
+    external_event_id: externalId,
+    details: { lists },
+  });
   if (!fresh) return 'duplicate';
   await markUnsubscribed(sub, occurredAt, 'BREVO', null);
   return 'unsubscribed';
 }
 
 async function markUnsubscribed(sub: Sub, at: string, channel: 'BREVO' | 'WEBSITE' | 'MANUAL', reason: string | null) {
-  await patch(sub.id, { subscription_status: 'UNSUBSCRIBED', unsubscribed_at: at, status_changed_at: at, unsubscribe_channel: channel, unsubscribe_reason: reason, brevo_synced_at: now(), airtable_sync_status: 'PENDING', airtable_next_attempt_at: null });
+  await patch(sub.id, {
+    subscription_status: 'UNSUBSCRIBED',
+    unsubscribed_at: at,
+    status_changed_at: at,
+    unsubscribe_channel: channel,
+    unsubscribe_reason: reason,
+    brevo_synced_at: now(),
+    airtable_sync_status: 'PENDING',
+    airtable_next_attempt_at: null,
+  });
   await syncAirtable((await load(sub.id))!).catch((err) => log('airtable', err));
 }
 
@@ -371,7 +493,13 @@ async function markUnsubscribed(sub: Sub, at: string, channel: 'BREVO' | 'WEBSIT
 // the removal from ISCRITTI.
 // ---------------------------------------------------------------------------------------
 async function originalConsentAt(id: string): Promise<string | null> {
-  const { data, error } = await sb().from(T_EVENTS).select('occurred_at').eq('subscriber_id', id).eq('event_type', 'CONSENT_GIVEN').order('occurred_at', { ascending: true }).limit(1);
+  const { data, error } = await sb()
+    .from(T_EVENTS)
+    .select('occurred_at')
+    .eq('subscriber_id', id)
+    .eq('event_type', 'CONSENT_GIVEN')
+    .order('occurred_at', { ascending: true })
+    .limit(1);
   if (error) throw new DbError(T_EVENTS, error.code);
   return (data?.[0] as { occurred_at?: string } | undefined)?.occurred_at ?? null;
 }
@@ -387,13 +515,22 @@ export async function syncAirtable(sub: Sub): Promise<'synced' | 'skipped' | 'er
     return 'error';
   }
   if (!cfg) return 'skipped';
+  if (!outboundAllowed('airtable', sub.email, sub.created_at)) return 'skipped'; // stays PENDING
   try {
     if (sub.subscription_status === 'SUBSCRIBED' && sub.double_opt_in_confirmed && sub.newsletter_consent) {
       const recId = await upsertBySupabaseId(cfg, cfg.subscribersTableId, subscriberFields(sub));
       // Re-subscription: out of DISISCRITTI only after ISCRITTI is verified.
       const oldUnsub = sub.airtable_unsubscriber_record_id ?? (await findBySupabaseId(cfg, cfg.unsubscribersTableId, sub.id));
       if (oldUnsub) await deleteRecord(cfg, cfg.unsubscribersTableId, oldUnsub);
-      await patch(sub.id, { airtable_subscriber_record_id: recId, airtable_unsubscriber_record_id: null, airtable_sync_status: 'SYNCED', airtable_synced_at: now(), airtable_sync_error: null, airtable_sync_attempts: 0, airtable_next_attempt_at: null });
+      await patch(sub.id, {
+        airtable_subscriber_record_id: recId,
+        airtable_unsubscriber_record_id: null,
+        airtable_sync_status: 'SYNCED',
+        airtable_synced_at: now(),
+        airtable_sync_error: null,
+        airtable_sync_attempts: 0,
+        airtable_next_attempt_at: null,
+      });
       return 'synced';
     }
     if (sub.subscription_status === 'UNSUBSCRIBED') {
@@ -401,7 +538,15 @@ export async function syncAirtable(sub: Sub): Promise<'synced' | 'skipped' | 'er
       // Verified (the upsert returned the record with this SUPABASE ID): now out of ISCRITTI.
       const oldSub = sub.airtable_subscriber_record_id ?? (await findBySupabaseId(cfg, cfg.subscribersTableId, sub.id));
       if (oldSub) await deleteRecord(cfg, cfg.subscribersTableId, oldSub);
-      await patch(sub.id, { airtable_unsubscriber_record_id: recId, airtable_subscriber_record_id: null, airtable_sync_status: 'SYNCED', airtable_synced_at: now(), airtable_sync_error: null, airtable_sync_attempts: 0, airtable_next_attempt_at: null });
+      await patch(sub.id, {
+        airtable_unsubscriber_record_id: recId,
+        airtable_subscriber_record_id: null,
+        airtable_sync_status: 'SYNCED',
+        airtable_synced_at: now(),
+        airtable_sync_error: null,
+        airtable_sync_attempts: 0,
+        airtable_next_attempt_at: null,
+      });
       return 'synced';
     }
     if (sub.subscription_status === 'BLOCKED') {
@@ -409,12 +554,22 @@ export async function syncAirtable(sub: Sub): Promise<'synced' | 'skipped' | 'er
       if (oldSub) await deleteRecord(cfg, cfg.subscribersTableId, oldSub);
     }
     // PENDING (not confirmed yet) / BLOCKED: nothing in ISCRITTI.
-    await patch(sub.id, { airtable_sync_status: 'SKIPPED', airtable_subscriber_record_id: null, airtable_sync_error: null, airtable_next_attempt_at: null });
+    await patch(sub.id, {
+      airtable_sync_status: 'SKIPPED',
+      airtable_subscriber_record_id: null,
+      airtable_sync_error: null,
+      airtable_next_attempt_at: null,
+    });
     return 'skipped';
   } catch (err) {
     const code = err instanceof AirtableError ? `${err.status} ${err.code}`.trim() : 'error';
     const attempts = (sub.airtable_sync_attempts ?? 0) + 1;
-    await patch(sub.id, { airtable_sync_status: 'ERROR', airtable_sync_error: code.slice(0, 80), airtable_sync_attempts: attempts, airtable_next_attempt_at: backoff(attempts) });
+    await patch(sub.id, {
+      airtable_sync_status: 'ERROR',
+      airtable_sync_error: code.slice(0, 80),
+      airtable_sync_attempts: attempts,
+      airtable_next_attempt_at: backoff(attempts),
+    });
     log('airtable', err);
     return 'error';
   }
@@ -423,7 +578,10 @@ export async function syncAirtable(sub: Sub): Promise<'synced' | 'skipped' | 'er
 // ---------------------------------------------------------------------------------------
 // Reconciliation (cron / manual): retries, missed webhooks, missing welcome, Airtable.
 // ---------------------------------------------------------------------------------------
-export type ReconcileReport = Record<'doiSent' | 'doiFailed' | 'confirmed' | 'welcomeSent' | 'unsubscribedFromBrevo' | 'airtableSynced' | 'airtableErrors', number>;
+export type ReconcileReport = Record<
+  'doiSent' | 'doiFailed' | 'confirmed' | 'welcomeSent' | 'unsubscribedFromBrevo' | 'airtableSynced' | 'airtableErrors',
+  number
+>;
 
 async function queue(build: (q: any) => any, limit: number): Promise<Sub[]> {
   const { data, error } = await build(sb().from(T_SUBS).select('*')).limit(limit);
@@ -432,19 +590,36 @@ async function queue(build: (q: any) => any, limit: number): Promise<Sub[]> {
 }
 
 export async function reconcile(limit = 25): Promise<ReconcileReport> {
-  const r: ReconcileReport = { doiSent: 0, doiFailed: 0, confirmed: 0, welcomeSent: 0, unsubscribedFromBrevo: 0, airtableSynced: 0, airtableErrors: 0 };
+  const r: ReconcileReport = {
+    doiSent: 0,
+    doiFailed: 0,
+    confirmed: 0,
+    welcomeSent: 0,
+    unsubscribedFromBrevo: 0,
+    airtableSynced: 0,
+    airtableErrors: 0,
+  };
   const cfg = brevoConfig();
   const at = now();
   if (cfg && tokenSecret()) {
     // 1. Double opt-in not (yet) requested, or failed and due for a retry.
-    const due = (await queue((q) => q.in('subscription_status', ['PENDING', 'UNSUBSCRIBED']).in('brevo_sync_status', ['PENDING', 'ERROR']).not('doi_cycle_id', 'is', null), limit)).filter(
-      (s) => !s.doi_requested_at && (!s.brevo_next_attempt_at || s.brevo_next_attempt_at <= at) && (s.brevo_sync_attempts ?? 0) < 8,
-    );
+    const due = (
+      await queue(
+        (q) =>
+          q
+            .in('subscription_status', ['PENDING', 'UNSUBSCRIBED'])
+            .in('brevo_sync_status', ['PENDING', 'ERROR'])
+            .not('doi_cycle_id', 'is', null),
+        limit,
+      )
+    ).filter((s) => !s.doi_requested_at && (!s.brevo_next_attempt_at || s.brevo_next_attempt_at <= at) && (s.brevo_sync_attempts ?? 0) < 8);
     for (const s of due) (await startDoubleOptIn(s)) ? r.doiSent++ : r.doiFailed++;
     // 2. Clicked but Brevo membership not visible yet at click time.
-    for (const s of await queue((q) => q.not('doi_clicked_at', 'is', null).eq('double_opt_in_confirmed', false), limit)) if (await finalizeIfMember(s, s.doi_cycle_id!)) r.confirmed++;
+    for (const s of await queue((q) => q.not('doi_clicked_at', 'is', null).eq('double_opt_in_confirmed', false), limit))
+      if (await finalizeIfMember(s, s.doi_cycle_id!)) r.confirmed++;
     // 3. Confirmed without welcome (template configured later, or a failed send).
-    for (const s of await queue((q) => q.eq('subscription_status', 'SUBSCRIBED').is('welcome_claimed_at', null), limit)) if ((await sendWelcome(s).catch(() => 'skipped')) === 'sent') r.welcomeSent++;
+    for (const s of await queue((q) => q.eq('subscription_status', 'SUBSCRIBED').is('welcome_claimed_at', null), limit))
+      if ((await sendWelcome(s).catch(() => 'skipped')) === 'sent') r.welcomeSent++;
     // 4. Missed unsubscribe webhook: Brevo is the reference for list membership.
     for (const s of await queue((q) => q.eq('subscription_status', 'SUBSCRIBED').order('brevo_synced_at', { ascending: true }), limit)) {
       const c = await getContact(cfg, s.email).catch(() => undefined);
@@ -454,7 +629,14 @@ export async function reconcile(limit = 25): Promise<ReconcileReport> {
         continue;
       }
       if (c && (c.emailBlacklisted || c.listUnsubscribed.includes(cfg.listId))) {
-        const ok = await event({ subscriber_id: s.id, event_type: 'UNSUBSCRIBED', previous_status: 'SUBSCRIBED', new_status: 'UNSUBSCRIBED', channel: 'BREVO', details: { via: 'reconciliation', blacklisted: c.emailBlacklisted } });
+        const ok = await event({
+          subscriber_id: s.id,
+          event_type: 'UNSUBSCRIBED',
+          previous_status: 'SUBSCRIBED',
+          new_status: 'UNSUBSCRIBED',
+          channel: 'BREVO',
+          details: { via: 'reconciliation', blacklisted: c.emailBlacklisted },
+        });
         if (ok) {
           await markUnsubscribed(s, now(), 'BREVO', null);
           r.unsubscribedFromBrevo++;
@@ -463,9 +645,12 @@ export async function reconcile(limit = 25): Promise<ReconcileReport> {
     }
   }
   // 5. Airtable sync pending / due for a retry.
-  for (const s of (await queue((q) => q.in('airtable_sync_status', ['PENDING', 'ERROR']).in('subscription_status', ['SUBSCRIBED', 'UNSUBSCRIBED', 'BLOCKED']), limit)).filter(
-    (s) => !s.airtable_next_attempt_at || s.airtable_next_attempt_at <= at,
-  )) {
+  for (const s of (
+    await queue(
+      (q) => q.in('airtable_sync_status', ['PENDING', 'ERROR']).in('subscription_status', ['SUBSCRIBED', 'UNSUBSCRIBED', 'BLOCKED']),
+      limit,
+    )
+  ).filter((s) => !s.airtable_next_attempt_at || s.airtable_next_attempt_at <= at)) {
     const res = await syncAirtable(s);
     if (res === 'synced') r.airtableSynced++;
     if (res === 'error') r.airtableErrors++;

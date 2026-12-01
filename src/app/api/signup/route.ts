@@ -1,5 +1,6 @@
 import { clientKey, deliverLead, isSameOrigin, json, looksAutomated, rateLimited, SignupSchema, sinkConfigured } from '@/lib/leads';
 import { recordNewsletter, recordSignup, storeOptional, storeOrFail } from '@/lib/supabase/store';
+import { syncSignupContactByRequestId } from '@/lib/supabase/signup-contacts-sync';
 import { syncUserRequestByRequestId } from '@/lib/supabase/user-requests-sync';
 
 /**
@@ -25,8 +26,10 @@ export async function POST(req: Request) {
   if (failed) return failed;
 
   if (data.entry === 'registration') {
-    // IRF - USERS REQUESTS (Airtable), after the record is safe in Supabase; best effort.
-    await syncUserRequestByRequestId(data.reason === 'embed' ? 'sharing_is_caring_registrations' : 'download_registrations', data.requestId);
+    // After the record is safe in Supabase, best effort and independent of each other:
+    // IRF - USERS REQUESTS (Airtable) and the SIGNUP list (Brevo). Neither ever throws.
+    const table = data.reason === 'embed' ? 'sharing_is_caring_registrations' : 'download_registrations';
+    await Promise.all([syncUserRequestByRequestId(table, data.requestId), syncSignupContactByRequestId(table, data.requestId)]);
     if (data.marketing) {
       await storeOptional('signup:newsletter', () =>
         recordNewsletter({
@@ -42,7 +45,8 @@ export async function POST(req: Request) {
       );
     }
     // Optional extra destination (webhook): best effort, after the record is safe.
-    if (sinkConfigured()) await deliverLead({ kind: 'signup', ...data }).catch((err) => console.error('[signup] extra sink', (err as Error).message));
+    if (sinkConfigured())
+      await deliverLead({ kind: 'signup', ...data }).catch((err) => console.error('[signup] extra sink', (err as Error).message));
   }
   return json({ ok: true });
 }

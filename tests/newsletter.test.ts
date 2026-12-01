@@ -35,6 +35,8 @@ const ENV = {
   BREVO_DOI_TEMPLATE_ID: '11',
   BREVO_WELCOME_TEMPLATE_ID_IT: '21',
   BREVO_WELCOME_TEMPLATE_ID_EN: '22',
+  // The welcome is off unless explicitly enabled (STEP 2); these tests exercise it.
+  NEWSLETTER_WELCOME_ENABLED: 'true',
   BREVO_WEBHOOK_SECRET: WEBHOOK,
   BREVO_CONTACT_ATTRIBUTES: 'FIRSTNAME,LASTNAME,LANGUAGE,SUPABASE_ID,SOURCE,SOURCE_FORM',
   AIRTABLE_SYNC_PAT: PAT,
@@ -228,6 +230,19 @@ describe('confirmation → SUBSCRIBED → welcome (once) → Airtable ISCRITTI',
     expect(again.headers.get('location')).toBe('/it?newsletter=already#newsletter');
     expect(ext.brevo.emails).toHaveLength(1);
     expect(ext.airtable.records[SUBS]).toHaveLength(1);
+  });
+
+  it('welcome emails stay off unless NEWSLETTER_WELCOME_ENABLED=true (STEP 2): confirmed, no email', async () => {
+    delete process.env.NEWSLETTER_WELCOME_ENABLED;
+    try {
+      const res = await subscribeAndConfirm();
+      expect(res.headers.get('location')).toBe('/it?newsletter=confirmed#newsletter');
+      expect(sub()).toMatchObject({ subscription_status: 'SUBSCRIBED', welcome_claimed_at: null, welcome_sent_at: null });
+      expect(ext.brevo.emails).toHaveLength(0);
+      expect(ext.airtable.records[SUBS]).toHaveLength(1);
+    } finally {
+      process.env.NEWSLETTER_WELCOME_ENABLED = 'true';
+    }
   });
 
   it('English subscribers get the English welcome', async () => {

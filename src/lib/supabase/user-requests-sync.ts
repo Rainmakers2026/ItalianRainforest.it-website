@@ -1,5 +1,6 @@
 import 'server-only';
 import { AirtableError, upsertBySupabaseId, userRequestFields, type UserRequestRow, type UserRequestTable } from '../newsletter/airtable';
+import { outboundAllowed } from '../integrations/guard';
 import { airtableUserRequestsConfig } from '../newsletter/config';
 import { getSupabase } from './server';
 
@@ -18,14 +19,17 @@ import { getSupabase } from './server';
  */
 
 const COLUMNS: Record<UserRequestTable, string> = {
-  download_registrations: 'id, created_at, email, first_name, last_name, page_section, privacy_consent, newsletter_consent, entry_type, airtable_sync_status, airtable_sync_attempts',
-  sharing_is_caring_registrations: 'id, created_at, email, first_name, last_name, embed_kind, privacy_consent, newsletter_consent, entry_type, airtable_sync_status, airtable_sync_attempts',
-  database_update_requests: 'id, created_at, email, change_type, organization_name, website, details, privacy_consent, newsletter_consent, airtable_sync_status, airtable_sync_attempts',
+  download_registrations:
+    'id, created_at, email, first_name, last_name, page_section, privacy_consent, newsletter_consent, entry_type, airtable_sync_status, airtable_sync_attempts',
+  sharing_is_caring_registrations:
+    'id, created_at, email, first_name, last_name, embed_kind, privacy_consent, newsletter_consent, entry_type, airtable_sync_status, airtable_sync_attempts',
+  database_update_requests:
+    'id, created_at, email, change_type, organization_name, website, details, privacy_consent, newsletter_consent, airtable_sync_status, airtable_sync_attempts',
 };
 export const USER_REQUEST_TABLES = Object.keys(COLUMNS) as UserRequestTable[];
 
 type Row = UserRequestRow & { entry_type?: 'REGISTRATION' | 'EVENT'; airtable_sync_status: string; airtable_sync_attempts: number | null };
-type Outcome = 'synced' | 'skipped' | 'error' | 'not_configured';
+type Outcome = 'synced' | 'skipped' | 'error' | 'not_configured' | 'held';
 
 const backoff = (attempts: number) => new Date(Date.now() + Math.min(5 * 4 ** Math.max(0, attempts - 1), 1440) * 60_000).toISOString();
 
@@ -49,15 +53,28 @@ export async function syncUserRequestRow(table: UserRequestTable, row: Row): Pro
     await mark(table, row.id, { airtable_sync_status: 'SKIPPED' });
     return 'skipped';
   }
+  // Gate (kill switch, Preview test allowlist, activation date): stays PENDING.
+  if (!outboundAllowed('airtable', row.email, row.created_at)) return 'held';
   try {
     const recordId = await upsertBySupabaseId(cfg, cfg.tableId, userRequestFields(table, row));
-    await mark(table, row.id, { airtable_record_id: recordId, airtable_sync_status: 'SYNCED', airtable_synced_at: new Date().toISOString(), airtable_sync_error: null, airtable_next_attempt_at: null });
+    await mark(table, row.id, {
+      airtable_record_id: recordId,
+      airtable_sync_status: 'SYNCED',
+      airtable_synced_at: new Date().toISOString(),
+      airtable_sync_error: null,
+      airtable_next_attempt_at: null,
+    });
     return 'synced';
   } catch (err) {
     const code = err instanceof AirtableError ? `${err.status} ${err.code}`.trim() : 'error';
     const attempts = (row.airtable_sync_attempts ?? 0) + 1;
     console.error(`[airtable:user-requests] ${table}`, err instanceof Error ? err.message : 'error');
-    await mark(table, row.id, { airtable_sync_status: 'ERROR', airtable_sync_error: code.slice(0, 80), airtable_sync_attempts: attempts, airtable_next_attempt_at: backoff(attempts) }).catch(() => {});
+    await mark(table, row.id, {
+      airtable_sync_status: 'ERROR',
+      airtable_sync_error: code.slice(0, 80),
+      airtable_sync_attempts: attempts,
+      airtable_next_attempt_at: backoff(attempts),
+    }).catch(() => {});
     return 'error';
   }
 }
@@ -92,7 +109,10 @@ export async function reconcileUserRequests(limit = 25): Promise<UserRequestsRep
   if (!airtableUserRequestsConfigSafe()) return r;
   const now = new Date().toISOString();
   for (const table of USER_REQUEST_TABLES) {
-    let q = getSupabase().from(table).select(`${COLUMNS[table]}, airtable_next_attempt_at`).in('airtable_sync_status', ['PENDING', 'ERROR']);
+    let q = getSupabase()
+      .from(table)
+      .select(`${COLUMNS[table]}, airtable_next_attempt_at`)
+      .in('airtable_sync_status', ['PENDING', 'ERROR']);
     if (table !== 'database_update_requests') q = q.eq('entry_type', 'REGISTRATION');
     const { data, error } = await q.order('created_at', { ascending: true }).limit(limit);
     if (error) {

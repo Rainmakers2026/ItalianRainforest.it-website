@@ -67,8 +67,8 @@ export async function recordSignup(s: Signup): Promise<void> {
   const common = {
     request_id: s.requestId,
     entry_type: event ? 'EVENT' : 'REGISTRATION',
-    // Later events are analytics only: never synced to Airtable (IRF - USERS REQUESTS).
-    ...(event ? { airtable_sync_status: 'SKIPPED' } : {}),
+    // Later events are analytics only: never synced to Airtable (IRF - USERS REQUESTS) or Brevo (SIGNUP).
+    ...(event ? { airtable_sync_status: 'SKIPPED', brevo_sync_status: 'SKIPPED' } : {}),
     registration_id: event ? (s.registrationId ?? null) : null,
     first_name: s.firstName,
     last_name: s.lastName,
@@ -109,6 +109,7 @@ export async function recordDownload(d: Download, rowCount: number): Promise<voi
     request_id: d.requestId,
     entry_type: 'EVENT',
     airtable_sync_status: 'SKIPPED',
+    brevo_sync_status: 'SKIPPED',
     registration_id: d.registrationId ?? null,
     first_name: d.firstName,
     last_name: d.lastName,
@@ -160,7 +161,9 @@ export async function recordNewsletter(n: Omit<SubscribeInput, 'sourceForm' | 'p
 
 /** Known error messages carry only the service, the table and a code — never a value. */
 const describe = (err: unknown) =>
-  err instanceof StoreError || (err instanceof Error && /^(Supabase|Brevo|Airtable) /.test(err.message)) ? (err as Error).message : `unexpected ${(err as Error)?.name ?? 'error'}`;
+  err instanceof StoreError || (err instanceof Error && /^(Supabase|Brevo|Airtable) /.test(err.message))
+    ? (err as Error).message
+    : `unexpected ${(err as Error)?.name ?? 'error'}`;
 
 /**
  * Mandatory write of a submission. Returns null when stored, or the error response:
@@ -170,7 +173,9 @@ const describe = (err: unknown) =>
 export async function storeOrFail(label: string, write: () => Promise<void>): Promise<Response | null> {
   if (!storeConfigured()) {
     if (process.env.NODE_ENV === 'production') {
-      console.error(`[${label}] Supabase not configured (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, PRIVACY_POLICY_VERSION): submission refused`);
+      console.error(
+        `[${label}] Supabase not configured (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, PRIVACY_POLICY_VERSION): submission refused`,
+      );
       return json({ error: 'unavailable' }, 503);
     }
     console.info(`[${label}:dev] Supabase not configured: submission not stored`);

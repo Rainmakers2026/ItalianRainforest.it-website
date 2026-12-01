@@ -315,7 +315,7 @@ type MetaTable = { id: string; name: string; primaryFieldId: string; fields: Met
 export type SchemaRow = { table: string; field: string; fieldId: string | null; current: string; expected: string; action: string };
 
 /** The exact table names in the sync base (they are never renamed). */
-export const TABLE_NAMES = { userRequests: 'IRF - USERS REQUESTS', subscribers: 'ISCRITTI ALLA NEWSLETTER', unsubscribers: 'DISISCRITTI DALLA NEWSLETTER' } as const;
+export const TABLE_NAMES = { userRequests: 'IRF - USERS REQUESTS', subscribers: 'NEWSLETTER SUBSCRIBED USERS', unsubscribers: 'NEWSLETTER UNSUBSCRIBED USERS' } as const;
 
 export async function listTables(cfg: AirtableConn): Promise<MetaTable[]> {
   return (await call<{ tables: MetaTable[] }>(cfg, 'GET', `/v0/meta/bases/${cfg.baseId}/tables`)).tables;

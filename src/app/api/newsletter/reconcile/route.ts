@@ -3,24 +3,34 @@ import { cronSecret } from '@/lib/newsletter/config';
 import { reconcile } from '@/lib/newsletter/service';
 import { bearerMatches } from '@/lib/newsletter/token';
 import { storeConfigured } from '@/lib/supabase/store';
+import { guardSummary } from '@/lib/integrations/guard';
+import { reconcileSignupContacts } from '@/lib/supabase/signup-contacts-sync';
 import { reconcileUserRequests } from '@/lib/supabase/user-requests-sync';
 
 /**
  * RAINFOREST RADAR reconciliation: double opt-in retries, confirmations seen late, missing
- * welcome emails, unsubscriptions missed by the webhook, Airtable retries.
+ * welcome emails, unsubscriptions missed by the webhook, Airtable retries; IRF - USERS
+ * REQUESTS (Airtable) and the SIGNUP list (Brevo). Each flow runs independently: one failing
+ * never stops the others. Called every 10 minutes by Supabase Cron (supabase/sql/09).
  * `Authorization: Bearer <NEWSLETTER_CRON_SECRET | CRON_SECRET>` (Vercel Cron sends GET).
  */
 async function run(req: Request) {
   if (!bearerMatches(req.headers.get('authorization'), cronSecret())) return json({ error: 'unauthorized' }, 401);
   if (!storeConfigured()) return json({ error: 'unavailable' }, 503);
-  try {
-    // Newsletter (Brevo + Airtable newsletter tables) and the user requests (IRF - USERS REQUESTS).
-    const [newsletter, userRequests] = await Promise.all([reconcile(), reconcileUserRequests()]);
-    return json({ ok: true, report: { ...newsletter, ...userRequests } });
-  } catch (err) {
-    console.error('[newsletter:reconcile]', (err as Error).message);
-    return json({ error: 'failed' }, 500);
-  }
+  const flows = { newsletter: reconcile, userRequests: reconcileUserRequests, signupContacts: reconcileSignupContacts };
+  const results = await Promise.allSettled(Object.values(flows).map((f) => f()));
+  const report: Record<string, unknown> = {};
+  const failed: string[] = [];
+  Object.keys(flows).forEach((name, i) => {
+    const r = results[i]!;
+    if (r.status === 'fulfilled') Object.assign(report, r.value);
+    else {
+      failed.push(name);
+      console.error(`[reconcile:${name}]`, (r.reason as Error)?.message ?? 'error');
+    }
+  });
+  // Counts and the gate state only — never an email, never a secret.
+  return json({ ok: failed.length === 0, failed, report, guard: guardSummary() }, failed.length === Object.keys(flows).length ? 500 : 200);
 }
 
 export const GET = run;

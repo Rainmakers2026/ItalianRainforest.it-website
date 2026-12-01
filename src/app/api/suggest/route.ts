@@ -1,5 +1,6 @@
 import { clientKey, deliverLead, isSameOrigin, json, looksAutomated, rateLimited, sinkConfigured, SuggestionSchema } from '@/lib/leads';
 import { recordNewsletter, recordSuggestion, storeOptional, storeOrFail } from '@/lib/supabase/store';
+import { syncSignupContactByRequestId } from '@/lib/supabase/signup-contacts-sync';
 import { syncUserRequestByRequestId } from '@/lib/supabase/user-requests-sync';
 
 /**
@@ -18,14 +19,25 @@ export async function POST(req: Request) {
 
   const failed = await storeOrFail('suggest', () => recordSuggestion(data));
   if (failed) return failed;
-  // IRF - USERS REQUESTS (Airtable), after the record is safe in Supabase; best effort.
-  await syncUserRequestByRequestId('database_update_requests', data.requestId);
+  // IRF - USERS REQUESTS (Airtable) and the SIGNUP list (Brevo): best effort, independent.
+  await Promise.all([
+    syncUserRequestByRequestId('database_update_requests', data.requestId),
+    syncSignupContactByRequestId('database_update_requests', data.requestId),
+  ]);
 
   if (data.marketing) {
     await storeOptional('suggest:newsletter', () =>
-      recordNewsletter({ email: data.email, locale: data.locale, sourceForm: 'DATABASE_UPDATE_REQUEST', requestId: data.requestId, origin: data.origin, utm: data.utm }),
+      recordNewsletter({
+        email: data.email,
+        locale: data.locale,
+        sourceForm: 'DATABASE_UPDATE_REQUEST',
+        requestId: data.requestId,
+        origin: data.origin,
+        utm: data.utm,
+      }),
     );
   }
-  if (sinkConfigured()) await deliverLead({ kind: 'suggestion', ...data }).catch((err) => console.error('[suggest] extra sink', (err as Error).message));
+  if (sinkConfigured())
+    await deliverLead({ kind: 'suggestion', ...data }).catch((err) => console.error('[suggest] extra sink', (err as Error).message));
   return json({ ok: true });
 }

@@ -22,6 +22,8 @@ const SYNC = ['PENDING', 'SYNCED', 'ERROR'] as const;
 /** 07_airtable_user_requests_sync.sql: the user-request tables also accept SKIPPED. */
 const AT_SYNC = ['PENDING', 'SYNCED', 'ERROR', 'SKIPPED'] as const;
 const atSync: Table = { airtable_record_id: {}, airtable_sync_status: { default: () => 'PENDING', values: AT_SYNC }, airtable_synced_at: {}, airtable_sync_error: {}, airtable_sync_attempts: { default: () => 0 }, airtable_next_attempt_at: {} };
+/** 08_brevo_signup_contacts_sync.sql: Brevo SIGNUP list sync state on the same three tables. */
+const brevoSync: Table = { brevo_contact_id: {}, brevo_sync_status: { default: () => 'PENDING', values: AT_SYNC }, brevo_synced_at: {}, brevo_sync_error: {}, brevo_sync_attempts: { default: () => 0 }, brevo_next_attempt_at: {} };
 const ENTRY = ['REGISTRATION', 'EVENT'] as const;
 
 const provenance: Table = { page_path: req, page_section: req, cta: req, utm: {} };
@@ -48,6 +50,7 @@ export const SCHEMA = {
     ...consents,
     review_status: { default: () => 'PENDING', values: ['PENDING', 'IN_REVIEW', 'APPROVED', 'REJECTED', 'PUBLISHED'] },
     ...atSync,
+    ...brevoSync,
   },
   sharing_is_caring_registrations: {
     id: { default: uuid },
@@ -59,6 +62,7 @@ export const SCHEMA = {
     locale: { required: true, values: LOCALE },
     ...consents,
     ...atSync,
+    ...brevoSync,
     request_id: req,
     entry_type: { required: true, values: ENTRY },
     registration_id: {},
@@ -85,6 +89,7 @@ export const SCHEMA = {
     ...provenance,
     ...consents,
     ...atSync,
+    ...brevoSync,
   },
   newsletter_subscribers: {
     id: { default: uuid },

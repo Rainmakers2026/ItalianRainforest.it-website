@@ -6,6 +6,7 @@ import type { BrevoConfig } from './config';
  *   POST /v3/contacts/doubleOptinConfirmation  — start the double opt-in (201)
  *   GET  /v3/contacts/{email}?identifierType=email_id — contact state (listIds, blacklist)
  *   POST /v3/smtp/email                        — the welcome email (saved template, 201)
+ *   POST /v3/contacts (updateEnabled)          — SIGNUP list: create or update a contact
  * It never touches other lists (e.g. GOCCE): includeListIds is the RADAR list only.
  * Errors carry the HTTP status and Brevo's error code only — never a value.
  */
@@ -22,7 +23,9 @@ export class BrevoError extends Error {
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function call<T>(cfg: BrevoConfig, method: 'GET' | 'POST', path: string, body?: unknown): Promise<{ status: number; data: T | null }> {
+type Conn = Pick<BrevoConfig, 'apiKey' | 'baseUrl'>;
+
+async function call<T>(cfg: Conn, method: 'GET' | 'POST', path: string, body?: unknown): Promise<{ status: number; data: T | null }> {
   for (let attempt = 0; ; attempt++) {
     let res: Response;
     try {
@@ -55,7 +58,8 @@ async function call<T>(cfg: BrevoConfig, method: 'GET' | 'POST', path: string, b
     } catch {
       data = null;
     }
-    if (!res.ok && res.status !== 404) throw new BrevoError(res.status, String((data as { code?: string } | null)?.code ?? '').slice(0, 40));
+    if (!res.ok && res.status !== 404)
+      throw new BrevoError(res.status, String((data as { code?: string } | null)?.code ?? '').slice(0, 40));
     return { status: res.status, data: data as T };
   }
 }
@@ -63,7 +67,10 @@ async function call<T>(cfg: BrevoConfig, method: 'GET' | 'POST', path: string, b
 export type BrevoContact = { id: number; emailBlacklisted: boolean; listIds: number[]; listUnsubscribed: number[] };
 
 /** Starts the double opt-in: Brevo sends the confirmation email (DOI template). */
-export async function requestDoubleOptIn(cfg: BrevoConfig, p: { email: string; attributes: Record<string, string>; redirectionUrl: string }): Promise<void> {
+export async function requestDoubleOptIn(
+  cfg: BrevoConfig,
+  p: { email: string; attributes: Record<string, string>; redirectionUrl: string },
+): Promise<void> {
   await call(cfg, 'POST', '/v3/contacts/doubleOptinConfirmation', {
     email: p.email,
     attributes: Object.fromEntries(Object.entries(p.attributes).filter(([k, v]) => cfg.attributes.includes(k) && v !== '')),
@@ -73,10 +80,19 @@ export async function requestDoubleOptIn(cfg: BrevoConfig, p: { email: string; a
   });
 }
 
-export async function getContact(cfg: BrevoConfig, email: string): Promise<BrevoContact | null> {
-  const { status, data } = await call<Partial<BrevoContact>>(cfg, 'GET', `/v3/contacts/${encodeURIComponent(email)}?identifierType=email_id`);
+export async function getContact(cfg: Conn, email: string): Promise<BrevoContact | null> {
+  const { status, data } = await call<Partial<BrevoContact>>(
+    cfg,
+    'GET',
+    `/v3/contacts/${encodeURIComponent(email)}?identifierType=email_id`,
+  );
   if (status === 404 || !data || typeof data.id !== 'number') return null;
-  return { id: data.id, emailBlacklisted: !!data.emailBlacklisted, listIds: data.listIds ?? [], listUnsubscribed: data.listUnsubscribed ?? [] };
+  return {
+    id: data.id,
+    emailBlacklisted: !!data.emailBlacklisted,
+    listIds: data.listIds ?? [],
+    listUnsubscribed: data.listUnsubscribed ?? [],
+  };
 }
 
 /** The contact is an active member of the RADAR list (confirmed, not unsubscribed, not blocklisted). */
@@ -84,7 +100,10 @@ export const isActiveMember = (cfg: BrevoConfig, c: BrevoContact | null) =>
   !!c && c.listIds.includes(cfg.listId) && !c.emailBlacklisted && !c.listUnsubscribed.includes(cfg.listId);
 
 /** Sends a saved template (welcome email). Returns Brevo's messageId. */
-export async function sendTemplate(cfg: BrevoConfig, p: { templateId: number; email: string; name: string; params: Record<string, string> }): Promise<string> {
+export async function sendTemplate(
+  cfg: BrevoConfig,
+  p: { templateId: number; email: string; name: string; params: Record<string, string> },
+): Promise<string> {
   const { data } = await call<{ messageId?: string; messageIds?: string[] }>(cfg, 'POST', '/v3/smtp/email', {
     templateId: p.templateId,
     to: [{ email: p.email, ...(p.name ? { name: p.name } : {}) }],
@@ -92,4 +111,27 @@ export async function sendTemplate(cfg: BrevoConfig, p: { templateId: number; em
     tags: ['rainforest-radar-welcome'],
   });
   return String(data?.messageId ?? data?.messageIds?.[0] ?? '').slice(0, 200);
+}
+
+/**
+ * SIGNUP list: creates the contact or updates it (updateEnabled), adding ONLY this list —
+ * other list memberships, blocklist and unsubscriptions are left untouched (never sent).
+ * Only the given attributes that exist in the account are written; empty values are not
+ * sent, so a known name is never blanked. Returns the Brevo contact id.
+ */
+export async function upsertContactInList(
+  cfg: Conn & { attributes: string[] },
+  p: { email: string; listId: number; attributes: Record<string, string> },
+): Promise<number> {
+  const attributes = Object.fromEntries(Object.entries(p.attributes).filter(([k, v]) => cfg.attributes.includes(k) && v.trim() !== ''));
+  const { data } = await call<{ id?: number }>(cfg, 'POST', '/v3/contacts', {
+    email: p.email,
+    attributes,
+    listIds: [p.listId],
+    updateEnabled: true,
+  });
+  if (typeof data?.id === 'number') return data.id; // 201 created
+  const c = await getContact(cfg, p.email); // 204 updated: read the id
+  if (!c) throw new BrevoError(404, 'contact_not_found');
+  return c.id;
 }

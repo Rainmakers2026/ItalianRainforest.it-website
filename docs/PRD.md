@@ -418,7 +418,7 @@ Full specification and operations: `docs/newsletter.md`.
 
 Full text: `docs/newsletter.md` §5b. The initial registrations (map / database download, map /
 database embed) and every database update request are synced one-way to the Airtable table
-IRF - USERS REQUESTS (base `appUNDILcUVMhC31V`), after the record is safe in Supabase; later
+IRF - USERS REQUESTS (base `appUNDlLcUVMhC31V`), after the record is safe in Supabase; later
 events stay in Supabase (SKIPPED). Key `<table>:<id>`; operative fields (REVIEW STATUS, STATUS,
 INTERNAL NOTES) are never written; nothing is invented. A row is SYNCED only when Airtable
 confirms the record; errors are retried with backoff by the reconciliation. Migration

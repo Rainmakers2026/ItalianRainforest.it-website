@@ -204,5 +204,5 @@ Before every push, all of these pass (fix the cause, never weaken a test):
   key `<table>:<id>`; REVIEW STATUS / STATUS / INTERNAL NOTES are never written.
 - **Brevo POSTs are at-most-once**: retried in-request only on 429; no answer / 5xx on the
   welcome = possibly sent → never resent automatically.
-- Sync base id `appUNDILcUVMhC31V`; setup with `npm run integrations:discover` (read-only).
+- Sync base id `appUNDlLcUVMhC31V`; setup with `npm run integrations:discover` (read-only).
   Production release: `docs/production-release.md` (approval required).
