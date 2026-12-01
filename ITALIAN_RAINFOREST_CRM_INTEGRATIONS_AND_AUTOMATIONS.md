@@ -110,6 +110,27 @@ good copy kept on errors, back-off) — no deploy needed. The Italian Rainforest
 (`data/source/player-type-overrides.json`) are applied on the live path too
 (`src/lib/data/type-overrides.ts`, parity test). Without the token: the snapshot (`npm run data:import`).
 
+## 6d. Editorial workflow — Google Docs → NEWS + Brevo (manual, from Claude Code)
+
+One approved content for the NEWS page and the RAINFOREST RADAR campaign. File-based (no CMS):
+`content/news/<editorial id>.json`, code `src/lib/news.ts`, CLI `scripts/news.mts`.
+
+```
+npm run news -- import <Google Doc url> --id radar-2026-12 [--date 2026-12-01] [--locale it]   → READY_FOR_REVIEW
+npm run news -- approve radar-2026-12        explicit approval (validation)              → APPROVED
+npm run news -- publish radar-2026-12        then commit + Preview deploy                → PUBLISHED
+npm run news -- campaign radar-2026-12       Brevo campaign DRAFT on the RADAR list (once)
+npm run news -- test radar-2026-12 --to <allowlisted address>   Brevo test send
+npm run news -- send radar-2026-12 --confirm "SEND radar-2026-12"  real send (explicit)  → SENT
+```
+
+Google access: the read-only Docs reader (account Tools Nuvolab, `documents.readonly` + `drive.readonly`);
+it reads one document by link (folder listing is not supported). No duplicates: a Doc is imported
+under one id only; an approved / published / sent article is never overwritten; the campaign id is
+stored once; `send` refuses an article already SENT. Images are not imported. Nothing is scheduled.
+Site: `/[locale]/news` lists PUBLISHED / SENT articles, `/[locale]/news/<id>` shows one (static,
+published with the Preview deploy).
+
 ## 7. Environment variables (names only)
 
 Supabase: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `PRIVACY_POLICY_VERSION`, `NEWSLETTER_CONSENT_VERSION`.

@@ -32,6 +32,7 @@ Persistent checkpoint: read this first to resume. Architecture and rules:
 | 9, 11 | RADAR double opt-in, Brevo list, Airtable, unsubscriptions (existing) | tests (mock) |
 | 10 | Welcome SIGNUP (transactional, register `signup_welcome_emails`, once per email, RETRY / AMBIGUOUS) and welcome RADAR (single bilingual template supported) — both off by default | 5 + existing tests |
 | 12 | Live master: type rules applied on the live path too (parity test: same types, same numbers, Eventi = 15); outage back-off | 3 tests |
+| 14 | Editorial workflow Google Docs → NEWS + Brevo draft (`npm run news`), news list and article pages | 4 tests, CLI smoke test; real import needs a RADAR Doc link |
 | 15 | Outbound gate, reconciliation (independent flows), Supabase Cron SQL | tests |
 
 ## Blocked (owner action)
@@ -43,8 +44,9 @@ Persistent checkpoint: read this first to resume. Architecture and rules:
    `DATA_REVALIDATE_SECONDS=21600` for the 6-hour refresh).
 5. Test recipients (`INTEGRATIONS_EMAIL_ALLOWLIST`) and one cumulative authorization for real sends.
 6. Sender `info@italianrainforest.it` authenticated in Brevo (DKIM / DMARC: needs the domain DNS).
-7. Google Drive folder of Italian Rainforest (id / link) for the editorial workflow.
+7. Link of the RAINFOREST RADAR Google Doc (the reader opens documents by link, not folders).
 
 ## Next step
 
-Editorial workflow (NEWS + Brevo draft), then real tests once 1–5 are done.
+Real tests once blockers 1–5 are done (one cumulative authorization), then the first RADAR
+issue through `npm run news` with the Doc link.

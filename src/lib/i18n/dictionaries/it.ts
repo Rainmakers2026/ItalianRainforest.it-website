@@ -595,6 +595,8 @@ const it = {
     lead: 'Aggiornamenti della mappatura e novità dall’ecosistema italiano dell’innovazione.',
     empty: 'Le prime news saranno pubblicate qui a breve. Iscriviti a RAINFOREST RADAR per riceverle via email.',
     back: 'Torna alla home',
+    readMore: 'Leggi l’articolo',
+    backToNews: 'Torna alle news',
   },
   privacy: {
     title: 'Informativa privacy',

@@ -594,6 +594,8 @@ const en: Dictionary = {
     lead: 'Mapping updates and what’s new in Italy’s innovation ecosystem.',
     empty: 'The first news will be published here soon. Subscribe to RAINFOREST RADAR to get them by email.',
     back: 'Back to home',
+    readMore: 'Read the article',
+    backToNews: 'Back to the news',
   },
   privacy: {
     title: 'Privacy notice',

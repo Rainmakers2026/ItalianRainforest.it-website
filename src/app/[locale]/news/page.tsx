@@ -6,8 +6,9 @@ import { Logo } from '@/components/Logo';
 import { RevealObserver } from '@/components/RevealObserver';
 import { Newsletter } from '@/components/sections/Newsletter';
 import { Icon } from '@/components/ui/Icon';
-import { isLocale, LOCALES } from '@/lib/i18n/config';
+import { formatDate, isLocale, LOCALES } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n';
+import { publishedNews } from '@/lib/news';
 import { alternates } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -26,6 +27,8 @@ export default async function NewsPage({ params }: PageProps<'/[locale]/news'>) 
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
+  // Published articles of this language (content/news, see scripts/news.mts).
+  const articles = publishedNews(locale);
   return (
     <>
       <a href="#main" className="sr-only-focusable fixed top-2 left-2 z-50 rounded-lg bg-navy px-4 py-2 font-bold text-white">
@@ -47,10 +50,29 @@ export default async function NewsPage({ params }: PageProps<'/[locale]/news'>) 
               {t.news.title}
             </h1>
             <p className="lead mt-4 text-muted">{t.news.lead}</p>
-            <p className="mt-10 flex items-start gap-3 rounded-2xl bg-sky-50 px-5 py-4 text-ink ring-1 ring-sky-200">
-              <Icon name="info" size={20} className="mt-0.5 shrink-0 text-savoia" />
-              {t.news.empty}
-            </p>
+            {articles.length ? (
+              <ul className="mt-10 grid gap-4">
+                {articles.map((a) => (
+                  <li key={a.id} className="card p-6">
+                    <p className="text-sm font-semibold text-subtle">{formatDate(a.date)}</p>
+                    <h2 className="mt-1 text-xl font-extrabold text-navy">
+                      <a href={`/${locale}/news/${a.id}`} className="hover:text-savoia-700">
+                        {a.title}
+                      </a>
+                    </h2>
+                    {a.summary && <p className="mt-2 leading-relaxed text-muted">{a.summary}</p>}
+                    <a href={`/${locale}/news/${a.id}`} className="btn btn-outline btn-sm mt-4">
+                      {t.news.readMore}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-10 flex items-start gap-3 rounded-2xl bg-sky-50 px-5 py-4 text-ink ring-1 ring-sky-200">
+                <Icon name="info" size={20} className="mt-0.5 shrink-0 text-savoia" />
+                {t.news.empty}
+              </p>
+            )}
             <a href={`/${locale}`} className="btn btn-outline btn-sm mt-8">
               {t.news.back}
             </a>
