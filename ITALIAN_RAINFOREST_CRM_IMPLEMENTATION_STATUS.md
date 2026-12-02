@@ -28,7 +28,7 @@ Persistent checkpoint: read this first to resume. Architecture and rules:
 | Phase | Item | Evidence |
 |---|---|---|
 | 4 | Website → Supabase (5 forms, REGISTRATION / EVENT, idempotent `request_id`) | unit + e2e (mock) |
-| 5 | 5 internal SMTP notifications | 14 tests (fake transport); Preview: configured, **switched off** |
+| 5 | 5 internal SMTP notifications | 14 tests (fake transport); **2026-12-02 real test (authorised): all 5 accepted by Brevo SMTP** (filtered, full, sharing end-to-end from the Preview; update and RADAR through the same module, their forms wait for migrations 06 / 11). **Active on Preview** (`INTERNAL_NOTIFICATIONS_DISABLED` removed). Inbox delivery to be confirmed by the team |
 | 6–7 | Supabase → Airtable (user requests, newsletter) | tests (mock); real writes blocked by migrations + field fixes |
 | 8 | Supabase → Brevo SIGNUP list (one contact per email) | tests (mock) |
 | 9, 11 | RADAR double opt-in, Brevo list, Airtable, unsubscriptions (existing) | tests (mock) |
@@ -49,6 +49,13 @@ Persistent checkpoint: read this first to resume. Architecture and rules:
 5. Test recipients (`INTEGRATIONS_EMAIL_ALLOWLIST`) and one cumulative authorization for real sends.
 6. Sender `info@italianrainforest.org` authenticated in Brevo (DKIM / DMARC: needs the domain DNS).
 7. Link of the RAINFOREST RADAR Google Doc (the reader opens documents by link, not folders).
+
+## QA records to delete (exact ids, 2026-12-02 test)
+
+```sql
+delete from public.download_registrations where id in ('70948062-a385-4df5-bf33-7d57a9973c10', '4a4441ec-b0f4-472b-8db5-8e2995494cc5') and email like 'test-irf-qa+%@example.com';
+delete from public.sharing_is_caring_registrations where id = '5e5e0357-531e-4cbe-9d62-05c5a63a3405' and email like 'test-irf-qa+%@example.com';
+```
 
 ## Next step
 
