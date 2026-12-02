@@ -121,6 +121,14 @@ or a test contact). The code handles both: a list unsubscription of the RADAR li
 account-level blocklist, both mean UNSUBSCRIBED for RADAR; a removal from another list is
 ignored.
 
+**Ambiguous events (no `list_id`, 2026-12-02).** An event without a list never unsubscribes on
+its own: the webhook asks Brevo (`GET /v3/contacts/{email}`) and applies UNSUBSCRIBED only if
+the contact is blocklisted or has unsubscribed from the RADAR list. If the check is impossible
+(kill switch `INTEGRATIONS_DISABLED`, Brevo unreachable) the event is recorded as
+`EVENT_IGNORED` (`ambiguous_no_list_unverified`) and nothing changes; a real account-level block
+is caught by the reconciliation. Lists: RADAR 7, SIGNUP 14, GOCCE 6 (never written, always
+ignored).
+
 ## 5. Airtable
 
 Base "IRF push da Supabase" (verify the current name; use the `app…` id), separate from the

@@ -197,7 +197,9 @@ Before every push, all of these pass (fix the cause, never weaken a test):
   reactivated without a new explicit consent and a new double opt-in; the original consent is
   never overwritten; answers never reveal whether an email is known.
 - "Check your inbox" only when Brevo accepted the request; welcome once per confirmed cycle.
-- Webhooks: bearer-authenticated, deduplicated (`external_event_id`), stale events ignored.
+- Webhooks: bearer-authenticated, deduplicated (`external_event_id`), stale events ignored. Brevo
+  lists: RADAR `7`, SIGNUP `14`, GOCCE `6` (never touched). Events of other lists are ignored;
+  events without `list_id` unsubscribe only when Brevo confirms the block (else ignored).
 - Schema changes: `supabase/sql/` + `tests/support/supabase-mock.ts`; Brevo / Airtable
   contracts: `tests/support/integrations-mock.ts`. Tests and e2e use the mocks only; real
   writes or emails need explicit authorization each time.

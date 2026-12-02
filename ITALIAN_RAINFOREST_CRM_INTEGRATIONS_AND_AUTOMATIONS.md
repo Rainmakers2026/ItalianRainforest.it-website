@@ -26,12 +26,13 @@ gate `src/lib/integrations/guard.ts`, except the internal SMTP notifications (ow
 | Service | Resource | Id |
 |---|---|---|
 | Supabase | project | `qwdajoztlpisrzieziup` |
-| Airtable | base "IRF push da Supabase" | `appUNDlLcUVMhC31V` (lowercase **l** after `UND`) |
-| Airtable | IRF - USERS REQUESTS | `tblEqAtJKrziauUJd` |
-| Airtable | NEWSLETTER SUBSCRIBED USERS | `tblXKnrJbGj76bC91` |
-| Airtable | NEWSLETTER UNSUBSCRIBED USERS | `tbliqTuOPeHqo3g87` |
-| Airtable | RAINMAKERS OS master (read-only) | base `appvqTL4nbC6uzOQ6`, table `tblrIdWOLLeGADUuP`, view `viw9zAfFf5a1L1UzB` |
-| Brevo | lists / templates | not retrieved yet (`BREVO_API_KEY` missing) |
+| Airtable | old CRM base "IRF push da Supabase" (configured, **not reachable** by any token: 403) | `appUNDlLcUVMhC31V` |
+| Airtable | IRF tables found (2026-12-02) in the **shared** base `appvqTL4nbC6uzOQ6` (= master) | IRF - USERS REQUESTS `tblFGREkyT3gpoW6p`, NEWSLETTER IRF SUBSCRIBED USERS `tblMRZyQpeLFVW7ee`, NEWSLETTER IRF UNSUBSCRIBED USERS `tblvsJE7InoUjWiBg` |
+| Airtable | ids still configured (wrong) | `tblEqAtJKrziauUJd` (= Rainmakers' INNOVATE YOUR COMPANY in the shared base), `tblXKnrJbGj76bC91`, `tbliqTuOPeHqo3g87` (not found) |
+| Airtable | RAINMAKERS OS master (read-only) | base `appvqTL4nbC6uzOQ6`, table `tblrIdWOLLeGADUuP`, view "IRF Public" `viw2ITK9e32SL2MsO` |
+| Brevo | lists | RADAR "Lista nuovi iscritti a Rainforest Radar" `7`; SIGNUP "LISTA SIGNUP CONTACTS ITALIAN RAINFOREST" `14`; GOCCE `6` (never touched) |
+| Brevo | templates (all inactive) | DOI "DOUBLE OPT-IN - RAINFOREST RADAR" `11` (`{{ params.DOIurl }}` present); RADAR welcome `2`; SIGNUP welcome `10`; sender domain today rainmakers.it (definitive sender postponed) |
+| Brevo | marketing webhook IRF Preview | `2718348` exists, event unsubscribed, **URL path `/it` and no auth — to correct by hand** to `/api/newsletter/brevo-webhook` + Bearer |
 | Vercel | project | `italian-rainforest-it-website` (team rainmakers3), Preview branch `preview/italianrainforest` |
 
 ## 3. Flows

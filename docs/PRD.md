@@ -478,3 +478,16 @@ result counts stay dynamic.
 
 **Exports.** `EXPORT_COLUMNS=public`, definitive (owner decision): public columns only, private
 and new columns removed (see § "Public database download" 5–6).
+
+## Pre-deploy audit — 2026-12-02
+
+Results and evidence: `ITALIAN_RAINFOREST_CRM_IMPLEMENTATION_STATUS.md` § "Audit 2026-12-02".
+Decisions recorded here:
+- Brevo lists: RADAR `7`, SIGNUP `14`, GOCCE `6` (never written). Unsubscription events of other
+  lists are ignored; events without `list_id` unsubscribe from RADAR only when Brevo confirms the
+  block, otherwise they are recorded as ignored (no erroneous unsubscription).
+- Public fields stay as in § "Consolidated public data rules": EMAIL remains reserved. Publishing
+  EMAIL (and removing INDUSTRY / STATUS) would need an explicit change of the P0 rules.
+- All sends stay disabled (`INTEGRATIONS_DISABLED=all`, welcome flags `false`,
+  `INTERNAL_NOTIFICATIONS_DISABLED=true`); templates 2 / 10 / 11 inactive; reconciliation cron not
+  scheduled.

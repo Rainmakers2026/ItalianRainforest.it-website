@@ -11,7 +11,7 @@ import {
   upsertBySupabaseId,
   type SubscriberRow,
 } from './airtable';
-import { outboundAllowed } from '../integrations/guard';
+import { assertOutboundOpen, outboundAllowed } from '../integrations/guard';
 import { BrevoError, getContact, isActiveMember, requestDoubleOptIn, sendTemplate } from './brevo';
 import { airtableSyncConfig, brevoConfig, newsletterConsentVersion, privacyNoticeVersion, publicOrigin, tokenSecret } from './config';
 import { signConfirmToken, verifyConfirmToken } from './token';
@@ -437,15 +437,40 @@ type BrevoEvent = {
 export async function handleBrevoEvent(e: BrevoEvent): Promise<'unsubscribed' | 'ignored' | 'duplicate' | 'stale' | 'unknown_contact'> {
   const cfg = brevoConfig();
   if (!cfg || e.event !== 'unsubscribe' || typeof e.email !== 'string') return 'ignored';
-  const lists = Array.isArray(e.list_id) ? e.list_id : typeof e.list_id === 'number' ? [e.list_id] : [];
-  // A list unsubscription concerns RADAR only when it lists the RADAR list; an empty list
-  // (account-level blocklist) also stops RADAR.
+  const lists = (Array.isArray(e.list_id) ? e.list_id : typeof e.list_id === 'number' ? [e.list_id] : []).map(Number).filter(Number.isInteger);
+  // A list unsubscription concerns RADAR only when it lists the RADAR list (GOCCE, SIGNUP and
+  // every other list are ignored without any write).
   if (lists.length && !lists.includes(cfg.listId)) return 'ignored';
   const sub = await findByEmail(e.email.trim().toLowerCase());
   if (!sub) return 'unknown_contact';
   const tsSec = Number(e.ts_event ?? e.ts);
   const occurredAt = Number.isFinite(tsSec) && tsSec > 0 ? new Date(tsSec * 1000).toISOString() : now();
   const externalId = `brevo:unsubscribe:${e.id ?? ''}:${sub.id}:${Number.isFinite(tsSec) ? tsSec : occurredAt}`;
+  // No list in the event: ambiguous (account-level blocklist, or a list event without its list).
+  // It unsubscribes from RADAR only when Brevo confirms it (contact blocklisted or unsubscribed
+  // from the RADAR list). If that cannot be checked (kill switch, Brevo unreachable) nothing
+  // changes: the event is recorded as ignored and the reconciliation catches a real block later.
+  if (!lists.length) {
+    let confirmed = false;
+    try {
+      assertOutboundOpen('brevo');
+      const c = await getContact(cfg, sub.email);
+      confirmed = !!c && (c.emailBlacklisted || c.listUnsubscribed.includes(cfg.listId));
+    } catch {
+      confirmed = false;
+    }
+    if (!confirmed) {
+      return (await event({
+        subscriber_id: sub.id,
+        event_type: 'EVENT_IGNORED',
+        external_event_id: externalId,
+        occurred_at: occurredAt,
+        details: { reason: 'ambiguous_no_list_unverified' },
+      }))
+        ? 'ignored'
+        : 'duplicate';
+    }
+  }
   if (sub.subscription_status === 'UNSUBSCRIBED' || sub.subscription_status === 'BLOCKED') {
     return (await event({
       subscriber_id: sub.id,

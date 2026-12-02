@@ -485,6 +485,40 @@ describe('unsubscription (Brevo webhook) → UNSUBSCRIBED → DISISCRITTI, then 
     expect(sub().subscription_status).toBe('SUBSCRIBED');
   });
 
+  it('a GOCCE (list 6) or SIGNUP (list 14) unsubscription never touches RADAR', async () => {
+    await subscribeAndConfirm();
+    for (const [eid, list] of [[11, [6]], [12, [14]], [13, [6, 14]]] as const) {
+      expect((await (await hook(unsub(Math.floor(Date.now() / 1000) + 5, [...list], eid))).json()).counts).toEqual({ ignored: 1 });
+    }
+    expect(sub().subscription_status).toBe('SUBSCRIBED');
+    expect(ext.airtable.records[UNSUBS] ?? []).toHaveLength(0);
+  });
+
+  it('an event without list_id is ambiguous: no unsubscription unless Brevo confirms a block', async () => {
+    await subscribeAndConfirm();
+    // Contact still active in Brevo: ignored, recorded, nothing changes.
+    expect((await (await hook(unsub(Math.floor(Date.now() / 1000) + 5, [], 21))).json()).counts).toEqual({ ignored: 1 });
+    expect(sub().subscription_status).toBe('SUBSCRIBED');
+    expect(db.tables.newsletter_consent_events.some((e) => (e.details as { reason?: string } | null)?.reason === 'ambiguous_no_list_unverified')).toBe(true);
+    // Kill switch: Brevo cannot be asked, so nothing changes even for a blocklisted contact.
+    ext.brevo.contacts.get(EMAIL)!.emailBlacklisted = true;
+    process.env.INTEGRATIONS_DISABLED = 'all';
+    try {
+      expect((await (await hook(unsub(Math.floor(Date.now() / 1000) + 6, [], 22))).json()).counts).toEqual({ ignored: 1 });
+      expect(sub().subscription_status).toBe('SUBSCRIBED');
+    } finally {
+      delete process.env.INTEGRATIONS_DISABLED;
+    }
+    // Account-level blocklist confirmed by Brevo: unsubscribed.
+    expect((await (await hook(unsub(Math.floor(Date.now() / 1000) + 7, [], 23))).json()).counts).toEqual({ unsubscribed: 1 });
+    expect(sub().subscription_status).toBe('UNSUBSCRIBED');
+  });
+
+  it('an unknown contact changes nothing', async () => {
+    const res = await hook({ event: 'unsubscribe', email: 'nobody-radar@example.org', id: 31, list_id: [LIST], ts: Math.floor(Date.now() / 1000) });
+    expect((await res.json()).counts).toEqual({ unknown_contact: 1 });
+  });
+
   it('an event older than the last status change is stale (out of order) and ignored', async () => {
     await subscribeAndConfirm();
     const res = await hook(unsub(Math.floor(Date.parse(String(sub().status_changed_at)) / 1000) - 3600));

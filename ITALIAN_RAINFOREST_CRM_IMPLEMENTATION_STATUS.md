@@ -126,19 +126,61 @@ check (expected: 200, `disabled: "all"`), then migration 09 when the owner decid
   options: Supabase pg_cron + pg_net (new, separate job; not migration 09), or GitHub Actions schedule.
   Without a scheduler the data refreshes on the first visit after 6 h.
 
-## Credential rotation plan (prepared, nothing revoked — needs the owner's authorization)
+## Credential rotation plan (audit 2026-12-02 — all 8 treated as compromised; nothing revoked by Claude)
 
-Order: create new → update every consumer → redeploy Preview (authorised) → verify → revoke old.
-New values are typed by the owner or piped from a local file, never printed or committed.
+Order for each: create new → update every consumer → redeploy Preview (authorised) → verify → revoke
+old. New values are typed by the owner (never in chat, never printed, never committed).
 
-| # | Credential | Consumers to update | Rotation | Side effects |
-|---|---|---|---|---|
-| 1 (urgent) | `AIRTABLE_SYNC_PAT` | `.env.local`, Vercel Preview | new PAT (scope: only the IRF CRM tables' base once separated), revoke old; delete master record `recOFcERNPXXRx9mv` (pasted credential) | it can write the master base today: limit scope with the base separation |
-| 2 | `SUPABASE_SERVICE_ROLE_KEY` | `.env.local`, Vercel Preview | prefer the new `sb_secret_…` API key (create, switch, then disable legacy JWT keys); rotating the legacy JWT secret also invalidates the anon key | all server writes; no client uses it |
-| 3 | `NEWSLETTER_CRON_SECRET` | `.env.local`, Vercel Preview, Supabase Vault `irf_reconcile_bearer` (`vault.update_secret`) | same value in all three, same moment | Cron not scheduled: no outage |
-| 4 | `BREVO_WEBHOOK_SECRET` | `.env.local`, Vercel Preview, Brevo webhook configuration (bearer) | update Brevo and Vercel together | webhooks with the old bearer are refused (Brevo retries) |
-| 5 | `NEWSLETTER_TOKEN_SECRET` | `.env.local`, Vercel Preview | new random value (≥ 32 bytes) | confirmation / unsubscribe links already sent stop working (no dual-secret support): today only 2 QA PENDING records, so rotate now |
-| 6 | `BREVO_SMTP_PASSWORD` | `.env.local`, Vercel Preview | new SMTP key in Brevo, revoke old | notifications disabled on Preview: no outage |
+| # | Credential | Consumers to update | Notes |
+|---|---|---|---|
+| 1 | Airtable CRM Sync PAT (`AIRTABLE_SYNC_PAT`) | `.env.local`, Vercel Preview | today it reaches ONLY the shared base `appvqTL4nbC6uzOQ6` (= master) with write: separate the CRM base first, then a PAT scoped to the CRM base only |
+| 2 | Airtable Master read-only PAT (`AIRTABLE_TOKEN`) | `.env.local`, Vercel Preview | scopes `data.records:read` + `schema.bases:read`, base `appvqTL4nbC6uzOQ6` only; read-only scope cannot be proven via API without a write attempt: confirm on the Airtable token page |
+| 3 | Supabase backend secret key (`SUPABASE_SERVICE_ROLE_KEY`, `sb_secret_…`) | `.env.local`, Vercel Preview | create a new secret key, switch, delete the old one (legacy JWT keys disabled) |
+| 4 | Brevo API key (`BREVO_API_KEY`) | `.env.local`, Vercel Preview **and Vercel Production** (found there 2026-12-02) | remove it from Production unless authorised |
+| 5 | Brevo SMTP key (`BREVO_SMTP_PASSWORD`) | `.env.local`, Vercel Preview | notifications disabled: no outage |
+| 6 | `BREVO_WEBHOOK_SECRET` | `.env.local`, Vercel Preview, Brevo webhook `2718348` (Bearer) | change all three together |
+| 7 | `NEWSLETTER_TOKEN_SECRET` | `.env.local`, Vercel Preview | invalidates confirmation links already sent (only 2 QA PENDING rows) |
+| 8 | `NEWSLETTER_CRON_SECRET` | `.env.local`, Vercel Preview, Supabase Vault `irf_reconcile_bearer` | same value in all three; the cron job is not scheduled |
 
-Not exposed: `AIRTABLE_TOKEN` (new, read-only). Verify after each step with the read-only checks
-(`npm run integrations:discover`, reconciliation 200 `disabled: "all"`).
+Former exposed PAT (pasted in master record `recOFcERNPXXRx9mv`): the record is gone (the view returns
+no header / credential-like row; direct read → not found). Its revocation **cannot be verified** any
+more (the value is no longer available anywhere readable): confirm on the Airtable token page that it
+is listed as revoked.
+
+## Audit 2026-12-02 (pre-deploy, read-only)
+
+Fingerprints = first 8 hex of SHA-256; Vercel "Secret" values cannot be read back, so Vercel ↔ local
+equality is **not verifiable** (only names, scope and age); Vault values cannot be decrypted by the
+MCP role (name + update time only).
+
+- **Local `.env.local`**: Brevo ids 14 / 7 / 10 / 2 / 11 present and correct; safety flags
+  `INTEGRATIONS_DISABLED=all`, `SIGNUP_WELCOME_ENABLED=false`, `NEWSLETTER_WELCOME_ENABLED=false`,
+  `INTERNAL_NOTIFICATIONS_DISABLED=true`; `EXPORT_COLUMNS=public`. Leftovers: `REVEAL_GATED_CONTACTS`
+  (dead), `AIRTABLE_LEADS_*`, `LEAD_WEBHOOK_*` (legacy lead sink), `IRF_GEO_DEMO`; no
+  `PRIVACY_POLICY_VERSION` locally (Preview has it). No duplicate names.
+- **Vercel Preview**: all names present; Brevo ids scoped to all Preview branches (others to the branch);
+  `BREVO_API_KEY` and `BREVO_DOI_TEMPLATE_ID` **also on Production**. Ages: `BREVO_WEBHOOK_SECRET`,
+  `NEWSLETTER_TOKEN_SECRET` 5 days, `SUPABASE_SERVICE_ROLE_KEY` 6 days (not rotated on Vercel). The
+  online deployment predates the Brevo ids and the new Brevo key: a redeploy is needed.
+- **Credential scan** (current values + credential shapes): working tree, all 42 Git commits, `.next`,
+  session temp files, local Claude transcripts → **none found**.
+- **Airtable**: both tokens list only base `appvqTL4nbC6uzOQ6` (permission create); the configured CRM
+  base `appUNDlLcUVMhC31V` → 403 for both. Live view: 1370 rows, 0 header / credential rows, 768
+  publishable, **refused** (VENTURE BUILDER / STARTUP STUDIO 0 of 53 — view filter). Schema check of
+  the IRF tables in the shared base (process-only overrides): **34 fields to fix**, unchanged.
+- **Supabase**: tables = migrations 01–11 column by column (compared with the enforced mock); RLS on, no
+  policy, no anon / authenticated grant; `pg_cron` 1.6.4, `pg_net` 0.20.4 (advisor: in schema public),
+  Vault secret `irf_reconcile_bearer` (updated 2026-12-02 12:25 UTC); **no cron job** (irf-reconcile not
+  scheduled). Rows: 17 registrations, all QA (`test-irf-qa+…@example.com`, SKIPPED) + 2 QA newsletter
+  rows (PENDING, no DOI cycle); consent events 0; welcome emails 0. Nothing deleted.
+- **Brevo** (read-only GET): free plan; lists 6 / 7 / 14 as above (0 subscribers each); templates 2 / 10 /
+  11 inactive, sender rainmakers.it; DOI template has `{{ params.DOIurl }}`; contact attributes
+  FIRSTNAME, LASTNAME, SUPABASE_ID, SOURCE_FORM exist (LANGUAGE, SOURCE not); webhook `2718348` points
+  to the IRF Preview with path `/it` and no auth (wrong), plus Rainmakers.it's own webhook (not ours).
+- **Code change**: Brevo events without `list_id` no longer unsubscribe unless Brevo confirms the block
+  (tests: GOCCE 6 / SIGNUP 14 ignored, ambiguous ignored under kill switch, unknown contact).
+- Tests: lint, typecheck, unit 261/261, build (snapshot), e2e 220/220 — isolated, no external write.
+- **Owner request vs P0 rules**: the audit brief lists 9 public fields including EMAIL and without
+  INDUSTRY / STATUS. EMAIL is a reserved field (P0) and is not published; the site publishes COMPANY
+  NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS, REGION, CITY, INDUSTRY, STATUS, GOOGLE MAPS LINK.
+  Not changed: explicit decision required.

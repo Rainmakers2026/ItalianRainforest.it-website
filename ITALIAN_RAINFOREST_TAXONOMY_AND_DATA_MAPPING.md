@@ -74,7 +74,7 @@ Colours: one hue per family (`taxonomy.ts`), always paired with the label.
 
 | | Snapshot (published) | Live view, real read-only check |
 |---|---|---|
-| Records read | public view export (CSV) over the master export | 1 371 rows (601 empty, 1 pasted header row) |
+| Records read | public view export (CSV) over the master export | 1 370 rows (601 empty; pasted header row removed by the owner — re-checked 2026-12-02) |
 | STARTUP excluded | 0 in the view (filtered upstream) | 0 |
 | INACTIVE excluded | 1 | 1 |
 | Publishable players | **820** | 768 → **refused** (VENTURE BUILDER / STARTUP STUDIO 0 instead of 53) |
@@ -92,6 +92,8 @@ family-office 8, banks 6, institution 34, media 74, associations 85, science-par
    disappears. Use **MAIN TYPE is not STARTUP** (exact). Until fixed, validation refuses the live data
    and the site keeps the last good dataset (snapshot).
 2. 601 empty rows: add **COMPANY NAME is not empty** (≈ 40 % fewer API calls per read).
-3. Record `recOFcERNPXXRx9mv` contains a pasted header row with a credential in COMPANY NAME: delete it
-   (and rotate that credential, see `ITALIAN_RAINFOREST_CRM_IMPLEMENTATION_STATUS.md`). The site already
-   drops it (header detection + credential detector).
+3. ~~Record `recOFcERNPXXRx9mv` with a pasted credential~~ — deleted (verified 2026-12-02). Confirm the
+   revocation of that credential on the Airtable token page (not verifiable by API any more).
+
+Public fields (P0): the audit brief of 2026-12-02 listed EMAIL among the published fields; EMAIL is a
+reserved field and stays private until an explicit change of the P0 rules (see the status file).
