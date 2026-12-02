@@ -8,7 +8,7 @@ import { getDictionary } from '@/lib/i18n';
 import { downloadRequiresEmail } from '@/lib/leads';
 import { alternates } from '@/lib/seo';
 
-export const revalidate = 3600;
+export const revalidate = 21600;
 export const dynamicParams = false;
 const KINDS = ['map', 'database'] as const;
 type Kind = (typeof KINDS)[number];

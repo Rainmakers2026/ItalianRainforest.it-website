@@ -1,6 +1,7 @@
 /**
  * P0 public data rules (CLAUDE.md "Public data rules"). These tests read the real
- * master export (data/source/irf-database.csv) and the generated public snapshot, so
+ * master export (data/source/irf-database.csv, with its public view overlaid when present)
+ * and the generated public snapshot, so
  * they keep guarding the site after every database update:
  *   - no record with MAIN TYPE = STARTUP is public (exact match, spaces/case normalised);
  *   - VENTURE BUILDER/STARTUP STUDIO and every other enabler type stays public;
@@ -8,7 +9,9 @@
  *     reach the snapshot, the public player, the API payload or the downloads;
  *   - one MAIN TYPE per player, counted once; per-type counts add up to the total.
  */
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+// @ts-expect-error plain ESM helper shared with the importer
+import { overlayPublicView, VIEW_FILE } from '../scripts/lib/public-view.mjs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { dedupe, isStartup, normalizeRecord, RESERVED_FIELDS, type Lookups, type RawRecord } from '@/lib/data/normalize';
@@ -65,8 +68,13 @@ function parseCsv(t: string): string[][] {
 const normName = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '');
 
 // ---------- master export (first occurrence of each name, like the importer) ----------
-const [headerRow, ...rows] = parseCsv(readFileSync('data/source/irf-database.csv', 'utf8').replace(/^﻿/, ''));
+const [headerRow, ...masterRows] = parseCsv(readFileSync('data/source/irf-database.csv', 'utf8').replace(/^﻿/, ''));
 const header = headerRow!;
+// The source rows exactly as the importer reads them: the public view of RAINMAKERS OS overlaid
+// on the master export (scripts/lib/public-view.mjs), in the master layout.
+const rows: string[][] = existsSync(VIEW_FILE)
+  ? overlayPublicView(header, masterRows, parseCsv(readFileSync(VIEW_FILE, 'utf8').replace(/^﻿/, '')), normName).rows
+  : masterRows;
 const col = (n: string) => header!.findIndex((h) => h.trim().toUpperCase() === n);
 const typeCol = col('MAIN TYPE') >= 0 ? col('MAIN TYPE') : col('PLAYER TYPE');
 const statusCol = col('STATUS');
@@ -132,18 +140,32 @@ describe('startup exclusion (MAIN TYPE = STARTUP, exact match)', () => {
 });
 
 describe('reserved fields never reach the browser', () => {
+  // Reserved values come from the ORIGINAL master rows (the overlay leaves them empty) and from
+  // the EMAIL column of the public view: none of them may reach the payload or the files.
+  const original = new Map<string, string[]>();
+  for (const r of masterRows) {
+    const k = normName((r[0] ?? '').trim());
+    if (k && !original.has(k)) original.set(k, r);
+  }
   const reservedValues = new Set<string>();
-  for (const { mainType, row } of master.values()) {
-    if (isStartup(mainType)) continue;
-    for (const f of RESERVED_FIELDS) {
-      const v = (row[col(f)] ?? '').trim();
-      // Long enough to be meaningful; short values like "VC" also appear in public text.
-      // Skip public URLs (INFORMATION SOURCE often repeats the website) and single words.
-      if (col(f) >= 0 && v.length >= 8 && /[\s@\d]/.test(v) && !/^https?:\/\/\S+$/i.test(v)) reservedValues.add(v.toUpperCase());
-    }
+  const addValue = (raw: string | undefined) => {
+    const v = (raw ?? '').trim();
+    // Long enough to be meaningful; short values like "VC" also appear in public text.
+    // Skip public URLs (INFORMATION SOURCE often repeats the website) and single words.
+    if (v.length >= 8 && /[\s@\d]/.test(v) && !/^https?:\/\/\S+$/i.test(v)) reservedValues.add(v.toUpperCase());
+  };
+  for (const k of enablerKeys) {
+    const row = original.get(k);
+    if (row) for (const f of RESERVED_FIELDS) if (col(f) >= 0) addValue(row[col(f)]);
+  }
+  if (existsSync(VIEW_FILE)) {
+    const [vh, ...vr] = parseCsv(readFileSync(VIEW_FILE, 'utf8').replace(/^﻿/, ''));
+    const email = vh!.findIndex((h) => h.trim().toUpperCase() === 'EMAIL');
+    const enablers = new Set(enablerKeys);
+    for (const r of vr) if (enablers.has(normName((r[0] ?? '').trim()))) addValue(r[email]);
   }
   const secondaryOnly = new Set<string>();
-  for (const { mainType, row } of master.values()) if (!isStartup(mainType)) secondaryOnly.add((row[col('SECONDARY TYPE')] ?? '').trim().toUpperCase());
+  for (const k of enablerKeys) secondaryOnly.add((original.get(k)?.[col('SECONDARY TYPE')] ?? '').trim().toUpperCase());
 
   it('the snapshot only holds allowlisted fields', () => {
     const allowed = new Set(['COMPANY NAME', 'WEBSITE', 'SHORT DESCRIPTION', 'MAIN TYPE', 'MAIN TYPE (EXPORT)', 'ADDRESS', 'ADDRESS CHECK', 'REGION', 'PROVINCE', 'CITY', 'INDUSTRY', 'STATUS', 'LOGO FLAG', 'LOGO', 'Latitude', 'Longitude', 'GEO PRECISION']);

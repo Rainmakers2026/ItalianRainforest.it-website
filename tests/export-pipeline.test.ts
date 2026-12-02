@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { buildPublicDataset, normalizeRecord, type Lookups, type RawRecord } from '@/lib/data/normalize';
 import { buildExport, MASTER_COLUMNS, RESERVED_EXPORT_COLUMNS, validateExportSchema } from '@/lib/export';
 import { applyFilters, DEFAULT_FILTERS } from '@/lib/filters';
+import { PRIVATE_FILE_COLUMNS, PUBLIC_FILE_COLUMNS } from './support/public-columns';
 
 const snapshot = JSON.parse(readFileSync('data/snapshot/irf-records.json', 'utf8')) as { records: RawRecord[] };
 const lookups: Lookups = {
@@ -51,14 +52,18 @@ describe('steps 7–11: the file', () => {
     expect(f.rows).toHaveLength(applyFilters(players, { ...DEFAULT_FILTERS, categories: ['vc'], region: 'lombardia' }).length);
   });
 
-  it('rebuilds the master columns, public values only, reserved columns empty', () => {
+  it('keeps only the approved public columns, master names and relative order; private columns removed', () => {
     const f = buildExport(players, schema, sp('scope=all'));
-    expect(f.columns).toEqual(schema);
+    expect(f.columns).toEqual([...PUBLIC_FILE_COLUMNS]);
+    expect(f.columns).toEqual(schema.filter((c) => (PUBLIC_FILE_COLUMNS as readonly string[]).includes(c)));
     expect(f.rows).toHaveLength(players.length);
-    for (const c of RESERVED_EXPORT_COLUMNS) {
-      const i = f.columns.indexOf(c);
-      expect(f.rows.every((r) => r[i] === '')).toBe(true);
-    }
+    expect(f.rows.every((r) => r.length === PUBLIC_FILE_COLUMNS.length)).toBe(true);
+    for (const c of [...RESERVED_EXPORT_COLUMNS, ...PRIVATE_FILE_COLUMNS]) expect(f.columns).not.toContain(c);
+  });
+
+  it('a new master column is left out automatically (private by default)', () => {
+    const f = buildExport(players, [...schema, 'SOME FUTURE COLUMN', 'Pasted field 1'], sp('scope=all'));
+    expect(f.columns).toEqual([...PUBLIC_FILE_COLUMNS]);
   });
 
   it('validates the schema metadata before generating the file', () => {

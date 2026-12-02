@@ -5,17 +5,15 @@ import { applyFilters, parseFilters } from '@/lib/filters';
 /**
  * Downloadable files (CLAUDE.md "Downloads", PRD § "Public database download").
  *
- * Structure: exactly the columns of the Rainmakers OS master — same number, same original
- * names, same order (read from the import, `getExportColumns()`), nothing added, removed,
- * renamed or merged. MAIN TYPE keeps its master name even though the interface says
- * PLAYER TYPE.
+ * Definitive layout (owner decision, EXPORT_COLUMNS=public): the files contain ONLY the
+ * approved public columns of the Rainmakers OS master, with their original names and in
+ * the master's relative order (read from the import / Airtable, `getExportColumns()`).
+ * MAIN TYPE keeps its master name even though the interface says PLAYER TYPE.
  *
- * Content: only public values. A cell is filled only through the allowlist below (master
- * column → public field of the player). Reserved columns (REFERENCE, INFORMATION SOURCE,
- * SECONDARY TYPE, PHONE, EMAIL) and any column not in the allowlist — including future
- * ones — are present as headers with completely empty cells. This structural exception
- * applies to the files only: reserved fields stay absent from interface, public dataset,
- * API and payloads.
+ * Private columns (REFERENCE, INFORMATION SOURCE, SECONDARY TYPE, PHONE, EMAIL, LOGO) and
+ * every column not in the allowlist below — including future ones — are removed from the
+ * structure: no header, no empty or hidden column, no metadata. A column becomes public
+ * only through an explicit, approved change to PUBLIC_VALUES (frozen by the tests).
  */
 
 /** The documented structure of the master export (fallback when the import schema is missing). */
@@ -38,7 +36,7 @@ export const MASTER_COLUMNS = [
   'LOGO',
 ] as const;
 
-/** Columns that are always empty in the files (headers only). Everything outside PUBLIC_VALUES is empty too. */
+/** Private master columns: never in the files (nor anywhere public). Everything outside PUBLIC_VALUES is private too. */
 export const RESERVED_EXPORT_COLUMNS = ['REFERENCE', 'INFORMATION SOURCE', 'SECONDARY TYPE', 'PHONE', 'EMAIL'] as const;
 
 /** Public Google Maps link of a player: its coordinates, or a search on name + place. */
@@ -55,7 +53,7 @@ const STATUS_VALUE = { active: 'ACTIVE', unverified: '', inactive: 'INACTIVE' } 
  * The allowlist: master column (normalised name) → public value. Same meaning as in the
  * master. Private by default: a column is published only when it is listed here, by an
  * explicit, approved code change (guarded by tests/public-rules.test.ts). New master
- * columns are never added automatically: they appear in the files as empty headers.
+ * columns are never added automatically: they are left out of the files.
  */
 const PUBLIC_VALUES: Record<string, (p: PublicPlayer) => string> = {
   'COMPANY NAME': (p) => p.name,
@@ -73,7 +71,8 @@ const PUBLIC_VALUES: Record<string, (p: PublicPlayer) => string> = {
     const loc = p.location.source === 'data' ? p.location : { ...p.location, lat: null, lng: null };
     return googleMapsLink(p.name, loc);
   },
-  LOGO: (p) => (p.logo ? 'SI' : 'NO'),
+  // LOGO is a private column of the master (owner decision, live source "IRF Public"): left
+  // out of the files — like REFERENCE, INFORMATION SOURCE, SECONDARY TYPE, PHONE, EMAIL.
 };
 
 const norm = (c: string) => c.replace(/\s+/g, ' ').trim().toUpperCase();
@@ -103,7 +102,7 @@ export function validateExportSchema(columns: unknown): string[] {
   return names;
 }
 
-/** One row per player, one cell per master column, in the master order. */
+/** One row per player, one cell per column, in the given order (private columns would be empty). */
 export function exportTable(players: PublicPlayer[], columns: readonly string[] = MASTER_COLUMNS): string[][] {
   const getters = columns.map(columnValue);
   return players.map((p) => getters.map((g) => (g ? g(p) : '')));
@@ -129,22 +128,20 @@ export type ExportFile = { scope: ExportScope; columns: string[]; rows: string[]
 
 /**
  * Steps 7–11 of the export pipeline (CLAUDE.md "Export pipeline"), on the public dataset
- * only: user filters → master column structure → public values → reserved columns as
- * empty cells → validation. Reserved values are never fetched: the only inputs are the
- * public players and the schema metadata (column names). Throws instead of producing a
- * file that breaks the rules.
+ * only: user filters → master column order → approved public columns only → public
+ * values → validation. Private values are never fetched: the only inputs are the public
+ * players and the schema metadata (column names). Throws instead of producing a file that
+ * breaks the rules.
  */
 export function buildExport(players: PublicPlayer[], schema: readonly string[], sp: URLSearchParams): ExportFile {
-  const columns = validateExportSchema(schema);
+  const columns = validateExportSchema(schema).filter((c) => columnValue(c));
+  if (!columns.length) throw new Error('export: no public column');
   const { scope, list } = selectForExport(players, sp);
   const rows = exportTable(list, columns);
   // Validation of the file content before it is generated.
   if (rows.length !== list.length) throw new Error('export: row count differs from the selection');
-  const empty = columns.map((c, i) => (columnValue(c) ? -1 : i)).filter((i) => i >= 0);
-  for (const r of rows) {
-    if (r.length !== columns.length) throw new Error('export: row width differs from the schema');
-    if (empty.some((i) => r[i] !== '')) throw new Error('export: value in a reserved column');
-  }
+  if (columns.some((c) => !columnValue(c))) throw new Error('export: private column in the file');
+  for (const r of rows) if (r.length !== columns.length) throw new Error('export: row width differs from the schema');
   return { scope, columns, rows };
 }
 
@@ -161,16 +158,13 @@ const csvCell = (v: string) => {
   return /[",\n\r;]|^\s|\s$/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 
-/**
- * The table without the columns that are empty by rule (reserved, not approved). For the
- * map PDF list: reserved headers appear only in the CSV / XLSX files, nowhere else.
- */
+/** The table without any column outside the public allowlist (defensive filter, also used by the map PDF list). */
 export function publicColumnsOnly(columns: readonly string[], rows: string[][]): { columns: string[]; rows: string[][] } {
   const keep = columns.map((c, i) => (columnValue(c) ? i : -1)).filter((i) => i >= 0);
   return { columns: keep.map((i) => columns[i]!), rows: rows.map((r) => keep.map((i) => r[i] ?? '')) };
 }
 
-/** CSV UTF-8 (BOM, CRLF): the master header row, then the rows. An empty result still has the header. */
+/** CSV UTF-8 (BOM, CRLF): the public header row, then the rows. An empty result still has the header. */
 export function toCsv(columns: readonly string[], rows: string[][]): string {
   const lines = [columns.map(csvCell).join(','), ...rows.map((r) => r.map(csvCell).join(','))];
   return `﻿${lines.join('\r\n')}\r\n`;

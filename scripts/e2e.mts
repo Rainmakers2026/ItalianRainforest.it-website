@@ -5,7 +5,7 @@
  *     no startup, no reserved field name or value;
  *   - downloads (the production default: email-gated POST): complete and filtered, CSV and
  *     XLSX, every filter at once, exported rows = filtered results, master structure,
- *     reserved columns empty, CSV ↔ XLSX identical, file names;
+ *     public columns only (EXPORT_COLUMNS=public, definitive), CSV ↔ XLSX identical, file names;
  *   - the "Scarica database" dialog: counts, default choice, zero results, real downloads;
  *   - the Rainmakers OS master (data/source) is byte-identical before and after;
  *   - form submissions → Supabase, against a SIMULATED Supabase (tests/support/supabase-mock.ts
@@ -15,7 +15,9 @@
  *     to any real system.
  * Any exposure of a startup or of reserved information fails the run (blocking for deploy).
  *
- *   npm run build && npm run test:e2e        (Chrome is needed for the UI part)
+ *   npm run build:snapshot && npm run test:e2e        (Chrome is needed for the UI part)
+ * (`build:snapshot` = `next build` with the live source blanked, so the prerendered pages come
+ * from the committed snapshot like the e2e server.)
  */
 import { spawn, type ChildProcess } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
@@ -211,6 +213,14 @@ const env = {
   ...process.env,
   NODE_ENV: 'production',
   PORT: String(PORT),
+  // Public data: the committed snapshot, never the live Airtable view (.env.local may carry a
+  // real read-only token): deterministic counts, no Airtable request from the run.
+  AIRTABLE_TOKEN: '',
+  AIRTABLE_BASE_ID: '',
+  AIRTABLE_TABLE: '',
+  AIRTABLE_VIEW: '',
+  DATA_REFRESH_SECRET: '',
+  CRON_SECRET: '',
   // Never send test leads anywhere (no staging base, no webhook): only the local mock.
   AIRTABLE_LEADS_TOKEN: '',
   AIRTABLE_LEADS_BASE_ID: '',
@@ -340,9 +350,11 @@ try {
   );
   const leakedStartups = players.filter((p) => startupNames.has(p.name.trim().toLowerCase())).map((p) => p.name);
   check(leakedStartups.length === 0, 'no startup of the master appears among the public players', leakedStartups.slice(0, 5).join(', '));
+  // Master spelling "VENTURE BUILDER/STARTUP STUDIO", view spelling with spaces around the slash.
+  const vbCount = players.filter((p) => (p.mainType ?? '').replace(/\s*\/\s*/g, '/').toUpperCase() === 'VENTURE BUILDER/STARTUP STUDIO').length;
   check(
-    players.filter((p) => p.mainType === 'VENTURE BUILDER/STARTUP STUDIO').length > 10,
-    `VENTURE BUILDER/STARTUP STUDIO included (${players.filter((p) => p.mainType === 'VENTURE BUILDER/STARTUP STUDIO').length})`,
+    vbCount > 10,
+    `VENTURE BUILDER/STARTUP STUDIO included (${vbCount})`,
   );
   check(new Set(players.map((p) => p.name.toLowerCase().replace(/\s+/g, ' ').trim())).size === players.length, 'no duplicate player');
   check(
@@ -423,7 +435,11 @@ try {
   // ---------- 2. downloads over HTTP --------------------------------------------------
   section('2. Downloads (production default: email-gated POST)');
   check((await fetch(`${BASE}/api/download?scope=all`)).status === 405, 'GET without sign-up is refused (405)');
-  const schema = (JSON.parse(readFileSync('data/snapshot/export-schema.json', 'utf8')) as { columns: string[] }).columns;
+  const master = (JSON.parse(readFileSync('data/snapshot/export-schema.json', 'utf8')) as { columns: string[] }).columns;
+  // Definitive layout (EXPORT_COLUMNS=public): the approved public columns only, master order.
+  const PUBLIC_COLS = ['COMPANY NAME', 'WEBSITE', 'SHORT DESCRIPTION', 'MAIN TYPE', 'ADDRESS', 'REGION', 'CITY', 'INDUSTRY', 'STATUS', 'GOOGLE MAPS LINK'];
+  const schema = master.filter((c) => PUBLIC_COLS.includes(c));
+  const PRIVATE_COLS = [...RESERVED, 'LOGO', 'Pasted field 1'];
   const combos = [
     'scope=all',
     '',
@@ -454,7 +470,7 @@ try {
     check(csvBuf[0] === 0xef && csvBuf[1] === 0xbb && csvBuf[2] === 0xbf, `[${label}] CSV is UTF-8 with BOM`);
     check(
       sameJson(csv[0], schema) && sameJson(xlsx[0], schema),
-      `[${label}] header = master schema (${schema.length} columns, same order)`,
+      `[${label}] header = public columns only (${schema.length}, master order)`,
     );
     check(
       csv.length - 1 === expected.length &&
@@ -472,8 +488,8 @@ try {
       ),
       `[${label}] CSV and XLSX identical`,
     );
-    const emptyReserved = RESERVED.every((c) => csv.slice(1).every((r) => r[schema.indexOf(c)] === ''));
-    check(emptyReserved, `[${label}] reserved columns present with completely empty cells`);
+    const noPrivate = PRIVATE_COLS.every((c) => !csv[0]!.includes(c) && !xlsx[0]!.includes(c)) && csv.every((r) => r.length === schema.length);
+    check(noPrivate, `[${label}] no private column in the file structure (CSV and XLSX)`);
     check(!csv.slice(1).some((r) => r[schema.indexOf('MAIN TYPE')]!.trim().toUpperCase() === 'STARTUP'), `[${label}] no STARTUP row`);
     check(leaks(csvBuf.toString('utf8')).length === 0, `[${label}] no reserved value in the file`);
   }
@@ -804,8 +820,8 @@ try {
       `filtered XLSX downloaded: ${file?.name} (${grid.length - 1} rows = ${expected.length} results on screen)`,
     );
     check(
-      sameJson(grid[0], schema) && RESERVED.every((c) => grid.slice(1).every((x) => x[schema.indexOf(c)] === '')),
-      'XLSX from the UI: master header, reserved cells empty',
+      sameJson(grid[0], schema) && PRIVATE_COLS.every((c) => !grid[0]!.includes(c)),
+      'XLSX from the UI: public header only, no private column',
     );
 
     // c) search typed in the UI, combined with the URL filters

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:snapshot": "node scripts/build-snapshot.mjs",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -22,6 +23,8 @@
     "images:prepare": "node scripts/prepare-images.mjs",
     "data:import": "node scripts/import-irf-csv.mjs",
     "data:geocode": "node scripts/geocode-irf.mjs && node scripts/import-irf-csv.mjs",
+    "data:live-check": "node --conditions=react-server --import ./scripts/register-ts.mjs scripts/data-live-check.mts",
+    "stats:monthly": "node --conditions=react-server --import ./scripts/register-ts.mjs scripts/stats-monthly.mts",
     "infographic:build": "node --import ./scripts/register-ts.mjs scripts/build-infographic.mts",
     "brand:prepare": "node scripts/prepare-brand.mjs",
     "logos:scrape": "node scripts/scrape-logos.mjs",

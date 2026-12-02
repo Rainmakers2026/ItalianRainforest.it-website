@@ -12,6 +12,7 @@ import { inflateRawSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { buildPublicDataset, fieldMap, readFields, RESERVED_FIELDS, type Lookups, type RawRecord } from '@/lib/data/normalize';
 import { buildExport, exportTable, neutralizeFormula, PUBLIC_EXPORT_COLUMNS, publicColumnsOnly, RESERVED_EXPORT_COLUMNS, toCsv } from '@/lib/export';
+import { PRIVATE_FILE_COLUMNS, PUBLIC_FILE_COLUMNS } from './support/public-columns';
 import { toXlsx } from '@/lib/xlsx';
 
 function parseCsv(t: string): string[][] {
@@ -90,22 +91,22 @@ describe('the Rainmakers OS master is preserved', () => {
 describe('private by default: new master columns', () => {
   it('the public allowlist is an explicit, approved list (never extended automatically)', () => {
     expect([...PUBLIC_EXPORT_COLUMNS].sort()).toEqual(
-      ['ADDRESS', 'CITY', 'COMPANY NAME', 'GOOGLE MAPS LINK', 'INDUSTRY', 'LOGO', 'MAIN TYPE', 'PLAYER TYPE', 'REGION', 'SHORT DESCRIPTION', 'STATUS', 'WEBSITE'].sort(),
+      ['ADDRESS', 'CITY', 'COMPANY NAME', 'GOOGLE MAPS LINK', 'INDUSTRY', 'MAIN TYPE', 'PLAYER TYPE', 'REGION', 'SHORT DESCRIPTION', 'STATUS', 'WEBSITE'].sort(),
     );
     for (const c of RESERVED_EXPORT_COLUMNS) expect(PUBLIC_EXPORT_COLUMNS).not.toContain(c);
   });
 
-  it('a new master column becomes an empty header in CSV and XLSX', () => {
+  it('a new master column is excluded automatically from CSV and XLSX (no header, no cell)', () => {
     const cols = [...schema.slice(0, 5), 'NEW PRIVATE FIELD', ...schema.slice(5), 'Another New Column'];
     const f = buildExport(players, cols, new URLSearchParams('scope=all'));
-    expect(f.columns).toEqual(cols);
-    for (const name of ['NEW PRIVATE FIELD', 'Another New Column']) {
-      const i = cols.indexOf(name);
-      expect(f.rows.every((r) => r[i] === '')).toBe(true);
-    }
+    expect(f.columns).toEqual([...PUBLIC_FILE_COLUMNS]);
     const csvHeader = toCsv(f.columns, f.rows).replace(/^﻿/, '').split('\r\n')[0];
-    expect(csvHeader).toBe(cols.join(','));
-    expect(sheetXml(toXlsx(f.columns, f.rows))['xl/worksheets/sheet1.xml']).toContain('NEW PRIVATE FIELD');
+    expect(csvHeader).toBe(PUBLIC_FILE_COLUMNS.join(','));
+    const sheet = sheetXml(toXlsx(f.columns, f.rows))['xl/worksheets/sheet1.xml']!;
+    for (const name of ['NEW PRIVATE FIELD', 'Another New Column']) {
+      expect(csvHeader).not.toContain(name);
+      expect(sheet).not.toContain(name);
+    }
   });
 
   it('a live source is read through the allowlist only, never reserved or unknown columns', () => {
@@ -155,17 +156,14 @@ describe('reserved information is not retrievable from any public surface', () =
     expect(players.some((p) => (p.mainType ?? '').trim().toUpperCase() === 'STARTUP')).toBe(false);
   });
 
-  it('CSV and XLSX: reserved headers present, cells completely empty, no reserved value', () => {
-    for (const c of RESERVED_EXPORT_COLUMNS) {
-      const i = csvAll.columns.indexOf(c);
-      expect(i).toBeGreaterThanOrEqual(0);
-      expect(csvAll.rows.every((r) => r[i] === '')).toBe(true);
-    }
+  it('CSV and XLSX: only the public columns, no private header and no reserved value', () => {
+    expect(csvAll.columns).toEqual([...PUBLIC_FILE_COLUMNS]);
+    for (const c of PRIVATE_FILE_COLUMNS) expect(csvAll.columns).not.toContain(c);
     const text = (toCsv(csvAll.columns, csvAll.rows) + sheetXml(toXlsx(csvAll.columns, csvAll.rows))['xl/worksheets/sheet1.xml']).toLowerCase();
     expect([...reservedValues].filter((v) => text.includes(v))).toEqual([]);
   });
 
-  it('the map PDF list (JSON) carries no reserved header: the exception is for CSV / XLSX only', () => {
+  it('the map PDF list (JSON) carries no private header either', () => {
     const t = publicColumnsOnly(csvAll.columns, csvAll.rows);
     for (const c of RESERVED_EXPORT_COLUMNS) expect(t.columns).not.toContain(c);
     expect(t.columns).toContain('COMPANY NAME');

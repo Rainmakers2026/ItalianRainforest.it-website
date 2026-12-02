@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { PROVINCES, REGIONS } from '../geo/territories';
 import { PublicPlayerSchema, type PlayerLocation, type PlayerLogo, type PublicPlayer } from './schema';
 import { categoryFromSource, type CategoryKey, type StatusKey } from './taxonomy';
+import { liveRequestFields } from './public-fields';
 
 /**
  * Column names of the IRF database, identical in the CSV export and in the Airtable
@@ -63,16 +64,12 @@ export function fieldMap(env: string | undefined = process.env.AIRTABLE_FIELD_MA
 }
 export const FIELDS = fieldMap();
 
-/** Master columns that carry public data (the read allowlist of a live source). */
-const CORE_READ: FieldKey[] = ['name', 'website', 'description', 'types', 'address', 'region', 'city', 'industry', 'status', 'logo'];
 /**
- * Fields requested from a live source (Airtable): the allowlist only, never a reserved or
- * unknown column. With the table's column names, every allowlisted column that exists;
- * without them, the core public columns of the master.
+ * Fields requested from the live source (Airtable view "IRF Public"): the central allowlist of
+ * src/lib/data/public-fields.ts, never a reserved, private or unknown column.
  */
 export function readFields(columns: readonly string[] | null): string[] {
-  const all = [...new Set(Object.values(FIELDS))].filter((f) => !isReserved(f));
-  return columns ? all.filter((f) => columns.includes(f)) : CORE_READ.map((k) => FIELDS[k]);
+  return liveRequestFields(columns);
 }
 
 /** MAIN TYPE normalised for comparisons: spaces collapsed, upper case, "A / B" → "A/B". */

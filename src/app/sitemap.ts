@@ -3,7 +3,7 @@ import { getDataset } from '@/lib/data/provider';
 import { LOCALES } from '@/lib/i18n/config';
 import { absoluteUrl } from '@/lib/site';
 
-export const revalidate = 3600;
+export const revalidate = 21600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { updatedAt } = await getDataset();

@@ -18,22 +18,23 @@ Full text: `docs/PRD.md` § "Consolidated public data rules".
 | Public dataset | excluded | fields and values absent |
 | Public interface | excluded | fields hidden, values absent |
 | Public APIs | excluded | fields and values absent |
-| CSV and XLSX files | excluded | headers present, cells completely empty |
+| CSV and XLSX files | excluded | columns removed (no header, no cell) — `EXPORT_COLUMNS=public`, definitive |
 
-- **The only structural exception** to the exclusion of reserved fields is the presence of
-  their headers in the CSV / XLSX files. Nothing else — API, JSON (also the map PDF list),
-  payload, metadata (no flags such as "has an email"), static assets — can expose a
-  reserved field, its name outside those files, or its values. `/api/contact-request`
+- **No exception.** Since the owner's final decision (`EXPORT_COLUMNS=public`, definitive) the
+  CSV / XLSX files no longer carry reserved headers either. Nothing — files, API, JSON (also
+  the map PDF list), payload, metadata (no flags such as "has an email"), static assets — can
+  expose a reserved field, its name or its values. `/api/contact-request`
   records the request and never returns contact details.
 - **Every Rainmakers OS update flows through automatically** (`npm run data:import`, or the
   live Airtable source): public dataset, counts and files follow it.
 - **New master columns: private by default.** The export schema follows the master
   automatically (import → `data/snapshot/export-schema.json`; Airtable → Metadata API,
-  names only) and the files show the new headers with completely empty cells. A field is
+  names only); new columns are left out of the files automatically. A field is
   published only after explicit approval, by adding it to the allowlist in
   `src/lib/export.ts` (`PUBLIC_VALUES`, frozen by `tests/public-rules.test.ts`) — never
-  automatically. Live sources are read through the allowlist only (`readFields()`);
-  `AIRTABLE_FIELD_MAP` can never point a public field at a reserved column.
+  automatically. Live sources are read through the allowlist only (`readFields()` →
+  `LIVE_PUBLIC_FIELDS` in `src/lib/data/public-fields.ts`, exact Airtable names, plus a second
+  filter `keepAllowlisted`); `AIRTABLE_FIELD_MAP` does not apply to the live read.
 - **CSV / formula injection.** CSV cells starting with = + - @ (also full-width, also after
   spaces) or tab / CR / LF get a leading apostrophe; XLSX cells are inline text with text
   format and quotePrefix, never formulas.
@@ -56,8 +57,8 @@ Full text: `docs/PRD.md` § "Public data visibility & player type classification
    taxonomy (one value, never for startups).
 4. **Reserved fields never reach the browser** (API, JSON, page payload, metadata, static
    assets): REFERENCE, INFORMATION SOURCE, SECONDARY TYPE, PHONE, EMAIL — never read at
-   all, not even server-side. Use allowlists, never blocklists. Only exception, structural
-   and limited to CSV / XLSX files: their column *names* appear as headers with empty cells.
+   all, not even server-side. Use allowlists, never blocklists. No exception: the CSV / XLSX
+   files do not carry their names either (`EXPORT_COLUMNS=public`, definitive).
 5. **One pipeline, one public dataset.** See "Export pipeline" below. The rules live only in
    `scripts/import-irf-csv.mjs` (snapshot) and `src/lib/data/normalize.ts`
    (`buildPublicDataset()`, snapshot and Airtable); every consumer — site, APIs, downloads,
@@ -84,18 +85,21 @@ Full text: `docs/PRD.md` § "Public data visibility & player type classification
    `src/lib/export.ts` (the only data-file endpoint is `/api/download`; PDF is rendered in the
    browser from the rows that endpoint returns). The Rainmakers OS master (`data/source/`) is
    never served, copied to `public/` or downloadable.
-5. **Master structure.** Every downloadable data file (CSV, XLSX) has exactly the columns of
-   the master: same number, original names, same order, same meaning — nothing added,
-   removed, renamed or merged. The file says `MAIN TYPE` (master name, with the master
-   value) even though the interface says PLAYER TYPE. The structure is read from the import
-   (`data/snapshot/export-schema.json`, column names only) and follows the master
-   automatically. No per-user column picking.
-6. **Reserved columns: headers only.** REFERENCE, INFORMATION SOURCE, SECONDARY TYPE, PHONE,
-   EMAIL and any master column not in the public allowlist (also future ones) are present
-   with completely empty cells — no values, placeholders, formulas, comments or metadata.
-   This exception is structural and for CSV / XLSX only; interface, public dataset, APIs,
-   payloads (also the map PDF list) and metadata never contain reserved fields (names or
-   values).
+5. **Public columns only (definitive, owner decision — `EXPORT_COLUMNS=public`).** Every
+   downloadable data file (CSV, XLSX), complete or filtered, contains only the approved public
+   columns of the master, with their original names, in the master's relative order: COMPANY
+   NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS, REGION, CITY, INDUSTRY, STATUS,
+   GOOGLE MAPS LINK (10). The file says `MAIN TYPE` (master name) even though the interface
+   says PLAYER TYPE. The order is read from the import / Airtable
+   (`data/snapshot/export-schema.json`, column names only). No per-user column picking. The
+   layout is enforced in code (`buildExport()`): no environment value can restore the old
+   master layout; `EXPORT_COLUMNS=public` is set in `.env.local` and Vercel Preview as a record
+   of the decision.
+6. **Private columns removed.** REFERENCE, INFORMATION SOURCE, SECONDARY TYPE, PHONE, EMAIL,
+   LOGO, Pasted field 1 and any master column not in the public allowlist (also future ones)
+   are not in the files at all — no header, no empty or hidden column, no placeholder,
+   comment, extra sheet or metadata. A new column is published only with the owner's
+   explicit authorisation (allowlist change in `src/lib/export.ts` + `tests/support/public-columns.ts`).
 7. **Formats: CSV UTF-8 and XLSX only**, both for Excel and Google Sheets, with the same
    publishability, structure, privacy and filtering rules. CSV: UTF-8 with BOM, CRLF,
    formula-injection guard. XLSX: `src/lib/xlsx.ts` (no dependency), text cells only — no
@@ -119,9 +123,9 @@ Guarded by `tests/download-scope.test.ts`, `tests/download-formats.test.ts`,
 2. validate, normalise, deduplicate → 3. exclude MAIN TYPE exactly `STARTUP` (spaces and
    case normalised; `VENTURE BUILDER/STARTUP STUDIO` and every other type containing the word
    stay) → 4. other publishability rules → 5. public field allowlist → 6. public dataset
-   (`buildPublicDataset()`) → 7. user filters (`applyFilters`) → 8. rebuild the master columns
-   → 9. public values only → 10. reserved columns as empty cells → 11. validate and
-   generate the file (`buildExport()`: schema check, row count, width, empty reserved cells).
+   (`buildPublicDataset()`) → 7. user filters (`applyFilters`) → 8. master column order
+   → 9. approved public columns only → 10. public values → 11. validate and generate the file
+   (`buildExport()`: schema check, row count, width, no private column).
 - File generation never fetches reserved values: its only inputs are the public dataset and
   the authorised schema metadata (column names).
 - MAIN TYPE is the only public classification; SECONDARY TYPE affects no classification,
@@ -230,3 +234,25 @@ Before every push, all of these pass (fix the cause, never weaken a test):
   `INTERNAL_NOTIFICATIONS_DISABLED`. Tests use a fake transport; e2e disables SMTP — never a real send
   from tests. Real test sends need explicit authorization each time.
 - Airtable sync base id is `appUNDlLcUVMhC31V` (lowercase l); tables NEWSLETTER SUBSCRIBED / UNSUBSCRIBED USERS.
+
+## Live source: Airtable RAINMAKERS OS, view "IRF Public" (P0, full text: `docs/PRD.md` § "Live source")
+
+- Base `appvqTL4nbC6uzOQ6`, table `tblrIdWOLLeGADUuP`, view `viw2ITK9e32SL2MsO` ("IRF Public"), read-only
+  token `AIRTABLE_TOKEN` (never equal to `AIRTABLE_SYNC_PAT`: the site refuses). Never the duplicate table
+  "ITALIAN RAINFOREST DB/MAP". GET only (`scripts/check-airtable-readonly.mjs`), no browser call.
+- Fields: request allowlist `LIVE_PUBLIC_FIELDS` + second filter; EMAIL, PHONE, LOGO, REFERENCE,
+  INFORMATION SOURCE, SECONDARY TYPE, Pasted field 1 and every new column are private. Hiding a field in
+  the view is not a protection. Mapping: `ITALIAN_RAINFOREST_TAXONOMY_AND_DATA_MAPPING.md`.
+- One shaping module for live and snapshot: `src/lib/data/shape-record.mjs` (empty / header /
+  credential-like rows dropped, exact STARTUP, INACTIVE, dedupe, CRM notes). Parity tested.
+- Refresh every 6 h (`DATA_REVALIDATE_SECONDS=21600`, `unstable_cache` tag `irf-dataset`, ISR 21600);
+  without visits only through `/api/data/refresh` (bearer `DATA_REFRESH_SECRET` / `CRON_SECRET`) called by
+  a scheduler — not configured (needs authorization).
+- Validation before publishing (`assessLive`): ≥ 50 players, ≥ 85 % of the reference snapshot, no type
+  with ≥ 10 players dropping to 0. Refused or failed read → last good dataset, else the snapshot; never
+  an empty or partial dataset. Back-off after a failure.
+- Monthly statistics (KPIs, families, types, regions, infographic, FAQ numbers): frozen perimeter of the
+  month (Europe/Rome) ∩ current dataset (`src/lib/data/monthly.ts`; `npm run stats:monthly`). Map,
+  database, filters and their result counts are always current.
+- Checks: `npm run data:live-check` (real read, counts only). Local build / e2e on the snapshot:
+  `npm run build:snapshot && npm run test:e2e` (the e2e blanks AIRTABLE_*).

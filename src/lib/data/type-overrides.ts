@@ -23,6 +23,8 @@ export const normName = (s: string) =>
 const typeKey = (s: string) => s.replace(/\s+/g, ' ').trim().toUpperCase().replace(/\s*\/\s*/g, '/');
 
 const rename = new Map(Object.entries((overrides as { rename: Record<string, string> }).rename).map(([k, v]) => [typeKey(k), v]));
+/** Official PLAYER TYPEs: an exported value already in this set is never overridden by name. */
+const official = new Set([...rename.values()].map(typeKey));
 const byName = new Map(
   Object.entries((overrides as { byName: Record<string, string | string[]> }).byName).map(([k, v]) => [normName(k), Array.isArray(v) ? v[0]! : v]),
 );
@@ -32,7 +34,7 @@ export function applyTypeOverrides(records: RawRecord[]): RawRecord[] {
     const exported = mainTypeOf(r.fields);
     if (isStartup(exported)) return r;
     const name = typeof r.fields[FIELDS.name] === 'string' ? (r.fields[FIELDS.name] as string) : '';
-    const own = name ? byName.get(normName(name)) : undefined;
+    const own = name && !(exported && official.has(typeKey(exported))) ? byName.get(normName(name)) : undefined;
     const next = own ?? (exported ? (rename.get(typeKey(exported)) ?? exported) : null);
     return { ...r, fields: { ...r.fields, [FIELDS.exportType]: exported, [FIELDS.types]: next } };
   });

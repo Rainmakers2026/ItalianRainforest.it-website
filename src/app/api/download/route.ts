@@ -1,5 +1,5 @@
 import { getDataset, getExportColumns } from '@/lib/data/provider';
-import { buildExport, exportFilename, publicColumnsOnly, toCsv } from '@/lib/export';
+import { buildExport, exportFilename, toCsv } from '@/lib/export';
 import {
   clientKey,
   deliverLead,
@@ -15,15 +15,15 @@ import { recordDownload, storeOrFail } from '@/lib/supabase/store';
 import { toXlsx, XLSX_MIME } from '@/lib/xlsx';
 
 /**
- * "csv" and "xlsx" are the files (master structure, reserved headers with empty cells);
- * "table" is the list for the map PDF, as JSON, with the public columns only.
+ * "csv" and "xlsx" are the files; "table" is the list for the map PDF, as JSON. All three
+ * contain the approved public columns only (EXPORT_COLUMNS=public, definitive).
  */
 type Format = 'csv' | 'xlsx' | 'table';
 
 /**
  * The only endpoint for data files (CLAUDE.md "Downloads", "Export pipeline"). Built from
- * the public dataset only (never the master), in the column structure of the Rainmakers OS
- * master: same names, number and order, reserved columns present with empty cells.
+ * the public dataset only (never the master): the approved public columns of the Rainmakers
+ * OS master, original names, master relative order. Private and new columns are left out.
  */
 async function buildFile(query: string, format: Format) {
   const [{ players }, schema] = await Promise.all([getDataset(), getExportColumns()]);
@@ -34,7 +34,7 @@ async function buildFile(query: string, format: Format) {
     'x-export-scope': scope,
   };
   if (format === 'table') {
-    return new Response(JSON.stringify(publicColumnsOnly(columns, rows)), { headers: { ...headers, 'content-type': 'application/json; charset=utf-8' } });
+    return new Response(JSON.stringify({ columns, rows }), { headers: { ...headers, 'content-type': 'application/json; charset=utf-8' } });
   }
   const name = exportFilename(scope, format);
   const body = format === 'csv' ? toCsv(columns, rows) : new Uint8Array(toXlsx(columns, rows));

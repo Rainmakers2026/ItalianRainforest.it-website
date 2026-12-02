@@ -7,9 +7,10 @@
  *   - live source (Airtable, simulated with a stubbed fetch): a Rainmakers OS update with
  *     new startups, new columns, reserved values and duplicates — the rules still hold.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { inflateRawSync } from 'node:zlib';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { PRIVATE_FILE_COLUMNS, PUBLIC_FILE_COLUMNS, publicColumnsOf } from './support/public-columns';
 import type { PublicPlayer } from '@/lib/data/schema';
 import { applyFilters, parseFilters } from '@/lib/filters';
 
@@ -88,6 +89,8 @@ const lead = {
 
 const RESERVED = ['REFERENCE', 'INFORMATION SOURCE', 'SECONDARY TYPE', 'PHONE', 'EMAIL'];
 const schema = (JSON.parse(readFileSync('data/snapshot/export-schema.json', 'utf8')) as { columns: string[] }).columns;
+/** Definitive file layout (EXPORT_COLUMNS=public): the approved public columns, master order. */
+const fileCols = publicColumnsOf(schema);
 
 /** Reserved values of the master (emails, phones, references): must appear nowhere. */
 const masterRows = csvRows(readFileSync('data/source/irf-database.csv', 'utf8'));
@@ -96,6 +99,12 @@ const reservedValues = new Set<string>();
 for (const r of masterRows.slice(1)) {
   for (const e of (r[mHeader.indexOf('EMAIL')] ?? '').split(/[;,\s]+/)) if (/@.+\./.test(e)) reservedValues.add(e.toLowerCase());
   for (const ref of (r[mHeader.indexOf('REFERENCE')] ?? '').split(/;/)) if (ref.trim().length > 8) reservedValues.add(ref.trim().toLowerCase());
+}
+// The EMAIL column of the public view (data/source/irf-public-view.csv) is private too.
+if (existsSync('data/source/irf-public-view.csv')) {
+  const view = csvRows(readFileSync('data/source/irf-public-view.csv', 'utf8'));
+  const vEmail = view[0]!.map((h) => h.trim().toUpperCase()).indexOf('EMAIL');
+  for (const r of view.slice(1)) for (const e of (r[vEmail] ?? '').split(/[;,\s]+/)) if (/@.+\./.test(e)) reservedValues.add(e.toLowerCase());
 }
 const leaks = (text: string) => [...reservedValues].filter((v) => text.toLowerCase().includes(v));
 
@@ -133,10 +142,10 @@ describe('public APIs on the snapshot source (route handlers)', () => {
     // MAIN TYPE is the only classification: one category per player.
     expect(players.every((p) => p.categories.length === 1 && !!p.mainType)).toBe(true);
     // Publishable VENTURE BUILDER/STARTUP STUDIO players are included.
-    expect(players.filter((p) => p.mainType === 'VENTURE BUILDER/STARTUP STUDIO').length).toBeGreaterThan(10);
+    expect(players.filter((p) => (p.mainType ?? '').replace(/\s*\/\s*/g, '/') === 'VENTURE BUILDER/STARTUP STUDIO').length).toBeGreaterThan(10);
   });
 
-  it('complete download (GET scope=all): every public player, master structure, CSV filename', async () => {
+  it('complete download (GET scope=all): every public player, public columns only, CSV filename', async () => {
     const res = await download.GET(get('scope=all&format=csv'));
     expect(res.status).toBe(200);
     expect(res.headers.get('content-type')).toBe('text/csv; charset=utf-8');
@@ -147,15 +156,13 @@ describe('public APIs on the snapshot source (route handlers)', () => {
     const text = bytes.toString('utf8');
     expect(text).toContain('\r\n');
     const [header, ...rows] = csvRows(text);
-    expect(header).toEqual(schema);
+    expect(header).toEqual([...PUBLIC_FILE_COLUMNS]);
+    expect(header).toEqual(fileCols);
     expect(rows).toHaveLength(players.length);
     expect(Number(res.headers.get('x-row-count'))).toBe(players.length);
     expect(new Set(rows.map((r) => r[0])).size).toBe(rows.length);
-    for (const c of RESERVED) {
-      const i = header!.indexOf(c);
-      expect(i).toBeGreaterThanOrEqual(0);
-      expect(rows.every((r) => r[i] === '')).toBe(true);
-    }
+    expect(rows.every((r) => r.length === header!.length)).toBe(true);
+    for (const c of [...RESERVED, ...PRIVATE_FILE_COLUMNS]) expect(header).not.toContain(c);
     expect(rows.some((r) => r[header!.indexOf('MAIN TYPE')]!.trim().toUpperCase() === 'STARTUP')).toBe(false);
     expect(leaks(text)).toEqual([]);
   });
@@ -179,7 +186,7 @@ describe('public APIs on the snapshot source (route handlers)', () => {
     expect(res.headers.get('x-export-scope')).toBe('filtered');
     expect(res.headers.get('content-disposition')).toMatch(/Italian_Rainforest_Database_Filtered_\d{4}-\d{2}-\d{2}\.csv/);
     const [header, ...rows] = csvRows(await res.text());
-    expect(header).toEqual(schema);
+    expect(header).toEqual(fileCols);
     expect(rows.map((r) => r[0])).toEqual(expected.map((p) => p.name.replace(/^[\s ]*[=+\-@＝＋－＠]/, "'$&")));
     expect(Number(res.headers.get('x-row-count'))).toBe(expected.length);
   });
@@ -187,8 +194,8 @@ describe('public APIs on the snapshot source (route handlers)', () => {
   it('zero results never fall back to the complete database', async () => {
     const res = await download.GET(get('q=zzzz-no-match&format=xlsx'));
     expect(res.headers.get('x-row-count')).toBe('0');
-    const grid = sheetGrid(unzip(Buffer.from(await res.arrayBuffer()))['xl/worksheets/sheet1.xml']!, schema.length);
-    expect(grid).toEqual([schema]);
+    const grid = sheetGrid(unzip(Buffer.from(await res.arrayBuffer()))['xl/worksheets/sheet1.xml']!, fileCols.length);
+    expect(grid).toEqual([fileCols]);
   });
 
   it('with no filter the two modes coincide', async () => {
@@ -197,14 +204,14 @@ describe('public APIs on the snapshot source (route handlers)', () => {
     expect(b).toBe(a);
   });
 
-  it('CSV and XLSX carry exactly the same table (same rows, columns, values, empty reserved cells)', async () => {
+  it('CSV and XLSX carry exactly the same table (same rows, columns, values)', async () => {
     for (const q of ['scope=all', 'region=lombardia&category=vc,incubator']) {
       const csv = csvRows(await (await download.GET(get(`${q}&format=csv`))).text());
       const res = await download.GET(get(`${q}&format=xlsx`));
       expect(res.headers.get('content-type')).toBe('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
       expect(res.headers.get('content-disposition')).toMatch(/\.xlsx"$/);
       const parts = unzip(Buffer.from(await res.arrayBuffer()));
-      const grid = sheetGrid(parts['xl/worksheets/sheet1.xml']!, schema.length);
+      const grid = sheetGrid(parts['xl/worksheets/sheet1.xml']!, fileCols.length);
       // The CSV adds an apostrophe to formula-like cells; the XLSX keeps them as text.
       expect(grid).toEqual(csv.map((r) => r.map((v) => (/^'[\s ]*[=+\-@＝＋－＠]|^'[\t\r\n]/.test(v) ? v.slice(1) : v))));
     }
@@ -292,7 +299,7 @@ describe('rules persist after a Rainmakers OS update (live Airtable source, stub
   let playersApi: typeof import('@/app/api/players/route');
 
   beforeAll(async () => {
-    Object.assign(process.env, { AIRTABLE_TOKEN: 'test-token', AIRTABLE_BASE_ID: 'appTEST', AIRTABLE_TABLE: 'Rainmakers OS', DOWNLOAD_REQUIRES_EMAIL: 'false' });
+    Object.assign(process.env, { AIRTABLE_TOKEN: 'test-token', AIRTABLE_BASE_ID: 'appTEST', AIRTABLE_TABLE: 'Rainmakers OS', DOWNLOAD_REQUIRES_EMAIL: 'false', IRF_TEST_SKIP_LIVE_VALIDATION: '1' });
     vi.spyOn(console, 'error').mockImplementation(() => {});
     vi.stubGlobal('fetch', async (input: string | URL, init?: RequestInit) => {
       const url = String(input);
@@ -309,7 +316,7 @@ describe('rules persist after a Rainmakers OS update (live Airtable source, stub
   afterAll(() => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
-    for (const k of ['AIRTABLE_TOKEN', 'AIRTABLE_BASE_ID', 'AIRTABLE_TABLE']) delete process.env[k];
+    for (const k of ['AIRTABLE_TOKEN', 'AIRTABLE_BASE_ID', 'AIRTABLE_TABLE', 'IRF_TEST_SKIP_LIVE_VALIDATION']) delete process.env[k];
   });
 
   it('only allowlisted fields are requested from the source (read-only GET)', async () => {
@@ -330,22 +337,23 @@ describe('rules persist after a Rainmakers OS update (live Airtable source, stub
     for (const k of [...RESERVED, 'BOARD NOTES', 'REVENUE 2026']) expect(text).not.toContain(k);
   });
 
-  it('files follow the updated master: new headers present and empty, reserved empty, injection neutralised', async () => {
+  it('files follow the updated master: new and private columns left out, injection neutralised', async () => {
     const csv = await (await download.GET(get('scope=all&format=csv'))).text();
     const [header, ...rows] = csvRows(csv);
-    expect(header).toEqual(NEW_COLUMNS);
+    expect(header).toEqual(publicColumnsOf(NEW_COLUMNS));
     expect(rows).toHaveLength(5);
-    for (const c of [...RESERVED, 'BOARD NOTES', 'REVENUE 2026']) {
-      const i = header!.indexOf(c);
-      expect(rows.every((r) => r[i] === '')).toBe(true);
+    for (const c of [...RESERVED, ...PRIVATE_FILE_COLUMNS, 'BOARD NOTES', 'REVENUE 2026']) {
+      expect(header).not.toContain(c);
+      expect(csv).not.toContain(c);
     }
     for (const v of Object.values(SECRET).filter((v) => v !== 'STARTUP')) expect(csv).not.toContain(v);
     expect(rows.some((r) => r[0] === `'=HYPERLINK("http://evil.example","x")`)).toBe(true);
     expect(rows.map((r) => r[header!.indexOf('MAIN TYPE')])).not.toContain('STARTUP');
 
     const parts = unzip(Buffer.from(await (await download.GET(get('scope=all&format=xlsx'))).arrayBuffer()));
-    const grid = sheetGrid(parts['xl/worksheets/sheet1.xml']!, NEW_COLUMNS.length);
-    expect(grid[0]).toEqual(NEW_COLUMNS);
+    const grid = sheetGrid(parts['xl/worksheets/sheet1.xml']!, publicColumnsOf(NEW_COLUMNS).length);
+    expect(grid[0]).toEqual(publicColumnsOf(NEW_COLUMNS));
+    expect(parts['xl/worksheets/sheet1.xml']).not.toMatch(/BOARD NOTES|REVENUE 2026|EMAIL|PHONE/);
     expect(grid).toHaveLength(6);
     expect(parts['xl/worksheets/sheet1.xml']).not.toMatch(/<f[ >]/);
     for (const v of Object.values(SECRET).filter((v) => v !== 'STARTUP')) expect(Object.values(parts).join()).not.toContain(v);

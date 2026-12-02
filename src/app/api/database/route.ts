@@ -3,7 +3,7 @@ import { DatabaseResponseSchema } from '@/lib/database/types';
 
 // Read-only contacts database for /[locale]/database-preview. GET only: any other
 // method gets 405 from Next. Today the source is mock data (`source: "mock"`).
-export const revalidate = 3600;
+export const revalidate = 21600;
 
 export async function GET() {
   try {

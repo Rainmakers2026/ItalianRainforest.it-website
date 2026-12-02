@@ -1,7 +1,7 @@
 import { getDataset } from '@/lib/data/provider';
 
 // Public, sanitised dataset. Contains PublicPlayer fields only (see lib/data/schema.ts).
-export const revalidate = 3600;
+export const revalidate = 21600;
 
 export async function GET() {
   try {

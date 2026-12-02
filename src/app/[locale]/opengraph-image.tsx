@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { getPublishedPlayers } from '@/lib/data/monthly';
 import { getDataset } from '@/lib/data/provider';
 import { computeStats } from '@/lib/data/stats';
 import { isLocale, LOCALES } from '@/lib/i18n/config';
@@ -6,7 +7,7 @@ import { getDictionary } from '@/lib/i18n';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-export const revalidate = 3600;
+export const revalidate = 21600;
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
@@ -15,7 +16,9 @@ export default async function OG({ params }: { params: Promise<{ locale: string 
   const { locale } = await params;
   const l = isLocale(locale) ? locale : 'it';
   const t = getDictionary(l);
-  const stats = computeStats(await getDataset());
+  const dataset = await getDataset();
+  const published = await getPublishedPlayers(dataset);
+  const stats = computeStats({ ...dataset, players: published.players, updatedAt: published.frozenAt });
   const dots = Array.from({ length: 46 }, (_, i) => ({
     x: 760 + ((i * 97) % 380),
     y: 120 + ((i * 61) % 420),

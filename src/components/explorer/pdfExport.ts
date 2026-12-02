@@ -7,8 +7,8 @@
  */
 
 /**
- * The table, as built by /api/download (format "pdf"): the column names, number and order
- * of the Rainmakers OS master, one row per player; reserved columns are empty cells.
+ * The table, as built by /api/download (format "table"): the approved public columns of the
+ * Rainmakers OS master (original names, master order), one row per player.
  */
 export type PdfTable = { columns: string[]; rows: string[][] };
 export type PdfMeta = {

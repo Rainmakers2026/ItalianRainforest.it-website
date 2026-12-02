@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { buildPublicDataset, type Lookups, type RawRecord } from '@/lib/data/normalize';
 import { buildExport, exportFilename, generationDate, RESERVED_EXPORT_COLUMNS, toCsv } from '@/lib/export';
 import { toXlsx } from '@/lib/xlsx';
+import { PRIVATE_FILE_COLUMNS, PUBLIC_FILE_COLUMNS } from './support/public-columns';
 
 const snapshot = JSON.parse(readFileSync('data/snapshot/irf-records.json', 'utf8')) as { records: RawRecord[] };
 const lookups: Lookups = {
@@ -19,7 +20,9 @@ const lookups: Lookups = {
   geo: JSON.parse(readFileSync('data/snapshot/geocode-cache.json', 'utf8')) as Lookups['geo'],
 };
 const { players } = buildPublicDataset(snapshot.records, lookups);
-const schema = (JSON.parse(readFileSync('data/snapshot/export-schema.json', 'utf8')) as { columns: string[] }).columns;
+const master = (JSON.parse(readFileSync('data/snapshot/export-schema.json', 'utf8')) as { columns: string[] }).columns;
+/** Definitive layout: the approved public columns only, master relative order. */
+const schema: string[] = [...PUBLIC_FILE_COLUMNS];
 
 /** All files of a zip container, uncompressed. */
 function unzip(zip: Buffer): Map<string, string> {
@@ -63,8 +66,8 @@ describe('file names', () => {
 });
 
 describe('CSV UTF-8', () => {
-  it('BOM + CRLF for Excel, master header, accents preserved', () => {
-    const f = buildExport(players, schema, new URLSearchParams('scope=all'));
+  it('BOM + CRLF for Excel, public header only, accents preserved', () => {
+    const f = buildExport(players, master, new URLSearchParams('scope=all'));
     const csv = toCsv(f.columns, f.rows);
     expect(csv.startsWith('﻿')).toBe(true);
     expect(csv.split('\r\n')[0]).toBe('﻿' + schema.join(','));
@@ -73,7 +76,7 @@ describe('CSV UTF-8', () => {
 });
 
 describe('XLSX', () => {
-  const f = buildExport(players, schema, new URLSearchParams('scope=filtered&region=lombardia'));
+  const f = buildExport(players, master, new URLSearchParams('scope=filtered&region=lombardia'));
   const files = unzip(toXlsx(f.columns, f.rows));
   const rows = sheetRows(files.get('xl/worksheets/sheet1.xml')!);
 
@@ -83,19 +86,18 @@ describe('XLSX', () => {
     expect(files.get('xl/worksheets/sheet1.xml')).toMatch(/state="frozen"/);
   });
 
-  it('master header in row 1, one row per filtered player', () => {
+  it('public header in row 1, one row per filtered player', () => {
     expect(Object.values(rows[0]!)).toEqual(schema);
     expect(rows).toHaveLength(f.rows.length + 1);
   });
 
-  it('same values as the CSV; reserved columns completely empty (no cell at all)', () => {
+  it('same values as the CSV; private columns absent from the structure (no header, no cell)', () => {
     for (let r = 0; r < f.rows.length; r++) {
       for (let c = 0; c < schema.length; c++) expect(rows[r + 1]![letter(c)] ?? '').toBe(f.rows[r]![c]);
     }
-    for (const col of RESERVED_EXPORT_COLUMNS) {
-      const L = letter(schema.indexOf(col));
-      expect(rows.slice(1).every((r) => !(L in r))).toBe(true);
-    }
+    for (const col of [...RESERVED_EXPORT_COLUMNS, ...PRIVATE_FILE_COLUMNS]) expect(Object.values(rows[0]!)).not.toContain(col);
+    expect(rows.every((r) => Object.keys(r).every((L) => L < letter(schema.length)))).toBe(true);
+    expect(files.get('xl/worksheets/sheet1.xml')).not.toMatch(/hidden="1"/);
   });
 
   it('text only: no formula, number or date cell, even for "=..." values', () => {
@@ -106,7 +108,7 @@ describe('XLSX', () => {
     expect(sheetRows(sheet)[2]!.A).toBe('0123');
   });
 
-  it('an empty result still has the master header', () => {
+  it('an empty result still has the header', () => {
     const e = unzip(toXlsx(schema, []));
     expect(sheetRows(e.get('xl/worksheets/sheet1.xml')!)).toHaveLength(1);
   });

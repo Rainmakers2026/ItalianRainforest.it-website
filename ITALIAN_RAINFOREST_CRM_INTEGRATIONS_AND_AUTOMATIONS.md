@@ -107,11 +107,18 @@ Do NOT also create a Brevo list automation for the same welcome (it would send t
 ## 6c. Live numbers (RAINMAKERS OS → website)
 
 `src/lib/data/provider.ts`: with `AIRTABLE_TOKEN` (read-only), `AIRTABLE_BASE_ID` = `appvqTL4nbC6uzOQ6`,
-`AIRTABLE_TABLE` = `tblrIdWOLLeGADUuP`, `AIRTABLE_VIEW` = `viw9zAfFf5a1L1UzB` the site reads the master live
-(allowlisted fields only, pagination, one shared cache, `DATA_REVALIDATE_SECONDS` = 21600 for 6 h, last
-good copy kept on errors, back-off) — no deploy needed. The Italian Rainforest type rules
-(`data/source/player-type-overrides.json`) are applied on the live path too
-(`src/lib/data/type-overrides.ts`, parity test). Without the token: the snapshot (`npm run data:import`).
+`AIRTABLE_TABLE` = `tblrIdWOLLeGADUuP`, `AIRTABLE_VIEW` = `viw2ITK9e32SL2MsO` ("IRF Public") the site reads
+the master live (allowlisted fields only, second filter, pagination, one shared cache,
+`DATA_REVALIDATE_SECONDS` = 21600 for 6 h, validation before publishing, last good copy kept on errors,
+back-off) — no deploy needed once the variables are live. Shaping rules shared with the importer
+(`src/lib/data/shape-record.mjs`, parity test). Without the token: the snapshot (`npm run data:import`).
+Mapping and counts: `ITALIAN_RAINFOREST_TAXONOMY_AND_DATA_MAPPING.md`.
+
+**Independent of the CRM.** The public read uses only `AIRTABLE_TOKEN` and the master ids; it does not
+pass through the outbound gate (`INTEGRATIONS_DISABLED` does not stop it, by design: it is a read of
+public data, GET only) and it never uses `AIRTABLE_SYNC_PAT` (the site refuses to read if the two tokens
+are equal). Scheduled refresh: `/api/data/refresh` (bearer `DATA_REFRESH_SECRET`), separate from the
+reconciliation Cron (migration 09), which stays unscheduled.
 
 ## 6d. Editorial workflow — Google Docs → NEWS + Brevo (manual, from Claude Code)
 
@@ -139,7 +146,8 @@ published with the Preview deploy).
 Supabase: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `PRIVACY_POLICY_VERSION`, `NEWSLETTER_CONSENT_VERSION`.
 Airtable CRM: `AIRTABLE_SYNC_PAT`, `AIRTABLE_SYNC_BASE_ID`, `AIRTABLE_USER_REQUESTS_TABLE_ID`,
 `AIRTABLE_NEWSLETTER_SUBSCRIBERS_TABLE_ID`, `AIRTABLE_NEWSLETTER_UNSUBSCRIBERS_TABLE_ID`.
-Airtable master (read-only, separate token): `AIRTABLE_TOKEN`, `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE`, `AIRTABLE_VIEW`.
+Airtable master (read-only, separate token): `AIRTABLE_TOKEN`, `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE`, `AIRTABLE_VIEW`,
+`DATA_REVALIDATE_SECONDS`, `DATA_MIN_RATIO` (optional), `DATA_REFRESH_SECRET` (only with a scheduler), `EXPORT_COLUMNS=public` (definitive; the public layout is enforced in code).
 Brevo API: `BREVO_API_KEY`, `BREVO_LIST_ID` (RADAR), `BREVO_SIGNUP_LIST_ID`, `BREVO_DOI_TEMPLATE_ID`,
 `BREVO_RADAR_WELCOME_TEMPLATE_ID` (or legacy `BREVO_WELCOME_TEMPLATE_ID_IT` / `_EN`),
 `BREVO_SIGNUP_TEMPLATE_ID`, `BREVO_CONTACT_ATTRIBUTES`, `BREVO_WEBHOOK_SECRET`.

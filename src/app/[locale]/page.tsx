@@ -22,6 +22,7 @@ import { SectionHeader } from '@/components/sections/SectionHeader';
 import { What } from '@/components/sections/What';
 import { Who } from '@/components/sections/Who';
 import { Why } from '@/components/sections/Why';
+import { getPublishedPlayers } from '@/lib/data/monthly';
 import { getDataset } from '@/lib/data/provider';
 import { computeStats } from '@/lib/data/stats';
 import { formatDate, isLocale, type Locale } from '@/lib/i18n/config';
@@ -30,13 +31,17 @@ import { downloadRequiresEmail } from '@/lib/leads';
 import { categoryList, familyList, homeMetadata, jsonLd } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 
-export const revalidate = 3600;
+// Same period as the live dataset (DATA_REVALIDATE_SECONDS, 6 hours). Must be a literal.
+export const revalidate = 21600;
 
 async function load(locale: string) {
   if (!isLocale(locale)) notFound();
   const dataset = await getDataset();
-  const stats = computeStats(dataset);
-  return { locale: locale as Locale, stats, players: dataset.players, t: getDictionary(locale) };
+  // Statistics, KPIs, ring, FAQ numbers and infographic: the month's published perimeter
+  // (src/lib/data/monthly.ts). Map and database: the current dataset.
+  const published = await getPublishedPlayers(dataset);
+  const stats = computeStats({ ...dataset, players: published.players, updatedAt: published.frozenAt });
+  return { locale: locale as Locale, stats, players: published.players, datasetUpdatedAt: dataset.updatedAt, t: getDictionary(locale) };
 }
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
@@ -45,7 +50,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]'>): Prom
 }
 
 export default async function Home({ params }: PageProps<'/[locale]'>) {
-  const { locale, stats, players, t } = await load((await params).locale);
+  const { locale, stats, players, datasetUpdatedAt, t } = await load((await params).locale);
 
   // FAQ answers carry live numbers and the real update date.
   const faqVars = {
@@ -70,7 +75,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
     a11y: tx.a11y,
   };
 
-  const stampDark = <StaticStamp updatedAt={stats.updatedAt} template={getDictionary('en').explorer.updated} dark />;
+  const stampDark = <StaticStamp updatedAt={datasetUpdatedAt} template={getDictionary('en').explorer.updated} dark />;
 
   return (
     <>
@@ -90,7 +95,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
         <LazyExplorer
           locale="en"
           t={explorerStrings}
-          updatedAt={stats.updatedAt}
+          updatedAt={datasetUpdatedAt}
           downloadRequiresEmail={downloadRequiresEmail()}
           loadingLabel={tx.explorer.loading}
           header={

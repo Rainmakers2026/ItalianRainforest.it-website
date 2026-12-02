@@ -40,7 +40,8 @@ Persistent checkpoint: read this first to resume. Architecture and rules:
   name or id is in the code. PHONE NUMBER (phoneNumber) exists in IRF - USERS REQUESTS but the
   sync does not write the phone yet (code change to be authorised).
 - Brevo SMTP: 5 notifications accepted on 2026-12-02 (authorised test). Brevo API: **no
-  `BREVO_API_KEY`**. Master RAINMAKERS OS: **no read token**.
+  `BREVO_API_KEY`**. Master RAINMAKERS OS: read-only token `AIRTABLE_TOKEN` (2026-12-02), distinct from the CRM token;
+  real read of the view "IRF Public" done (counts in `ITALIAN_RAINFOREST_TAXONOMY_AND_DATA_MAPPING.md`).
 
 ## Preview safety configuration (2026-12-02, until explicit authorization)
 
@@ -88,8 +89,10 @@ Locally the kill switch also blocks `npm run airtable:schema-check` (Airtable cl
    their names at startup (refusing RAINMAKERS OS and every Rainmakers table). Then: base / table ids
    in `.env.local` + Vercel Preview, the 34 Airtable field fixes, `AIRTABLE_BASE_ID` guard adapted
    (today it refuses a CRM base equal to the master base).
-4. Read-only token for RAINMAKERS OS (`AIRTABLE_TOKEN`, `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE`,
-   `AIRTABLE_VIEW`, `DATA_REVALIDATE_SECONDS=21600`).
+4. ~~Read-only token for RAINMAKERS OS~~ — done 2026-12-02: `AIRTABLE_TOKEN` (Sensitive),
+   `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE`, `AIRTABLE_VIEW`, `DATA_REVALIDATE_SECONDS=21600` on Vercel Preview
+   (branch preview/italianrainforest only). Not deployed yet. Remaining: fix the view filter (see
+   "Live source"), choose a scheduler.
 5. Test recipients (`INTEGRATIONS_EMAIL_ALLOWLIST`, never `@example.com`), welcome activation
    dates, `INTEGRATIONS_SYNC_NOT_BEFORE`, then one cumulative authorization for real sends.
 6. Sender authentication in Brevo (DKIM / DMARC: needs the domain DNS).
@@ -106,3 +109,36 @@ delete from public.sharing_is_caring_registrations where id = '5e5e0357-531e-4cb
 
 Cumulative redeploy of the Preview (authorization needed), then the authenticated reconciliation
 check (expected: 200, `disabled: "all"`), then migration 09 when the owner decides.
+
+## Live source "IRF Public" (2026-12-02)
+
+- Code done (not deployed): allowlist + second filter, shared shaping, validation, fallback, monthly
+  statistics, `/api/data/refresh` (disabled without `DATA_REFRESH_SECRET`). Tests: unit 257/257 (21 files),
+  e2e 220/220 on the snapshot, lint, typecheck, build.
+- Real read-only check (`npm run data:live-check`): 1 371 rows, 601 empty, 1 pasted header row, 1 INACTIVE,
+  0 STARTUP, 768 publishable, **refused** because the view drops all 53 VENTURE BUILDER / STARTUP STUDIO
+  (filter "contains STARTUP"). Until the owner fixes the filter the site serves the snapshot (820).
+- API usage: ≈ 15 requests per full read (14 pages + 1 metadata); 9 after removing the empty rows.
+  Every 6 h ≈ 1 800 / month (≈ 1 100 after the cleanup, plus ≈ 1 extra read per scheduled call); daily
+  ≈ 270–450. Airtable Free allows 1 000 calls / month per workspace: check the workspace plan before
+  enabling a 6-hour scheduler.
+- Scheduler (needs authorization, none active): Vercel Hobby crons are daily and Production only;
+  options: Supabase pg_cron + pg_net (new, separate job; not migration 09), or GitHub Actions schedule.
+  Without a scheduler the data refreshes on the first visit after 6 h.
+
+## Credential rotation plan (prepared, nothing revoked — needs the owner's authorization)
+
+Order: create new → update every consumer → redeploy Preview (authorised) → verify → revoke old.
+New values are typed by the owner or piped from a local file, never printed or committed.
+
+| # | Credential | Consumers to update | Rotation | Side effects |
+|---|---|---|---|---|
+| 1 (urgent) | `AIRTABLE_SYNC_PAT` | `.env.local`, Vercel Preview | new PAT (scope: only the IRF CRM tables' base once separated), revoke old; delete master record `recOFcERNPXXRx9mv` (pasted credential) | it can write the master base today: limit scope with the base separation |
+| 2 | `SUPABASE_SERVICE_ROLE_KEY` | `.env.local`, Vercel Preview | prefer the new `sb_secret_…` API key (create, switch, then disable legacy JWT keys); rotating the legacy JWT secret also invalidates the anon key | all server writes; no client uses it |
+| 3 | `NEWSLETTER_CRON_SECRET` | `.env.local`, Vercel Preview, Supabase Vault `irf_reconcile_bearer` (`vault.update_secret`) | same value in all three, same moment | Cron not scheduled: no outage |
+| 4 | `BREVO_WEBHOOK_SECRET` | `.env.local`, Vercel Preview, Brevo webhook configuration (bearer) | update Brevo and Vercel together | webhooks with the old bearer are refused (Brevo retries) |
+| 5 | `NEWSLETTER_TOKEN_SECRET` | `.env.local`, Vercel Preview | new random value (≥ 32 bytes) | confirmation / unsubscribe links already sent stop working (no dual-secret support): today only 2 QA PENDING records, so rotate now |
+| 6 | `BREVO_SMTP_PASSWORD` | `.env.local`, Vercel Preview | new SMTP key in Brevo, revoke old | notifications disabled on Preview: no outage |
+
+Not exposed: `AIRTABLE_TOKEN` (new, read-only). Verify after each step with the read-only checks
+(`npm run integrations:discover`, reconciliation 200 `disabled: "all"`).

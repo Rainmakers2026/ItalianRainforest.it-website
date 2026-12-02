@@ -33,17 +33,17 @@ Public data rules (P0, also in `CLAUDE.md` and `docs/PRD.md`): the importer and 
 | CITY | ✔ | `location.city` (normalised: Turin → Torino, …) |
 | INDUSTRY | ✔ | `industries` (CRM notes after "\|" dropped) |
 | STATUS | ✔ | `status`: ACTIVE… → `active`, DA VERIFICARE/empty → `unverified`. **INACTIVE → not public** |
-| LOGO (attachment in Airtable; SI/NO in the CSV) | ✔ | `logo` {src, w, h, tone} |
+| LOGO | ✘ private (never read; not in the files) | `logo` comes from the curated local files (`public/logos/players`), keyed by company name |
 | OPEN STREET MAP | ✔ | `location.lat/lng` when the link carries coordinates |
-| EMAIL | ✖ reserved | never read (not even requested from Airtable); empty column in CSV / XLSX |
+| EMAIL | ✖ reserved | never read (not even requested from Airtable); not in CSV / XLSX |
 | SECONDARY TYPE | ✖ reserved | never read, never used for classification or counts |
-| REFERENCE, INFORMATION SOURCE, PHONE | ✖ reserved | never read; empty columns in CSV / XLSX |
-| any new master column | ✖ private by default | empty header in CSV / XLSX until added to the allowlist in `src/lib/export.ts` |
+| REFERENCE, INFORMATION SOURCE, PHONE | ✖ reserved | never read; not in CSV / XLSX |
+| any new master column | ✖ private by default | left out of CSV / XLSX automatically until the owner authorises it (allowlist in `src/lib/export.ts`) |
 | GOOGLE MAPS LINK | ✖ | not used |
 
 The export is upper-case: names, websites, descriptions and industries take the mixed-case spelling of `data/source/display-text.json` when it is equal ignoring case, otherwise a conservative case conversion (listed in `docs/data-quality.md`).
 
-Other names can be mapped without code changes: `AIRTABLE_FIELD_MAP='{"name":"Company"}'` (keys in `src/lib/data/normalize.ts`).
+Other names can be mapped for the CSV import with `AIRTABLE_FIELD_MAP='{"name":"Company"}'` (keys in `src/lib/data/normalize.ts`). The live Airtable read uses the exact names of `LIVE_PUBLIC_FIELDS` (`src/lib/data/public-fields.ts`) and ignores `AIRTABLE_FIELD_MAP`.
 
 "DA VERIFICARE", "Not Answered" and empty cells are treated as missing values.
 

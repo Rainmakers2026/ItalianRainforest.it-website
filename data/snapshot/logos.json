@@ -3654,6 +3654,426 @@
    "w": 270,
    "h": 95,
    "tone": "dark"
+  },
+  "irf_fadc1c6860c326": {
+   "src": "/logos/players/16f45e46ecebe09b.webp",
+   "onLight": null,
+   "w": 463,
+   "h": 122,
+   "tone": "dark"
+  },
+  "irf_c81bb1c7cfbc4c": {
+   "src": "/logos/players/957ad5e4ceb3b170.webp",
+   "onLight": null,
+   "w": 280,
+   "h": 121,
+   "tone": "dark"
+  },
+  "irf_c62fc392553428": {
+   "src": "/logos/players/7d3d6151ec0b149d.webp",
+   "onLight": "/logos/players/7d3d6151ec0b149d-d.webp",
+   "w": 300,
+   "h": 169,
+   "tone": "light"
+  },
+  "irf_6b70e5109df6ba": {
+   "src": "/logos/players/b941ccd4fcb7e82f.webp",
+   "onLight": null,
+   "w": 205,
+   "h": 80,
+   "tone": "dark"
+  },
+  "irf_87dda4bf3519f1": {
+   "src": "/logos/players/99d30d143deb4f24.webp",
+   "onLight": null,
+   "w": 333,
+   "h": 114,
+   "tone": "dark"
+  },
+  "irf_d95bc5d0ddf36d": {
+   "src": "/logos/players/7a47b1e31c4f1ada.webp",
+   "onLight": null,
+   "w": 196,
+   "h": 69,
+   "tone": "dark"
+  },
+  "irf_9ed8ee3da4a840": {
+   "src": "/logos/players/3dcab7f73ddcb25f.webp",
+   "onLight": "/logos/players/3dcab7f73ddcb25f-d.webp",
+   "w": 248,
+   "h": 42,
+   "tone": "light"
+  },
+  "irf_0fc38a62178903": {
+   "src": "/logos/players/2afa601d278574a3.webp",
+   "onLight": null,
+   "w": 326,
+   "h": 54,
+   "tone": "dark"
+  },
+  "irf_f46c3dfc9239a6": {
+   "src": "/logos/players/2e1b3c1efd3ce2ba.webp",
+   "onLight": null,
+   "w": 384,
+   "h": 64,
+   "tone": "dark"
+  },
+  "irf_3ce5cd31a27568": {
+   "src": "/logos/players/c99ea4b6b0236ea9.webp",
+   "onLight": null,
+   "w": 309,
+   "h": 122,
+   "tone": "dark"
+  },
+  "irf_5532a855ea34d0": {
+   "src": "/logos/players/b488f4103b7a6b05.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 222,
+   "tone": "dark"
+  },
+  "irf_536c425c1ed223": {
+   "src": "/logos/players/b3f32b906a8b418f.webp",
+   "onLight": null,
+   "w": 191,
+   "h": 57,
+   "tone": "dark"
+  },
+  "irf_7eb67c1e52c183": {
+   "src": "/logos/players/50009759ca86544d.webp",
+   "onLight": null,
+   "w": 215,
+   "h": 70,
+   "tone": "dark"
+  },
+  "irf_bc8977b3ab459d": {
+   "src": "/logos/players/0ccaee43fd1cd735.webp",
+   "onLight": null,
+   "w": 227,
+   "h": 53,
+   "tone": "dark"
+  },
+  "irf_99e0580b9f0a94": {
+   "src": "/logos/players/0f0320f17a2d9e62.webp",
+   "onLight": "/logos/players/0f0320f17a2d9e62-d.webp",
+   "w": 179,
+   "h": 52,
+   "tone": "light"
+  },
+  "irf_f0993a4292b1c6": {
+   "src": "/logos/players/54c8ffbf5ef7a08e.webp",
+   "onLight": null,
+   "w": 180,
+   "h": 66,
+   "tone": "dark"
+  },
+  "irf_a21540560ccd8d": {
+   "src": "/logos/players/551f63428d8b623d.webp",
+   "onLight": null,
+   "w": 147,
+   "h": 90,
+   "tone": "dark"
+  },
+  "irf_96799b3f2dcc08": {
+   "src": "/logos/players/3af9946debfe0d1c.webp",
+   "onLight": null,
+   "w": 305,
+   "h": 104,
+   "tone": "dark"
+  },
+  "irf_0226897c0b1039": {
+   "src": "/logos/players/74fe96ae47ad4424.webp",
+   "onLight": null,
+   "w": 90,
+   "h": 57,
+   "tone": "dark"
+  },
+  "irf_df90e9363b80b2": {
+   "src": "/logos/players/5ba434bdf7c6202f.webp",
+   "onLight": "/logos/players/5ba434bdf7c6202f-d.webp",
+   "w": 202,
+   "h": 72,
+   "tone": "light"
+  },
+  "irf_d32c40e77db7a3": {
+   "src": "/logos/players/15f281fa263d0eca.webp",
+   "onLight": "/logos/players/15f281fa263d0eca-d.webp",
+   "w": 640,
+   "h": 114,
+   "tone": "light"
+  },
+  "irf_83047d676bb262": {
+   "src": "/logos/players/d3f28c9cfaae09bc.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 360,
+   "tone": "dark"
+  },
+  "irf_951a971466b54c": {
+   "src": "/logos/players/ee3790c68de94ff2.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 90,
+   "tone": "dark"
+  },
+  "irf_5ece4eec7490c0": {
+   "src": "/logos/players/48e19727fad0e2e1.webp",
+   "onLight": null,
+   "w": 354,
+   "h": 101,
+   "tone": "dark"
+  },
+  "irf_1dfe101ebd0cf7": {
+   "src": "/logos/players/3204022104799e73.webp",
+   "onLight": "/logos/players/3204022104799e73-d.webp",
+   "w": 436,
+   "h": 150,
+   "tone": "light"
+  },
+  "irf_bb4944a1536f8e": {
+   "src": "/logos/players/420662d729f7141a.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 514,
+   "tone": "dark"
+  },
+  "irf_9b3eb269703904": {
+   "src": "/logos/players/e0588a9941cc4bcf.webp",
+   "onLight": null,
+   "w": 264,
+   "h": 64,
+   "tone": "dark"
+  },
+  "irf_5fa61b67068984": {
+   "src": "/logos/players/b046c9b2d811afd2.webp",
+   "onLight": null,
+   "w": 333,
+   "h": 72,
+   "tone": "dark"
+  },
+  "irf_b3560f4b47ae21": {
+   "src": "/logos/players/136f060147ed2db4.webp",
+   "onLight": null,
+   "w": 492,
+   "h": 207,
+   "tone": "dark"
+  },
+  "irf_d43dba082b4481": {
+   "src": "/logos/players/36d6659f4f024f56.webp",
+   "onLight": null,
+   "w": 331,
+   "h": 80,
+   "tone": "dark"
+  },
+  "irf_ac83c25e8bdb6e": {
+   "src": "/logos/players/e812baae3ee2bfce.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 106,
+   "tone": "dark"
+  },
+  "irf_61c2f144364540": {
+   "src": "/logos/players/bcb1039e386c7da2.webp",
+   "onLight": null,
+   "w": 618,
+   "h": 135,
+   "tone": "dark"
+  },
+  "irf_5dbaa99db829f4": {
+   "src": "/logos/players/2589f1ffbe95b994.webp",
+   "onLight": null,
+   "w": 238,
+   "h": 48,
+   "tone": "dark"
+  },
+  "irf_db6faf69faada9": {
+   "src": "/logos/players/0d78a64827c46f5c.webp",
+   "onLight": "/logos/players/0d78a64827c46f5c-d.webp",
+   "w": 272,
+   "h": 31,
+   "tone": "light"
+  },
+  "irf_37438e1f7a9f0b": {
+   "src": "/logos/players/417b64f41e987797.webp",
+   "onLight": "/logos/players/417b64f41e987797-d.webp",
+   "w": 209,
+   "h": 30,
+   "tone": "light"
+  },
+  "irf_86a2c51a0f9086": {
+   "src": "/logos/players/d7ad005bb0a928bb.webp",
+   "onLight": null,
+   "w": 172,
+   "h": 52,
+   "tone": "dark"
+  },
+  "irf_3ffc0581608563": {
+   "src": "/logos/players/882c0e5aaede2adf.webp",
+   "onLight": "/logos/players/882c0e5aaede2adf-d.webp",
+   "w": 148,
+   "h": 55,
+   "tone": "light"
+  },
+  "irf_8438a96c7a8191": {
+   "src": "/logos/players/48409b8ee6414fc6.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 496,
+   "tone": "dark"
+  },
+  "irf_7422eb902dbda4": {
+   "src": "/logos/players/d41173413baa7dc5.webp",
+   "onLight": null,
+   "w": 279,
+   "h": 180,
+   "tone": "dark"
+  },
+  "irf_243c0cc7a3eb5e": {
+   "src": "/logos/players/ecb4a0bc7eeea8e9.webp",
+   "onLight": null,
+   "w": 527,
+   "h": 294,
+   "tone": "dark"
+  },
+  "irf_92332ce95d505c": {
+   "src": "/logos/players/2785c56c19072bfe.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 227,
+   "tone": "dark"
+  },
+  "irf_55b5b0aa3d1635": {
+   "src": "/logos/players/09c6b02ef1281963.webp",
+   "onLight": "/logos/players/09c6b02ef1281963-d.webp",
+   "w": 192,
+   "h": 196,
+   "tone": "light"
+  },
+  "irf_fc35648954a9c1": {
+   "src": "/logos/players/4fb590592e298204.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 289,
+   "tone": "dark"
+  },
+  "irf_17fc99ea6d75d3": {
+   "src": "/logos/players/1727808204d5d19a.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 135,
+   "tone": "dark"
+  },
+  "irf_42b165585b6e17": {
+   "src": "/logos/players/dac51f5742ece7dc.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 178,
+   "tone": "dark"
+  },
+  "irf_10116f1aa484d5": {
+   "src": "/logos/players/d9c9333bbbd77e02.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 364,
+   "tone": "dark"
+  },
+  "irf_49f18dd64e08e3": {
+   "src": "/logos/players/d9c17ac736c14c01.webp",
+   "onLight": null,
+   "w": 392,
+   "h": 80,
+   "tone": "dark"
+  },
+  "irf_a961cc50721e83": {
+   "src": "/logos/players/f804fab246aa39f3.webp",
+   "onLight": null,
+   "w": 125,
+   "h": 125,
+   "tone": "dark"
+  },
+  "irf_186a9486baa0d2": {
+   "src": "/logos/players/4f2ed4afa9d382c9.webp",
+   "onLight": null,
+   "w": 574,
+   "h": 112,
+   "tone": "dark"
+  },
+  "irf_d16cbdca574303": {
+   "src": "/logos/players/0622c7ad262604cf.webp",
+   "onLight": null,
+   "w": 384,
+   "h": 132,
+   "tone": "dark"
+  },
+  "irf_f3b2ac0ab8254d": {
+   "src": "/logos/players/2d5482483ad6d245.webp",
+   "onLight": "/logos/players/2d5482483ad6d245-d.webp",
+   "w": 160,
+   "h": 57,
+   "tone": "light"
+  },
+  "irf_cc099bb115561f": {
+   "src": "/logos/players/b51b415df9403a7f.webp",
+   "onLight": "/logos/players/b51b415df9403a7f-d.webp",
+   "w": 163,
+   "h": 57,
+   "tone": "light"
+  },
+  "irf_6285a229eadf58": {
+   "src": "/logos/players/429785de1ef9ffab.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 126,
+   "tone": "dark"
+  },
+  "irf_f1177a0caba3d7": {
+   "src": "/logos/players/b4020082f6d6635f.webp",
+   "onLight": null,
+   "w": 506,
+   "h": 100,
+   "tone": "dark"
+  },
+  "irf_86114a2738dc97": {
+   "src": "/logos/players/931aac67caa3d400.webp",
+   "onLight": null,
+   "w": 448,
+   "h": 82,
+   "tone": "dark"
+  },
+  "irf_9799fc130b3ad9": {
+   "src": "/logos/players/78af14d43d208de9.webp",
+   "onLight": "/logos/players/78af14d43d208de9-d.webp",
+   "w": 640,
+   "h": 161,
+   "tone": "light"
+  },
+  "irf_ee9024291c1dbd": {
+   "src": "/logos/players/98c485564c698bd7.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 97,
+   "tone": "dark"
+  },
+  "irf_7317c7c1a9ce48": {
+   "src": "/logos/players/d86db71edf69fae9.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 236,
+   "tone": "dark"
+  },
+  "irf_d5be3b55207d9b": {
+   "src": "/logos/players/24217b8506688c34.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 241,
+   "tone": "dark"
+  },
+  "irf_bca6342b7b2d6d": {
+   "src": "/logos/players/129348e0491205e1.webp",
+   "onLight": null,
+   "w": 512,
+   "h": 640,
+   "tone": "dark"
   }
  }
 }

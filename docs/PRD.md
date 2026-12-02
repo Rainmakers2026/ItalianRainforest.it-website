@@ -18,12 +18,13 @@ Any exposure of a startup or of reserved information is a blocking error for dep
 | Public dataset | excluded | fields and values absent |
 | Public interface | excluded | fields hidden, values absent |
 | Public APIs | excluded | fields and values absent |
-| CSV and XLSX files | excluded | headers present, cells completely empty |
+| CSV and XLSX files | excluded | columns removed (no header, no cell) |
 
-**Single structural exception.** The presence of the reserved headers in the CSV and XLSX
-files is the only exception to the exclusion of reserved fields. It must not be possible
-to retrieve reserved information through APIs, JSON, payloads, metadata or any other public
-asset. Consequences applied in the codebase:
+**No exception (update 2026-12-02, owner's final decision `EXPORT_COLUMNS=public`).** The
+former structural exception (reserved headers with empty cells in CSV / XLSX) is withdrawn:
+the files contain only the approved public columns. It must not be possible to retrieve
+reserved information — or a reserved column name — through files, APIs, JSON, payloads,
+metadata or any other public asset. Consequences applied in the codebase:
 - `/api/contact-request` records the visitor's request for Rainmakers and never returns
   contact details (the former `REVEAL_GATED_CONTACTS` option is removed); EMAIL is no
   longer read at all, and the `hasGatedContacts` flag (metadata derived from EMAIL) is
@@ -39,14 +40,14 @@ public dataset and in the downloadable files: `npm run data:import` for the CSV 
 **New master columns — private by default.**
 1. The export schema is updated automatically (importer → `data/snapshot/export-schema.json`;
    Airtable → Metadata API).
-2. The new headers are included in the CSV / XLSX files.
-3. Their cells stay completely empty until the field is explicitly approved for
-   publication.
+2. New columns are left out of the CSV / XLSX files automatically (no header, no cell).
+3. They stay out until the owner explicitly authorises their publication.
 4. New fields are never added to the public allowlist automatically: publishing one is an
    explicit code change to `PUBLIC_VALUES` in `src/lib/export.ts`, whose list is frozen by
    `tests/public-rules.test.ts`. The importer matches its columns by exact name first, so a
    new column (e.g. "REGION NOTES") can never be read in place of a public one.
-5. `AIRTABLE_FIELD_MAP` overrides that point a public field at a reserved column are ignored.
+5. `AIRTABLE_FIELD_MAP` overrides that point a public field at a reserved column are ignored; the
+   live Airtable read does not use `AIRTABLE_FIELD_MAP` at all (exact names, `LIVE_PUBLIC_FIELDS`).
 
 **CSV and formula injection.** CSV: any cell starting with `=`, `+`, `-`, `@` (also their
 full-width forms, also after leading spaces) or with tab / CR / LF is prefixed with an
@@ -81,8 +82,8 @@ SECONDARY TYPE or description.
 ### 3. SECONDARY TYPE is hidden
 Not shown in tables, cards, popups, tooltips, tags, filters, legends, infographic, ring
 chart, search or public APIs; never used for classification, filters, counts or exports.
-In the CSV / XLSX files only its header is present, with completely empty cells (the
-structural exception). It stays in the master database for internal use.
+It is not in the CSV / XLSX files either (no header). It stays in the master database for
+internal use.
 
 ### 4. MAIN TYPE is the only public classification
 The UI label may read "Player type", but the value comes only from MAIN TYPE. Each player
@@ -93,9 +94,8 @@ overrides any earlier use of SECONDARY TYPE in public aggregations.
 ### 5. Reserved fields
 REFERENCE, INFORMATION SOURCE, SECONDARY TYPE, PHONE and every field already hidden
 (EMAIL) are never read and never sent to the browser (API, JSON, payloads, metadata,
-assets). Implemented with an explicit allowlist of publishable fields. CSV / XLSX files are
-the only, structural, exception: they carry these column names as headers with empty cells
-(see "Consolidated public data rules"); their values never appear anywhere.
+assets). Implemented with an explicit allowlist of publishable fields. The CSV / XLSX files
+do not carry them either (no header, no cell — `EXPORT_COLUMNS=public`, definitive).
 
 ### 6. Pipeline
 1. Import the master database. 2. Validate and normalise. 3. Deduplicate. 4. Exclude
@@ -162,26 +162,29 @@ Rainmakers OS master export. The master (`data/source/`) is never served, copied
 `public/`, read by an API route or offered as a download. Reserved fields stay out (see
 § 5 above).
 
-### 5. Master column structure (update 2/6)
-Every downloadable data file (CSV, XLSX) keeps exactly the structure of the Rainmakers OS
-master: same number of columns, same original names, same order, same meaning of each
-field. No column is added, removed, renamed or merged. MAIN TYPE keeps its master name and
-value in the file, even though the interface calls it PLAYER TYPE. The export schema is
-aligned automatically: the importer records the master header (names and order only) in
-`data/snapshot/export-schema.json`. This supersedes the earlier "Columns" dialog (per-user
-column choice), which has been removed.
+### 5. Public columns only — definitive (owner decision 2026-12-02, `EXPORT_COLUMNS=public`)
+This supersedes update 2/6 ("master column structure", private columns as empty headers).
+Every downloadable data file (CSV, XLSX), complete or filtered, contains only the approved
+public columns of the Rainmakers OS master, with their original names and in the master's
+relative order (read from the import / Airtable: `data/snapshot/export-schema.json`, names
+only). MAIN TYPE keeps its master name and value in the file, even though the interface
+calls it PLAYER TYPE. No per-user column choice. The layout is enforced in `buildExport()`:
+no environment value can restore the former master layout; `EXPORT_COLUMNS=public` is set in
+`.env.local` and Vercel Preview as the record of the decision. With the current master the
+files have 10 columns: COMPANY NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS, REGION,
+CITY, INDUSTRY, STATUS, GOOGLE MAPS LINK.
 
-### 6. Reserved columns in the files
-The headers of REFERENCE, INFORMATION SOURCE, SECONDARY TYPE, PHONE and every other hidden
-field (EMAIL) are included; their cells are completely empty — no values, placeholders,
-formulas, comments or metadata with reserved information. The same applies to any master
-column not in the public allowlist, including future ones (private by default). This is a
-structural exception for downloadable files only: in the interface, the public dataset,
-the APIs and the payloads reserved fields remain completely absent.
+### 6. Private columns are removed from the files
+REFERENCE, INFORMATION SOURCE, SECONDARY TYPE, PHONE, EMAIL, LOGO, Pasted field 1 and any
+master column not in the public allowlist — including future ones (private by default) —
+are not in the files at all: no header, no empty or hidden column, no placeholder, formula,
+comment, extra sheet or metadata. A new column is published only with the owner's explicit
+authorisation (allowlist change in `src/lib/export.ts`, frozen by the tests).
 
 Public values per column: COMPANY NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE (master
 value), ADDRESS, REGION, CITY, INDUSTRY, STATUS (ACTIVE, empty when not verified), GOOGLE
-MAPS LINK (built from the public position), LOGO (SI/NO, public logo present).
+MAPS LINK (built from the public position). LOGO is private since 2026-12-02 (not in the
+files): logos come from the curated local files, never from the master.
 
 ### 7. Formats and file names (update 4/6)
 The database is downloadable as **CSV (UTF-8)** and **XLSX**, both compatible with Excel
@@ -218,9 +221,9 @@ CSV / Excel).
   `MapDownloads` (menus); both send `serializeFilters` + `scope`. `pdfExport.ts` renders the
   map PDF (A3) from the rows returned by the endpoint.
 - `tests/download-formats.test.ts` — file names and generation date, CSV UTF-8, XLSX
-  container, header, values equal to the CSV, empty reserved columns, text-only cells.
+  container, public header, values equal to the CSV, no private column, text-only cells.
 - `tests/download-scope.test.ts` — modes, combined filters, no pagination, count, filter
-  round trip, empty result, master structure, empty reserved columns, master never reachable.
+  round trip, empty result, master never reachable.
 
 ## Export pipeline — P0 (update 3/6)
 
@@ -235,9 +238,9 @@ The export runs through one centralised flow:
 5. The allowlist of public fields.
 6. The public dataset — the same one used by every component of the site.
 7. The filters selected by the user.
-8. Reconstruction of the original column structure.
-9. Publishable values only.
-10. Reserved columns with empty cells.
+8. The master's column order.
+9. The approved public columns only (private and new columns removed).
+10. Publishable values only.
 11. Validation and generation of the file.
 
 MAIN TYPE remains the only public classification; SECONDARY TYPE influences no
@@ -252,9 +255,9 @@ The master database is never transmitted to the browser.
 - Step 6: `buildPublicDataset()` in `normalize.ts`, used by `getDataset()` (pages, APIs,
   downloads) and by `scripts/build-infographic.mts` (run with `scripts/register-ts.mjs`, so
   the script imports the same TypeScript module as the site).
-- Steps 7–11: `buildExport()` in `src/lib/export.ts` — filters, master columns, public
-  values, empty reserved columns, then checks (valid schema, row count = selection, row
-  width = schema, reserved cells empty); it throws rather than produce a non-compliant file.
+- Steps 7–11: `buildExport()` in `src/lib/export.ts` — filters, master order, public columns
+  only, public values, then checks (valid schema, row count = selection, row width, no
+  private column); it throws rather than produce a non-compliant file.
 - `tests/export-pipeline.test.ts` — exact STARTUP match, SECONDARY TYPE without effect,
   dedupe, filters, structure, schema validation, importer never writing the master, one
   dataset builder for every consumer.
@@ -271,8 +274,8 @@ a blocking error for deploy.
 | All filters applied at once | `download-scope`, `api-integration` (9 combinations), e2e §2–3 |
 | Filtered results = exported records | `download-scope`, `api-integration`, e2e §2 (HTTP) and §3 (dialog count = file rows) |
 | Export independent of pagination | `download-scope`, `api-integration` and e2e (page / pageSize ignored) |
-| Master schema = exported schema | `export-pipeline`, `api-integration`, e2e (CSV and XLSX headers) |
-| Reserved columns present, cells completely empty | `public-rules`, `download-formats`, `api-integration`, e2e |
+| Exported schema = approved public columns, master order | `export-pipeline`, `api-integration`, `live-source`, e2e (CSV and XLSX headers) |
+| Private and new columns absent from the files (no header, no cell) | `public-rules`, `download-formats`, `api-integration`, `live-source`, e2e |
 | No reserved information in files and metadata | `public-rules`, `api-integration` (XLSX parts, no docProps, fixed zip dates), e2e |
 | STARTUP excluded | `public-data`, `export-pipeline`, `api-integration` (live update), e2e (no master startup on any surface) |
 | Publishable VENTURE BUILDER/STARTUP STUDIO included | `public-data`, `api-integration`, e2e |
@@ -435,3 +438,43 @@ confirms the record; errors are retried with backoff by the reconciliation. Migr
 `supabase/sql/07_airtable_user_requests_sync.sql` (additive). Guarded by
 `tests/user-requests-sync.test.ts` and e2e §2b. Brevo POSTs are at-most-once (a lost welcome
 response is never resent). Production: `docs/production-release.md`.
+
+## Live source — Airtable "IRF Public" (P0, 2026-12-02)
+
+**Source.** RAINMAKERS OS (base `appvqTL4nbC6uzOQ6`, table `tblrIdWOLLeGADUuP`), view "IRF Public"
+(`viw2ITK9e32SL2MsO`), read with the read-only token `AIRTABLE_TOKEN`. The duplicate table "ITALIAN
+RAINFOREST DB/MAP" is never used. The master is never written (GET only, guarded at build). The browser
+never calls Airtable. The CRM token `AIRTABLE_SYNC_PAT` is never used for the public read.
+
+**Fields.** Requested: COMPANY NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS, REGION, CITY,
+INDUSTRY, STATUS (`LIVE_PUBLIC_FIELDS`). Every other column — EMAIL, PHONE (visible in the view but
+private under rule 4), REFERENCE, INFORMATION SOURCE, SECONDARY TYPE, LOGO, Pasted field 1, GOOGLE MAPS
+LINK and any future column — is never requested, and a second filter drops anything else a response may
+carry. Hiding a field in an Airtable view is not an API protection.
+
+**Single public dataset.** Live view → allowlist → shared shaping (`shape-record.mjs`, the same rules as
+`npm run data:import`) → `buildPublicDataset()` → database, map, cards, popups, filters, search, full /
+filtered downloads, embeds, Sharing is Caring, APIs, sitemap.
+
+**Refresh.** Every 6 h (`DATA_REVALIDATE_SECONDS=21600`): shared data cache (tag `irf-dataset`) and ISR
+pages. Without visits: `GET /api/data/refresh` with `Authorization: Bearer <DATA_REFRESH_SECRET>` (or
+Vercel's `CRON_SECRET`), disabled without a secret, answering counts only. The scheduler is not
+configured: Vercel Hobby runs crons once a day and only on Production; alternatives (Supabase pg_cron
++ pg_net, GitHub Actions) need explicit authorization.
+
+**Never empty, never partial.** A read is published only if it passes validation (≥ 50 players, ≥ 85 %
+of the reference, no type with ≥ 10 players going to 0). Otherwise, and on any Airtable error, the last
+good dataset stays (in memory / data cache), else the committed snapshot. Pagination (100 per page),
+5 req/s pacing, retry on 429 (30 s) / 5xx / network, 15 s timeout, page cap, back-off after failures.
+Additions, edits and deletions in the master appear at the next refresh. Geolocation: local caches
+only (address cache by signature, then city / region centroid); no geocoding service is called.
+
+**Monthly statistics.** Homepage KPIs, total players, family and type counts, regions, infographic,
+Open Graph image and FAQ numbers use the month's perimeter: the public ids frozen on the first read of
+the month (Europe/Rome), intersected with the current dataset — additions appear on the 1st of the next
+month, removals at once, counts always add up. Storage: `data/stats/monthly-snapshot.json` when committed
+for the month (`npm run stats:monthly -- --write`), otherwise the data cache (one entry per month). Filter
+result counts stay dynamic.
+
+**Exports.** `EXPORT_COLUMNS=public`, definitive (owner decision): public columns only, private
+and new columns removed (see § "Public database download" 5–6).
