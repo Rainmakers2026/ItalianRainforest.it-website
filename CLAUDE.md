@@ -212,7 +212,14 @@ Before every push, all of these pass (fix the cause, never weaken a test):
 - **Outbound gate** (`src/lib/integrations/guard.ts`) in front of Airtable, Brevo SIGNUP, Brevo
   RADAR and the welcome emails: `INTEGRATIONS_DISABLED` (kill switch), `INTEGRATIONS_EMAIL_ALLOWLIST`
   (**Preview without it: nothing leaves**), `INTEGRATIONS_SYNC_NOT_BEFORE`; welcome emails only with
-  `NEWSLETTER_WELCOME_ENABLED` / `SIGNUP_WELCOME_ENABLED` = `true`. Held rows stay PENDING.
+  `NEWSLETTER_WELCOME_ENABLED` / `SIGNUP_WELCOME_ENABLED` = `true` **and** a valid
+  `NEWSLETTER_WELCOME_ACTIVE_FROM` / `SIGNUP_WELCOME_ACTIVE_FROM` (event — registration, RADAR
+  confirmation — at or after it; missing date = no welcome; never retroactive). Held rows stay PENDING.
+- **Kill switch** `INTEGRATIONS_DISABLED=all`: the Brevo and Airtable HTTP clients refuse every
+  request (reads included, `assertOutboundOpen`), the reconciliation returns before any flow,
+  `npm run news` refuses Brevo. **QA records** `test-irf-qa+…@example.com` never leave (any flow).
+  Preview safety configuration (until explicit authorization): `INTEGRATIONS_DISABLED=all`,
+  welcome flags `false`, `INTERNAL_NOTIFICATIONS_DISABLED=true`, allowlist empty, no activation dates.
 - **Brevo SIGNUP list** (`src/lib/supabase/signup-contacts-sync.ts`, migration 08): REGISTRATIONs and
   update requests, one contact per email across the three tables, never the RADAR list, never the
   blocklist. Airtable and Brevo independent; reconciliation every 10 min by Supabase Cron (09).

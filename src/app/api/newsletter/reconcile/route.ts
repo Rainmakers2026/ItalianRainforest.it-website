@@ -3,7 +3,7 @@ import { cronSecret } from '@/lib/newsletter/config';
 import { reconcile } from '@/lib/newsletter/service';
 import { bearerMatches } from '@/lib/newsletter/token';
 import { storeConfigured } from '@/lib/supabase/store';
-import { guardSummary } from '@/lib/integrations/guard';
+import { guardSummary, integrationsKilled } from '@/lib/integrations/guard';
 import { reconcileSignupContacts } from '@/lib/supabase/signup-contacts-sync';
 import { reconcileSignupWelcome } from '@/lib/supabase/signup-welcome';
 import { reconcileUserRequests } from '@/lib/supabase/user-requests-sync';
@@ -18,6 +18,8 @@ import { reconcileUserRequests } from '@/lib/supabase/user-requests-sync';
 async function run(req: Request) {
   if (!bearerMatches(req.headers.get('authorization'), cronSecret())) return json({ error: 'unauthorized' }, 401);
   if (!storeConfigured()) return json({ error: 'unavailable' }, 503);
+  // Kill switch: no flow runs (no Brevo / Airtable request, no row marked, no email).
+  if (integrationsKilled()) return json({ ok: true, disabled: 'all', failed: [], report: {}, guard: guardSummary() });
   const flows = {
     newsletter: reconcile,
     userRequests: reconcileUserRequests,

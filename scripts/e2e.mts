@@ -237,8 +237,18 @@ const env = {
   NEWSLETTER_TOKEN_SECRET: RADAR.token,
   NEWSLETTER_CRON_SECRET: RADAR.cron,
   NEWSLETTER_PUBLIC_URL: BASE,
-  // The welcome is off unless explicitly enabled; the e2e checks it against the Brevo mock.
+  // The welcome is off unless explicitly enabled AND activated from a date; the e2e checks it
+  // against the Brevo mock (activation date in the past: the run's confirmations are after it).
   NEWSLETTER_WELCOME_ENABLED: 'true',
+  NEWSLETTER_WELCOME_ACTIVE_FROM: '2026-01-01T00:00:00Z',
+  SIGNUP_WELCOME_ENABLED: 'false',
+  SIGNUP_WELCOME_ACTIVE_FROM: '',
+  // Gate of the run, explicit so that .env.local (kill switch "all" on this machine) never
+  // leaks into the e2e server: integrations open towards the mocks only, no allowlist needed
+  // (VERCEL_ENV is not "preview"), no activation date for the general sync.
+  INTEGRATIONS_DISABLED: 'none',
+  INTEGRATIONS_EMAIL_ALLOWLIST: '',
+  INTEGRATIONS_SYNC_NOT_BEFORE: '',
   // Internal SMTP notifications: never from the e2e run (no real mailbox, no credentials).
   INTERNAL_NOTIFICATIONS_DISABLED: 'true',
   BREVO_SMTP_HOST: '',

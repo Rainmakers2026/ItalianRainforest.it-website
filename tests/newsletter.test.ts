@@ -22,7 +22,15 @@ const CRON = 'test-cron-secret-0123456789abcdef';
 const LIST = 7;
 
 const db = createSupabaseMock(KEY);
-const ext = createIntegrationsMock({ brevoKey: BREVO_KEY, listId: LIST, attributes: ['FIRSTNAME', 'LASTNAME', 'LANGUAGE', 'SUPABASE_ID', 'SOURCE', 'SOURCE_FORM'], airtablePat: PAT, baseId: BASE, subscribersTable: SUBS, unsubscribersTable: UNSUBS });
+const ext = createIntegrationsMock({
+  brevoKey: BREVO_KEY,
+  listId: LIST,
+  attributes: ['FIRSTNAME', 'LASTNAME', 'LANGUAGE', 'SUPABASE_ID', 'SOURCE', 'SOURCE_FORM'],
+  airtablePat: PAT,
+  baseId: BASE,
+  subscribersTable: SUBS,
+  unsubscribersTable: UNSUBS,
+});
 
 const ENV = {
   SUPABASE_URL,
@@ -37,6 +45,8 @@ const ENV = {
   BREVO_WELCOME_TEMPLATE_ID_EN: '22',
   // The welcome is off unless explicitly enabled (STEP 2); these tests exercise it.
   NEWSLETTER_WELCOME_ENABLED: 'true',
+  // Mandatory activation date of the welcome (in the past: the confirmations below are after it).
+  NEWSLETTER_WELCOME_ACTIVE_FROM: '2026-01-01T00:00:00Z',
   BREVO_WEBHOOK_SECRET: WEBHOOK,
   BREVO_CONTACT_ATTRIBUTES: 'FIRSTNAME,LASTNAME,LANGUAGE,SUPABASE_ID,SOURCE,SOURCE_FORM',
   AIRTABLE_SYNC_PAT: PAT,
@@ -55,7 +65,13 @@ const post = (route: { POST: (r: Request) => Promise<Response> }, path: string, 
   route.POST(
     new Request(`${ORIGIN}${path}`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', host: 'localhost:3000', origin: ORIGIN, 'x-forwarded-for': `10.9.${Math.floor(++ip / 250)}.${ip % 250}`, ...headers },
+      headers: {
+        'content-type': 'application/json',
+        host: 'localhost:3000',
+        origin: ORIGIN,
+        'x-forwarded-for': `10.9.${Math.floor(++ip / 250)}.${ip % 250}`,
+        ...headers,
+      },
       body: JSON.stringify(body),
     }),
   );
@@ -85,7 +101,8 @@ const logs: string[] = [];
 
 const sub = () => db.tables.newsletter_subscribers.find((r) => r.email === EMAIL)!;
 const events = () => db.tables.newsletter_consent_events.filter((e) => e.subscriber_id === sub()?.id).map((e) => e.event_type);
-const confirmUrl = (redirect: string) => new Request(redirect.replace('http://localhost:3000', ORIGIN), { headers: { 'x-forwarded-for': `10.8.0.${++ip % 250}` } });
+const confirmUrl = (redirect: string) =>
+  new Request(redirect.replace('http://localhost:3000', ORIGIN), { headers: { 'x-forwarded-for': `10.8.0.${++ip % 250}` } });
 const hook = (body: unknown, auth = `Bearer ${WEBHOOK}`) => post(webhook, '/api/newsletter/brevo-webhook', body, { authorization: auth });
 async function subscribeAndConfirm(extra: object = {}) {
   expect((await post(newsletter, '/api/newsletter', form(extra))).status).toBe(200);
@@ -94,9 +111,11 @@ async function subscribeAndConfirm(extra: object = {}) {
 }
 
 beforeAll(async () => {
-  for (const k of ['LEAD_WEBHOOK_URL', 'AIRTABLE_LEADS_TOKEN', 'AIRTABLE_TOKEN', 'AIRTABLE_BASE_ID', 'AIRTABLE_TABLE']) delete process.env[k];
+  for (const k of ['LEAD_WEBHOOK_URL', 'AIRTABLE_LEADS_TOKEN', 'AIRTABLE_TOKEN', 'AIRTABLE_BASE_ID', 'AIRTABLE_TABLE'])
+    delete process.env[k];
   Object.assign(process.env, ENV);
-  for (const level of ['info', 'error', 'warn', 'log'] as const) vi.spyOn(console, level).mockImplementation((...a: unknown[]) => void logs.push(a.map(String).join(' ')));
+  for (const level of ['info', 'error', 'warn', 'log'] as const)
+    vi.spyOn(console, level).mockImplementation((...a: unknown[]) => void logs.push(a.map(String).join(' ')));
   vi.stubGlobal('fetch', async (input: string | URL | Request, init?: RequestInit) => {
     const url = input instanceof Request ? input.url : String(input);
     if (url.startsWith(SUPABASE_URL)) return db.handle(new Request(input, init));
@@ -149,10 +168,20 @@ describe('dedicated form → Supabase PENDING → Brevo double opt-in', () => {
     });
     expect(sub().newsletter_consent_at).toBeTruthy();
     const consent = db.tables.newsletter_consent_events.find((e) => e.event_type === 'CONSENT_GIVEN')!;
-    expect(consent).toMatchObject({ request_id: body.requestId, consent_text: 'Desidero iscrivermi a RAINFOREST RADAR, la newsletter di Italian Rainforest.', privacy_acknowledged: true, source_form: 'NEWSLETTER_SIGNUP' });
+    expect(consent).toMatchObject({
+      request_id: body.requestId,
+      consent_text: 'Desidero iscrivermi a RAINFOREST RADAR, la newsletter di Italian Rainforest.',
+      privacy_acknowledged: true,
+      source_form: 'NEWSLETTER_SIGNUP',
+    });
     expect(events()).toEqual(['CONSENT_GIVEN', 'DOI_REQUESTED']);
     const doi = ext.brevo.doiRequests[0]!;
-    expect(doi).toMatchObject({ email: EMAIL, includeListIds: [LIST], templateId: 11, attributes: { FIRSTNAME: 'Ada', LASTNAME: 'Radar', LANGUAGE: 'it', SUPABASE_ID: sub().id, SOURCE_FORM: 'NEWSLETTER_SIGNUP' } });
+    expect(doi).toMatchObject({
+      email: EMAIL,
+      includeListIds: [LIST],
+      templateId: 11,
+      attributes: { FIRSTNAME: 'Ada', LASTNAME: 'Radar', LANGUAGE: 'it', SUPABASE_ID: sub().id, SOURCE_FORM: 'NEWSLETTER_SIGNUP' },
+    });
     expect(doi.redirectionUrl).toMatch(/^http:\/\/localhost:3000\/api\/newsletter\/confirm\?l=it&t=[\w-]+\.[\w-]+$/);
     // Not confirmed: no welcome, nothing in Airtable.
     expect(ext.brevo.emails).toEqual([]);
@@ -166,7 +195,15 @@ describe('dedicated form → Supabase PENDING → Brevo double opt-in', () => {
   });
 
   it('both checkboxes are mandatory; server-side validation and anti-bot', async () => {
-    for (const b of [form({ privacy: false }), form({ newsletter: false }), form({ firstName: '' }), form({ lastName: undefined }), form({ email: 'nope' }), form({ requestId: 'x' }), form({ locale: 'fr' })]) {
+    for (const b of [
+      form({ privacy: false }),
+      form({ newsletter: false }),
+      form({ firstName: '' }),
+      form({ lastName: undefined }),
+      form({ email: 'nope' }),
+      form({ requestId: 'x' }),
+      form({ locale: 'fr' }),
+    ]) {
       expect((await post(newsletter, '/api/newsletter', b)).status).toBe(400);
     }
     expect((await post(newsletter, '/api/newsletter', form({ company_url: 'http://bot' }))).status).toBe(200);
@@ -214,15 +251,47 @@ describe('confirmation → SUBSCRIBED → welcome (once) → Airtable ISCRITTI',
     const res = await subscribeAndConfirm();
     expect(res.status).toBe(303);
     expect(res.headers.get('location')).toBe('/it?newsletter=confirmed#newsletter');
-    expect(sub()).toMatchObject({ subscription_status: 'SUBSCRIBED', double_opt_in_confirmed: true, brevo_contact_id: 1000, brevo_sync_status: 'SYNCED', airtable_sync_status: 'SYNCED' });
+    expect(sub()).toMatchObject({
+      subscription_status: 'SUBSCRIBED',
+      double_opt_in_confirmed: true,
+      brevo_contact_id: 1000,
+      brevo_sync_status: 'SYNCED',
+      airtable_sync_status: 'SYNCED',
+    });
     expect(sub().double_opt_in_confirmed_at).toBeTruthy();
     expect(ext.brevo.emails).toEqual([{ templateId: 21, to: EMAIL, params: { FIRSTNAME: 'Ada' } }]);
     const rec = ext.airtable.records[SUBS]![0]!;
     expect(sub().airtable_subscriber_record_id).toBe(rec.id);
     expect(Object.keys(rec.fields).sort()).toEqual(
-      ['SUPABASE ID', 'FIRST NAME', 'LAST NAME', 'EMAIL', 'REGISTRATION DATE', 'SOURCE', 'SOURCE FORM', 'LANGUAGE', 'NEWSLETTER CONSENT', 'CONSENT DATE', 'CONSENT VERSION', 'PRIVACY VERSION', 'DOUBLE OPT-IN', 'DOUBLE OPT-IN CONFIRMATION DATE', 'STATUS', 'BREVO CONTACT ID', 'LAST BREVO SYNC'].sort(),
+      [
+        'SUPABASE ID',
+        'FIRST NAME',
+        'LAST NAME',
+        'EMAIL',
+        'REGISTRATION DATE',
+        'SOURCE',
+        'SOURCE FORM',
+        'LANGUAGE',
+        'NEWSLETTER CONSENT',
+        'CONSENT DATE',
+        'CONSENT VERSION',
+        'PRIVACY VERSION',
+        'DOUBLE OPT-IN',
+        'DOUBLE OPT-IN CONFIRMATION DATE',
+        'STATUS',
+        'BREVO CONTACT ID',
+        'LAST BREVO SYNC',
+      ].sort(),
     );
-    expect(rec.fields).toMatchObject({ 'SUPABASE ID': sub().id, 'NEWSLETTER CONSENT': true, 'DOUBLE OPT-IN': true, STATUS: 'SUBSCRIBED', 'BREVO CONTACT ID': '1000', LANGUAGE: 'it', 'SOURCE FORM': 'NEWSLETTER_SIGNUP' });
+    expect(rec.fields).toMatchObject({
+      'SUPABASE ID': sub().id,
+      'NEWSLETTER CONSENT': true,
+      'DOUBLE OPT-IN': true,
+      STATUS: 'SUBSCRIBED',
+      'BREVO CONTACT ID': '1000',
+      LANGUAGE: 'it',
+      'SOURCE FORM': 'NEWSLETTER_SIGNUP',
+    });
     expect(rec.fields['REGISTRATION DATE']).toMatch(/Z$/);
     expect(events()).toEqual(['CONSENT_GIVEN', 'DOI_REQUESTED', 'DOI_CLICKED', 'DOI_CONFIRMED', 'WELCOME_SENT']);
     // The link again: already confirmed, no second welcome, no duplicate Airtable record.
@@ -243,6 +312,51 @@ describe('confirmation → SUBSCRIBED → welcome (once) → Airtable ISCRITTI',
     } finally {
       process.env.NEWSLETTER_WELCOME_ENABLED = 'true';
     }
+  });
+
+  it('no valid NEWSLETTER_WELCOME_ACTIVE_FROM: confirmed, no welcome', async () => {
+    for (const bad of [undefined, 'soon']) {
+      db.reset();
+      ext.reset();
+      if (bad === undefined) delete process.env.NEWSLETTER_WELCOME_ACTIVE_FROM;
+      else process.env.NEWSLETTER_WELCOME_ACTIVE_FROM = bad;
+      try {
+        await subscribeAndConfirm();
+        expect(sub()).toMatchObject({ subscription_status: 'SUBSCRIBED', welcome_claimed_at: null });
+        expect(ext.brevo.emails).toHaveLength(0);
+      } finally {
+        process.env.NEWSLETTER_WELCOME_ACTIVE_FROM = ENV.NEWSLETTER_WELCOME_ACTIVE_FROM;
+      }
+    }
+  });
+
+  it('never retroactive: a cycle confirmed before the activation date is not welcomed by the reconciliation', async () => {
+    process.env.NEWSLETTER_WELCOME_ACTIVE_FROM = new Date(Date.now() + 3_600_000).toISOString();
+    try {
+      await subscribeAndConfirm();
+      expect(sub().subscription_status).toBe('SUBSCRIBED');
+      expect(ext.brevo.emails).toHaveLength(0);
+      // Activation later than the confirmation: the reconciliation ("confirmed without welcome") skips it.
+      process.env.NEWSLETTER_WELCOME_ACTIVE_FROM = new Date(Date.parse(String(sub().double_opt_in_confirmed_at)) + 1).toISOString();
+      await reconcileRoute.GET(new Request(`${ORIGIN}/api/newsletter/reconcile`, { headers: { authorization: `Bearer ${CRON}` } }));
+      expect(ext.brevo.emails).toHaveLength(0);
+      expect(sub()).toMatchObject({ welcome_claimed_at: null, welcome_sent_at: null });
+    } finally {
+      process.env.NEWSLETTER_WELCOME_ACTIVE_FROM = ENV.NEWSLETTER_WELCOME_ACTIVE_FROM;
+    }
+  });
+
+  it('a legitimate retry: confirmed after the activation, template configured later → sent by the reconciliation', async () => {
+    const it = process.env.BREVO_WELCOME_TEMPLATE_ID_IT;
+    delete process.env.BREVO_WELCOME_TEMPLATE_ID_IT;
+    try {
+      await subscribeAndConfirm();
+      expect(ext.brevo.emails).toHaveLength(0);
+    } finally {
+      process.env.BREVO_WELCOME_TEMPLATE_ID_IT = it;
+    }
+    await reconcileRoute.GET(new Request(`${ORIGIN}/api/newsletter/reconcile`, { headers: { authorization: `Bearer ${CRON}` } }));
+    expect(ext.brevo.emails.map((e) => e.templateId)).toEqual([21]);
   });
 
   it('English subscribers get the English welcome', async () => {
@@ -321,7 +435,15 @@ describe('confirmation → SUBSCRIBED → welcome (once) → Airtable ISCRITTI',
 });
 
 describe('unsubscription (Brevo webhook) → UNSUBSCRIBED → DISISCRITTI, then out of ISCRITTI', () => {
-  const unsub = (ts: number, list: number[] = [LIST], eid = 1) => ({ event: 'unsubscribe', email: EMAIL, id: eid, list_id: list, ts, date: '2026-11-26 20:00:00', camp_id: 1 });
+  const unsub = (ts: number, list: number[] = [LIST], eid = 1) => ({
+    event: 'unsubscribe',
+    email: EMAIL,
+    id: eid,
+    list_id: list,
+    ts,
+    date: '2026-11-26 20:00:00',
+    camp_id: 1,
+  });
 
   it('authenticates, updates Supabase, writes DISISCRITTI, verifies, then removes from ISCRITTI', async () => {
     await subscribeAndConfirm();
@@ -331,13 +453,27 @@ describe('unsubscription (Brevo webhook) → UNSUBSCRIBED → DISISCRITTI, then 
     const res = await hook(unsub(ts));
     expect(res.status).toBe(200);
     expect((await res.json()).counts).toEqual({ unsubscribed: 1 });
-    expect(sub()).toMatchObject({ subscription_status: 'UNSUBSCRIBED', unsubscribe_channel: 'BREVO', unsubscribe_reason: null, airtable_sync_status: 'SYNCED', airtable_subscriber_record_id: null });
+    expect(sub()).toMatchObject({
+      subscription_status: 'UNSUBSCRIBED',
+      unsubscribe_channel: 'BREVO',
+      unsubscribe_reason: null,
+      airtable_sync_status: 'SYNCED',
+      airtable_subscriber_record_id: null,
+    });
     expect(sub().unsubscribed_at).toBe(new Date(ts * 1000).toISOString());
     expect(ext.airtable.records[SUBS]).toEqual([]);
     const rec = ext.airtable.records[UNSUBS]![0]!;
-    expect(rec.fields).toMatchObject({ 'SUPABASE ID': sub().id, STATUS: 'UNSUBSCRIBED', 'UNSUBSCRIBE CHANNEL': 'BREVO', 'BREVO CONTACT ID': '1000', 'UNSUBSCRIBE DATE': new Date(ts * 1000).toISOString() });
+    expect(rec.fields).toMatchObject({
+      'SUPABASE ID': sub().id,
+      STATUS: 'UNSUBSCRIBED',
+      'UNSUBSCRIBE CHANNEL': 'BREVO',
+      'BREVO CONTACT ID': '1000',
+      'UNSUBSCRIBE DATE': new Date(ts * 1000).toISOString(),
+    });
     expect(rec.fields['UNSUBSCRIBE REASON']).toBeUndefined(); // never invented
-    expect(rec.fields['ORIGINAL CONSENT DATE']).toBe(db.tables.newsletter_consent_events.find((e) => e.event_type === 'CONSENT_GIVEN')!.occurred_at);
+    expect(rec.fields['ORIGINAL CONSENT DATE']).toBe(
+      db.tables.newsletter_consent_events.find((e) => e.event_type === 'CONSENT_GIVEN')!.occurred_at,
+    );
     // Duplicate delivery: recognised, nothing changes.
     expect((await (await hook(unsub(ts))).json()).counts).toEqual({ duplicate: 1 });
     expect(ext.airtable.records[UNSUBS]).toHaveLength(1);
@@ -374,7 +510,21 @@ describe('no reactivation; voluntary re-subscription needs a new consent and a n
     await hook({ event: 'unsubscribe', email: EMAIL, id: 5, list_id: [LIST], ts: Math.floor(Date.now() / 1000) + 5 });
     const oldLink = ext.brevo.doiRequests[0]!.redirectionUrl;
     // Optional opt-in from a download sign-up: still UNSUBSCRIBED.
-    await post(signup, '/api/signup', { firstName: 'Ada', lastName: 'Radar', email: EMAIL, company: '', consent: true, marketing: true, locale: 'it', elapsed: 4000, company_url: '', reason: 'download_csv', entry: 'registration', requestId: id(), origin: { page: '/it', section: 'database', cta: 'dialog_all_csv' } });
+    await post(signup, '/api/signup', {
+      firstName: 'Ada',
+      lastName: 'Radar',
+      email: EMAIL,
+      company: '',
+      consent: true,
+      marketing: true,
+      locale: 'it',
+      elapsed: 4000,
+      company_url: '',
+      reason: 'download_csv',
+      entry: 'registration',
+      requestId: id(),
+      origin: { page: '/it', section: 'database', cta: 'dialog_all_csv' },
+    });
     expect(sub().subscription_status).toBe('UNSUBSCRIBED');
     expect(events()).toContain('RESUBSCRIBE_REQUESTED');
     // The OLD confirmation link no longer works (new cycle).
@@ -394,7 +544,13 @@ describe('no reactivation; voluntary re-subscription needs a new consent and a n
   });
 
   it('a BLOCKED contact gets the same answer but no email and no change', async () => {
-    db.tables.newsletter_subscribers.push({ id: id(), email: EMAIL, subscription_status: 'BLOCKED', source_form: 'NEWSLETTER_SIGNUP', status_changed_at: '2026-01-01T00:00:00.000Z' });
+    db.tables.newsletter_subscribers.push({
+      id: id(),
+      email: EMAIL,
+      subscription_status: 'BLOCKED',
+      source_form: 'NEWSLETTER_SIGNUP',
+      status_changed_at: '2026-01-01T00:00:00.000Z',
+    });
     const res = await post(newsletter, '/api/newsletter', form());
     expect(res.status).toBe(200);
     expect(ext.brevo.doiRequests).toHaveLength(0);
@@ -405,10 +561,26 @@ describe('no reactivation; voluntary re-subscription needs a new consent and a n
 
 describe('other forms, Airtable errors and retries, configuration, secrets', () => {
   it('download sign-up with the optional box: PENDING + double opt-in; later downloads add nothing', async () => {
-    const reg = { firstName: 'Ada', lastName: 'Radar', email: EMAIL, company: '', consent: true, marketing: true, locale: 'it', elapsed: 4000, company_url: '', reason: 'download_csv', entry: 'registration', requestId: id(), origin: { page: '/it', section: 'database', cta: 'dialog_all_csv' } };
+    const reg = {
+      firstName: 'Ada',
+      lastName: 'Radar',
+      email: EMAIL,
+      company: '',
+      consent: true,
+      marketing: true,
+      locale: 'it',
+      elapsed: 4000,
+      company_url: '',
+      reason: 'download_csv',
+      entry: 'registration',
+      requestId: id(),
+      origin: { page: '/it', section: 'database', cta: 'dialog_all_csv' },
+    };
     expect((await post(signup, '/api/signup', reg)).status).toBe(200);
     expect(sub()).toMatchObject({ source_form: 'DOWNLOAD_REGISTRATION', subscription_status: 'PENDING', privacy_acknowledged: true });
-    expect(db.tables.newsletter_consent_events[0]).toMatchObject({ consent_text: 'I would like to subscribe to RAINFOREST RADAR, the Italian Rainforest newsletter (optional).' });
+    expect(db.tables.newsletter_consent_events[0]).toMatchObject({
+      consent_text: 'I would like to subscribe to RAINFOREST RADAR, the Italian Rainforest newsletter (optional).',
+    });
     expect(ext.brevo.doiRequests).toHaveLength(1);
     await post(signup, '/api/signup', { ...reg, entry: 'event', reason: 'map_png', requestId: id(), registrationId: reg.requestId });
     expect(db.tables.newsletter_subscribers).toHaveLength(1);
@@ -417,7 +589,22 @@ describe('other forms, Airtable errors and retries, configuration, secrets', () 
 
   it('without Brevo the optional consent is kept PENDING and the double opt-in is sent later by the reconciliation', async () => {
     delete process.env.BREVO_API_KEY;
-    await post(signup, '/api/signup', { firstName: 'Ada', lastName: 'Radar', email: EMAIL, company: '', consent: true, marketing: true, locale: 'it', elapsed: 4000, company_url: '', reason: 'embed', embedKind: 'map', entry: 'registration', requestId: id(), origin: { page: '/it', section: 'share_map', cta: 'unlock_button' } });
+    await post(signup, '/api/signup', {
+      firstName: 'Ada',
+      lastName: 'Radar',
+      email: EMAIL,
+      company: '',
+      consent: true,
+      marketing: true,
+      locale: 'it',
+      elapsed: 4000,
+      company_url: '',
+      reason: 'embed',
+      embedKind: 'map',
+      entry: 'registration',
+      requestId: id(),
+      origin: { page: '/it', section: 'share_map', cta: 'unlock_button' },
+    });
     expect(sub()).toMatchObject({ subscription_status: 'PENDING', brevo_sync_status: 'PENDING', source_form: 'EMBED_REQUEST' });
     process.env.BREVO_API_KEY = BREVO_KEY;
     const r = await reconcileRoute.GET(new Request(`${ORIGIN}/api/newsletter/reconcile`, { headers: { authorization: `Bearer ${CRON}` } }));
@@ -452,7 +639,9 @@ describe('other forms, Airtable errors and retries, configuration, secrets', () 
 
   it('reconcile and webhook require their secrets; logs never contain keys or emails', async () => {
     expect((await reconcileRoute.GET(new Request(`${ORIGIN}/api/newsletter/reconcile`))).status).toBe(401);
-    expect((await reconcileRoute.GET(new Request(`${ORIGIN}/api/newsletter/reconcile`, { headers: { authorization: 'Bearer nope' } }))).status).toBe(401);
+    expect(
+      (await reconcileRoute.GET(new Request(`${ORIGIN}/api/newsletter/reconcile`, { headers: { authorization: 'Bearer nope' } }))).status,
+    ).toBe(401);
     ext.brevo.fail.doi = 3;
     await post(newsletter, '/api/newsletter', form());
     const all = logs.join('\n');

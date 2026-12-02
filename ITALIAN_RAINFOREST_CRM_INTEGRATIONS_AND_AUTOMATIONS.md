@@ -60,10 +60,13 @@ blocklist and other lists never touched; a sign-up is not a newsletter consent.
 
 | Variable | Effect |
 |---|---|
-| `INTEGRATIONS_DISABLED` | `all` or a list: `airtable, brevo_signup, brevo_radar, welcome, welcome_signup` |
+| `INTEGRATIONS_DISABLED` | `all` or a list: `airtable, brevo_signup, brevo_radar, welcome, welcome_signup`. With `all` the Brevo / Airtable HTTP clients refuse every request (reads included) and the reconciliation returns before any flow |
 | `INTEGRATIONS_EMAIL_ALLOWLIST` | test recipients (`a@b.it`, `@b.it`, `qa+*@b.it`). **Preview without it: nothing leaves.** |
 | `INTEGRATIONS_SYNC_NOT_BEFORE` | ISO date: older rows are never processed |
 | `NEWSLETTER_WELCOME_ENABLED` / `SIGNUP_WELCOME_ENABLED` | `true` to send the welcome emails (off by default) |
+| `NEWSLETTER_WELCOME_ACTIVE_FROM` / `SIGNUP_WELCOME_ACTIVE_FROM` | ISO date, **mandatory** for the welcome: only a RADAR cycle confirmed / a registration created at or after it is welcomed; missing or invalid = no welcome |
+
+Always excluded: the QA records `test-irf-qa+…@example.com` (every flow, even if allowlisted).
 
 Held rows stay PENDING and are processed once the gate opens. `/api/newsletter/reconcile`
 returns counts and the gate state only.

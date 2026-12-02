@@ -52,6 +52,12 @@ const all = () =>
     : [];
 
 async function brevo<T>(method: string, p: string, body?: unknown): Promise<T> {
+  // Same kill switch as the site: INTEGRATIONS_DISABLED=all (or "brevo_radar") → no Brevo call.
+  const off = (env.INTEGRATIONS_DISABLED || '')
+    .toLowerCase()
+    .split(',')
+    .map((s) => s.trim());
+  if (off.includes('all') || off.includes('brevo_radar')) fail('Brevo disabled by INTEGRATIONS_DISABLED: nothing sent');
   const key = env.BREVO_API_KEY || fail('BREVO_API_KEY missing in .env.local');
   const res = await fetch(`https://api.brevo.com${p}`, {
     method,

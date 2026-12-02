@@ -1,4 +1,5 @@
 import 'server-only';
+import { assertOutboundOpen } from '../integrations/guard';
 import type { BrevoConfig } from './config';
 
 /**
@@ -26,6 +27,8 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 type Conn = Pick<BrevoConfig, 'apiKey' | 'baseUrl'>;
 
 async function call<T>(cfg: Conn, method: 'GET' | 'POST', path: string, body?: unknown): Promise<{ status: number; data: T | null }> {
+  // Kill switch backstop: INTEGRATIONS_DISABLED=all → no Brevo request at all (reads included).
+  assertOutboundOpen('brevo');
   for (let attempt = 0; ; attempt++) {
     let res: Response;
     try {

@@ -412,6 +412,16 @@ Full specification and operations: `docs/newsletter.md`.
   Sync credentials `AIRTABLE_SYNC_*`, never the read-only data base.
 - **Activation gate.** Off until migration 06, Brevo / Airtable ids and secrets are set and
   the Brevo list-level unsubscription (GOCCE isolation) is verified.
+- **Never retroactive welcomes (2026-12, approved).** Both welcome emails (RADAR, SIGNUP) need
+  their flag AND a mandatory activation date (`NEWSLETTER_WELCOME_ACTIVE_FROM`,
+  `SIGNUP_WELCOME_ACTIVE_FROM`): only a consent cycle confirmed / a registration created at or
+  after it is welcomed; no valid date = no welcome. Deduplication unchanged (SIGNUP once per
+  email, RADAR once per confirmed cycle); a retry of a welcome earned after the date stays
+  allowed. `INTEGRATIONS_SYNC_NOT_BEFORE` remains the general protection.
+- **Kill switch and QA records.** `INTEGRATIONS_DISABLED=all` blocks every Brevo / Airtable
+  request at the HTTP client (reads included) and stops the reconciliation before any flow;
+  the fictitious QA records `test-irf-qa+…@example.com` never reach any integration. Guarded by
+  `tests/outbound-protections.test.ts`.
 - Guarded by `tests/newsletter.test.ts` and e2e §3g / §5 (simulated Supabase, Brevo, Airtable).
 
 ## Supabase → Airtable IRF - USERS REQUESTS — P0 (2026-11-27)

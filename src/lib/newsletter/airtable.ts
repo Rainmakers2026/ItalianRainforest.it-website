@@ -1,4 +1,5 @@
 import 'server-only';
+import { assertOutboundOpen } from '../integrations/guard';
 import type { AirtableSyncConfig } from './config';
 
 /**
@@ -30,6 +31,8 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export type AirtableConn = Pick<AirtableSyncConfig, 'pat' | 'baseUrl' | 'baseId'>;
 
 async function call<T>(cfg: AirtableConn, method: 'GET' | 'PATCH' | 'DELETE', path: string, body?: unknown): Promise<T> {
+  // Kill switch backstop: INTEGRATIONS_DISABLED=all → no Airtable request at all (reads included).
+  assertOutboundOpen('airtable');
   // Guard: never the read-only data base.
   if (cfg.baseId === process.env.AIRTABLE_BASE_ID) throw new AirtableError(0, 'forbidden_base');
   for (let attempt = 0; ; attempt++) {
@@ -93,14 +96,44 @@ const text = (v: string | null | undefined) => (v === undefined || v === null ||
 
 /** The 17 fields of ISCRITTI ALLA NEWSLETTER, in table order. */
 export const SUBSCRIBER_FIELDS = [
-  'SUPABASE ID', 'FIRST NAME', 'LAST NAME', 'EMAIL', 'REGISTRATION DATE', 'SOURCE', 'SOURCE FORM', 'LANGUAGE', 'NEWSLETTER CONSENT',
-  'CONSENT DATE', 'CONSENT VERSION', 'PRIVACY VERSION', 'DOUBLE OPT-IN', 'DOUBLE OPT-IN CONFIRMATION DATE', 'STATUS', 'BREVO CONTACT ID', 'LAST BREVO SYNC',
+  'SUPABASE ID',
+  'FIRST NAME',
+  'LAST NAME',
+  'EMAIL',
+  'REGISTRATION DATE',
+  'SOURCE',
+  'SOURCE FORM',
+  'LANGUAGE',
+  'NEWSLETTER CONSENT',
+  'CONSENT DATE',
+  'CONSENT VERSION',
+  'PRIVACY VERSION',
+  'DOUBLE OPT-IN',
+  'DOUBLE OPT-IN CONFIRMATION DATE',
+  'STATUS',
+  'BREVO CONTACT ID',
+  'LAST BREVO SYNC',
 ] as const;
 
 /** The 17 fields of DISISCRITTI DALLA NEWSLETTER, in table order. */
 export const UNSUBSCRIBER_FIELDS = [
-  'SUPABASE ID', 'FIRST NAME', 'LAST NAME', 'EMAIL', 'REGISTRATION DATE', 'SOURCE', 'SOURCE FORM', 'LANGUAGE', 'ORIGINAL CONSENT DATE',
-  'CONSENT VERSION', 'PRIVACY VERSION', 'UNSUBSCRIBE DATE', 'UNSUBSCRIBE CHANNEL', 'UNSUBSCRIBE REASON', 'STATUS', 'BREVO CONTACT ID', 'LAST BREVO SYNC',
+  'SUPABASE ID',
+  'FIRST NAME',
+  'LAST NAME',
+  'EMAIL',
+  'REGISTRATION DATE',
+  'SOURCE',
+  'SOURCE FORM',
+  'LANGUAGE',
+  'ORIGINAL CONSENT DATE',
+  'CONSENT VERSION',
+  'PRIVACY VERSION',
+  'UNSUBSCRIBE DATE',
+  'UNSUBSCRIBE CHANNEL',
+  'UNSUBSCRIBE REASON',
+  'STATUS',
+  'BREVO CONTACT ID',
+  'LAST BREVO SYNC',
 ] as const;
 
 export function subscriberFields(s: SubscriberRow): Record<(typeof SUBSCRIBER_FIELDS)[number], string | boolean | null> {
@@ -126,7 +159,10 @@ export function subscriberFields(s: SubscriberRow): Record<(typeof SUBSCRIBER_FI
 }
 
 /** `originalConsentAt`: the first recorded consent (history), not the latest one. */
-export function unsubscriberFields(s: SubscriberRow, originalConsentAt: string | null): Record<(typeof UNSUBSCRIBER_FIELDS)[number], string | null> {
+export function unsubscriberFields(
+  s: SubscriberRow,
+  originalConsentAt: string | null,
+): Record<(typeof UNSUBSCRIBER_FIELDS)[number], string | null> {
   return {
     'SUPABASE ID': s.id,
     'FIRST NAME': text(s.first_name),
@@ -172,8 +208,18 @@ export type UserRequestRow = {
 
 /** The fields the sync writes (the operative ones are left to the team). */
 export const USER_REQUEST_FIELDS = [
-  'SUPABASE ID', 'REQUEST DATE', 'SOURCE', 'REQUEST TYPE (DATABASE UPDATE ONLY)', 'FIRST NAME', 'LAST NAME', 'EMAIL',
-  'ORGANIZATION CONCERNED', 'WEBSITE', 'UPDATE DETAILS', 'PRIVACY ACKNOWLEDGMENT', 'NEWSLETTER CONSENT',
+  'SUPABASE ID',
+  'REQUEST DATE',
+  'SOURCE',
+  'REQUEST TYPE (DATABASE UPDATE ONLY)',
+  'FIRST NAME',
+  'LAST NAME',
+  'EMAIL',
+  'ORGANIZATION CONCERNED',
+  'WEBSITE',
+  'UPDATE DETAILS',
+  'PRIVACY ACKNOWLEDGMENT',
+  'NEWSLETTER CONSENT',
 ] as const;
 export const USER_REQUEST_OPERATIVE_FIELDS = ['REVIEW STATUS', 'STATUS', 'INTERNAL NOTES'] as const;
 
@@ -187,7 +233,10 @@ export function userRequestSource(table: UserRequestTable, r: UserRequestRow): s
   return r.page_section === 'map' ? 'MAP DOWNLOAD' : 'DATABASE DOWNLOAD';
 }
 
-export function userRequestFields(table: UserRequestTable, r: UserRequestRow): Record<(typeof USER_REQUEST_FIELDS)[number], string | boolean | null> {
+export function userRequestFields(
+  table: UserRequestTable,
+  r: UserRequestRow,
+): Record<(typeof USER_REQUEST_FIELDS)[number], string | boolean | null> {
   const update = table === 'database_update_requests';
   return {
     'SUPABASE ID': userRequestKey(table, r.id),
@@ -223,7 +272,11 @@ export async function upsertBySupabaseId(cfg: AirtableConn, tableId: string, fie
 export async function findBySupabaseId(cfg: AirtableConn, tableId: string, supabaseId: string): Promise<string | null> {
   if (!/^[0-9a-f-]{36}$/i.test(supabaseId)) return null;
   const formula = encodeURIComponent(`{SUPABASE ID}='${supabaseId}'`);
-  const data = await call<{ records?: { id: string }[] }>(cfg, 'GET', `/v0/${cfg.baseId}/${tableId}?filterByFormula=${formula}&maxRecords=2&fields%5B%5D=SUPABASE%20ID`);
+  const data = await call<{ records?: { id: string }[] }>(
+    cfg,
+    'GET',
+    `/v0/${cfg.baseId}/${tableId}?filterByFormula=${formula}&maxRecords=2&fields%5B%5D=SUPABASE%20ID`,
+  );
   return data.records?.[0]?.id ?? null;
 }
 
@@ -309,27 +362,49 @@ export const EXPECTED_SCHEMA: Record<'subscribers' | 'unsubscribers' | 'userRequ
   },
 };
 
-type MetaField = { id: string; name: string; type: string; options?: { choices?: { name: string }[]; dateFormat?: { name?: string }; timeFormat?: { name?: string }; timeZone?: string } };
+type MetaField = {
+  id: string;
+  name: string;
+  type: string;
+  options?: { choices?: { name: string }[]; dateFormat?: { name?: string }; timeFormat?: { name?: string }; timeZone?: string };
+};
 type MetaTable = { id: string; name: string; primaryFieldId: string; fields: MetaField[] };
 
 export type SchemaRow = { table: string; field: string; fieldId: string | null; current: string; expected: string; action: string };
 
 /** The exact table names in the sync base (they are never renamed). */
-export const TABLE_NAMES = { userRequests: 'IRF - USERS REQUESTS', subscribers: 'NEWSLETTER SUBSCRIBED USERS', unsubscribers: 'NEWSLETTER UNSUBSCRIBED USERS' } as const;
+export const TABLE_NAMES = {
+  userRequests: 'IRF - USERS REQUESTS',
+  subscribers: 'NEWSLETTER SUBSCRIBED USERS',
+  unsubscribers: 'NEWSLETTER UNSUBSCRIBED USERS',
+} as const;
 
 export async function listTables(cfg: AirtableConn): Promise<MetaTable[]> {
   return (await call<{ tables: MetaTable[] }>(cfg, 'GET', `/v0/meta/bases/${cfg.baseId}/tables`)).tables;
 }
 
 /** `cfg` table ids may be unknown: then the tables are found by their exact name. */
-export async function checkSchema(cfg: AirtableConn & Partial<Pick<AirtableSyncConfig, 'subscribersTableId' | 'unsubscribersTableId' | 'userRequestsTableId'>>): Promise<{ tables: { id: string; name: string }[]; rows: SchemaRow[] }> {
+export async function checkSchema(
+  cfg: AirtableConn & Partial<Pick<AirtableSyncConfig, 'subscribersTableId' | 'unsubscribersTableId' | 'userRequestsTableId'>>,
+): Promise<{ tables: { id: string; name: string }[]; rows: SchemaRow[] }> {
   const tables = await listTables(cfg);
   const rows: SchemaRow[] = [];
   const byIdOrName = (id: string | null | undefined, name: string) => tables.find((x) => (id && x.id === id) || (!id && x.name === name));
-  for (const [kind, tableId] of [['userRequests', cfg.userRequestsTableId], ['subscribers', cfg.subscribersTableId], ['unsubscribers', cfg.unsubscribersTableId]] as const) {
+  for (const [kind, tableId] of [
+    ['userRequests', cfg.userRequestsTableId],
+    ['subscribers', cfg.subscribersTableId],
+    ['unsubscribers', cfg.unsubscribersTableId],
+  ] as const) {
     const t = byIdOrName(tableId, TABLE_NAMES[kind]);
     if (!t) {
-      rows.push({ table: tableId || TABLE_NAMES[kind], field: '—', fieldId: null, current: 'table not found', expected: 'table', action: 'check the table id / exact name' });
+      rows.push({
+        table: tableId || TABLE_NAMES[kind],
+        field: '—',
+        fieldId: null,
+        current: 'table not found',
+        expected: 'table',
+        action: 'check the table id / exact name',
+      });
       continue;
     }
     const expected = EXPECTED_SCHEMA[kind];
@@ -338,7 +413,14 @@ export async function checkSchema(cfg: AirtableConn & Partial<Pick<AirtableSyncC
       const types = Array.isArray(exp.type) ? exp.type : [exp.type];
       const expText = `${types.join(' | ')}${exp.options ? ` [${exp.options.join(', ')}]` : ''}${exp.primary ? ' (primary)' : ''}${types[0] === 'dateTime' ? ' D/M/YYYY 24h Europe/Rome' : ''}${exp.operative ? ' (operative: not written)' : ''}`;
       if (!f) {
-        rows.push({ table: t.name, field: name, fieldId: null, current: 'missing', expected: expText, action: 'create the field by hand (exact name) — not done automatically' });
+        rows.push({
+          table: t.name,
+          field: name,
+          fieldId: null,
+          current: 'missing',
+          expected: expText,
+          action: 'create the field by hand (exact name) — not done automatically',
+        });
         continue;
       }
       const issues: string[] = [];
@@ -354,9 +436,25 @@ export async function checkSchema(cfg: AirtableConn & Partial<Pick<AirtableSyncC
         if (f.options?.timeFormat?.name !== '24hour') issues.push('time format: 24 hour');
         if (f.options?.timeZone && f.options.timeZone !== 'Europe/Rome') issues.push(`time zone ${f.options.timeZone} → Europe/Rome`);
       }
-      rows.push({ table: t.name, field: name, fieldId: f.id, current: f.type, expected: expText, action: issues.length ? issues.join('; ') : 'OK' });
+      rows.push({
+        table: t.name,
+        field: name,
+        fieldId: f.id,
+        current: f.type,
+        expected: expText,
+        action: issues.length ? issues.join('; ') : 'OK',
+      });
     }
-    for (const f of t.fields) if (!(f.name in expected)) rows.push({ table: t.name, field: f.name, fieldId: f.id, current: f.type, expected: '—', action: 'extra field: not written by the sync (left untouched)' });
+    for (const f of t.fields)
+      if (!(f.name in expected))
+        rows.push({
+          table: t.name,
+          field: f.name,
+          fieldId: f.id,
+          current: f.type,
+          expected: '—',
+          action: 'extra field: not written by the sync (left untouched)',
+        });
   }
   return { tables: tables.map((t) => ({ id: t.id, name: t.name })), rows };
 }

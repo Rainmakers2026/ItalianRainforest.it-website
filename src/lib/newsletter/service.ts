@@ -392,7 +392,8 @@ export async function sendWelcome(sub: Sub): Promise<'sent' | 'skipped'> {
   const templateId = cfg.welcomeTemplateId[locale];
   if (!templateId) return 'skipped'; // configured later → the reconciliation job sends it
   // Off until NEWSLETTER_WELCOME_ENABLED=true (STEP 2), and always behind the gate.
-  if (!outboundAllowed('welcome', sub.email, sub.created_at)) return 'skipped';
+  // Never retroactive: only a cycle confirmed at or after NEWSLETTER_WELCOME_ACTIVE_FROM.
+  if (!outboundAllowed('welcome', sub.email, sub.created_at, sub.double_opt_in_confirmed_at)) return 'skipped';
   const claimed = await patch(sub.id, { welcome_claimed_at: now() }, { welcome_claimed_at: null, subscription_status: 'SUBSCRIBED' });
   if (!claimed) return 'skipped';
   try {

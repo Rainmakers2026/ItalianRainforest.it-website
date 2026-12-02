@@ -57,6 +57,8 @@ const GATE = [
   'INTEGRATIONS_SYNC_NOT_BEFORE',
   'NEWSLETTER_WELCOME_ENABLED',
   'SIGNUP_WELCOME_ENABLED',
+  'NEWSLETTER_WELCOME_ACTIVE_FROM',
+  'SIGNUP_WELCOME_ACTIVE_FROM',
 ];
 
 const ORIGIN = 'http://localhost:3000';
@@ -146,6 +148,8 @@ beforeEach(() => {
   db.reset();
   ext.reset();
   for (const k of GATE) delete process.env[k];
+  // Welcome activation date (mandatory) in the past: the welcome tests below enable the flag.
+  process.env.SIGNUP_WELCOME_ACTIVE_FROM = '2026-01-01T00:00:00Z';
   Object.assign(process.env, ENV);
 });
 
@@ -317,6 +321,38 @@ describe('WELCOME EMAIL - SIGNUP ITALIAN RAINFOREST', () => {
     await reconcile.GET(reconcileReq());
     await post(suggest, '/api/suggest', upd());
     expect(welcomes()).toHaveLength(1); // the one Brevo accepted before the answer was lost
+  });
+
+  it('no valid activation date: no welcome at all (missing or malformed)', async () => {
+    process.env.SIGNUP_WELCOME_ENABLED = 'true';
+    for (const bad of [undefined, '', 'tomorrow', '01/12/2026']) {
+      db.reset();
+      ext.reset();
+      if (bad === undefined) delete process.env.SIGNUP_WELCOME_ACTIVE_FROM;
+      else process.env.SIGNUP_WELCOME_ACTIVE_FROM = bad;
+      await post(signup, '/api/signup', reg());
+      expect(db.tables.download_registrations[0]).toMatchObject({ brevo_sync_status: 'SYNCED' });
+      expect(welcomes()).toHaveLength(0);
+      expect(db.tables.signup_welcome_emails).toHaveLength(0);
+    }
+  });
+
+  it('never retroactive: a registration made before the activation date is not welcomed later', async () => {
+    process.env.SIGNUP_WELCOME_ENABLED = 'true';
+    process.env.SIGNUP_WELCOME_ACTIVE_FROM = new Date(Date.now() + 3_600_000).toISOString(); // activates in 1 h
+    await post(signup, '/api/signup', reg());
+    expect(welcomes()).toHaveLength(0);
+    // The registration is older than the activation: still no welcome once it is active,
+    // neither from the reconciliation nor from a later request of the same person.
+    const row = db.tables.download_registrations[0]!;
+    row.brevo_sync_status = 'PENDING';
+    process.env.SIGNUP_WELCOME_ACTIVE_FROM = new Date(Date.parse(String(row.created_at)) + 1).toISOString();
+    await reconcile.GET(reconcileReq());
+    expect(welcomes()).toHaveLength(0);
+    expect(db.tables.signup_welcome_emails).toHaveLength(0);
+    // A NEW registration after the activation date is welcomed (once).
+    await post(signup, '/api/signup', reg({ email: 'new.person@example.com' }));
+    expect(welcomes().map((w) => w.to)).toEqual(['new.person@example.com']);
   });
 
   it('Preview without the test allowlist: no welcome', async () => {
