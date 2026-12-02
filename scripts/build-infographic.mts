@@ -11,7 +11,7 @@ import { buildPublicDataset, type Lookups, type RawRecord } from '../src/lib/dat
 import { CATEGORY_BY_KEY, CATEGORY_FAMILIES, type CategoryKey } from '../src/lib/data/taxonomy.ts';
 import itDict from '../src/lib/i18n/dictionaries/it.ts';
 import enDict from '../src/lib/i18n/dictionaries/en.ts';
-import { DATA_DISCLAIMER, licenseText } from '../src/lib/license.ts';
+import { licenseText } from '../src/lib/license.ts';
 import { PARTNER_GROUPS, partnersOf } from '../src/lib/partners.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -107,6 +107,17 @@ async function build(locale: 'it' | 'en') {
   let y = M + 250;
   const families = CATEGORY_FAMILIES.map((f) => ({ f, keys: f.categories as readonly CategoryKey[] }));
   const allPanels: { family: (typeof families)[number]['f']; panels: Panel[]; top: number }[] = [];
+  // Partner panels: content partners on the left, media partners on the right (aligned with `right`).
+  const P_TILE_W = 300;
+  const P_TILE_H = 120;
+  const placePartners = (top: number, right: number) =>
+    PARTNER_GROUPS.map((g) => {
+      const items = partnersOf(g);
+      const title = t.partners.groups[g];
+      const w = Math.max(items.length * (P_TILE_W + GAP) - GAP + PAD * 4, title.length * 21 + 160);
+      return { g, items, title, w, x: g === 'media' ? right - w : M, y: top, h: P_TILE_H + PAD * 2 + HEAD - 18 };
+    });
+  let partnerPanels: ReturnType<typeof placePartners> = [];
   for (const { f, keys } of families) {
     const panels: Panel[] = keys
       .map((k) => {
@@ -116,7 +127,15 @@ async function build(locale: 'it' | 'en') {
       .filter((p) => p.items.length);
     if (!panels.length) continue;
     const top = y + 70;
-    y = layoutFamily(panels, top);
+    // Partners of the initiative: one row right below the Media panel (no heading of their own).
+    const m = panels.findIndex((p) => p.key === 'media');
+    if (m >= 0) {
+      y = layoutFamily(panels.slice(0, m + 1), top);
+      const media = panels[m]!;
+      partnerPanels = placePartners(y, media.x + media.w);
+      y += Math.max(...partnerPanels.map((p) => p.h)) + 56;
+      if (m + 1 < panels.length) y = layoutFamily(panels.slice(m + 1), y);
+    } else y = layoutFamily(panels, top);
     allPanels.push({ family: f, panels, top: top - 70 });
     y += 30;
   }
@@ -129,24 +148,10 @@ async function build(locale: 'it' | 'en') {
     y = layoutFamily(panels, top);
     allPanels.push({ family: { key: 'other', color: '#6B7690' } as never, panels, top: top - 70 });
   }
-  // Partners of the initiative: two panels, content partners on the left, media partners on the right.
-  const P_TILE_W = 300;
-  const P_TILE_H = 120;
-  const partnerTop = y + 70;
-  // Right edge of the widest panel row above, so the media panel lines up with it.
-  const right = Math.max(...allPanels.flatMap((f) => f.panels.map((p) => p.x + p.w)));
-  const partnerPanels = PARTNER_GROUPS.map((g) => {
-    const items = partnersOf(g);
-    const title = t.partners.groups[g];
-    const w = Math.max(items.length * (P_TILE_W + GAP) - GAP + PAD * 4, title.length * 21 + 160);
-    return { g, items, title, w, x: g === 'media' ? right - w : M, y: partnerTop, h: P_TILE_H + PAD * 2 + HEAD - 18 };
-  });
-  y = partnerTop + Math.max(...partnerPanels.map((p) => p.h)) + 56;
-
-  // Licence: the same sentence as the site, with the link to the official licence, then the
-  // data disclaimer on its own lines; wrapped.
+  // Licence: the same sentence as the site, with the link to the official licence, wrapped.
+  // (The data disclaimer is shown under the map / database only.)
   const licenseLines: string[] = [];
-  for (const text of [licenseText(locale), DATA_DISCLAIMER[locale]]) {
+  for (const text of [licenseText(locale)]) {
     licenseLines.push('');
     for (const word of text.split(' ')) {
       const last = licenseLines[licenseLines.length - 1]!;
@@ -222,10 +227,6 @@ async function build(locale: 'it' | 'en') {
       }
     }
   }
-  svg.push(`<rect x="${M}" y="${partnerTop - 62}" width="14" height="44" rx="4" fill="#4b61d1"/>`);
-  svg.push(
-    `<text x="${M + 34}" y="${partnerTop - 24}" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="46" fill="#4b61d1" letter-spacing="1">${esc(t.infographic.partners.toUpperCase())}</text>`,
-  );
   for (const p of partnerPanels) {
     const titleW = p.title.length * 21 + 40;
     svg.push(

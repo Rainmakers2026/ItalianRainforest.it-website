@@ -3,7 +3,6 @@ import { PROVINCES } from '@/lib/geo/territories';
 import { fmt, type Dictionary } from '@/lib/i18n';
 import { MARK_CANOPY } from '../Logo';
 import { Icon } from '../ui/Icon';
-import { ExploreLink } from './ExploreLink';
 import { SectionHeader } from './SectionHeader';
 
 // Zoom panel geometry (SVG user units): Italy on the left, Lombardy enlarged on the right.
@@ -12,8 +11,7 @@ const ZOOM = 3.6;
 const PANEL = { x: 440, y: 20, pad: 22 };
 const PANEL_W = (bx1 - bx0) * ZOOM + PANEL.pad * 2;
 const PANEL_H = (by1 - by0) * ZOOM + PANEL.pad * 2;
-const toPanel = ([x, y]: [number, number]) =>
-  [PANEL.x + PANEL.pad + (x - bx0) * ZOOM, PANEL.y + PANEL.pad + (y - by0) * ZOOM] as const;
+const toPanel = ([x, y]: [number, number]) => [PANEL.x + PANEL.pad + (x - bx0) * ZOOM, PANEL.y + PANEL.pad + (y - by0) * ZOOM] as const;
 const [, , , italyH] = ITALY_VIEWBOX.split(' ').map(Number) as [number, number, number, number];
 const VIEW_W = PANEL.x + PANEL_W + 6;
 const VIEW_H = Math.max(italyH, PANEL.y + PANEL_H) + 4;
@@ -64,7 +62,9 @@ function Infographic({ t, players }: { t: Dictionary['how']; players: number }) 
       {/* Italy: every region in a soft tone, Lombardy in brand blue. */}
       <g transform={`translate(0 ${(VIEW_H - italyH) / 2})`}>
         {ITALY_REGIONS.map((r) =>
-          r.slug === FOCUS_REGION ? null : <path key={r.slug} d={r.d} fill="#ffffff" stroke="#cbdaf8" strokeWidth="0.9" strokeLinejoin="round" />,
+          r.slug === FOCUS_REGION ? null : (
+            <path key={r.slug} d={r.d} fill="#ffffff" stroke="#cbdaf8" strokeWidth="0.9" strokeLinejoin="round" />
+          ),
         )}
         {ITALY_REGIONS.filter((r) => r.slug === FOCUS_REGION).map((r) => (
           <g key={r.slug}>
@@ -92,7 +92,16 @@ function Infographic({ t, players }: { t: Dictionary['how']; players: number }) 
 
       {/* Zoom panel: Lombardy with its provinces and local players. */}
       <g>
-        <rect x={PANEL.x + 6} y={PANEL.y + 14} width={PANEL_W} height={PANEL_H} rx="26" fill="#0f2238" opacity="0.18" filter="url(#how-glow)" />
+        <rect
+          x={PANEL.x + 6}
+          y={PANEL.y + 14}
+          width={PANEL_W}
+          height={PANEL_H}
+          rx="26"
+          fill="#0f2238"
+          opacity="0.18"
+          filter="url(#how-glow)"
+        />
         <rect x={PANEL.x} y={PANEL.y} width={PANEL_W} height={PANEL_H} rx="26" fill="#142d4a" />
         <g clipPath="url(#how-panel-clip)">
           <circle cx={PANEL.x + PANEL_W * 0.8} cy={PANEL.y} r={PANEL_W * 0.7} fill="#4b61d1" opacity="0.35" filter="url(#how-glow)" />
@@ -101,7 +110,15 @@ function Infographic({ t, players }: { t: Dictionary['how']; players: number }) 
               <path key={r.slug} d={r.d} fill="#1b3a5c" stroke="#24497a" strokeWidth={0.6 / ZOOM} />
             ))}
             {FOCUS_PROVINCES.map((d, i) => (
-              <path key={i} d={d} fill="url(#how-focus)" stroke="#c9d7ff" strokeOpacity="0.55" strokeWidth={1 / ZOOM} strokeLinejoin="round" />
+              <path
+                key={i}
+                d={d}
+                fill="url(#how-focus)"
+                stroke="#c9d7ff"
+                strokeOpacity="0.55"
+                strokeWidth={1 / ZOOM}
+                strokeLinejoin="round"
+              />
             ))}
           </g>
           {FOCUS_MARKERS.map((m, i) => {
@@ -123,7 +140,15 @@ function Infographic({ t, players }: { t: Dictionary['how']; players: number }) 
             </text>
           )}
         </g>
-        <text x={PANEL.x + PANEL_W - 20} y={PANEL.y + 32} textAnchor="end" fontSize="13" fontWeight="700" fill="#9fe3f5" letterSpacing="1.6">
+        <text
+          x={PANEL.x + PANEL_W - 20}
+          y={PANEL.y + 32}
+          textAnchor="end"
+          fontSize="13"
+          fontWeight="700"
+          fill="#9fe3f5"
+          letterSpacing="1.6"
+        >
           {`${focusProvinces.length} ${t.province.toUpperCase()}`}
         </text>
       </g>
@@ -181,10 +206,6 @@ export function How({ t, players, locale }: { t: Dictionary['how']; players: num
                 <Icon name="grid" size={18} />
                 {t.cta}
               </a>
-              <ExploreLink query={`region=${FOCUS_REGION}`} className="btn btn-light w-fit">
-                <Icon name="map" size={18} />
-                {t.seeOnMap}
-              </ExploreLink>
             </div>
           </div>
         </div>

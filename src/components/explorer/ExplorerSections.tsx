@@ -80,7 +80,7 @@ function UnifiedExplorer() {
         )}
       </div>
       <p className="mt-6 text-sm text-white/80">
-        <LicenseNote locale={pageLang} linkClassName="text-white decoration-white/40 hover:decoration-white" />
+        <LicenseNote disclaimer locale={pageLang} linkClassName="text-white decoration-white/40 hover:decoration-white" />
       </p>
     </>
   );

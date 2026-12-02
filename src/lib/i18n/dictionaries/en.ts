@@ -99,7 +99,6 @@ const en: Dictionary = {
     focusPlayers: '{n} players',
     focusText: 'Filter by region and the map zooms in on the area, showing only local players.',
     cta: 'Download the infographic',
-    seeOnMap: 'See Lombardy on the map',
     visualAlt:
       'Infographic: map of Italy with Lombardy highlighted and enlarged, showing its provinces and the region’s players as small umbrellas; next to it, the Region and Province filters.',
   },
@@ -456,7 +455,6 @@ const en: Dictionary = {
     downloadHint: 'Printable PDF or high-resolution PNG · {n} players',
     hoverHint: 'Hover a logo to enlarge it, click to open the website.',
     count: '{n} players',
-    partners: 'Partners of the initiative',
     family: '{name}',
     visit: 'open the website',
     note: 'Each organisation appears once, under its main player type. Logos belong to their respective owners.',

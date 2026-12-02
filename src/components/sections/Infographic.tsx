@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- 500+ pre-optimised, pre-sized logo files (public/logos): plain lazy <img> is lighter than the image optimiser */
-import type { CSSProperties } from 'react';
+import { Fragment, type CSSProperties } from 'react';
 import type { PublicPlayer } from '@/lib/data/schema';
 import { CATEGORY_BY_KEY, CATEGORY_FAMILIES, type CategoryKey } from '@/lib/data/taxonomy';
 import { HTML_LANG, type Locale } from '@/lib/i18n/config';
@@ -111,6 +111,63 @@ export function Infographic({
     .map((g) => ({ ...g, panels: g.types.map((k) => ({ key: k, items: byType.get(k) ?? [] })).filter((x) => x.items.length) }))
     .filter((g) => g.panels.length);
 
+  // Partners of the initiative, right below the Media panel: content partners on the left,
+  // media partners on the right (no heading of their own).
+  const partnerRow = (
+    <div className="flex w-full flex-wrap justify-between gap-x-5 gap-y-8">
+      {PARTNER_GROUPS.map((g) => {
+        const list = partnersOf(g);
+        return (
+          <section
+            key={g}
+            aria-label={partnerGroups[g]}
+            className="relative min-w-0 rounded-[28px] border-[3px] border-savoia-700 bg-white px-4 pt-7 pb-4"
+            style={{ width: `min(100%, ${Math.max(list.length * 9 + 2.5, 16)}rem)`, flex: '0 1 auto' }}
+          >
+            <h4 className="absolute -top-3.5 left-6 bg-white px-2.5 text-[0.9375rem] leading-none font-bold text-ink">
+              {partnerGroups[g]}
+            </h4>
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-3">
+              {list.map((p) => (
+                <li key={p.key} className="flex h-16 items-center justify-center px-2">
+                  {p.url ? (
+                    <OutboundLink
+                      href={p.url}
+                      event="partner_outbound"
+                      props={{ partner: p.key, from: 'infographic' }}
+                      title={p.name}
+                      className="flex h-full w-full items-center justify-center"
+                    >
+                      <img
+                        src={p.logo}
+                        alt={p.name}
+                        width={p.w}
+                        height={p.h}
+                        loading="lazy"
+                        decoding="async"
+                        className={`${p.w / p.h < 1.5 ? 'max-h-14' : 'max-h-10'} w-auto max-w-full object-contain`}
+                      />
+                    </OutboundLink>
+                  ) : (
+                    <img
+                      src={p.logo}
+                      alt={p.name}
+                      width={p.w}
+                      height={p.h}
+                      loading="lazy"
+                      decoding="async"
+                      className={`${p.w / p.h < 1.5 ? 'max-h-14' : 'max-h-10'} w-auto max-w-full object-contain`}
+                    />
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
+  );
+
   return (
     <section id="infographic" aria-labelledby="infographic-title" className="section relative overflow-hidden bg-white">
       <div className="container-irf">
@@ -159,87 +216,28 @@ export function Infographic({
                   const titleRem = (c.label[locale].length + 6) * 0.55 + 3;
                   const width = `min(100%, ${Math.max(cols * 7 + 2.5, titleRem)}rem)`;
                   return (
-                    <section
-                      key={key}
-                      aria-label={`${c.label[locale]}: ${fmt(t.count, { n: nf.format(n) })}`}
-                      className="relative min-w-0 rounded-[28px] border-[3px] bg-white px-4 pt-7 pb-4"
-                      style={{ borderColor: c.color, width, flex: '0 1 auto' }}
-                    >
-                      <h4 className="absolute -top-3.5 left-6 bg-white px-2.5 text-[0.9375rem] leading-none font-bold text-ink">
-                        {c.label[locale]} <span className="font-semibold text-subtle tabular-nums">· {nf.format(items.length)}</span>
-                      </h4>
-                      <ul className="group/panel grid grid-cols-[repeat(auto-fill,minmax(6.25rem,1fr))] gap-x-2 gap-y-1">
-                        {items.map((p) => (
-                          <Tile key={p.id} p={p} visit={t.visit} color={c.color} />
-                        ))}
-                      </ul>
-                    </section>
+                    <Fragment key={key}>
+                      <section
+                        aria-label={`${c.label[locale]}: ${fmt(t.count, { n: nf.format(n) })}`}
+                        className="relative min-w-0 rounded-[28px] border-[3px] bg-white px-4 pt-7 pb-4"
+                        style={{ borderColor: c.color, width, flex: '0 1 auto' }}
+                      >
+                        <h4 className="absolute -top-3.5 left-6 bg-white px-2.5 text-[0.9375rem] leading-none font-bold text-ink">
+                          {c.label[locale]} <span className="font-semibold text-subtle tabular-nums">· {nf.format(items.length)}</span>
+                        </h4>
+                        <ul className="group/panel grid grid-cols-[repeat(auto-fill,minmax(6.25rem,1fr))] gap-x-2 gap-y-1">
+                          {items.map((p) => (
+                            <Tile key={p.id} p={p} visit={t.visit} color={c.color} />
+                          ))}
+                        </ul>
+                      </section>
+                      {key === 'media' && partnerRow}
+                    </Fragment>
                   );
                 })}
               </div>
             </div>
           ))}
-        </div>
-        {/* Partners of the initiative: content partners on the left, media partners on the right. */}
-        <div className="reveal mt-12">
-          <h3 className="flex items-center gap-2.5 text-lg font-black tracking-[0.06em] text-savoia-700 uppercase">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-savoia-700 text-white" aria-hidden="true">
-              <Icon name="handshake" size={17} />
-            </span>
-            {t.partners}
-          </h3>
-          <div className="mt-6 flex flex-wrap justify-between gap-x-5 gap-y-8">
-            {PARTNER_GROUPS.map((g) => {
-              const list = partnersOf(g);
-              return (
-                <section
-                  key={g}
-                  aria-label={partnerGroups[g]}
-                  className="relative min-w-0 rounded-[28px] border-[3px] border-savoia-700 bg-white px-4 pt-7 pb-4"
-                  style={{ width: `min(100%, ${Math.max(list.length * 9 + 2.5, 16)}rem)`, flex: '0 1 auto' }}
-                >
-                  <h4 className="absolute -top-3.5 left-6 bg-white px-2.5 text-[0.9375rem] leading-none font-bold text-ink">
-                    {partnerGroups[g]}
-                  </h4>
-                  <ul className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-3">
-                    {list.map((p) => (
-                      <li key={p.key} className="flex h-16 items-center justify-center px-2">
-                        {p.url ? (
-                          <OutboundLink
-                            href={p.url}
-                            event="partner_outbound"
-                            props={{ partner: p.key, from: 'infographic' }}
-                            title={p.name}
-                            className="flex h-full w-full items-center justify-center"
-                          >
-                            <img
-                              src={p.logo}
-                              alt={p.name}
-                              width={p.w}
-                              height={p.h}
-                              loading="lazy"
-                              decoding="async"
-                              className={`${p.w / p.h < 1.5 ? 'max-h-14' : 'max-h-10'} w-auto max-w-full object-contain`}
-                            />
-                          </OutboundLink>
-                        ) : (
-                          <img
-                            src={p.logo}
-                            alt={p.name}
-                            width={p.w}
-                            height={p.h}
-                            loading="lazy"
-                            decoding="async"
-                            className={`${p.w / p.h < 1.5 ? 'max-h-14' : 'max-h-10'} w-auto max-w-full object-contain`}
-                          />
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              );
-            })}
-          </div>
         </div>
 
         <p className="reveal mt-10 flex items-start gap-2 text-sm text-subtle">

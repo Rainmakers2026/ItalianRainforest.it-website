@@ -33,14 +33,14 @@ export function PartnerGrid({
   return (
     <>
       {/* Content partners on the left, media partners on the right (aligned to the right edge). */}
-      <div className="reveal mt-12 grid gap-10 lg:grid-cols-[4fr_3fr] lg:gap-8">
+      <div className="reveal mt-12 grid gap-10 lg:grid-cols-[3fr_4fr] lg:gap-8">
         {PARTNER_GROUPS.map((g) => {
           const list = partners.filter((p) => p.group === g);
           const media = g === 'media';
           return (
             <div key={g} className={media ? 'lg:text-right' : undefined}>
               <h3 className="text-sm font-extrabold tracking-[0.14em] text-savoia-700 uppercase">{t.groups[g]}</h3>
-              <ul className={`mt-4 grid grid-cols-2 gap-4 ${media ? 'sm:grid-cols-3' : 'sm:grid-cols-4'}`}>
+              <ul className={`mt-4 grid grid-cols-2 gap-4 ${media ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}`}>
                 {list.map((p) => (
                   <li key={p.key}>
                     <button

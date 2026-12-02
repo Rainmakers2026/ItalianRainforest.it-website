@@ -97,7 +97,6 @@ const it = {
     focusPlayers: '{n} player',
     focusText: 'Filtrando per regione la mappa zooma sul territorio e mostra solo i player locali.',
     cta: 'Scarica l’infografica',
-    seeOnMap: 'Vedi la Lombardia sulla mappa',
     visualAlt:
       'Infografica: mappa dell’Italia con la Lombardia evidenziata e ingrandita, con le sue province e i player della regione rappresentati come piccoli ombrelli; accanto, i filtri Regione e Provincia.',
   },
@@ -455,7 +454,6 @@ const it = {
     downloadHint: 'PDF da stampare o PNG ad alta risoluzione · {n} player',
     hoverHint: 'Passa sopra un logo per ingrandirlo, clicca per aprire il sito.',
     count: '{n} player',
-    partners: 'Partner dell’iniziativa',
     family: 'Abilitatori {name}',
     visit: 'apri il sito web',
     note: 'Ogni organizzazione compare una sola volta, nella sua tipologia principale. I loghi sono dei rispettivi titolari.',

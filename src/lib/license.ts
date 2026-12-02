@@ -22,7 +22,7 @@ export const LICENSE: Record<Locale, { before: string; name: string; after: stri
   },
 };
 
-/** Academic / reliability note, always shown right below the licence sentence. */
+/** Academic / reliability note: right below the licence sentence under the map / database, and in the map files. */
 export const DATA_DISCLAIMER: Record<Locale, string> = {
   it: 'La presente mappatura include contenuti inseriti direttamente dagli utenti. I dati pubblicati non sono oggetto di verifica sistematica. Per approfondimenti, verifiche o attività di ricerca sull’ecosistema italiano dell’innovazione, si invita a contattare i Partner dell’iniziativa.',
   en: 'This mapping includes content entered directly by users. The published data are not systematically verified. For further information, verification or research on the Italian innovation ecosystem, please contact the Partners of the initiative.',

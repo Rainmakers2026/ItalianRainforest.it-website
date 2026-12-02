@@ -2,10 +2,19 @@ import type { Locale } from '@/lib/i18n/config';
 import { DATA_DISCLAIMER, LICENSE } from '@/lib/license';
 
 /**
- * The content licence sentence, with the link to the official licence, and right below it the
- * data disclaimer. Inherits colour and size; valid inside a <p> or a <span>.
+ * The content licence sentence, with the link to the official licence. With `disclaimer`
+ * (under the map / database only) the data disclaimer follows right below it. Inherits colour
+ * and size; valid inside a <p> or a <span>.
  */
-export function LicenseNote({ locale, linkClassName = '' }: { locale: Locale; linkClassName?: string }) {
+export function LicenseNote({
+  locale,
+  linkClassName = '',
+  disclaimer = false,
+}: {
+  locale: Locale;
+  linkClassName?: string;
+  disclaimer?: boolean;
+}) {
   const l = LICENSE[locale];
   return (
     <>
@@ -14,7 +23,7 @@ export function LicenseNote({ locale, linkClassName = '' }: { locale: Locale; li
         {l.name}
       </a>
       {l.after}
-      <span className="mt-1.5 block">{DATA_DISCLAIMER[locale]}</span>
+      {disclaimer && <span className="mt-1.5 block">{DATA_DISCLAIMER[locale]}</span>}
     </>
   );
 }

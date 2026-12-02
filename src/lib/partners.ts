@@ -103,7 +103,7 @@ export const PARTNERS: Partner[] = [
     // Logo provided by Rainmakers (upscaled to 1280 px, transparent corners). Website,
     // type and description to be provided.
     key: 'junior-jedi',
-    group: 'content',
+    group: 'media',
     name: 'Junior Jedi',
     logo: '/partners/junior-jedi.webp',
     w: 1280,
