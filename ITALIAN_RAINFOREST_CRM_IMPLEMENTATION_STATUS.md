@@ -21,10 +21,24 @@ Persistent checkpoint: read this first to resume. Architecture and rules:
   (PENDING, no double opt-in cycle: never picked by the reconciliation). An earlier report said
   18: arithmetic error, the queries give 17. `signup_welcome_emails` and
   `newsletter_consent_events` empty.
-- Airtable CRM token (`AIRTABLE_SYNC_PAT`): whoami OK but **no base visible** (403 everywhere):
-  rotated or permissions removed — the new token must be put in `.env.local` and Vercel Preview.
-  Base id `appUNDlLcUVMhC31V` (lowercase l). Tables: IRF - USERS REQUESTS `tblEqAtJKrziauUJd`,
-  NEWSLETTER SUBSCRIBED USERS `tblXKnrJbGj76bC91`, NEWSLETTER UNSUBSCRIBED USERS `tbliqTuOPeHqo3g87`.
+- Airtable CRM token (`AIRTABLE_SYNC_PAT`, "ITALIAN RAINFOREST - CRM SYNC", new, in `.env.local` and
+  Vercel Preview — one definition, branch preview/italianrainforest). It sees ONE base:
+  `appvqTL4nbC6uzOQ6` "RAINMAKERS_OS_PUSH DA SUPABASE", permission **create** (write). **That base
+  is also the master** (table RAINMAKERS OS `tblrIdWOLLeGADUuP`) and holds the Rainmakers.it
+  tables: Airtable tokens cannot be limited to tables, so **this token can write the master**.
+  The old CRM base `appUNDlLcUVMhC31V` is not accessible any more.
+  Italian Rainforest tables in `appvqTL4nbC6uzOQ6`: IRF - USERS REQUESTS `tblFGREkyT3gpoW6p`,
+  NEWSLETTER IRF SUBSCRIBED USERS `tblMRZyQpeLFVW7ee`, NEWSLETTER IRF UNSUBSCRIBED USERS
+  `tblvsJE7InoUjWiBg` (also IRF - USERS OUT `tbldOJK4CX6mzpFmP`, not used by the code).
+  **Trap**: the user-requests id still configured (`tblEqAtJKrziauUJd`) is, in this base,
+  Rainmakers' INNOVATE YOUR COMPANY. The configuration still points to the old base
+  (`AIRTABLE_SYNC_BASE_ID=appUNDlLcUVMhC31V`): every sync would get 403 (nothing written). Base and
+  table ids NOT changed yet (decision on the shared base first, see "Blocked" 3).
+  Read-only `npm run airtable:schema-check` (process-only overrides, 2026-12-02): **34 fields to fix**
+  (missing fields, renamed template fields, select options, date formats) — table in the report.
+  The code writes only the three table ids of the environment variables; no Rainmakers table
+  name or id is in the code. PHONE NUMBER (phoneNumber) exists in IRF - USERS REQUESTS but the
+  sync does not write the phone yet (code change to be authorised).
 - Brevo SMTP: 5 notifications accepted on 2026-12-02 (authorised test). Brevo API: **no
   `BREVO_API_KEY`**. Master RAINMAKERS OS: **no read token**.
 
@@ -68,7 +82,12 @@ Locally the kill switch also blocks `npm run airtable:schema-check` (Airtable cl
 
 1. Migration 09 (Cron): schedule only after the cumulative redeploy and an authorised check.
 2. `BREVO_API_KEY` in `.env.local` and Vercel Preview.
-3. New Airtable CRM token (`AIRTABLE_SYNC_PAT`); Airtable field fixes in the UI.
+3. **Shared base decision**: CRM tables in the master base (`appvqTL4nbC6uzOQ6`) with a write token.
+   Either move the 3 IRF tables to a separate base (recommended: the CRM token then has no access to
+   the master), or authorise a code guard that allows writes only to the 3 IRF table ids and checks
+   their names at startup (refusing RAINMAKERS OS and every Rainmakers table). Then: base / table ids
+   in `.env.local` + Vercel Preview, the 34 Airtable field fixes, `AIRTABLE_BASE_ID` guard adapted
+   (today it refuses a CRM base equal to the master base).
 4. Read-only token for RAINMAKERS OS (`AIRTABLE_TOKEN`, `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE`,
    `AIRTABLE_VIEW`, `DATA_REVALIDATE_SECONDS=21600`).
 5. Test recipients (`INTEGRATIONS_EMAIL_ALLOWLIST`, never `@example.com`), welcome activation
