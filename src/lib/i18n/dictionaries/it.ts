@@ -121,16 +121,17 @@ const it = {
       environmental: 'Ambientali',
     },
     familiesDefinition: {
-      personal:
-        'Fanno crescere le persone: corsi universitari pubblici, percorsi formativi privati, gruppi di mentor ed eventi per chi fa impresa.',
-      business: 'Fanno nascere e crescere le imprese: incubatori e acceleratori, venture builder e startup studio.',
+      personal: 'Fanno crescere le persone: UNIVERSITY COURSES, INFORMAL EDUCATION, MENTORS GROUPS e FOUNDERS GROUPS.',
+      business:
+        'Fanno nascere e crescere le imprese: INCUBATORS / ACCELERATORS, PRIVATE INCUBATORS / ACCELERATORS, VENTURE BUILDER / STARTUP STUDIO ed EVENTS / PRIZES AND AWARDS.',
       financial:
-        'Portano capitale alle startup: venture capital, business angel network, finanziarie regionali, corporate venture capital, crowdfunding, family office e banche per startup.',
-      environmental: 'Creano il contesto: istituzioni, media e associazioni di categoria che tengono insieme l’ecosistema.',
+        'Portano capitale alle startup: VC, BUSINESS ANGEL NETWORK, RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS), CORPORATE VENTURE CAPITAL, EQUITY CROWDFUNDING PLATFORMS, FAMILY OFFICE e STARTUP BANKS.',
+      environmental:
+        'Creano il contesto: INSTITUTIONS, MEDIA, CATEGORY ASSOCIATIONS, SCIENCE & TECHNOLOGY PARKS e COWORKING che tengono insieme l’ecosistema.',
     },
     upcoming: {
       personal: [] as string[],
-      business: ['Eventi'],
+      business: [] as string[],
       financial: [] as string[],
       environmental: [] as string[],
     },
@@ -487,7 +488,7 @@ const it = {
       },
       {
         q: 'Come sono classificate le organizzazioni?',
-        a: 'Per tipologia di player, la colonna «Player type» del database. Oggi le {active} organizzazioni mappate rientrano in {categories} tipologie, raggruppate nei quattro tipi di abilitatori: {familyList}. Nel dettaglio: {categoryList}. Un’organizzazione può avere più tipologie (per esempio un venture capital che gestisce anche un incubatore).',
+        a: 'Per tipologia di player, la colonna «Player type» del database. La classificazione ufficiale prevede 20 player type, sempre indicati con il nome inglese, raggruppati nei quattro tipi di abilitatori: {familyList}. Nel dettaglio: {categoryList}. Ogni organizzazione ha una sola tipologia, quella principale; oggi le {active} organizzazioni mappate rientrano in {categories} delle 20 tipologie.',
       },
       {
         q: 'Come vengono verificati i dati?',

@@ -47,31 +47,42 @@ Other names can be mapped without code changes: `AIRTABLE_FIELD_MAP='{"name":"Co
 
 "DA VERIFICARE", "Not Answered" and empty cells are treated as missing values.
 
-## MAIN TYPE → player type → kind of enabler
+## MAIN TYPE → PLAYER TYPE → kind of enabler (official taxonomy)
 
-One type per player. `rename` in `data/source/player-type-overrides.json` maps the export value; `byName` refines single organisations into the types the export has no value for (startup studio, regional finance, banks, universities, mentors) — never for startups, never more than one type.
+One type per player, from MAIN TYPE only (never SECONDARY TYPE). 4 kinds of enablers and 20 PLAYER
+TYPEs; the public name of a type is its **official English name on both the IT and the EN site**
+(never abbreviated). `rename` in `data/source/player-type-overrides.json` maps every MAIN TYPE value
+(official Italian values, legacy export values, English values) to the official name; `byName`
+keeps the single-organisation refinements approved earlier. Never for startups, never more than
+one type. Guarded by `tests/taxonomy.test.ts`. Reconciliation with the master values:
+`docs/taxonomy-reconciliation.md`.
 
-| MAIN TYPE | Player type | Kind |
-|---|---|---|
-| VC | `vc` | financial |
-| BAN/CLUB DEAL | `angels` | financial |
-| CVC | `cvc` | financial |
-| CROWDFUNDING PLATFORM | `crowdfunding` | financial |
-| FAMILY OFFICE | `family-office` | financial |
-| BANCHE PER STARTUP | `banks` | financial |
-| (byName) FINANZIARIE REGIONALI | `regional-finance` | financial |
-| PERCORSI FORMATIVI PRIVATI, CORSI DI FORMAZIONE | `training` | personal |
-| (byName) CORSI UNIVERSITARI PUBBLICI | `university` | personal |
-| (byName) GRUPPI DI MENTOR | `mentors` | personal |
-| INSTITUTIONS | `institution` | environmental |
-| ASSOCIATIONS | `associations` | environmental |
-| MEDIA | `media` | environmental |
-| INCUBATOR / ACCELERATOR, PST, COWORKING | `incubator` | business |
-| VENTURE BUILDER/STARTUP STUDIO | `venture-builder` | business |
-| (byName) STARTUP STUDIO | `startup-studio` | business |
-| STARTUP | **excluded** (kept in the master) | — |
+| Kind | PLAYER TYPE (official) | key | MAIN TYPE values (IT official · legacy) |
+|---|---|---|---|
+| personal | UNIVERSITY COURSES | `university` | CORSI UNIVERSITARI · CORSI UNIVERSITARI PUBBLICI |
+| personal | INFORMAL EDUCATION | `training` | FORMAZIONE INFORMALE · PERCORSI FORMATIVI PRIVATI, CORSI DI FORMAZIONE |
+| personal | MENTORS GROUPS | `mentors` | GRUPPI DI MENTOR · EMPOWERMENT PROGRAM |
+| personal | FOUNDERS GROUPS | `founders` | GRUPPI DI FOUNDERS |
+| business | INCUBATORS / ACCELERATORS | `incubator` | INCUBATORI / ACCELERATORI PUBBLICI · INCUBATOR / ACCELERATOR (provisional, see reconciliation) |
+| business | PRIVATE INCUBATORS / ACCELERATORS | `private-incubator` | INCUBATORI / ACCELERATORI PRIVATI |
+| business | VENTURE BUILDER / STARTUP STUDIO | `venture-builder` | VENTURE BUILDER / STARTUP STUDIO · VENTURE BUILDER, STARTUP STUDIO |
+| business | EVENTS / PRIZES AND AWARDS | `events` | EVENTI / PREMI · EVENTI, PREMI |
+| financial | VC | `vc` | VC · INVESTOR |
+| financial | BUSINESS ANGEL NETWORK | `angels` | BUSINESS ANGEL NETWORK · BAN/CLUB DEAL, BAN |
+| financial | RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS) | `regional-finance` | FINANZIARIE REGIONALI |
+| financial | CORPORATE VENTURE CAPITAL | `cvc` | CORPORATE VENTURE CAPITAL · CVC |
+| financial | EQUITY CROWDFUNDING PLATFORMS | `crowdfunding` | PIATTAFORME EQUITY CROWDFUNDING · CROWDFUNDING PLATFORM, CROWDFUNDING |
+| financial | FAMILY OFFICE | `family-office` | FAMILY OFFICE |
+| financial | STARTUP BANKS | `banks` | BANCHE PER STARTUP |
+| environmental | INSTITUTIONS | `institution` | ISTITUZIONI · INSTITUTIONS |
+| environmental | MEDIA | `media` | MEDIA |
+| environmental | CATEGORY ASSOCIATIONS | `associations` | ASSOCIAZIONI DI CATEGORIA · ASSOCIATIONS |
+| environmental | SCIENCE & TECHNOLOGY PARKS | `science-parks` | PARCHI SCIENTIFICI TECNOLOGICI · PST |
+| environmental | COWORKING | `coworking` | COWORKING |
+| — | **excluded** (kept in the master) | — | STARTUP (exact match only) |
 
-Labels, short labels, definitions and colours live in `src/lib/data/taxonomy.ts` (colours: one hue per family).
+Labels, definitions and colours live in `src/lib/data/taxonomy.ts` (kinds: personal yellow,
+business cyan, financial green, environmental orange; one hue per kind, varied in lightness).
 
 ## Positions
 

@@ -41,12 +41,14 @@ export function homeMetadata(locale: Locale, stats: DatasetStats): Metadata {
   };
 }
 
-/** "venture builder e startup studio (264), venture capital (184), …" — by size, with the live counts. */
+/**
+ * "UNIVERSITY COURSES (1), INFORMAL EDUCATION (31), …" — the 20 official player types, official
+ * English names, in the official order (kinds of enablers first), with the live counts (0 too).
+ */
 export function categoryList(stats: DatasetStats, locale: Locale) {
-  return [...stats.categoryCounts]
-    .filter((c) => c.key !== 'unclassified')
-    .sort((a, b) => b.count - a.count)
-    .map((c) => `${CATEGORY_BY_KEY[c.key].label[locale].toLowerCase()} (${c.count})`)
+  const count = new Map(stats.categoryCounts.map((c) => [c.key, c.count]));
+  return CATEGORY_FAMILIES.flatMap((f) => f.categories)
+    .map((k) => `${CATEGORY_BY_KEY[k].label[locale]} (${count.get(k) ?? 0})`)
     .join(', ');
 }
 

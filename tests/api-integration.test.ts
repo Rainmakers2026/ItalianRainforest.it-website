@@ -167,7 +167,7 @@ describe('public APIs on the snapshot source (route handlers)', () => {
     'region=lombardia&city=Milano',
     'category=vc,incubator&region=lombardia',
     'category=incubator&region=lombardia&q=milano&status=unverified',
-    'category=venture-builder,startup-studio',
+    'category=venture-builder,science-parks',
     'industry=Fintech',
     'q=zzzz-no-match',
   ];

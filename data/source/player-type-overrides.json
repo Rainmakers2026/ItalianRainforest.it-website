@@ -1,127 +1,150 @@
 {
- "_about": "Player type of the site (17 types in 4 kinds of enablers, see src/lib/data/taxonomy.ts), always ONE per player, derived from MAIN TYPE only (SECONDARY TYPE is never used). \"rename\" maps MAIN TYPE values of the export to the site taxonomy; \"byName\" (matched on the normalised company name) refines single organisations into the sub-types the export has no value for (startup studio, regional finance, banks, universities, mentors, events). Never applied to MAIN TYPE = STARTUP, which is excluded first. Applied by scripts/import-irf-csv.mjs; the export value is kept in \"MAIN TYPE (EXPORT)\". To be validated by Rainmakers.",
+ "_about": "Official Italian Rainforest taxonomy (src/lib/data/taxonomy.ts): 20 PLAYER TYPEs with official English names in 4 kinds of enablers, always ONE per player, derived from MAIN TYPE only (SECONDARY TYPE is never used). \"rename\" maps every MAIN TYPE value of RAINMAKERS OS (official Italian values, legacy export values, English values; spaces/case normalised, \"A / B\" = \"A/B\") to the official English PLAYER TYPE; \"byName\" (matched on the normalised company name) refines single organisations approved earlier (e.g. the Startup Weekend as EVENTS / PRIZES AND AWARDS). Never applied to MAIN TYPE = STARTUP, which is excluded first. Applied by scripts/import-irf-csv.mjs (snapshot) and src/lib/data/type-overrides.ts (live master); the master value is kept in \"MAIN TYPE (EXPORT)\".",
  "rename": {
-  "INCUBATOR/ACCELERATOR": "INCUBATOR/ACCELERATOR",
-  "PST": "INCUBATOR/ACCELERATOR",
-  "COWORKING": "INCUBATOR/ACCELERATOR",
-  "VENTURE BUILDER/STARTUP STUDIO": "VENTURE BUILDER",
+  "CORSI UNIVERSITARI": "UNIVERSITY COURSES",
+  "CORSI UNIVERSITARI PUBBLICI": "UNIVERSITY COURSES",
+  "FORMAZIONE INFORMALE": "INFORMAL EDUCATION",
+  "PERCORSI FORMATIVI PRIVATI": "INFORMAL EDUCATION",
+  "CORSI DI FORMAZIONE": "INFORMAL EDUCATION",
+  "GRUPPI DI MENTOR": "MENTORS GROUPS",
+  "EMPOWERMENT PROGRAM": "MENTORS GROUPS",
+  "GRUPPI DI FOUNDERS": "FOUNDERS GROUPS",
+  "INCUBATORI/ACCELERATORI PUBBLICI": "INCUBATORS / ACCELERATORS",
+  "INCUBATOR/ACCELERATOR": "INCUBATORS / ACCELERATORS",
+  "INCUBATORI/ACCELERATORI PRIVATI": "PRIVATE INCUBATORS / ACCELERATORS",
+  "VENTURE BUILDER/STARTUP STUDIO": "VENTURE BUILDER / STARTUP STUDIO",
+  "VENTURE BUILDER": "VENTURE BUILDER / STARTUP STUDIO",
+  "STARTUP STUDIO": "VENTURE BUILDER / STARTUP STUDIO",
+  "EVENTI/PREMI": "EVENTS / PRIZES AND AWARDS",
+  "EVENTI": "EVENTS / PRIZES AND AWARDS",
+  "PREMI": "EVENTS / PRIZES AND AWARDS",
   "VC": "VC",
   "INVESTOR": "VC",
-  "BAN/CLUB DEAL": "BAN",
-  "CVC": "CVC",
-  "CROWDFUNDING PLATFORM": "CROWDFUNDING",
+  "BAN/CLUB DEAL": "BUSINESS ANGEL NETWORK",
+  "BAN": "BUSINESS ANGEL NETWORK",
+  "BUSINESS ANGEL NETWORK": "BUSINESS ANGEL NETWORK",
+  "FINANZIARIE REGIONALI": "RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS)",
+  "CVC": "CORPORATE VENTURE CAPITAL",
+  "CORPORATE VENTURE CAPITAL": "CORPORATE VENTURE CAPITAL",
+  "CROWDFUNDING PLATFORM": "EQUITY CROWDFUNDING PLATFORMS",
+  "CROWDFUNDING": "EQUITY CROWDFUNDING PLATFORMS",
+  "PIATTAFORME EQUITY CROWDFUNDING": "EQUITY CROWDFUNDING PLATFORMS",
   "FAMILY OFFICE": "FAMILY OFFICE",
-  "CORSI DI FORMAZIONE": "PERCORSI FORMATIVI PRIVATI",
-  "EMPOWERMENT PROGRAM": "GRUPPI DI MENTOR",
-  "INSTITUTIONS": "ISTITUZIONI",
+  "BANCHE PER STARTUP": "STARTUP BANKS",
+  "ISTITUZIONI": "INSTITUTIONS",
+  "INSTITUTIONS": "INSTITUTIONS",
   "MEDIA": "MEDIA",
-  "ASSOCIATIONS": "ASSOCIAZIONI DI CATEGORIA"
+  "ASSOCIAZIONI DI CATEGORIA": "CATEGORY ASSOCIATIONS",
+  "ASSOCIATIONS": "CATEGORY ASSOCIATIONS",
+  "PARCHI SCIENTIFICI TECNOLOGICI": "SCIENCE & TECHNOLOGY PARKS",
+  "PST": "SCIENCE & TECHNOLOGY PARKS",
+  "COWORKING": "COWORKING"
  },
  "byName": {
   "12Venture": [
-   "STARTUP STUDIO"
+   "VENTURE BUILDER / STARTUP STUDIO"
   ],
   "20 Ventures": [
-   "STARTUP STUDIO"
+   "VENTURE BUILDER / STARTUP STUDIO"
   ],
   "Arboria/ArborIA": [
-   "STARTUP STUDIO"
+   "VENTURE BUILDER / STARTUP STUDIO"
   ],
   "Day One": [
-   "STARTUP STUDIO"
+   "VENTURE BUILDER / STARTUP STUDIO"
   ],
   "Dlventures": [
-   "STARTUP STUDIO"
+   "VENTURE BUILDER / STARTUP STUDIO"
   ],
   "Feedel Ventures": [
-   "STARTUP STUDIO"
+   "VENTURE BUILDER / STARTUP STUDIO"
   ],
   "Kitzanos - Venture Builders": [
-   "STARTUP STUDIO"
+   "VENTURE BUILDER / STARTUP STUDIO"
   ],
   "Magnisi Venture": [
-   "STARTUP STUDIO"
+   "VENTURE BUILDER / STARTUP STUDIO"
   ],
   "Mamazen Startup Studios": [
-   "STARTUP STUDIO"
+   "VENTURE BUILDER / STARTUP STUDIO"
   ],
   "Nana Bianca": [
-   "STARTUP STUDIO"
+   "VENTURE BUILDER / STARTUP STUDIO"
   ],
   "One Factory": [
-   "STARTUP STUDIO"
+   "VENTURE BUILDER / STARTUP STUDIO"
   ],
   "Phoenix Startup Studio": [
-   "STARTUP STUDIO"
+   "VENTURE BUILDER / STARTUP STUDIO"
   ],
   "Start Factor": [
-   "STARTUP STUDIO"
+   "VENTURE BUILDER / STARTUP STUDIO"
   ],
   "Startup Bakery": [
-   "STARTUP STUDIO"
+   "VENTURE BUILDER / STARTUP STUDIO"
   ],
   "StartupGym": [
-   "STARTUP STUDIO"
+   "VENTURE BUILDER / STARTUP STUDIO"
   ],
   "Techbricks": [
-   "STARTUP STUDIO"
+   "VENTURE BUILDER / STARTUP STUDIO"
   ],
   "VeniSIA": [
-   "STARTUP STUDIO"
+   "VENTURE BUILDER / STARTUP STUDIO"
   ],
   "Efficiens Venture Studio": [
-   "STARTUP STUDIO"
+   "VENTURE BUILDER / STARTUP STUDIO"
   ],
   "Finlombarda Gestioni": [
-   "FINANZIARIE REGIONALI"
+   "RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS)"
   ],
   "Friulia Finanziaria FVG": [
-   "FINANZIARIE REGIONALI"
+   "RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS)"
   ],
   "Gepafin": [
-   "FINANZIARIE REGIONALI"
+   "RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS)"
   ],
   "Lazio Innova": [
-   "FINANZIARIE REGIONALI"
+   "RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS)"
   ],
   "SFIRS": [
-   "FINANZIARIE REGIONALI"
+   "RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS)"
   ],
   "Sviluppo Basilicata - T3": [
-   "FINANZIARIE REGIONALI"
+   "RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS)"
   ],
   "Trentino Sviluppo": [
-   "FINANZIARIE REGIONALI"
+   "RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS)"
   ],
   "Intesa Sanpaolo Innovation Center": [
-   "BANCHE PER STARTUP"
+   "STARTUP BANKS"
   ],
   "Unicredit Start Lab": [
-   "BANCHE PER STARTUP"
+   "STARTUP BANKS"
   ],
   "ICCREA BANCA S.P.A.": [
-   "BANCHE PER STARTUP"
+   "STARTUP BANKS"
   ],
   "Emil Banca / MUG": [
-   "BANCHE PER STARTUP"
+   "STARTUP BANKS"
   ],
   "SellaLab": [
-   "BANCHE PER STARTUP"
+   "STARTUP BANKS"
   ],
   "Le Village By Crédit Agricole Milano": [
-   "BANCHE PER STARTUP"
+   "STARTUP BANKS"
   ],
   "Contamination Lab - Università di Cagliari": [
-   "CORSI UNIVERSITARI PUBBLICI"
+   "UNIVERSITY COURSES"
   ],
   "Endeavor Italy": [
-   "GRUPPI DI MENTOR"
+   "MENTORS GROUPS"
   ],
   "StartupItalia": [
    "MEDIA"
   ],
   "Crowdinvest": [
-   "CROWDFUNDING"
+   "EQUITY CROWDFUNDING PLATFORMS"
   ],
   "Key capital": [
    "VC"
@@ -130,61 +153,61 @@
    "VC"
   ],
   "Italians Angels for Biotech": [
-   "BAN"
+   "BUSINESS ANGEL NETWORK"
   ],
   "Angels 4 Impact": [
-   "BAN"
+   "BUSINESS ANGEL NETWORK"
   ],
   "Endeavor Italia": [
-   "GRUPPI DI MENTOR"
+   "MENTORS GROUPS"
   ],
   "Le Village by CA": [
-   "BANCHE PER STARTUP"
+   "STARTUP BANKS"
   ],
   "Startup Weekend Bari": [
-   "EVENTI"
+   "EVENTS / PRIZES AND AWARDS"
   ],
   "Startup Weekend Bolzano": [
-   "EVENTI"
+   "EVENTS / PRIZES AND AWARDS"
   ],
   "Startup Weekend L’Aquila": [
-   "EVENTI"
+   "EVENTS / PRIZES AND AWARDS"
   ],
   "Startup Weekend Mantova": [
-   "EVENTI"
+   "EVENTS / PRIZES AND AWARDS"
   ],
   "Startup Weekend Milano": [
-   "EVENTI"
+   "EVENTS / PRIZES AND AWARDS"
   ],
   "Startup Weekend Padova": [
-   "EVENTI"
+   "EVENTS / PRIZES AND AWARDS"
   ],
   "Startup Weekend Palermo": [
-   "EVENTI"
+   "EVENTS / PRIZES AND AWARDS"
   ],
   "Startup Weekend Pavia (activators Pavia APS)": [
-   "EVENTI"
+   "EVENTS / PRIZES AND AWARDS"
   ],
   "Startup Weekend Pescara": [
-   "EVENTI"
+   "EVENTS / PRIZES AND AWARDS"
   ],
   "Startup Weekend Roma": [
-   "EVENTI"
+   "EVENTS / PRIZES AND AWARDS"
   ],
   "Startup Weekend Savona": [
-   "EVENTI"
+   "EVENTS / PRIZES AND AWARDS"
   ],
   "Startup Weekend Siena": [
-   "EVENTI"
+   "EVENTS / PRIZES AND AWARDS"
   ],
   "Startup Weekend Verona": [
-   "EVENTI"
+   "EVENTS / PRIZES AND AWARDS"
   ],
   "Techstars Startup Weekend Reggio Emilia": [
-   "EVENTI"
+   "EVENTS / PRIZES AND AWARDS"
   ],
   "Techstars Startup Weekend Rimini 2026": [
-   "EVENTI"
+   "EVENTS / PRIZES AND AWARDS"
   ]
  }
 }

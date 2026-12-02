@@ -420,7 +420,7 @@ try {
     'region=lombardia',
     'category=vc,incubator&region=lombardia',
     'q=milano&region=lombardia&city=Milano',
-    'category=venture-builder,startup-studio',
+    'category=venture-builder,science-parks',
     'industry=Fintech&status=unverified',
     'q=zzzz-no-match',
   ];

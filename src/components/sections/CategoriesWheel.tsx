@@ -12,6 +12,14 @@ type Active = { kind: 'category'; key: CategoryKey } | { kind: 'family'; key: Fa
 type Seg = { key: CategoryKey; family: FamilyId; count: number; a0: number; a1: number };
 
 const C = 260; // centre (viewBox 520×520)
+/** Words on lines of at most `max` characters (a longer word stays whole on its own line). */
+const wrapWords = (text: string, max: number) =>
+  text.split(/\s+/).reduce<string[]>((lines, w) => {
+    const last = lines[lines.length - 1];
+    if (last !== undefined && `${last} ${w}`.length <= max) lines[lines.length - 1] = `${last} ${w}`;
+    else lines.push(w);
+    return lines;
+  }, []);
 const R_FAM = [96, 150] as const; // inner ring: kinds of enablers
 const R_CAT = [156, 248] as const; // outer ring: player types
 const PAD = 0.008; // radians between slices
@@ -328,9 +336,20 @@ export function CategoriesWheel({
             >
               {centre.value}
             </text>
-            <text x={C} y={C + 32} textAnchor="middle" fill="#9fe3f5" fontSize="13.5" fontWeight="700">
-              {centre.label}
-            </text>
+            {/* Official type names are never abbreviated: long ones wrap on up to four lines. */}
+            {(() => {
+              const lines = wrapWords(centre.label, 18);
+              const small = lines.length > 1;
+              return (
+                <text x={C} y={C + 30} textAnchor="middle" fill="#9fe3f5" fontSize={small ? 11 : 13.5} fontWeight="700">
+                  {lines.map((l, i) => (
+                    <tspan key={i} x={C} dy={i ? 13 : 0}>
+                      {l}
+                    </tspan>
+                  ))}
+                </text>
+              );
+            })()}
           </svg>
           <figcaption className="mt-3 text-center text-[0.8125rem] text-white/70">{t.wheelHint}</figcaption>
         </figure>

@@ -1,7 +1,9 @@
 import type { Locale } from '@/lib/i18n/config';
 
 /**
- * Canonical player types of the Italian Rainforest database.
+ * Official Italian Rainforest taxonomy: 4 kinds of enablers (macro) and 20 PLAYER TYPEs. The
+ * public name of a type is its official ENGLISH name on both the Italian and the English site
+ * (label it = label en, never abbreviated); the definitions follow the page language.
  * `source` lists the raw PLAYER TYPE values used in the database export and in the
  * Airtable base "Rainmakers OS" (plus legacy spellings); `key` is the stable public
  * identifier used in URLs. Colours follow the family (one hue per family, varied in
@@ -9,212 +11,248 @@ import type { Locale } from '@/lib/i18n/config';
  * with a label.
  */
 export const CATEGORIES = [
-  // ── Financial enablers
-  {
-    key: 'vc',
-    family: 'financial',
-    source: ['VC', 'INVESTOR', 'Investor'],
-    color: '#C2410C',
-    label: { it: 'Venture capital', en: 'Venture capital' },
-    short: { it: 'VC', en: 'VC' },
-    definition: {
-      it: 'Fondi che investono in equity in startup e scaleup.',
-      en: 'Funds investing equity in startups and scale-ups.',
-    },
-  },
-  {
-    key: 'angels',
-    family: 'financial',
-    source: ['BAN', 'BAN/CLUB DEAL', 'BAN / Club Deal'],
-    color: '#E0782F',
-    label: { it: 'Business angel network (BAN)', en: 'Business angel networks (BAN)' },
-    short: { it: 'BAN', en: 'BAN' },
-    definition: {
-      it: 'Network e club di business angel che investono capitali propri, spesso insieme, nelle prime fasi delle startup.',
-      en: 'Networks and clubs of business angels investing their own money, often together, in early-stage startups.',
-    },
-  },
-  {
-    key: 'regional-finance',
-    family: 'financial',
-    source: ['FINANZIARIE REGIONALI'],
-    color: '#9A3412',
-    label: { it: 'Finanziarie regionali', en: 'Regional financial agencies' },
-    short: { it: 'Finanziarie reg.', en: 'Regional finance' },
-    definition: {
-      it: 'Società finanziarie e di sviluppo delle Regioni che sostengono le startup del territorio con fondi, coinvestimenti e bandi.',
-      en: 'Financial and development companies of the Italian regions backing local startups through funds, co-investment and calls.',
-    },
-  },
-  {
-    key: 'cvc',
-    family: 'financial',
-    source: ['CVC'],
-    color: '#7C2D12',
-    label: { it: 'Corporate venture capital', en: 'Corporate venture capital' },
-    short: { it: 'CVC', en: 'CVC' },
-    definition: {
-      it: 'Veicoli di investimento di aziende che investono in startup.',
-      en: 'Investment arms of corporations that back startups.',
-    },
-  },
-  {
-    key: 'crowdfunding',
-    family: 'financial',
-    source: ['CROWDFUNDING', 'CROWDFUNDING PLATFORM', 'Crowdfunding'],
-    color: '#C99A12',
-    label: { it: 'Piattaforme di crowdfunding', en: 'Crowdfunding platforms' },
-    short: { it: 'Crowdfunding', en: 'Crowdfunding' },
-    definition: {
-      it: 'Portali autorizzati per raccogliere capitale da molti investitori.',
-      en: 'Licensed portals raising capital from many investors.',
-    },
-  },
-  {
-    key: 'family-office',
-    family: 'financial',
-    source: ['FAMILY OFFICE'],
-    color: '#A8552A',
-    label: { it: 'Family office', en: 'Family offices' },
-    short: { it: 'Family office', en: 'Family offices' },
-    definition: {
-      it: 'Strutture che gestiscono patrimoni familiari e investono anche in innovazione.',
-      en: 'Firms managing family wealth that also invest in innovation.',
-    },
-  },
-  {
-    key: 'banks',
-    family: 'financial',
-    source: ['BANCHE PER STARTUP'],
-    color: '#D9893F',
-    label: { it: 'Banche per startup', en: 'Banks for startups' },
-    short: { it: 'Banche', en: 'Banks' },
-    definition: {
-      it: 'Banche con programmi, sportelli e strumenti di credito dedicati alle startup.',
-      en: 'Banks with programmes, desks and lending products dedicated to startups.',
-    },
-  },
   // ── Personal enablers
   {
     key: 'university',
     family: 'personal',
-    source: ['CORSI UNIVERSITARI PUBBLICI'],
-    color: '#0B8A78',
-    label: { it: 'Corsi universitari pubblici', en: 'Public university programmes' },
-    short: { it: 'Università', en: 'Universities' },
+    source: ["UNIVERSITY COURSES", "CORSI UNIVERSITARI", "CORSI UNIVERSITARI PUBBLICI"],
+    color: '#C99400',
+    label: { it: 'UNIVERSITY COURSES', en: 'UNIVERSITY COURSES' },
+    short: { it: 'UNIVERSITY COURSES', en: 'UNIVERSITY COURSES' },
     definition: {
-      it: 'Corsi, laboratori e percorsi di università pubbliche su imprenditorialità e innovazione.',
-      en: 'Courses, labs and programmes of public universities on entrepreneurship and innovation.',
+      it: "Corsi e programmi universitari dedicati all’imprenditorialità e all’innovazione.",
+      en: "University courses and programmes on entrepreneurship and innovation.",
     },
   },
   {
     key: 'training',
     family: 'personal',
-    source: ['PERCORSI FORMATIVI PRIVATI', 'CORSI DI FORMAZIONE', 'Training'],
-    color: '#3FB8A4',
-    label: { it: 'Percorsi formativi privati', en: 'Private training programmes' },
-    short: { it: 'Formazione privata', en: 'Private training' },
+    source: ["INFORMAL EDUCATION", "FORMAZIONE INFORMALE", "PERCORSI FORMATIVI PRIVATI", "CORSI DI FORMAZIONE", "Training"],
+    color: '#E5B000',
+    label: { it: 'INFORMAL EDUCATION', en: 'INFORMAL EDUCATION' },
+    short: { it: 'INFORMAL EDUCATION', en: 'INFORMAL EDUCATION' },
     definition: {
-      it: 'Scuole, academy e corsi privati su imprenditorialità, innovazione e venture capital.',
-      en: 'Private schools, academies and courses on entrepreneurship, innovation and venture capital.',
+      it: "Percorsi formativi, corsi e programmi non universitari per chi fa o vuole fare impresa.",
+      en: "Non-university courses and training programmes for current and would-be founders.",
     },
   },
   {
     key: 'mentors',
     family: 'personal',
-    source: ['GRUPPI DI MENTOR', 'EMPOWERMENT PROGRAM', 'Empowerment Programs'],
-    color: '#0E5F55',
-    label: { it: 'Gruppi di mentor', en: 'Mentor groups' },
-    short: { it: 'Mentor', en: 'Mentors' },
+    source: ["MENTORS GROUPS", "GRUPPI DI MENTOR", "EMPOWERMENT PROGRAM", "Empowerment Programs"],
+    color: '#F2CA4C',
+    label: { it: 'MENTORS GROUPS', en: 'MENTORS GROUPS' },
+    short: { it: 'MENTORS GROUPS', en: 'MENTORS GROUPS' },
     definition: {
-      it: 'Reti di imprenditori e manager esperti che affiancano founder e team con mentoring e percorsi di crescita.',
-      en: 'Networks of experienced entrepreneurs and managers who support founders and teams through mentoring and growth programmes.',
+      it: "Gruppi e programmi di mentor che affiancano i founder con esperienza e contatti.",
+      en: "Mentor groups and programmes supporting founders with experience and contacts.",
     },
   },
   {
-    key: 'events',
+    key: 'founders',
     family: 'personal',
-    source: ['EVENTI', 'EVENTS'],
-    color: '#6FCFBF',
-    label: { it: 'Eventi', en: 'Events' },
-    short: { it: 'Eventi', en: 'Events' },
+    source: ["FOUNDERS GROUPS", "GRUPPI DI FOUNDERS"],
+    color: '#A67C00',
+    label: { it: 'FOUNDERS GROUPS', en: 'FOUNDERS GROUPS' },
+    short: { it: 'FOUNDERS GROUPS', en: 'FOUNDERS GROUPS' },
     definition: {
-      it: 'Eventi per aspiranti founder e innovatori, come gli Startup Weekend, in cui si formano team e si sviluppano idee di impresa.',
-      en: 'Events for aspiring founders and innovators, such as Startup Weekends, where teams form and business ideas take shape.',
-    },
-  },
-  // ── Environmental enablers
-  {
-    key: 'institution',
-    family: 'environmental',
-    source: ['ISTITUZIONI', 'INSTITUTIONS', 'Institution'],
-    color: '#1E6B3A',
-    label: { it: 'Istituzioni', en: 'Institutions' },
-    short: { it: 'Istituzioni', en: 'Institutions' },
-    definition: {
-      it: 'Enti pubblici e istituzionali che sostengono l’innovazione.',
-      en: 'Public and institutional bodies supporting innovation.',
-    },
-  },
-  {
-    key: 'media',
-    family: 'environmental',
-    source: ['MEDIA', 'Media & Communities'],
-    color: '#2F9C6A',
-    label: { it: 'Media', en: 'Media' },
-    short: { it: 'Media', en: 'Media' },
-    definition: {
-      it: 'Testate, piattaforme e community dedicate all’innovazione.',
-      en: 'Outlets, platforms and communities covering innovation.',
-    },
-  },
-  {
-    key: 'associations',
-    family: 'environmental',
-    source: ['ASSOCIAZIONI DI CATEGORIA', 'ASSOCIATIONS', 'Association'],
-    color: '#5E9E2E',
-    label: { it: 'Associazioni di categoria', en: 'Trade associations' },
-    short: { it: 'Associazioni', en: 'Associations' },
-    definition: {
-      it: 'Associazioni di categoria e network che rappresentano e connettono l’ecosistema.',
-      en: 'Trade associations and networks representing and connecting the ecosystem.',
+      it: "Community e gruppi di founder che si confrontano e si aiutano a vicenda.",
+      en: "Communities and groups of founders sharing experience and helping each other.",
     },
   },
   // ── Business enablers
   {
     key: 'incubator',
     family: 'business',
-    source: ['INCUBATOR/ACCELERATOR', 'INCUBATOR / ACCELERATOR', 'Incubator / Accelerator', 'PST', 'Science Park', 'COWORKING', 'CoWorking'],
-    color: '#1F5FBF',
-    label: { it: 'Incubatori e acceleratori', en: 'Incubators & accelerators' },
-    short: { it: 'Incubatori', en: 'Incubators' },
+    source: ["INCUBATORS / ACCELERATORS", "INCUBATORI / ACCELERATORI PUBBLICI", "INCUBATOR / ACCELERATOR", "Incubator / Accelerator"],
+    color: '#0FA3C4',
+    label: { it: 'INCUBATORS / ACCELERATORS', en: 'INCUBATORS / ACCELERATORS' },
+    short: { it: 'INCUBATORS / ACCELERATORS', en: 'INCUBATORS / ACCELERATORS' },
     definition: {
-      it: 'Programmi e spazi che supportano le startup nelle prime fasi con servizi, mentoring e network, inclusi parchi scientifici e coworking per startup.',
-      en: 'Programmes and spaces supporting early-stage startups with services, mentoring and networks, including science parks and startup coworking spaces.',
+      it: "Incubatori e acceleratori che sostengono le startup con programmi, spazi e servizi.",
+      en: "Incubators and accelerators supporting startups with programmes, space and services.",
+    },
+  },
+  {
+    key: 'private-incubator',
+    family: 'business',
+    source: ["PRIVATE INCUBATORS / ACCELERATORS", "INCUBATORI / ACCELERATORI PRIVATI"],
+    color: '#0B7E99',
+    label: { it: 'PRIVATE INCUBATORS / ACCELERATORS', en: 'PRIVATE INCUBATORS / ACCELERATORS' },
+    short: { it: 'PRIVATE INCUBATORS / ACCELERATORS', en: 'PRIVATE INCUBATORS / ACCELERATORS' },
+    definition: {
+      it: "Incubatori e acceleratori privati.",
+      en: "Private incubators and accelerators.",
     },
   },
   {
     key: 'venture-builder',
     family: 'business',
-    source: ['VENTURE BUILDER', 'VENTURE BUILDER/STARTUP STUDIO', 'Startup Studio / Venture Builder'],
-    color: '#4F8FEA',
-    label: { it: 'Venture builder', en: 'Venture builders' },
-    short: { it: 'Venture builder', en: 'Venture builders' },
+    source: ["VENTURE BUILDER / STARTUP STUDIO", "VENTURE BUILDER", "STARTUP STUDIO", "Startup Studio / Venture Builder"],
+    color: '#4CC3DE',
+    label: { it: 'VENTURE BUILDER / STARTUP STUDIO', en: 'VENTURE BUILDER / STARTUP STUDIO' },
+    short: { it: 'VENTURE BUILDER / STARTUP STUDIO', en: 'VENTURE BUILDER / STARTUP STUDIO' },
     definition: {
-      it: 'Realtà che creano, co-fondano e fanno crescere nuove imprese insieme a founder, corporate e investitori.',
-      en: 'Organisations that create, co-found and grow new companies together with founders, corporates and investors.',
+      it: "Organizzazioni che creano startup dall’interno, con team, capitali e metodo propri.",
+      en: "Organisations building startups from within, with their own teams, capital and method.",
     },
   },
   {
-    key: 'startup-studio',
+    key: 'events',
     family: 'business',
-    source: ['STARTUP STUDIO'],
-    color: '#14306B',
-    label: { it: 'Startup studio', en: 'Startup studios' },
-    short: { it: 'Startup studio', en: 'Startup studios' },
+    source: ["EVENTS / PRIZES AND AWARDS", "EVENTI / PREMI", "EVENTI", "PREMI", "EVENTS"],
+    color: '#075F73',
+    label: { it: 'EVENTS / PRIZES AND AWARDS', en: 'EVENTS / PRIZES AND AWARDS' },
+    short: { it: 'EVENTS / PRIZES AND AWARDS', en: 'EVENTS / PRIZES AND AWARDS' },
     definition: {
-      it: 'Team stabili che generano idee in proprio e lanciano in serie nuove startup, condividendo risorse e competenze.',
-      en: 'Standing teams that generate their own ideas and launch new startups in series, sharing resources and skills.',
+      it: "Eventi, competizioni, premi e riconoscimenti per startup e innovatori.",
+      en: "Events, competitions, prizes and awards for startups and innovators.",
+    },
+  },
+  // ── Financial enablers
+  {
+    key: 'vc',
+    family: 'financial',
+    source: ["VC", "INVESTOR", "Investor"],
+    color: '#2E8B57',
+    label: { it: 'VC', en: 'VC' },
+    short: { it: 'VC', en: 'VC' },
+    definition: {
+      it: "Fondi che investono in equity in startup e scaleup.",
+      en: "Funds investing equity in startups and scale-ups.",
+    },
+  },
+  {
+    key: 'angels',
+    family: 'financial',
+    source: ["BUSINESS ANGEL NETWORK", "BAN", "BAN/CLUB DEAL", "BAN / Club Deal"],
+    color: '#4CAF7A',
+    label: { it: 'BUSINESS ANGEL NETWORK', en: 'BUSINESS ANGEL NETWORK' },
+    short: { it: 'BUSINESS ANGEL NETWORK', en: 'BUSINESS ANGEL NETWORK' },
+    definition: {
+      it: "Network e club di business angel che investono capitali propri, spesso insieme, nelle prime fasi delle startup.",
+      en: "Networks and clubs of business angels investing their own money, often together, in early-stage startups.",
+    },
+  },
+  {
+    key: 'regional-finance',
+    family: 'financial',
+    source: ["RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS)", "FINANZIARIE REGIONALI"],
+    color: '#1F6B41',
+    label: { it: 'RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS)', en: 'RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS)' },
+    short: { it: 'RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS)', en: 'RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS)' },
+    definition: {
+      it: "Società finanziarie e di sviluppo delle Regioni che sostengono le startup del territorio con fondi, coinvestimenti e bandi.",
+      en: "Financial and development companies of the Italian regions backing local startups through funds, co-investment and calls.",
+    },
+  },
+  {
+    key: 'cvc',
+    family: 'financial',
+    source: ["CORPORATE VENTURE CAPITAL", "CVC"],
+    color: '#145232',
+    label: { it: 'CORPORATE VENTURE CAPITAL', en: 'CORPORATE VENTURE CAPITAL' },
+    short: { it: 'CORPORATE VENTURE CAPITAL', en: 'CORPORATE VENTURE CAPITAL' },
+    definition: {
+      it: "Veicoli di investimento di aziende che investono in startup.",
+      en: "Investment arms of corporations that back startups.",
+    },
+  },
+  {
+    key: 'crowdfunding',
+    family: 'financial',
+    source: ["EQUITY CROWDFUNDING PLATFORMS", "PIATTAFORME EQUITY CROWDFUNDING", "CROWDFUNDING", "CROWDFUNDING PLATFORM", "Crowdfunding"],
+    color: '#6CC497',
+    label: { it: 'EQUITY CROWDFUNDING PLATFORMS', en: 'EQUITY CROWDFUNDING PLATFORMS' },
+    short: { it: 'EQUITY CROWDFUNDING PLATFORMS', en: 'EQUITY CROWDFUNDING PLATFORMS' },
+    definition: {
+      it: "Piattaforme autorizzate di equity crowdfunding per raccogliere capitale da molti investitori.",
+      en: "Authorised equity crowdfunding platforms for raising capital from many investors.",
+    },
+  },
+  {
+    key: 'family-office',
+    family: 'financial',
+    source: ["FAMILY OFFICE"],
+    color: '#3A9D5F',
+    label: { it: 'FAMILY OFFICE', en: 'FAMILY OFFICE' },
+    short: { it: 'FAMILY OFFICE', en: 'FAMILY OFFICE' },
+    definition: {
+      it: "Strutture che gestiscono il patrimonio di famiglie e investono anche in startup.",
+      en: "Firms managing family wealth that also invest in startups.",
+    },
+  },
+  {
+    key: 'banks',
+    family: 'financial',
+    source: ["STARTUP BANKS", "BANCHE PER STARTUP"],
+    color: '#8BD3AC',
+    label: { it: 'STARTUP BANKS', en: 'STARTUP BANKS' },
+    short: { it: 'STARTUP BANKS', en: 'STARTUP BANKS' },
+    definition: {
+      it: "Banche con programmi, sportelli e strumenti di credito dedicati alle startup.",
+      en: "Banks with programmes, desks and lending products dedicated to startups.",
+    },
+  },
+  // ── Environmental enablers
+  {
+    key: 'institution',
+    family: 'environmental',
+    source: ["INSTITUTIONS", "ISTITUZIONI", "Institution"],
+    color: '#E0782F',
+    label: { it: 'INSTITUTIONS', en: 'INSTITUTIONS' },
+    short: { it: 'INSTITUTIONS', en: 'INSTITUTIONS' },
+    definition: {
+      it: "Enti pubblici, agenzie e istituzioni che sostengono l’ecosistema dell’innovazione.",
+      en: "Public bodies, agencies and institutions supporting the innovation ecosystem.",
+    },
+  },
+  {
+    key: 'media',
+    family: 'environmental',
+    source: ["MEDIA", "Media & Communities"],
+    color: '#C2410C',
+    label: { it: 'MEDIA', en: 'MEDIA' },
+    short: { it: 'MEDIA', en: 'MEDIA' },
+    definition: {
+      it: "Testate, media e community che raccontano l’ecosistema e fanno cultura d’impresa.",
+      en: "Outlets, media and communities covering the ecosystem and building business culture.",
+    },
+  },
+  {
+    key: 'associations',
+    family: 'environmental',
+    source: ["CATEGORY ASSOCIATIONS", "ASSOCIAZIONI DI CATEGORIA", "ASSOCIATIONS", "Association"],
+    color: '#F39C5A',
+    label: { it: 'CATEGORY ASSOCIATIONS', en: 'CATEGORY ASSOCIATIONS' },
+    short: { it: 'CATEGORY ASSOCIATIONS', en: 'CATEGORY ASSOCIATIONS' },
+    definition: {
+      it: "Associazioni di categoria e organizzazioni che rappresentano chi fa impresa e innovazione.",
+      en: "Trade associations and organisations representing businesses and innovators.",
+    },
+  },
+  {
+    key: 'science-parks',
+    family: 'environmental',
+    source: ["SCIENCE & TECHNOLOGY PARKS", "PARCHI SCIENTIFICI TECNOLOGICI", "PST", "Science Park"],
+    color: '#9A3412',
+    label: { it: 'SCIENCE & TECHNOLOGY PARKS', en: 'SCIENCE & TECHNOLOGY PARKS' },
+    short: { it: 'SCIENCE & TECHNOLOGY PARKS', en: 'SCIENCE & TECHNOLOGY PARKS' },
+    definition: {
+      it: "Parchi scientifici e tecnologici che ospitano imprese, laboratori e servizi per l’innovazione.",
+      en: "Science and technology parks hosting companies, labs and innovation services.",
+    },
+  },
+  {
+    key: 'coworking',
+    family: 'environmental',
+    source: ["COWORKING", "CoWorking"],
+    color: '#F7B27D',
+    label: { it: 'COWORKING', en: 'COWORKING' },
+    short: { it: 'COWORKING', en: 'COWORKING' },
+    definition: {
+      it: "Spazi di lavoro condiviso per startup, freelance e team.",
+      en: "Shared workspaces for startups, freelancers and teams.",
     },
   },
   // ── Outside the four families
@@ -268,10 +306,10 @@ export const categoryLabel = (key: CategoryKey, locale: Locale) => CATEGORY_BY_K
  */
 // Order: personal, business, financial, environmental — the order in which a founder meets them.
 export const CATEGORY_FAMILIES = [
-  { key: 'personal', icon: 'book', color: '#0B8A78', categories: ['university', 'training', 'mentors', 'events'] },
-  { key: 'business', icon: 'rocket', color: '#1F5FBF', categories: ['incubator', 'venture-builder', 'startup-studio'] },
-  { key: 'financial', icon: 'coins', color: '#C2410C', categories: ['vc', 'angels', 'regional-finance', 'cvc', 'crowdfunding', 'family-office', 'banks'] },
-  { key: 'environmental', icon: 'landmark', color: '#1E6B3A', categories: ['institution', 'media', 'associations'] },
+  { key: 'personal', icon: 'book', color: '#E5B000', categories: ['university', 'training', 'mentors', 'founders'] },
+  { key: 'business', icon: 'rocket', color: '#0FA3C4', categories: ['incubator', 'private-incubator', 'venture-builder', 'events'] },
+  { key: 'financial', icon: 'coins', color: '#2E8B57', categories: ['vc', 'angels', 'regional-finance', 'cvc', 'crowdfunding', 'family-office', 'banks'] },
+  { key: 'environmental', icon: 'landmark', color: '#E0782F', categories: ['institution', 'media', 'associations', 'science-parks', 'coworking'] },
 ] as const satisfies readonly { key: string; icon: string; color: string; categories: readonly CategoryKey[] }[];
 export type FamilyKey = (typeof CATEGORY_FAMILIES)[number]['key'];
 export const FAMILY_BY_KEY = Object.fromEntries(CATEGORY_FAMILIES.map((f) => [f.key, f])) as Record<

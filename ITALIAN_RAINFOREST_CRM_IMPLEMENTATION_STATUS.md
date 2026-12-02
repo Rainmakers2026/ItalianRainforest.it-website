@@ -1,7 +1,7 @@
 # Italian Rainforest — CRM implementation status (checkpoint)
 
 Persistent checkpoint: read this first to resume. Architecture and rules:
-`ITALIAN_RAINFOREST_CRM_INTEGRATIONS_AND_AUTOMATIONS.md`. Last update: 2026-12-01.
+`ITALIAN_RAINFOREST_CRM_INTEGRATIONS_AND_AUTOMATIONS.md`. Last update: 2026-12-02.
 
 ## Verified facts (by API / CLI, not assumed)
 
@@ -16,7 +16,9 @@ Persistent checkpoint: read this first to resume. Architecture and rules:
   `appUNDlLcUVMhC31V` (lowercase l — docs and prompts with a capital I are wrong). Tables:
   IRF - USERS REQUESTS `tblEqAtJKrziauUJd`, NEWSLETTER SUBSCRIBED USERS `tblXKnrJbGj76bC91`,
   NEWSLETTER UNSUBSCRIBED USERS `tbliqTuOPeHqo3g87`. Field fixes needed (schema-check).
-  The token was shown in a screenshot: to be rotated.
+  The token was shown in a screenshot: to be rotated. **2026-12-02: the token in `.env.local` /
+  Vercel Preview now sees no base at all (whoami OK, 0 bases, 403 on every table)**: rotated or
+  permissions removed — the new token must be put in `AIRTABLE_SYNC_PAT` (both places).
 - Brevo SMTP: login and STARTTLS verified (`verify()`, nothing sent). Sender / delivery not verified.
 - Brevo API: **no `BREVO_API_KEY`** → lists, templates, senders, automations, GOCCE behaviour unknown.
 - Master RAINMAKERS OS: **no read token** (the CRM token has no access to `appvqTL4nbC6uzOQ6`).
@@ -34,6 +36,8 @@ Persistent checkpoint: read this first to resume. Architecture and rules:
 | 12 | Live master: type rules applied on the live path too (parity test: same types, same numbers, Eventi = 15); outage back-off | 3 tests |
 | 14 | Editorial workflow Google Docs → NEWS + Brevo draft (`npm run news`), news list and article pages | 4 tests, CLI smoke test; real import needs a RADAR Doc link |
 | 15 | Outbound gate, reconciliation (independent flows), Supabase Cron SQL | tests |
+
+| 16 | Official English taxonomy (4 kinds, 20 PLAYER TYPEs, IT = EN names), applied to dataset, map, database, filters, infographic, ring chart, KPIs, FAQ; reconciliation `docs/taxonomy-reconciliation.md` | `tests/taxonomy.test.ts` (5) + full suite |
 
 ## Blocked (owner action)
 

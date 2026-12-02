@@ -37,8 +37,14 @@ export const TYPE_ICON: Record<CategoryKey, string> = {
   incubator: 'M5.5 15.5c-1.7 1.4-2.3 3.6-2.3 5.3 1.7 0 3.9-.6 5.3-2.3M9 15l-3-3c1.6-5 5.7-8.8 14-9 -.2 8.3-4 12.4-9 14l-2-2Zm6-5.5h.01',
   // stacked building blocks
   'venture-builder': 'M3.5 13.5h7.5V21H3.5zM13 13.5h7.5V21H13zM8.25 3h7.5v7.5h-7.5z',
-  // light bulb
-  'startup-studio': 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z',
+  // rocket with a lock badge (private incubators / accelerators)
+  'private-incubator': 'M5.5 15.5c-1.7 1.4-2.3 3.6-2.3 5.3 1.7 0 3.9-.6 5.3-2.3M9 15l-3-3c1.6-5 5.7-8.8 14-9 -.2 8.3-4 12.4-9 14l-2-2ZM15.5 17.5h5V21h-5zM16.5 17.5V16a1.5 1.5 0 0 1 3 0v1.5',
+  // two people side by side (founders)
+  founders: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2.5 20c.4-3.2 2.6-5.2 5.5-5.2s5.1 2 5.5 5.2M10.5 20c.4-3.2 2.6-5.2 5.5-5.2s5.1 2 5.5 5.2',
+  // flask (science & technology parks)
+  'science-parks': 'M9.5 3h5M10.5 3v6.2L5 18.5A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.5l-5.5-9.3V3M7.5 15h9',
+  // desk with laptop (coworking)
+  coworking: 'M2.5 19h19M5 19v-8h14v8M8 11V6.5h8V11',
   // dots
   other: 'M6 12h.01M12 12h.01M18 12h.01',
   // question mark

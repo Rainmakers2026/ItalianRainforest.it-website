@@ -123,15 +123,17 @@ const en: Dictionary = {
       environmental: 'Environmental',
     },
     familiesDefinition: {
-      personal: 'They grow people: public university programmes, private training, mentor groups and events for entrepreneurs.',
-      business: 'They start and grow companies: incubators and accelerators, venture builders and startup studios.',
+      personal: 'They grow people: UNIVERSITY COURSES, INFORMAL EDUCATION, MENTORS GROUPS and FOUNDERS GROUPS.',
+      business:
+        'They start and grow companies: INCUBATORS / ACCELERATORS, PRIVATE INCUBATORS / ACCELERATORS, VENTURE BUILDER / STARTUP STUDIO and EVENTS / PRIZES AND AWARDS.',
       financial:
-        'They bring capital to startups: venture capital, business angel networks, regional financial agencies, corporate venture capital, crowdfunding, family offices and banks for startups.',
-      environmental: 'They shape the context: institutions, media and trade associations that hold the ecosystem together.',
+        'They bring capital to startups: VC, BUSINESS ANGEL NETWORK, RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS), CORPORATE VENTURE CAPITAL, EQUITY CROWDFUNDING PLATFORMS, FAMILY OFFICE and STARTUP BANKS.',
+      environmental:
+        'They shape the context: INSTITUTIONS, MEDIA, CATEGORY ASSOCIATIONS, SCIENCE & TECHNOLOGY PARKS and COWORKING that hold the ecosystem together.',
     },
     upcoming: {
       personal: [] as string[],
-      business: ['Events'],
+      business: [] as string[],
       financial: [] as string[],
       environmental: [] as string[],
     },
@@ -488,7 +490,7 @@ const en: Dictionary = {
       },
       {
         q: 'How are organisations categorised?',
-        a: 'By player type, the “Player type” column of the database. Today the {active} organisations listed fall into {categories} player types, grouped into the four kinds of enablers: {familyList}. In detail: {categoryList}. An organisation can have more than one type (for example a venture capital firm that also runs an incubator space).',
+        a: 'By player type, the “Player type” column of the database. The official classification has 20 player types, always shown with their English name, grouped into the four kinds of enablers: {familyList}. In detail: {categoryList}. Each organisation has one type only, its main one; today the {active} organisations listed fall into {categories} of the 20 types.',
       },
       {
         q: 'How is the data verified?',
