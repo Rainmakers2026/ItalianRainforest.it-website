@@ -1926,10 +1926,10 @@
   "precision": "address"
  },
  "irf_ec3620470529f1": {
-  "sig": "VIA SANT'ANTONIO, 4, 20122 MILANO MI, ITALY|ok|Milano|Lombardia",
-  "lat": 45.46158,
-  "lng": 9.19336,
-  "precision": "address"
+  "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
  },
  "irf_c5da2bef5f2cf6": {
   "sig": "VIA BOSCOVICH, 31, 20124 MILANO MI, ITALY|ok|Milano|Lombardia",
@@ -6681,6 +6681,24 @@
   "sig": "VIALE PORTA ADIGE 45/G, ROVIGO|unparsed|Rovigo|Veneto",
   "lat": 45.06982,
   "lng": 11.78881,
+  "precision": "city"
+ },
+ "irf_ccd324d310ea1a": {
+  "sig": "LARGO BELLOLI 11/A, 43122 PARMA PR, ITALY|ok|Parma|Emilia-Romagna",
+  "lat": 44.83664,
+  "lng": 10.3429,
+  "precision": "address"
+ },
+ "irf_d9f5983e74a58b": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_06a2dfea2536ea": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
   "precision": "city"
  }
 }

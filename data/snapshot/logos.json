@@ -1066,10 +1066,10 @@
    "tone": "dark"
   },
   "irf_9f84914a65fe40": {
-   "src": "/logos/players/f2d5f1a0901d0be0.webp",
+   "src": "/logos/players/59c72c3a86831b97.webp",
    "onLight": null,
-   "w": 103,
-   "h": 55,
+   "w": 200,
+   "h": 106,
    "tone": "dark"
   },
   "irf_790ed2632673f3": {
@@ -2186,11 +2186,11 @@
    "tone": "dark"
   },
   "irf_d639d520089e75": {
-   "src": "/logos/players/c5d340efaa6f8637.webp",
-   "onLight": null,
-   "w": 600,
-   "h": 127,
-   "tone": "dark"
+   "src": "/logos/players/ad79a8007b85df01.webp",
+   "onLight": "/logos/players/ad79a8007b85df01-d.webp",
+   "w": 640,
+   "h": 169,
+   "tone": "light"
   },
   "irf_40eab5d9c44311": {
    "src": "/logos/players/e9df882741f64925.webp",
@@ -2522,10 +2522,10 @@
    "tone": "dark"
   },
   "irf_9875e01d42985c": {
-   "src": "/logos/players/c814ddb28b594540.webp",
+   "src": "/logos/players/f5dde06de8084761.webp",
    "onLight": null,
-   "w": 256,
-   "h": 196,
+   "w": 393,
+   "h": 90,
    "tone": "dark"
   },
   "irf_0aeb773b7ba425": {
@@ -2767,11 +2767,11 @@
    "tone": "dark"
   },
   "irf_d530e674d548f1": {
-   "src": "/logos/players/4b169ef1e75bbd54.webp",
-   "onLight": null,
+   "src": "/logos/players/66b2ae70a4f7a0c7.webp",
+   "onLight": "/logos/players/66b2ae70a4f7a0c7-d.webp",
    "w": 640,
-   "h": 122,
-   "tone": "dark"
+   "h": 108,
+   "tone": "light"
   },
   "irf_0e719b36fb833c": {
    "src": "/logos/players/21c9702224b0778a.webp",
@@ -5592,6 +5592,34 @@
    "onLight": null,
    "w": 640,
    "h": 138,
+   "tone": "dark"
+  },
+  "irf_d07b046c5921e0": {
+   "src": "/logos/players/b399523a8eeee3cf.webp",
+   "onLight": "/logos/players/b399523a8eeee3cf-d.webp",
+   "w": 640,
+   "h": 166,
+   "tone": "light"
+  },
+  "irf_ec3620470529f1": {
+   "src": "/logos/players/6ac8ad36c56a0d0d.webp",
+   "onLight": null,
+   "w": 249,
+   "h": 77,
+   "tone": "dark"
+  },
+  "irf_671cd70ac401bc": {
+   "src": "/logos/players/ca5d492421ec71b7.webp",
+   "onLight": null,
+   "w": 200,
+   "h": 106,
+   "tone": "dark"
+  },
+  "irf_a618532dd23042": {
+   "src": "/logos/players/fe989f00ab4c3878.webp",
+   "onLight": null,
+   "w": 593,
+   "h": 124,
    "tone": "dark"
   }
  }

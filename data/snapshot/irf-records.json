@@ -1,8 +1,154 @@
 {
  "source": "airtable:IRF Public (RAINMAKERS OS)",
- "importedAt": "2026-12-04T11:48:28.385Z",
+ "importedAt": "2026-12-04T15:55:53.331Z",
  "exportDate": "2026-12-04",
  "records": [
+  {
+   "id": "irf_92f52f049f28a1",
+   "fields": {
+    "COMPANY NAME": "2i3T",
+    "WEBSITE": "https://2i3t.it/",
+    "SHORT DESCRIPTION": "2i3T is an incubator of businesses and technology transfer at the University of Turin that aims to enhance the results of academic research by promoting the creation of new knowledge-intensive companies. The main goal is to support the development of the local economy through innovation and collaboration with institutional partners.",
+    "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
+    "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
+    "ADDRESS": "PIAZZA GIUSEPPE MISSORI, 2, 20122 MILANO MI, ITALY",
+    "ADDRESS CHECK": "ok",
+    "REGION": "Lombardia",
+    "PROVINCE": "MI",
+    "CITY": "Milano",
+    "INDUSTRY": [
+     "Deep Tech & Technology Transfer",
+     "University Incubation"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 45.46135,
+    "Longitude": 9.1881,
+    "GEO PRECISION": "address"
+   }
+  },
+  {
+   "id": "irf_76296ad511ee5c",
+   "fields": {
+    "COMPANY NAME": "3APTA",
+    "WEBSITE": "http://www.parco3a.org/",
+    "SHORT DESCRIPTION": "3apta operates in the innovation ecosystem under category: technology parks.",
+    "MAIN TYPE": "SCIENCE & TECHNOLOGY PARKS",
+    "MAIN TYPE (EXPORT)": "SCIENCE & TECHNOLOGY PARKS",
+    "ADDRESS": "UMBRIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": "Umbria",
+    "PROVINCE": null,
+    "CITY": null,
+    "INDUSTRY": [
+     "Industrial",
+     "Agri-Food & Science Parks"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 42.96592,
+    "Longitude": 12.49024,
+    "GEO PRECISION": "region"
+   }
+  },
+  {
+   "id": "irf_8ad3ff716105d6",
+   "fields": {
+    "COMPANY NAME": "3LB Seed Capital",
+    "WEBSITE": "https://www.3lbseed.com/",
+    "SHORT DESCRIPTION": "3LB Seed Capital is a company that invests in start-ups in the early stages of their development, offering financial support and guidance without requiring a percentage of equity. They focus on entrepreneurial projects with growth potential and work closely with entrepreneurs to promote the success of the business. The investment portfolio is diversified across various sectors, with a divestment horizon of 4 years.",
+    "MAIN TYPE": "VC FUNDS",
+    "MAIN TYPE (EXPORT)": "VC FUNDS",
+    "ADDRESS": "BOLZANO, TRENTINO-ALTO ADIGE, ITALY",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": "Trentino-Alto Adige",
+    "PROVINCE": null,
+    "CITY": "Bolzano",
+    "INDUSTRY": [
+     "Deep Tech & Digital",
+     "Early-Stage Venture"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 46.49848,
+    "Longitude": 11.35474,
+    "GEO PRECISION": "city"
+   }
+  },
+  {
+   "id": "irf_9683c02dde87c0",
+   "fields": {
+    "COMPANY NAME": "3ND",
+    "WEBSITE": "https://3nd.it/",
+    "SHORT DESCRIPTION": "Vino.com is the best wine shop for buying wine online. Shop Italian and international wines, champagne, and spirits at the best price. Thousands of offers.",
+    "MAIN TYPE": "TO VERIFY",
+    "MAIN TYPE (EXPORT)": "TO VERIFY",
+    "ADDRESS": null,
+    "ADDRESS CHECK": null,
+    "REGION": "Toscana",
+    "PROVINCE": null,
+    "CITY": "Pisa",
+    "INDUSTRY": [
+     "Food",
+     "Beverage & Wine Ecommerce"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 43.71594,
+    "Longitude": 10.40186,
+    "GEO PRECISION": "city"
+   }
+  },
+  {
+   "id": "irf_b875d2eb2d93f0",
+   "fields": {
+    "COMPANY NAME": "5SOCIAL",
+    "WEBSITE": "https://www.5social.it/",
+    "SHORT DESCRIPTION": "5social is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with a recorded presence in Varese.",
+    "MAIN TYPE": "TO VERIFY",
+    "MAIN TYPE (EXPORT)": "TO VERIFY",
+    "ADDRESS": "PIAZZA MONTE GRAPPA, 4, 21200 VARESE VA, ITALY",
+    "ADDRESS CHECK": "ok",
+    "REGION": "Lombardia",
+    "PROVINCE": "VA",
+    "CITY": "Varese",
+    "INDUSTRY": [
+     "Healthcare",
+     "Medical Facilities & Services"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 45.81713,
+    "Longitude": 8.82634,
+    "GEO PRECISION": "address"
+   }
+  },
+  {
+   "id": "irf_adbbcdedef4d0f",
+   "fields": {
+    "COMPANY NAME": "8a+ Investimenti SGR",
+    "WEBSITE": "https://www.ottoapiu.it/",
+    "SHORT DESCRIPTION": "8a+ Investimenti SGR operates in the innovation ecosystem under category: pe fund.",
+    "MAIN TYPE": "VC FUNDS",
+    "MAIN TYPE (EXPORT)": "VC FUNDS",
+    "ADDRESS": "VIALE GIOSUÈ CARDUCCI, 55100 LUCCA LU, ITALY",
+    "ADDRESS CHECK": "ok",
+    "REGION": "Toscana",
+    "PROVINCE": "LU",
+    "CITY": "Lucca",
+    "INDUSTRY": [
+     "Industrial & SME",
+     "Private Equity & Venture"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [
+     "BUSINESS ANGEL NETWORKS"
+    ],
+    "Latitude": 43.83799,
+    "Longitude": 10.50058,
+    "GEO PRECISION": "address"
+   }
+  },
   {
    "id": "irf_8b8df6e4ea587b",
    "fields": {
@@ -124,30 +270,6 @@
    }
   },
   {
-   "id": "irf_16888d94da2ada",
-   "fields": {
-    "COMPANY NAME": "2100 Ventures",
-    "WEBSITE": "https://www.2100.vc/",
-    "SHORT DESCRIPTION": "2100 Ventures is an early-stage investment fund that supports European entrepreneurs in creating innovative and successful companies. The team is made up of professionals with experience in strategy, law, technology, and operations, ready to support the \"Dreamers Odds Defiers\" of the future.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": "VIA MONTE NAPOLEONE, 8, 20121 MILANO MI, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "MI",
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Digital & Impact Tech",
-     "Early-Stage Venture"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46811,
-    "Longitude": 9.19549,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_9abac92664ba81",
    "fields": {
     "COMPANY NAME": "21invest",
@@ -197,127 +319,6 @@
    }
   },
   {
-   "id": "irf_92f52f049f28a1",
-   "fields": {
-    "COMPANY NAME": "2i3T",
-    "WEBSITE": "https://2i3t.it/",
-    "SHORT DESCRIPTION": "2i3T is an incubator of businesses and technology transfer at the University of Turin that aims to enhance the results of academic research by promoting the creation of new knowledge-intensive companies. The main goal is to support the development of the local economy through innovation and collaboration with institutional partners.",
-    "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
-    "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": "PIAZZA GIUSEPPE MISSORI, 2, 20122 MILANO MI, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "MI",
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Deep Tech & Technology Transfer",
-     "University Incubation"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46135,
-    "Longitude": 9.1881,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_8f1454df40901c",
-   "fields": {
-    "COMPANY NAME": "360 Capital",
-    "WEBSITE": "https://www.360cap.vc/",
-    "SHORT DESCRIPTION": "360 Capital is an ecosystem player in the VC category.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": "VIA BRISA, 3, 20123 MILANO MI, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "MI",
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Deep Tech",
-     "Climate Tech",
-     "Digital"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46438,
-    "Longitude": 9.18026,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_76296ad511ee5c",
-   "fields": {
-    "COMPANY NAME": "3APTA",
-    "WEBSITE": "http://www.parco3a.org/",
-    "SHORT DESCRIPTION": "3apta operates in the innovation ecosystem under category: technology parks.",
-    "MAIN TYPE": "SCIENCE & TECHNOLOGY PARKS",
-    "MAIN TYPE (EXPORT)": "SCIENCE & TECHNOLOGY PARKS",
-    "ADDRESS": "UMBRIA, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Umbria",
-    "PROVINCE": null,
-    "CITY": null,
-    "INDUSTRY": [
-     "Industrial",
-     "Agri-Food & Science Parks"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 42.96592,
-    "Longitude": 12.49024,
-    "GEO PRECISION": "region"
-   }
-  },
-  {
-   "id": "irf_8ad3ff716105d6",
-   "fields": {
-    "COMPANY NAME": "3LB Seed Capital",
-    "WEBSITE": "https://www.3lbseed.com/",
-    "SHORT DESCRIPTION": "3LB Seed Capital is a company that invests in start-ups in the early stages of their development, offering financial support and guidance without requiring a percentage of equity. They focus on entrepreneurial projects with growth potential and work closely with entrepreneurs to promote the success of the business. The investment portfolio is diversified across various sectors, with a divestment horizon of 4 years.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": "BOLZANO, TRENTINO-ALTO ADIGE, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Trentino-Alto Adige",
-    "PROVINCE": null,
-    "CITY": "Bolzano",
-    "INDUSTRY": [
-     "Deep Tech & Digital",
-     "Early-Stage Venture"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 46.49848,
-    "Longitude": 11.35474,
-    "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_9683c02dde87c0",
-   "fields": {
-    "COMPANY NAME": "3ND",
-    "WEBSITE": "https://3nd.it/",
-    "SHORT DESCRIPTION": "Vino.com is the best wine shop for buying wine online. Shop Italian and international wines, champagne, and spirits at the best price. Thousands of offers.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
-    "REGION": "Toscana",
-    "PROVINCE": null,
-    "CITY": "Pisa",
-    "INDUSTRY": [
-     "Food",
-     "Beverage & Wine Ecommerce"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 43.71594,
-    "Longitude": 10.40186,
-    "GEO PRECISION": "city"
-   }
-  },
-  {
    "id": "irf_28cd26800e53cd",
    "fields": {
     "COMPANY NAME": "40JEMZ",
@@ -342,56 +343,6 @@
    }
   },
   {
-   "id": "irf_b875d2eb2d93f0",
-   "fields": {
-    "COMPANY NAME": "5SOCIAL",
-    "WEBSITE": "https://www.5social.it/",
-    "SHORT DESCRIPTION": "5social is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with a recorded presence in Varese.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "PIAZZA MONTE GRAPPA, 4, 21200 VARESE VA, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "VA",
-    "CITY": "Varese",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.81713,
-    "Longitude": 8.82634,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_adbbcdedef4d0f",
-   "fields": {
-    "COMPANY NAME": "8a+ Investimenti SGR",
-    "WEBSITE": "https://www.ottoapiu.it/",
-    "SHORT DESCRIPTION": "8a+ Investimenti SGR operates in the innovation ecosystem under category: pe fund.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": "VIALE GIOSUÈ CARDUCCI, 55100 LUCCA LU, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Toscana",
-    "PROVINCE": "LU",
-    "CITY": "Lucca",
-    "INDUSTRY": [
-     "Industrial & SME",
-     "Private Equity & Venture"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [
-     "BUSINESS ANGEL NETWORKS"
-    ],
-    "Latitude": 43.83799,
-    "Longitude": 10.50058,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_2e3eac9246b81d",
    "fields": {
     "COMPANY NAME": "91C Coworking Space",
@@ -411,6 +362,55 @@
     "SECONDARY TYPE": [],
     "Latitude": 43.79503,
     "Longitude": 11.2408,
+    "GEO PRECISION": "address"
+   }
+  },
+  {
+   "id": "irf_8f1454df40901c",
+   "fields": {
+    "COMPANY NAME": "360 Capital",
+    "WEBSITE": "https://www.360cap.vc/",
+    "SHORT DESCRIPTION": "360 Capital is an ecosystem player in the VC category. Includes: 360 life ii.",
+    "MAIN TYPE": "VC FUNDS",
+    "MAIN TYPE (EXPORT)": "VC FUNDS",
+    "ADDRESS": "VIA BRISA, 3, 20123 MILANO MI, ITALY",
+    "ADDRESS CHECK": "ok",
+    "REGION": "Lombardia",
+    "PROVINCE": "MI",
+    "CITY": "Milano",
+    "INDUSTRY": [
+     "Deep Tech",
+     "Climate Tech",
+     "Digital"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 45.46438,
+    "Longitude": 9.18026,
+    "GEO PRECISION": "address"
+   }
+  },
+  {
+   "id": "irf_16888d94da2ada",
+   "fields": {
+    "COMPANY NAME": "2100 Ventures",
+    "WEBSITE": "https://www.2100.vc/",
+    "SHORT DESCRIPTION": "2100 Ventures is an early-stage investment fund that supports European entrepreneurs in creating innovative and successful companies. The team is made up of professionals with experience in strategy, law, technology, and operations, ready to support the \"Dreamers Odds Defiers\" of the future.",
+    "MAIN TYPE": "VC FUNDS",
+    "MAIN TYPE (EXPORT)": "VC FUNDS",
+    "ADDRESS": "VIA MONTE NAPOLEONE, 8, 20121 MILANO MI, ITALY",
+    "ADDRESS CHECK": "ok",
+    "REGION": "Lombardia",
+    "PROVINCE": "MI",
+    "CITY": "Milano",
+    "INDUSTRY": [
+     "Digital & Impact Tech",
+     "Early-Stage Venture"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 45.46811,
+    "Longitude": 9.19549,
     "GEO PRECISION": "address"
    }
   },
@@ -438,37 +438,13 @@
    }
   },
   {
-   "id": "irf_5edacde1d894ed",
-   "fields": {
-    "COMPANY NAME": "A11 Venture",
-    "WEBSITE": "https://www.a11venture.it/",
-    "SHORT DESCRIPTION": "A11 Venture is a venture capital company that invests in innovative startups in the fields of robotics, automation, mechatronics, cleantech, web, and IT. It focuses on innovation, creating global companies, and supporting startups through teams, networks, and training. With values such as Team, Network, and Training, A11 Venture aims to accelerate the growth of startups and contribute to the renewal of the territory.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": "PIAZZA TRENTO, 7, 20135 MILANO MI, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "MI",
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Robotics",
-     "Automation & Industrial Tech"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.44659,
-    "Longitude": 9.20437,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_ee307d3dce4d0e",
    "fields": {
     "COMPANY NAME": "A2A",
     "WEBSITE": "https://www.gruppoa2a.it/",
     "SHORT DESCRIPTION": "A2A is a multi-utility energy and environment group headquartered in Lombardy that invests in startups through its corporate venture capital programme (anchor investor of the 360LIFE fund with 360 Capital), targeting seed and early-stage startups in the circular economy and energy transition in Italy and Europe, with tickets of EUR 0.5-3M.",
-    "MAIN TYPE": "CORPORATE VENTURE CAPITAL",
-    "MAIN TYPE (EXPORT)": "CORPORATE VENTURE CAPITAL",
+    "MAIN TYPE": "VENTURE CLIENTS",
+    "MAIN TYPE (EXPORT)": "VENTURE CLIENTS",
     "ADDRESS": "VIA LAMARMORA, 230, 25124 BRESCIA BS, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Lombardia",
@@ -508,6 +484,30 @@
     "Latitude": 45.46419,
     "Longitude": 9.18963,
     "GEO PRECISION": "city"
+   }
+  },
+  {
+   "id": "irf_5edacde1d894ed",
+   "fields": {
+    "COMPANY NAME": "A11 Venture",
+    "WEBSITE": "https://www.a11venture.it/",
+    "SHORT DESCRIPTION": "A11 Venture is a venture capital company that invests in innovative startups in the fields of robotics, automation, mechatronics, cleantech, web, and IT. It focuses on innovation, creating global companies, and supporting startups through teams, networks, and training. With values such as Team, Network, and Training, A11 Venture aims to accelerate the growth of startups and contribute to the renewal of the territory.",
+    "MAIN TYPE": "VC FUNDS",
+    "MAIN TYPE (EXPORT)": "VC FUNDS",
+    "ADDRESS": "PIAZZA TRENTO, 7, 20135 MILANO MI, ITALY",
+    "ADDRESS CHECK": "ok",
+    "REGION": "Lombardia",
+    "PROVINCE": "MI",
+    "CITY": "Milano",
+    "INDUSTRY": [
+     "Robotics",
+     "Automation & Industrial Tech"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 45.44659,
+    "Longitude": 9.20437,
+    "GEO PRECISION": "address"
    }
   },
   {
@@ -1297,8 +1297,8 @@
     "COMPANY NAME": "AlmaCube",
     "WEBSITE": "https://almacube.com/",
     "SHORT DESCRIPTION": "Almacube is the incubator and innovative hub of the University of Bologna and Confindustria Emilia Area Centro, founded in 1999 to support academic spin-offs. It offers customized programs to promote innovation and the development of young companies, collaborating with established companies and promoting an entrepreneurial approach in new generations. Almacube is organized into two business units (Start-Up & Spin-Off; Open Innovation) and offers acceleration, consulting, and networking services for SMEs, corporations, startups, and spin-offs. The team is composed of professionals with international experience and the advanced incubation program for startups and spin-offs includes workshops, …",
-    "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
-    "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
+    "MAIN TYPE": "PUBLIC INCUBATORS / ACCELERATORS",
+    "MAIN TYPE (EXPORT)": "PUBLIC INCUBATORS / ACCELERATORS",
     "ADDRESS": "VIA GIUSEPPE FANIN, 48, 40127 BOLOGNA BO, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Emilia-Romagna",
@@ -1526,8 +1526,8 @@
     "COMPANY NAME": "Angelini Ventures",
     "WEBSITE": "https://www.angeliniventures.com/",
     "SHORT DESCRIPTION": "Angelini Ventures is the corporate venture capital arm of Angelini Industries, based in Roma, that invests in biotech and healthtech startups in Europe and North America through a EUR 300 million commitment.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
+    "MAIN TYPE": "CORPORATE VENTURE CAPITAL",
+    "MAIN TYPE (EXPORT)": "CORPORATE VENTURE CAPITAL",
     "ADDRESS": "VIALE AMELIA, 70, 00181 ROMA RM, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Lazio",
@@ -1642,30 +1642,6 @@
     "Latitude": 45.46419,
     "Longitude": 9.18963,
     "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_79baebc94320af",
-   "fields": {
-    "COMPANY NAME": "Annapurna Ventures",
-    "WEBSITE": "https://annapurnaventures.com/",
-    "SHORT DESCRIPTION": "Annapurna Ventures is an investment and consulting company based in Milan founded in 2009 by Massimiliano Magrini. Specialized in venture capital in the technology sector, it is a shareholder of United Ventures SGR SpA. The company's philosophy is focused on the long term, with a focus on creating value through partnerships with entrepreneurs and companies aiming to have a positive impact on society.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": "CORSO DI PORTA ROMANA, 68, 20122 MILANO MI, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "MI",
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Agrifood",
-     "Foodtech & Agriculture"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.45697,
-    "Longitude": 9.19409,
-    "GEO PRECISION": "address"
    }
   },
   {
@@ -2610,29 +2586,6 @@
     "Latitude": 45.46419,
     "Longitude": 9.18963,
     "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_428a56a37b3d22",
-   "fields": {
-    "COMPANY NAME": "Banca Illimity",
-    "WEBSITE": "https://www.illimity.com",
-    "SHORT DESCRIPTION": "Credit specialist bank for companies, group with incubated innovative initiatives such as b-ilty.",
-    "MAIN TYPE": "STARTUP BANKS",
-    "MAIN TYPE (EXPORT)": "STARTUP BANKS",
-    "ADDRESS": "VIA SOPERGA, 9, 20127 MILANO MI, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "MI",
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Fintech & Financial Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.48677,
-    "Longitude": 9.2082,
-    "GEO PRECISION": "address"
    }
   },
   {
@@ -3599,32 +3552,6 @@
    }
   },
   {
-   "id": "irf_17d39d4587926d",
-   "fields": {
-    "COMPANY NAME": "Breed Reply",
-    "WEBSITE": "https://www.reply.com/breed-reply/en/",
-    "SHORT DESCRIPTION": "Reply is a company that offers services in the field of Artificial Intelligence, Software Engineering, Cloud Computing, Cybersecurity, Digital Design, Gaming, Supply Chain, Telco Networks, and much more. It focuses on innovation and the implementation of advanced technological solutions in various industrial sectors. The company promotes a culture of continuous learning, well-being, diversity, and environmental sustainability.",
-    "MAIN TYPE": "CORPORATE VENTURE CAPITAL",
-    "MAIN TYPE (EXPORT)": "CORPORATE VENTURE CAPITAL",
-    "ADDRESS": "VIA STEZZANO, 87, 24126 BERGAMO BG, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "BG",
-    "CITY": "Bergamo",
-    "INDUSTRY": [
-     "Digital",
-     "AI & Enterprise Software"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [
-     "PRIVATE INCUBATORS / ACCELERATORS"
-    ],
-    "Latitude": 45.66403,
-    "Longitude": 9.65765,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_cb8813ecda427f",
    "fields": {
     "COMPANY NAME": "Brembo Ventures",
@@ -4176,45 +4103,11 @@
    }
   },
   {
-   "id": "irf_34c1bb06fa4e4a",
-   "fields": {
-    "COMPANY NAME": "CDP Tech Transfer",
-    "WEBSITE": "https://www.cdpventurecapital.it",
-    "SHORT DESCRIPTION": "CDP Tech Transfer is an ecosystem player in the VC category.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": "PIAZZA GIUSEPPE VERDI, 10, 00198 ROMA RM, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lazio",
-    "PROVINCE": "RM",
-    "CITY": "Roma",
-    "INDUSTRY": [
-     "Agritech",
-     "Foodtech",
-     "Biotech",
-     "Climate",
-     "Hardware",
-     "Deeptech",
-     "Aerospace",
-     "Pharma",
-     "Environment",
-     "Robotics"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [
-     "SCIENCE & TECHNOLOGY PARKS"
-    ],
-    "Latitude": 41.91951,
-    "Longitude": 12.49485,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_d723aa3ac4669b",
    "fields": {
     "COMPANY NAME": "CDP Venture Capital",
     "WEBSITE": "https://www.cdpventurecapital.it/",
-    "SHORT DESCRIPTION": "CDP Venture Capital SGR is an asset management company based in Roma, owned 70% by CDP Equity and 30% by Invitalia, that invests directly and through funds of funds in Italian startups and innovative SMEs from early stage to expansion, across sectors strategic to the country.",
+    "SHORT DESCRIPTION": "CDP Venture Capital SGR is an asset management company based in Roma, owned 70% by CDP equity and 30% by invitalia, that invests directly and through funds of funds in Italian startups and innovative SMEs from early stage to expansion, across sectors strategic to the country. Includes: CDP tech transfer, green transition fund.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
     "ADDRESS": "VIA ALESSANDRIA, 220, 00198 ROMA RM, ITALY",
@@ -4497,13 +4390,13 @@
    }
   },
   {
-   "id": "irf_e144dcd639c474",
+   "id": "irf_ccd324d310ea1a",
    "fields": {
-    "COMPANY NAME": "Chiesi venture",
+    "COMPANY NAME": "Chiesi Ventures",
     "WEBSITE": "https://www.chiesiventures.com/",
     "SHORT DESCRIPTION": "Chiesi Ventures is a venture capital company focused on rare and orphan diseases, investing in start-ups that provide services and treatments for these conditions. The company is committed to improving the diagnosis, management, and treatment of rare diseases, collaborating with universities, investors, and patient organizations. Their focus is on small molecules, advanced therapies, formulation technologies, and devices, as well as on the discovery, diagnosis, and management of diseases.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
+    "MAIN TYPE": "CORPORATE VENTURE CAPITAL",
+    "MAIN TYPE (EXPORT)": "CORPORATE VENTURE CAPITAL",
     "ADDRESS": "LARGO BELLOLI 11/A, 43122 PARMA PR, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Emilia-Romagna",
@@ -6885,30 +6778,6 @@
    }
   },
   {
-   "id": "irf_a46274fba89ef7",
-   "fields": {
-    "COMPANY NAME": "Tuotempo",
-    "WEBSITE": "https://www.tuotempo.com/",
-    "SHORT DESCRIPTION": "Donatello bianco is an individual business angel investing in i invest in innovative technology startups (AI, SaaS, digital platforms) based in Italy, primarily at seed or pre-series a stage, with a clear focus on validated product-market fit across stages: 2.",
-    "MAIN TYPE": "BUSINESS ANGEL NETWORKS",
-    "MAIN TYPE (EXPORT)": "BUSINESS ANGEL NETWORKS",
-    "ADDRESS": "VIA UGO BASSI 11, 40122, BOLOGNA, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Emilia-Romagna",
-    "PROVINCE": null,
-    "CITY": "Bologna",
-    "INDUSTRY": [
-     "Digital",
-     "AI & Enterprise Software"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 44.49382,
-    "Longitude": 11.34263,
-    "GEO PRECISION": "city"
-   }
-  },
-  {
    "id": "irf_ace8f89851d1e6",
    "fields": {
     "COMPANY NAME": "Doorway",
@@ -8401,6 +8270,30 @@
    }
   },
   {
+   "id": "irf_d9f5983e74a58b",
+   "fields": {
+    "COMPANY NAME": "Fastweb+vodafone Nexxt Ventures",
+    "WEBSITE": "https://fastweb.it/corporate/futuro-piu-connesso/startup-innovazione/nexxt-ventures/",
+    "SHORT DESCRIPTION": "Nexxt Ventures is the corporate venturing programme of fastweb+vodafone, run with founders factory, combining strategic investments, acceleration and venture building.",
+    "MAIN TYPE": "CORPORATE VENTURE CAPITAL",
+    "MAIN TYPE (EXPORT)": "CORPORATE VENTURE CAPITAL",
+    "ADDRESS": null,
+    "ADDRESS CHECK": null,
+    "REGION": "Lombardia",
+    "PROVINCE": null,
+    "CITY": "Milano",
+    "INDUSTRY": [
+     "Climate Tech",
+     "Energy & Sustainability"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 45.46419,
+    "Longitude": 9.18963,
+    "GEO PRECISION": "city"
+   }
+  },
+  {
    "id": "irf_a353860ffde21c",
    "fields": {
     "COMPANY NAME": "FeatVentures",
@@ -8553,7 +8446,7 @@
    "fields": {
     "COMPANY NAME": "FG2 Capital",
     "WEBSITE": "https://www.fg2capital.com/",
-    "SHORT DESCRIPTION": "Fg2 Capital operates in the innovation ecosystem under category: investors.",
+    "SHORT DESCRIPTION": "Fg2 Capital operates in the innovation ecosystem under category: investors. Includes: Fg2 food lab.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
     "ADDRESS": "VIA ALBERICO ALBRICCI, 9, 20122 MILANO MI, ITALY",
@@ -9617,6 +9510,29 @@
    }
   },
   {
+   "id": "irf_1631702962f984",
+   "fields": {
+    "COMPANY NAME": "Foundation-C",
+    "WEBSITE": "https://foundation-c.com/",
+    "SHORT DESCRIPTION": "Nicandro cendamo is an individual business angel investing in i invest in any disruptive use of AI across stages: 2.",
+    "MAIN TYPE": "BUSINESS ANGEL NETWORKS",
+    "MAIN TYPE (EXPORT)": "BUSINESS ANGEL NETWORKS",
+    "ADDRESS": "FORO BONAPARTE, 22 MILANO ITALY",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": "Lombardia",
+    "PROVINCE": null,
+    "CITY": "Milano",
+    "INDUSTRY": [
+     "I Invest in ANY Disruptive USE of AI"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 45.46419,
+    "Longitude": 9.18963,
+    "GEO PRECISION": "city"
+   }
+  },
+  {
    "id": "irf_802be9c617981b",
    "fields": {
     "COMPANY NAME": "Founder Institute Italy",
@@ -9699,29 +9615,6 @@
     "Latitude": 41.46205,
     "Longitude": 15.54326,
     "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_b86f8db387f83a",
-   "fields": {
-    "COMPANY NAME": "Frittoso Lab",
-    "WEBSITE": null,
-    "SHORT DESCRIPTION": "Adriatic Techno Park is a Scientific and Technological Park that aims to integrate the needs of innovative growth of companies with the knowledge assets of Technological and Scientific Excellence Centers, offering consultancy services, market research, feasibility studies, and support for internationalization for companies interested in investing in the Marche region, Italy.",
-    "MAIN TYPE": "SCIENCE & TECHNOLOGY PARKS",
-    "MAIN TYPE (EXPORT)": "SCIENCE & TECHNOLOGY PARKS",
-    "ADDRESS": "VIA JACOPO LINUSSIO, 38, 33100 UDINE UD, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Friuli-Venezia Giulia",
-    "PROVINCE": "UD",
-    "CITY": "Udine",
-    "INDUSTRY": [
-     "Science & Technology Parks"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 46.01399,
-    "Longitude": 13.26566,
-    "GEO PRECISION": "address"
    }
   },
   {
@@ -10972,29 +10865,6 @@
    }
   },
   {
-   "id": "irf_6ae40a4179b771",
-   "fields": {
-    "COMPANY NAME": "H14",
-    "WEBSITE": "https://www.h14.it",
-    "SHORT DESCRIPTION": "Family office co-owned by luigi berlusconi and his sisters; invests in hedge, private equity and venture funds (Lp in several European VC funds) and selected direct deals since 2011.",
-    "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
-    "REGION": "Lombardia",
-    "PROVINCE": null,
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Venture Capital & Early-Stage Investing"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
-    "GEO PRECISION": "city"
-   }
-  },
-  {
    "id": "irf_d43dba082b4481",
    "fields": {
     "COMPANY NAME": "H3 Coworking",
@@ -11014,6 +10884,29 @@
     "SECONDARY TYPE": [],
     "Latitude": 43.61701,
     "Longitude": 13.5171,
+    "GEO PRECISION": "city"
+   }
+  },
+  {
+   "id": "irf_6ae40a4179b771",
+   "fields": {
+    "COMPANY NAME": "H14",
+    "WEBSITE": "https://www.h14.it",
+    "SHORT DESCRIPTION": "Family office co-owned by luigi berlusconi and his sisters; invests in hedge, private equity and venture funds (Lp in several European VC funds) and selected direct deals since 2011.",
+    "MAIN TYPE": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "ADDRESS": null,
+    "ADDRESS CHECK": null,
+    "REGION": "Lombardia",
+    "PROVINCE": null,
+    "CITY": "Milano",
+    "INDUSTRY": [
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 45.46419,
+    "Longitude": 9.18963,
     "GEO PRECISION": "city"
    }
   },
@@ -11619,29 +11512,6 @@
     "SECONDARY TYPE": [],
     "Latitude": 46.49725,
     "Longitude": 11.35391,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_36a83ab25c16b4",
-   "fields": {
-    "COMPANY NAME": "IFF Expansion Fund",
-    "WEBSITE": "https://www.koinoscapital.com/it",
-    "SHORT DESCRIPTION": "Iff Expansion Fund operates in the innovation ecosystem under category: VC, active in venture capital & early-stage investing, with a recorded presence in Milano.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": "VIA FATEBENEFRATELLI, 9, 20121 MILANO MI, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "MI",
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Venture Capital & Early-Stage Investing"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.47311,
-    "Longitude": 9.19158,
     "GEO PRECISION": "address"
    }
   },
@@ -12464,8 +12334,8 @@
     "COMPANY NAME": "Innovits",
     "WEBSITE": "http://www.innovits.it/en/",
     "SHORT DESCRIPTION": "InnovUp partner (Category: partner).",
-    "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
-    "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
+    "MAIN TYPE": "PUBLIC INCUBATORS / ACCELERATORS",
+    "MAIN TYPE (EXPORT)": "PUBLIC INCUBATORS / ACCELERATORS",
     "ADDRESS": "MILANO, LOMBARDIA, ITALY",
     "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
@@ -12647,8 +12517,8 @@
     "COMPANY NAME": "Intesa Sanpaolo Innovation Center",
     "WEBSITE": "https://intesasanpaoloinnovationcenter.com",
     "SHORT DESCRIPTION": "Intesa Sanpaolo Innovation Center is an innovation center that promotes the development of assets and solutions to accompany companies and the country towards the future. We support the growth of the country's system and territories, foster the develop...",
-    "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
-    "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
+    "MAIN TYPE": "VENTURE CLIENTS",
+    "MAIN TYPE (EXPORT)": "VENTURE CLIENTS",
     "ADDRESS": "CORSO INGHILTERRA 3, 10138 TORINO TO, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Piemonte",
@@ -13829,7 +13699,7 @@
    "fields": {
     "COMPANY NAME": "Koinos Capital SGR",
     "WEBSITE": "https://www.koinoscapital.com",
-    "SHORT DESCRIPTION": "Independent multi-strategy SGR focused on entrepreneurship and technology; manages the Italian founders fund.",
+    "SHORT DESCRIPTION": "Independent multi-strategy SGR focused on entrepreneurship and technology; manages the Italian founders fund. Includes: iff expansion fund.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
     "ADDRESS": "VIA FATEBENEFRATELLI 9, 20121 MILANO",
@@ -13938,30 +13808,6 @@
    }
   },
   {
-   "id": "irf_0332e995c1dfcf",
-   "fields": {
-    "COMPANY NAME": "La&P / Startup Legal",
-    "WEBSITE": "https://startuplegal.it",
-    "SHORT DESCRIPTION": "StartUp Legal is a specialized legal and tax support company for startups. They provide tailored legal and tax support to startups, helping them with the feasibility study, legal structuring, tax planning, and business development. Their team of profes...",
-    "MAIN TYPE": "INFORMAL EDUCATION",
-    "MAIN TYPE (EXPORT)": "INFORMAL EDUCATION",
-    "ADDRESS": "VIA BORROMEI 2, 20122 MILANO MI, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "MI",
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Professional Advisory",
-     "Legal & HR Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.464,
-    "Longitude": 9.18203,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_d9adb39e6880c9",
    "fields": {
     "COMPANY NAME": "La.to.psi - Laboratorio Torinese di Psicologia Clinica e Psicoterapia Siglabile La.to.psi",
@@ -13982,6 +13828,30 @@
     "SECONDARY TYPE": [],
     "Latitude": 45.07648,
     "Longitude": 7.65868,
+    "GEO PRECISION": "address"
+   }
+  },
+  {
+   "id": "irf_0332e995c1dfcf",
+   "fields": {
+    "COMPANY NAME": "La&P / Startup Legal",
+    "WEBSITE": "https://startuplegal.it",
+    "SHORT DESCRIPTION": "StartUp Legal is a specialized legal and tax support company for startups. They provide tailored legal and tax support to startups, helping them with the feasibility study, legal structuring, tax planning, and business development. Their team of profes...",
+    "MAIN TYPE": "INFORMAL EDUCATION",
+    "MAIN TYPE (EXPORT)": "INFORMAL EDUCATION",
+    "ADDRESS": "VIA BORROMEI 2, 20122 MILANO MI, ITALY",
+    "ADDRESS CHECK": "ok",
+    "REGION": "Lombardia",
+    "PROVINCE": "MI",
+    "CITY": "Milano",
+    "INDUSTRY": [
+     "Professional Advisory",
+     "Legal & HR Services"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 45.464,
+    "Longitude": 9.18203,
     "GEO PRECISION": "address"
    }
   },
@@ -14722,7 +14592,7 @@
    "fields": {
     "COMPANY NAME": "Lumen Ventures",
     "WEBSITE": "https://lumen.ventures/",
-    "SHORT DESCRIPTION": "Lumen Ventures SICAF SIS SpA is a manager of alternative investment funds authorized by the Bank of Italy and registered under article 35-ter (FIA), legislative decree 24-2-1998, no. 58. The company focuses on investments in innovative start-ups in the health, technology, and fashion sectors.",
+    "SHORT DESCRIPTION": "Lumen Ventures SICAF sis SPA is a manager of alternative investment funds authorized by the bank of Italy and registered under article 35-ter (FIA), legislative decree 24-2-1998, no. 58. The company focuses on investments in innovative start-ups in the health, technology, and fashion sectors. Includes: Lumen Ventures ii.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
     "ADDRESS": "VIA MILAZZO, 00185 ROMA RM, ITALY",
@@ -14740,29 +14610,6 @@
     "Latitude": 41.90241,
     "Longitude": 12.50501,
     "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_760d1a2ffd3949",
-   "fields": {
-    "COMPANY NAME": "Lumen Ventures II",
-    "WEBSITE": "https://ulixessgr.it/",
-    "SHORT DESCRIPTION": "We support new entrepreneurs and develop new business models to create value and positive impact in local territories: ulixes SGR!",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": "VIA AURELIANA 2",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Lazio",
-    "PROVINCE": null,
-    "CITY": "Roma",
-    "INDUSTRY": [
-     "Venture Capital & Early-Stage Investing"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 41.89332,
-    "Longitude": 12.48293,
-    "GEO PRECISION": "city"
    }
   },
   {
@@ -14810,6 +14657,31 @@
     "SECONDARY TYPE": [
      "MEDIA"
     ],
+    "Latitude": 45.46419,
+    "Longitude": 9.18963,
+    "GEO PRECISION": "city"
+   }
+  },
+  {
+   "id": "irf_06a2dfea2536ea",
+   "fields": {
+    "COMPANY NAME": "Lvmh Luxury Ventures",
+    "WEBSITE": "https://www.lvmhluxuryventures.com/",
+    "SHORT DESCRIPTION": "Lvmh Luxury Ventures is the corporate venture capital arm of Lvmh, making minority investments in emerging Luxury, fashion and beauty brands.",
+    "MAIN TYPE": "CORPORATE VENTURE CAPITAL",
+    "MAIN TYPE (EXPORT)": "CORPORATE VENTURE CAPITAL",
+    "ADDRESS": null,
+    "ADDRESS CHECK": null,
+    "REGION": "Lombardia",
+    "PROVINCE": null,
+    "CITY": "Milano",
+    "INDUSTRY": [
+     "Luxury",
+     "Fashion",
+     "Cosmetics & Watches"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
     "Latitude": 45.46419,
     "Longitude": 9.18963,
     "GEO PRECISION": "city"
@@ -15375,7 +15247,7 @@
    "id": "irf_2368409471696e",
    "fields": {
     "COMPANY NAME": "Meridian 180",
-    "WEBSITE": null,
+    "WEBSITE": "https://www.startuplus.it/startup/meridian-180-s-r-l/",
     "SHORT DESCRIPTION": "Mybestinvest is the first Italian Equity Crowdfunding platform in fintech, which offers support to entrepreneurs and investors to grow together. With a lean and technological approach, Mybestinvest guarantees transparency, efficiency, and personalized support for successful projects. The team of experts works to promote direct dialogue between entrepreneurs and investors, offering diversified investment opportunities with high potential.",
     "MAIN TYPE": "EQUITY CROWDFUNDING PLATFORMS",
     "MAIN TYPE (EXPORT)": "EQUITY CROWDFUNDING PLATFORMS",
@@ -16320,6 +16192,30 @@
    }
   },
   {
+   "id": "irf_da2fe52f8b1598",
+   "fields": {
+    "COMPANY NAME": "Network and Knowledge S.R.L. STP",
+    "WEBSITE": "https://www.networkandknowledge.it",
+    "SHORT DESCRIPTION": "Chartered accountant and statutory auditor.",
+    "MAIN TYPE": "INFORMAL EDUCATION",
+    "MAIN TYPE (EXPORT)": "INFORMAL EDUCATION",
+    "ADDRESS": "VIA EUROPA, 2, 25050 PROVAGLIO D'ISEO BS",
+    "ADDRESS CHECK": "ok",
+    "REGION": "Lombardia",
+    "PROVINCE": "BS",
+    "CITY": "Provaglio D'Iseo",
+    "INDUSTRY": [
+     "Digital",
+     "AI & Enterprise Software"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 45.62259,
+    "Longitude": 10.06991,
+    "GEO PRECISION": "address"
+   }
+  },
+  {
    "id": "irf_519e682bf4d7fa",
    "fields": {
     "COMPANY NAME": "NEU [NÒI]",
@@ -16343,20 +16239,20 @@
    }
   },
   {
-   "id": "irf_4b414762b2c0af",
+   "id": "irf_27660fc01877d2",
    "fields": {
-    "COMPANY NAME": "Neva First Italia",
-    "WEBSITE": "https://www.nevasgr.com/content/neva/it.html",
-    "SHORT DESCRIPTION": "Neva First Italia operates in the innovation ecosystem under category: VC, active in venture capital & early-stage investing, with a recorded presence in Torino.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
+    "COMPANY NAME": "Neva SGR",
+    "WEBSITE": "https://www.nevasgr.com/content/neva/en.html",
+    "SHORT DESCRIPTION": "Neva SGR is a venture capital company that supports emerging technological startups to help them grow in European markets. It offers a wide network of contacts in the banking and corporate sector, access to funding and talent, and invests in sectors such as fintech, deeptech, tech enablers, and corporate ESG transition. With two funds of 500 million euros and investments in innovative companies, Neva SGR is committed to promoting innovation and economic development in Italy and Europe. Includes: Neva first Italia, Neva finventures.",
+    "MAIN TYPE": "CORPORATE VENTURE CAPITAL",
+    "MAIN TYPE (EXPORT)": "CORPORATE VENTURE CAPITAL",
     "ADDRESS": "CORSO CASTELFIDARDO, 22, 10128 TORINO TO, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Piemonte",
     "PROVINCE": "TO",
     "CITY": "Torino",
     "INDUSTRY": [
-     "Venture Capital & Early-Stage Investing"
+     "Fintech & Financial Services"
     ],
     "STATUS": "ACTIVE",
     "SECONDARY TYPE": [],
@@ -16558,29 +16454,6 @@
     "Latitude": 45.46546,
     "Longitude": 9.19691,
     "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_1631702962f984",
-   "fields": {
-    "COMPANY NAME": "Foundation-C",
-    "WEBSITE": "https://foundation-c.com/",
-    "SHORT DESCRIPTION": "Nicandro cendamo is an individual business angel investing in i invest in any disruptive use of AI across stages: 2.",
-    "MAIN TYPE": "BUSINESS ANGEL NETWORKS",
-    "MAIN TYPE (EXPORT)": "BUSINESS ANGEL NETWORKS",
-    "ADDRESS": "FORO BONAPARTE, 22 MILANO ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Lombardia",
-    "PROVINCE": null,
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "I Invest in ANY Disruptive USE of AI"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
-    "GEO PRECISION": "city"
    }
   },
   {
@@ -17354,30 +17227,6 @@
    }
   },
   {
-   "id": "irf_3e91adc4a3e57e",
-   "fields": {
-    "COMPANY NAME": "P101",
-    "WEBSITE": "https://www.p101.it/",
-    "SHORT DESCRIPTION": "P101 SGR is an independent venture capital management company (EuVECA manager) based in Milano that invests in early-stage and growth tech startups, mainly in Italy, through funds such as Programma 101 and ITA500.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": "VIA VISCONTI DI MODRONE, 12, 20122 MILANO MI, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "MI",
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Digital",
-     "Software"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.42743,
-    "Longitude": 9.11199,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_766bedb8da34b4",
    "fields": {
     "COMPANY NAME": "P3 Ventures",
@@ -17407,27 +17256,51 @@
    }
   },
   {
-   "id": "irf_ec3620470529f1",
+   "id": "irf_3e91adc4a3e57e",
    "fields": {
-    "COMPANY NAME": "Pa.L.Mer.",
-    "WEBSITE": null,
-    "SHORT DESCRIPTION": "The company Unindustria offers support services to businesses, promotes innovation and development projects, and organizes workshops and challenges to promote the growth and sustainability of the industrial sector.",
-    "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
-    "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": "VIA SANT'ANTONIO, 4, 20122 MILANO MI, ITALY",
+    "COMPANY NAME": "P101",
+    "WEBSITE": "https://www.p101.it/",
+    "SHORT DESCRIPTION": "P101 SGR is an independent venture capital management company (EuVECA manager) based in Milano that invests in early-stage and growth tech startups, mainly in Italy, through funds such as Programma 101 and ITA500.",
+    "MAIN TYPE": "VC FUNDS",
+    "MAIN TYPE (EXPORT)": "VC FUNDS",
+    "ADDRESS": "VIA VISCONTI DI MODRONE, 12, 20122 MILANO MI, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Lombardia",
     "PROVINCE": "MI",
     "CITY": "Milano",
+    "INDUSTRY": [
+     "Digital",
+     "Software"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 45.42743,
+    "Longitude": 9.11199,
+    "GEO PRECISION": "address"
+   }
+  },
+  {
+   "id": "irf_ec3620470529f1",
+   "fields": {
+    "COMPANY NAME": "Pa.L.Mer.",
+    "WEBSITE": "http://www.parcopalmer.it/",
+    "SHORT DESCRIPTION": "Pa.l.mer. (Parco scientifico e tecnologico del Lazio meridionale) is a science and technology park supporting SMEs with technology transfer and innovation projects.",
+    "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
+    "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
+    "ADDRESS": null,
+    "ADDRESS CHECK": null,
+    "REGION": "Lazio",
+    "PROVINCE": null,
+    "CITY": "Roma",
     "INDUSTRY": [
      "Industrial",
      "Robotics & Manufacturing"
     ],
     "STATUS": "ACTIVE",
     "SECONDARY TYPE": [],
-    "Latitude": 45.46158,
-    "Longitude": 9.19336,
-    "GEO PRECISION": "address"
+    "Latitude": 41.89332,
+    "Longitude": 12.48293,
+    "GEO PRECISION": "city"
    }
   },
   {
@@ -17477,29 +17350,6 @@
     "Latitude": 45.48133,
     "Longitude": 9.20514,
     "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_e80b5eaffa5741",
-   "fields": {
-    "COMPANY NAME": "Swiss Crowd SA",
-    "WEBSITE": "https://swiss-crowd.com/",
-    "SHORT DESCRIPTION": "Paolo siligoni is an individual business angel investing in i invest in startups connected to dao in blockchain with technology connected to smart contract and smart invest across stages: 3.",
-    "MAIN TYPE": "BUSINESS ANGEL NETWORKS",
-    "MAIN TYPE (EXPORT)": "BUSINESS ANGEL NETWORKS",
-    "ADDRESS": "ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Lombardia",
-    "PROVINCE": null,
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "I Invest in Startups Connected to DAO in Blockchain With Technology Connected to Smart Contract and Smart Invest"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
-    "GEO PRECISION": "city"
    }
   },
   {
@@ -17623,7 +17473,7 @@
    "id": "irf_4029db47e3c148",
    "fields": {
     "COMPANY NAME": "Parco Tecnologico Val Bormida",
-    "WEBSITE": null,
+    "WEBSITE": "https://www.parcotecnologicovalbormida.filse.it/",
     "SHORT DESCRIPTION": "The Val Bormida Technology Park S.r.l. is a company founded in 2009 to promote the development of the Bormida Valley in the sectors of renewable energies, energy saving, chemistry, and the environment. Operating in collaboration with public and private entities, it aims to support innovation, attract innovative companies, and research and development in the area. The company is owned by the Liguria Region through F.I.L.S.E. S.p.A. and offers services to support innovation and competitiveness of businesses.",
     "MAIN TYPE": "SCIENCE & TECHNOLOGY PARKS",
     "MAIN TYPE (EXPORT)": "SCIENCE & TECHNOLOGY PARKS",
@@ -17641,29 +17491,6 @@
     "Latitude": 41.85153,
     "Longitude": 12.62945,
     "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_3bba3996786f99",
-   "fields": {
-    "COMPANY NAME": "Parco Uniroma",
-    "WEBSITE": null,
-    "SHORT DESCRIPTION": "Parco Uniroma operates in the innovation ecosystem under category: technology parks.",
-    "MAIN TYPE": "SCIENCE & TECHNOLOGY PARKS",
-    "MAIN TYPE (EXPORT)": "SCIENCE & TECHNOLOGY PARKS",
-    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Lombardia",
-    "PROVINCE": null,
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Multi-Sector Innovation & Venture Ecosystem"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
-    "GEO PRECISION": "city"
    }
   },
   {
@@ -17822,7 +17649,7 @@
    "id": "irf_c443ca727af8d9",
    "fields": {
     "COMPANY NAME": "Paua Ventures",
-    "WEBSITE": null,
+    "WEBSITE": "https://www.pauaventures.com/",
     "SHORT DESCRIPTION": "Paua Ventures is a berlin-based venture capital firm investing in early-stage B2B startups across Europe, including Italy. Ticket size: USD 500,000-3,500,000.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
@@ -17906,6 +17733,29 @@
     ],
     "STATUS": "ACTIVE",
     "SECONDARY TYPE": []
+   }
+  },
+  {
+   "id": "irf_34db593a2bf7bf",
+   "fields": {
+    "COMPANY NAME": "Pépinières D'Entreprises de la Vallée D'Aoste",
+    "WEBSITE": "http://www.pepinieresvda.eu/en/",
+    "SHORT DESCRIPTION": "Incubation and acceleration programs in Aosta and pont-saint-martin for young entrepreneurs, startups and small innovative firms, promoted by the region Valle d'Aosta.",
+    "MAIN TYPE": "PUBLIC INCUBATORS / ACCELERATORS",
+    "MAIN TYPE (EXPORT)": "PUBLIC INCUBATORS / ACCELERATORS",
+    "ADDRESS": "VIA LAVORATORI VITTIME DEL COL DU MONT 24, 11100 AOSTA AO, ITALY",
+    "ADDRESS CHECK": "ok",
+    "REGION": "Valle d'Aosta",
+    "PROVINCE": "AO",
+    "CITY": "Aosta",
+    "INDUSTRY": [
+     "Multi-Sector"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 45.73731,
+    "Longitude": 7.3204,
+    "GEO PRECISION": "city"
    }
   },
   {
@@ -18152,7 +18002,7 @@
    "fields": {
     "COMPANY NAME": "Planven Entrepreneur Ventures",
     "WEBSITE": "https://www.planvenev.com/",
-    "SHORT DESCRIPTION": "Planven Entrepreneur Ventures is a venture investor building global leaders in mission-critical software.",
+    "SHORT DESCRIPTION": "Planven Entrepreneur Ventures is a venture investor building global leaders in mission-critical software. Includes: Planven iv parallel.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
     "ADDRESS": null,
@@ -18162,26 +18012,6 @@
     "CITY": null,
     "INDUSTRY": [
      "Venture Capital & Early-Stage Investing"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
-   }
-  },
-  {
-   "id": "irf_7d776340eeae36",
-   "fields": {
-    "COMPANY NAME": "Planven IV Parallel",
-    "WEBSITE": "https://www.royalton-partners.com/",
-    "SHORT DESCRIPTION": "Royalton partners is an independent, partner-owned luxembourg alternative investment fund management company (\"AIFM\") authorized by the CSSF since 2014.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": null,
-    "INDUSTRY": [
-     "Digital & Innovative Technology"
     ],
     "STATUS": "ACTIVE",
     "SECONDARY TYPE": []
@@ -18768,7 +18598,7 @@
    "fields": {
     "COMPANY NAME": "Primo Capital SGR",
     "WEBSITE": "https://www.primo.capital/",
-    "SHORT DESCRIPTION": "Primo Capital SGR is an ecosystem player in the VC category.",
+    "SHORT DESCRIPTION": "Primo Capital SGR is an ecosystem player in the VC category. Includes: Primo ventures.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
     "ADDRESS": "PIAZZA BORROMEO, 14, 20123 MILANO MI, ITALY",
@@ -18789,31 +18619,6 @@
     "Latitude": 45.46331,
     "Longitude": 9.18239,
     "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_7e4f76aea7e8f1",
-   "fields": {
-    "COMPANY NAME": "Primo Ventures",
-    "WEBSITE": "https://www.primo.vc",
-    "SHORT DESCRIPTION": "Primo Ventures is listed by openvc as VC. Declared investment focus: B2B/enterprise SaaS, cybersecurity, fintech and digital retail (Primo digital fund). We are looking at startups with some product/market validation at the seed/early stage in Italy. We co-invest in early-stage startups from other countries. Investment stages: 2. Prototype,3. Early revenue. First cheque: $500,000 – $2,000,000. Italy is listed as an investment geography.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": "VIALE MAJNO 18, 20129 MILANO, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Lombardia",
-    "PROVINCE": null,
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "B2B/ENTERPRISE SaaS",
-     "Cybersecurity",
-     "Fintech and Digital Retail (primo Digital Fund)"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
-    "GEO PRECISION": "city"
    }
   },
   {
@@ -19118,29 +18923,6 @@
     "Latitude": 45.46507,
     "Longitude": 9.14061,
     "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_34db593a2bf7bf",
-   "fields": {
-    "COMPANY NAME": "Pépinières D'Entreprises de la Vallée D'Aoste",
-    "WEBSITE": "http://www.pepinieresvda.eu/en/",
-    "SHORT DESCRIPTION": "Incubation and acceleration programs in Aosta and pont-saint-martin for young entrepreneurs, startups and small innovative firms, promoted by the region Valle d'Aosta.",
-    "MAIN TYPE": "PUBLIC INCUBATORS / ACCELERATORS",
-    "MAIN TYPE (EXPORT)": "PUBLIC INCUBATORS / ACCELERATORS",
-    "ADDRESS": "VIA LAVORATORI VITTIME DEL COL DU MONT 24, 11100 AOSTA AO, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Valle d'Aosta",
-    "PROVINCE": "AO",
-    "CITY": "Aosta",
-    "INDUSTRY": [
-     "Multi-Sector"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.73731,
-    "Longitude": 7.3204,
-    "GEO PRECISION": "city"
    }
   },
   {
@@ -19468,29 +19250,6 @@
    }
   },
   {
-   "id": "irf_44b219ff7dbc48",
-   "fields": {
-    "COMPANY NAME": "Regional Innovation & Coworking HUB - Emilia-Romagna",
-    "WEBSITE": null,
-    "SHORT DESCRIPTION": "Coworking spaces, Innovation hubs, and collaborative workplaces operating in Emilia-Romagna.",
-    "MAIN TYPE": "COWORKING SPACES",
-    "MAIN TYPE (EXPORT)": "COWORKING SPACES",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
-    "REGION": "Emilia-Romagna",
-    "PROVINCE": null,
-    "CITY": "Bologna",
-    "INDUSTRY": [
-     "Coworking & Shared Workspaces"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 44.49382,
-    "Longitude": 11.34263,
-    "GEO PRECISION": "city"
-   }
-  },
-  {
    "id": "irf_d66abe99622f93",
    "fields": {
     "COMPANY NAME": "Regional Innovation & Coworking HUB - Friuli-Venezia Giulia",
@@ -19602,29 +19361,6 @@
     "SECONDARY TYPE": [],
     "Latitude": 43.61701,
     "Longitude": 13.5171,
-    "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_59e13e44871f3b",
-   "fields": {
-    "COMPANY NAME": "Regional Innovation & Coworking HUB - Molise",
-    "WEBSITE": null,
-    "SHORT DESCRIPTION": "Coworking spaces, Innovation hubs, and collaborative workplaces operating in Molise.",
-    "MAIN TYPE": "COWORKING SPACES",
-    "MAIN TYPE (EXPORT)": "COWORKING SPACES",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
-    "REGION": "Molise",
-    "PROVINCE": null,
-    "CITY": "Campobasso",
-    "INDUSTRY": [
-     "Coworking & Shared Workspaces"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 41.55979,
-    "Longitude": 14.66027,
     "GEO PRECISION": "city"
    }
   },
@@ -20115,7 +19851,7 @@
    "id": "irf_d1ac141ad036ee",
    "fields": {
     "COMPANY NAME": "Rinascimenti Sociali",
-    "WEBSITE": null,
+    "WEBSITE": "https://socialfare.org/",
     "SHORT DESCRIPTION": "SocialFare is a place and a network of convergence to accelerate knowledge and social impact entrepreneurship. It offers acceleration programs for social impact projects and startups and organizes events such as Social Renaissance.",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
@@ -20426,10 +20162,10 @@
    "id": "irf_47239cd58a5b0f",
    "fields": {
     "COMPANY NAME": "S2Capital",
-    "WEBSITE": null,
+    "WEBSITE": "https://www.s2capital.it/",
     "SHORT DESCRIPTION": "S2capital operates in the innovation ecosystem under category: investors.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
+    "MAIN TYPE": "CORPORATE VENTURE CAPITAL",
+    "MAIN TYPE (EXPORT)": "CORPORATE VENTURE CAPITAL",
     "ADDRESS": "PIAZZA POLI, 37, 00187 ROMA RM, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Lazio",
@@ -20813,9 +20549,9 @@
    "fields": {
     "COMPANY NAME": "Sella Direct Ventures",
     "WEBSITE": "https://www.sella.ventures/",
-    "SHORT DESCRIPTION": "Sella Direct Ventures is the Sella Group division, launched in October 2025, that coordinates the group's venture investing, making direct seed and Series A investments (avg EUR 250-500k) in European FinTech and financial-inclusion startups and investing in early-stage VC funds.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
+    "SHORT DESCRIPTION": "Sella Direct Ventures is the Sella group division, launched in october 2025, that coordinates the group's venture investing, making Direct seed and series a investments (Avg EUR 250-500k) in European fintech and financial-inclusion startups and investing in early-stage VC funds. Includes: Sella Ventures.",
+    "MAIN TYPE": "CORPORATE VENTURE CAPITAL",
+    "MAIN TYPE (EXPORT)": "CORPORATE VENTURE CAPITAL",
     "ADDRESS": "PIAZZA GAUDENZIO SELLA, 1, 13900 BIELLA BI, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Piemonte",
@@ -20825,35 +20561,10 @@
      "FinTech"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [
-     "CORPORATE VENTURE CAPITAL"
-    ],
+    "SECONDARY TYPE": [],
     "Latitude": 45.56123,
     "Longitude": 8.05436,
     "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_16baef3fa177ff",
-   "fields": {
-    "COMPANY NAME": "Sella Ventures",
-    "WEBSITE": "https://www.sella.vc",
-    "SHORT DESCRIPTION": "Sella Venture Partners is an alternative asset management company of the Sella Group specializing in Venture Capital. With extensive experience in the sector, it aims to become a reference point in the Italian Venture Capital market. The company manages funds of funds and has a senior management team with unique experience in the sector.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Lombardia",
-    "PROVINCE": null,
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Venture Capital & Early-Stage Investing"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
-    "GEO PRECISION": "city"
    }
   },
   {
@@ -20878,31 +20589,6 @@
     "Latitude": 45.56007,
     "Longitude": 8.09105,
     "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_5b691e516dce22",
-   "fields": {
-    "COMPANY NAME": "The Assistant Academy",
-    "WEBSITE": "https://selvaggiafagioli.it/",
-    "SHORT DESCRIPTION": "Selvaggia fagioli is an individual business angel investing in i invest in SaaS, marketplace, medical and education across stages: 1.",
-    "MAIN TYPE": "BUSINESS ANGEL NETWORKS",
-    "MAIN TYPE (EXPORT)": "BUSINESS ANGEL NETWORKS",
-    "ADDRESS": "ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Lombardia",
-    "PROVINCE": null,
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "I Invest in SaaS",
-     "Marketplace",
-     "Medical and Education"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
-    "GEO PRECISION": "city"
    }
   },
   {
@@ -23658,6 +23344,29 @@
    }
   },
   {
+   "id": "irf_e80b5eaffa5741",
+   "fields": {
+    "COMPANY NAME": "Swiss Crowd SA",
+    "WEBSITE": "https://swiss-crowd.com/",
+    "SHORT DESCRIPTION": "Paolo siligoni is an individual business angel investing in i invest in startups connected to dao in blockchain with technology connected to smart contract and smart invest across stages: 3.",
+    "MAIN TYPE": "BUSINESS ANGEL NETWORKS",
+    "MAIN TYPE (EXPORT)": "BUSINESS ANGEL NETWORKS",
+    "ADDRESS": "ITALY",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": "Lombardia",
+    "PROVINCE": null,
+    "CITY": "Milano",
+    "INDUSTRY": [
+     "I Invest in Startups Connected to DAO in Blockchain With Technology Connected to Smart Contract and Smart Invest"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 45.46419,
+    "Longitude": 9.18963,
+    "GEO PRECISION": "city"
+   }
+  },
+  {
    "id": "irf_9799fc130b3ad9",
    "fields": {
     "COMPANY NAME": "Sylenyx",
@@ -24493,6 +24202,31 @@
    }
   },
   {
+   "id": "irf_5b691e516dce22",
+   "fields": {
+    "COMPANY NAME": "The Assistant Academy",
+    "WEBSITE": "https://selvaggiafagioli.it/",
+    "SHORT DESCRIPTION": "Selvaggia fagioli is an individual business angel investing in i invest in SaaS, marketplace, medical and education across stages: 1.",
+    "MAIN TYPE": "BUSINESS ANGEL NETWORKS",
+    "MAIN TYPE (EXPORT)": "BUSINESS ANGEL NETWORKS",
+    "ADDRESS": "ITALY",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": "Lombardia",
+    "PROVINCE": null,
+    "CITY": "Milano",
+    "INDUSTRY": [
+     "I Invest in SaaS",
+     "Marketplace",
+     "Medical and Education"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 45.46419,
+    "Longitude": 9.18963,
+    "GEO PRECISION": "city"
+   }
+  },
+  {
    "id": "irf_1c88881dc2f138",
    "fields": {
     "COMPANY NAME": "The Doers",
@@ -24832,8 +24566,8 @@
     "COMPANY NAME": "TIM Ventures",
     "WEBSITE": "https://timventures.io/",
     "SHORT DESCRIPTION": "The TIM Group promotes innovation through Open Innovation programs, investments in start-ups through TIM Ventures, and research and development laboratories. It focuses on areas such as Smart Cities, Industry, Cloud, Network, and Cybersecurity, and participates in European projects for the development of next-generation cloud infrastructures and services.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
+    "MAIN TYPE": "CORPORATE VENTURE CAPITAL",
+    "MAIN TYPE (EXPORT)": "CORPORATE VENTURE CAPITAL",
     "ADDRESS": null,
     "ADDRESS CHECK": null,
     "REGION": "Lazio",
@@ -25196,6 +24930,30 @@
     ],
     "STATUS": "ACTIVE",
     "SECONDARY TYPE": []
+   }
+  },
+  {
+   "id": "irf_a46274fba89ef7",
+   "fields": {
+    "COMPANY NAME": "Tuotempo",
+    "WEBSITE": "https://www.tuotempo.com/",
+    "SHORT DESCRIPTION": "Donatello bianco is an individual business angel investing in i invest in innovative technology startups (AI, SaaS, digital platforms) based in Italy, primarily at seed or pre-series a stage, with a clear focus on validated product-market fit across stages: 2.",
+    "MAIN TYPE": "BUSINESS ANGEL NETWORKS",
+    "MAIN TYPE (EXPORT)": "BUSINESS ANGEL NETWORKS",
+    "ADDRESS": "VIA UGO BASSI 11, 40122, BOLOGNA, ITALY",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": "Emilia-Romagna",
+    "PROVINCE": null,
+    "CITY": "Bologna",
+    "INDUSTRY": [
+     "Digital",
+     "AI & Enterprise Software"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 44.49382,
+    "Longitude": 11.34263,
+    "GEO PRECISION": "city"
    }
   },
   {
@@ -25754,30 +25512,6 @@
    }
   },
   {
-   "id": "irf_da2fe52f8b1598",
-   "fields": {
-    "COMPANY NAME": "Network and Knowledge S.R.L. STP",
-    "WEBSITE": "https://www.networkandknowledge.it",
-    "SHORT DESCRIPTION": "Chartered accountant and statutory auditor.",
-    "MAIN TYPE": "INFORMAL EDUCATION",
-    "MAIN TYPE (EXPORT)": "INFORMAL EDUCATION",
-    "ADDRESS": "VIA EUROPA, 2, 25050 PROVAGLIO D'ISEO BS",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "BS",
-    "CITY": "Provaglio D'Iseo",
-    "INDUSTRY": [
-     "Digital",
-     "AI & Enterprise Software"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.62259,
-    "Longitude": 10.06991,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_bca6342b7b2d6d",
    "fields": {
     "COMPANY NAME": "Vaur Coworking",
@@ -26086,30 +25820,6 @@
     "Latitude": 41.90989,
     "Longitude": 12.50128,
     "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_26ef5836b2dea5",
-   "fields": {
-    "COMPANY NAME": "Vikivi",
-    "WEBSITE": null,
-    "SHORT DESCRIPTION": "Vikivi Società Benefit is a Milano-based private holding company, linked to entrepreneur Paola Lanati, that manages assets and invests in startups; it led the c. EUR 3M SAFE round of Lionhealth (medical foods) and invested in Qodeup.",
-    "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
-    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Lombardia",
-    "PROVINCE": null,
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Healthcare",
-     "Biotech & Life Sciences"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
-    "GEO PRECISION": "city"
    }
   },
   {
@@ -27010,7 +26720,7 @@
    "fields": {
     "COMPANY NAME": "Zest",
     "WEBSITE": "https://zestgroup.vc/",
-    "SHORT DESCRIPTION": "Zest S.p.A. is a listed venture capital and open innovation group based in Roma that invests in pre-seed and seed startups through acceleration programs and runs open innovation services for corporates and the Zest HUB coworking spaces.",
+    "SHORT DESCRIPTION": "Zest s.p.a. Is a listed venture capital and open innovation group based in Roma that invests in pre-seed and seed startups through acceleration programs and runs open innovation services for corporates and the Zest hub coworking spaces. Includes: digital magics.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
     "ADDRESS": "VIA MARSALA, 29H, 00185 ROMA RM, ITALY",

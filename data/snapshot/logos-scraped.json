@@ -194,10 +194,10 @@
    "scrapedFrom": "alias of CDP Venture Capital"
   },
   "irf_2f665f3c780e9f": {
-   "src": "/logos/players/ff892bb495352ffb.webp",
+   "src": "/logos/players/6895a82362132b16.webp",
    "onLight": null,
-   "w": 600,
-   "h": 550,
+   "w": 640,
+   "h": 417,
    "tone": "dark",
    "scrapedFrom": "alias of Primo Capital SGR"
   },
@@ -3616,6 +3616,38 @@
    "h": 110,
    "tone": "dark",
    "scrapedFrom": "https://www.zenithaccelerator.it/apple-touch-icon.png"
+  },
+  "irf_ccd324d310ea1a": {
+   "src": "/logos/players/cbc14c4839cc20d3.webp",
+   "onLight": null,
+   "w": 197,
+   "h": 271,
+   "tone": "dark",
+   "scrapedFrom": "https://www.chiesiventures.com/wp-content/uploads/2022/07/favicon-300x300.png"
+  },
+  "irf_d9f5983e74a58b": {
+   "src": "/logos/players/753562ae1de14089.webp",
+   "onLight": "/logos/players/753562ae1de14089-d.webp",
+   "w": 640,
+   "h": 108,
+   "tone": "light",
+   "scrapedFrom": "https://fastweb.it/corporate/gfx/revamp/logo-fw-yellow.svg"
+  },
+  "irf_2368409471696e": {
+   "src": "/logos/players/58ade7aa919b178b.webp",
+   "onLight": null,
+   "w": 358,
+   "h": 59,
+   "tone": "dark",
+   "scrapedFrom": "https://www.startuplus.it/wp-content/uploads/2019/01/logo-colour-long-02.png"
+  },
+  "irf_ec3620470529f1": {
+   "src": "/logos/players/aa8a0c41543b666a.webp",
+   "onLight": null,
+   "w": 249,
+   "h": 77,
+   "tone": "dark",
+   "scrapedFrom": "http://www.parcopalmer.it/img/logo.png"
   }
  }
 }

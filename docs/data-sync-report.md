@@ -8,15 +8,15 @@ allowlisted fields: COMPANY NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS
 
 | Step | Count |
 |---|---|
-| Records read from the view | 1545 |
+| Records read from the view | 1301 |
 | Empty / header / credential-like rows dropped | 0 / 0 / 0 |
-| Duplicate names collapsed | 205 |
+| Duplicate names collapsed | 0 |
 | MAIN TYPE STARTUP / STARTUPS excluded | 0 |
-| STATUS INATTIVO / INACTIVE excluded | 205 |
-| **Published players** | **1135** |
-| Sum of the per-type counts | 1135 (= total) |
-| Monthly statistics perimeter (2026-12) | 1135 ids frozen |
-| Airtable GET requests | 34 |
+| STATUS INATTIVO / INACTIVE excluded | 178 |
+| **Published players** | **1123** |
+| Sum of the per-type counts | 1123 (= total) |
+| Monthly statistics perimeter (2026-12) | 1123 ids frozen |
+| Airtable GET requests | 30 |
 
 ## By family and player type
 
@@ -26,36 +26,36 @@ allowlisted fields: COMPANY NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS
   - MENTORS GROUPS: 7
   - FOUNDERS GROUPS: 11
   - EVENTS / PRIZES AND AWARDS: 56
-- **business**: 250
-  - PUBLIC INCUBATORS / ACCELERATORS: 21
-  - PRIVATE INCUBATORS / ACCELERATORS: 178
+- **business**: 251
+  - PUBLIC INCUBATORS / ACCELERATORS: 23
+  - PRIVATE INCUBATORS / ACCELERATORS: 175
   - VENTURE BUILDERS / STARTUP STUDIOS: 38
-  - VENTURE CLIENTS: 13
-- **financial**: 349
-  - VC FUNDS: 175
+  - VENTURE CLIENTS: 15
+- **financial**: 340
+  - VC FUNDS: 162
   - BUSINESS ANGEL NETWORKS: 39
   - RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS): 28
-  - CORPORATE VENTURE CAPITAL: 38
+  - CORPORATE VENTURE CAPITAL: 44
   - EQUITY CROWDFUNDING PLATFORMS: 35
-  - FAMILY OFFICES: 19
-  - STARTUP BANKS: 15
-- **environmental**: 320
+  - FAMILY OFFICES: 18
+  - STARTUP BANKS: 14
+- **environmental**: 316
   - INSTITUTIONS: 54
   - MEDIA: 54
   - CATEGORY ASSOCIATIONS: 74
-  - SCIENCE & TECHNOLOGY PARKS: 54
-  - COWORKING SPACES: 84
+  - SCIENCE & TECHNOLOGY PARKS: 52
+  - COWORKING SPACES: 82
 - **outside the families**: TO VERIFY 24, ABROAD 1
 
 ## Completeness
 
 | Missing | Players |
 |---|---|
-| Coordinates | 136 |
-| Region | 138 |
-| Logo | 213 |
+| Coordinates | 135 |
+| Region | 137 |
+| Logo | 107 |
 | Description | 10 |
-| Website | 11 |
+| Website | 0 |
 | Address / REGION mismatch (address not used for the map) | 0 |
 
 ### Without coordinates (not on the map; listed in the database)
@@ -153,7 +153,6 @@ allowlisted fields: COMPANY NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS
 - Pear VC
 - Peninsula Capital
 - Planven Entrepreneur Ventures
-- Planven IV Parallel
 - Pley Ventures S.R.L. SB
 - Premio L'Innovazione CHE Parla Italiano
 - Quantum Leap S.R.L.
@@ -197,165 +196,83 @@ allowlisted fields: COMPANY NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS
 - Xyence
 
 ### Without logo (initials badge)
-- A-Road
 - Ai-Pact
 - Alphabeta Ventures
-- Arduino
 - Art-Er S.cons.p.a.
 - Assofintech
-- Atempo Growth II
 - Avm Gestioni Sgr
-- Baby VC
 - BacktoWork24
 - BFG Blockchain Founders Group
-- BIC Sicilia
 - Bio Park
 - Biotarocket
 - BTG - Family Office & Investment
 - Build Around
-- Cdi Labs
 - Centro il Faro
 - Centro Servizi Incubatore Napoli Est
-- Changes Coworking
-- Chausson Partners
-- CNA Giovani Imprenditori Pavia
-- Colabora Ravenna
 - Coltiviamoci - Mentoring CA' Foscari
 - Confapi Digital Innovation HUB
 - Connecting Talents
-- Corcom
-- Coreangels Climate
-- Crowdcube
-- Crowdinvest
-- Cubact - Incubatore Universitario D'Impresa di Sassari
-- Cyber Security Italy Foundation
-- Cybersicurezza Summit (angi)
 - Dihcube
-- Earlybird Venture Capital
-- Ecosistema Samothrace
 - Edtech Italia
-- EGO Venture
 - Eidos Engineering
 - Encis
-- Eppela
-- ER2DIGIT
 - EU Startups Summit
-- Eu-Startups
-- Exegesis
 - Fgb Srl Sb
 - Finanziarie Regionali - Regional Development Institutions
-- Finpiemonte S.P.A.
-- Fintech District
-- Fitt
 - Fondazione La Fornace dell'Innovazione
 - Food Tech Acceleration Program
-- Foodseed
-- FoolFarm
 - Forward Factory
-- Foundation-C
-- Frittoso Lab
-- Futura SGR
-- Future Energy Venture Italy Fund
 - Futured
-- Genenta Science
 - Genomia
-- Genus Biotech
 - Giano Ventures
 - Girls in Tech Italy
 - Govertical
-- Green HUB S.R.L.
-- Grownnectia
-- Growth Engine
-- Haier Europe Open Enterprise
 - Health Technology Holding
 - Healtion Ventures
 - Hopp Italia
-- Human Technopole
 - I-Nest
 - IAG
 - In Italia - Venture Capital Ecosystem
 - IN3VENTURE
 - Incubatore Campano
-- Incubatore Tecnologico Bottega di Leonardo Scarl
-- Indiegogo
-- Industrio Ventures
-- Innovits
-- Inovexus
 - Intesa Sanpaolo - UP2STARS
 - Investi-re
 - Investinit
 - IT4LIA AI Factory
-- ITALIA4BLOCKCHAIN
 - Italian Brand Factory
-- Konnecta
 - LB Ventures
-- Let'S Venture (CDP Venture Capital Podcast)
-- Lifeseeder
-- LUISS Business School - Entrepreneurship & Start UP Management
-- LUISS Business School - Master in Entrepreneurship & Intrapreneurship
-- Maker Faire Rome
+- Lvmh Luxury Ventures
 - Mecspe
 - Medichild
 - Mediterraneacrowd
 - Mediterranean Phoenix S.P.A.
-- MENTORS4U
-- Meridian 180
-- Meta
-- MF Nextequity
 - Milan Fintech Summit
 - MIlano Investment
-- Mindsetter
-- Most - Centro Nazionale per la Mobilità Sostenibile
-- Nextalia Ventures
 - Nido Robotics
-- Nova Venture
 - Nubo
 - Nuvolab
 - P&M Partners
-- Pa.L.Mer.
 - Parco Tecnologico Padano
 - Parco Tecnologico Val Bormida
-- Parco Uniroma
-- Partech
 - Partnersincrowd
 - Patrimon Cube
 - Paua Ventures
 - Plai - Gruppo Mondadori
-- Planven IV Parallel
-- Polimi Startup Bootcamp
-- Premiaweb
-- Premio D2T Start CUP
-- Primo Ventures
-- Private Equity Partners
 - Progetto Manifattura
 - Prosphera
 - Puglia Sviluppo S.P.A.
 - Puglia Women Lead
-- PWN Milan - Professional Women'S Network
-- Qanat (polo Innovazione Mediterranea)
-- Recrowd
 - Red Bullet
 - Regional Innovation & Coworking HUB - Calabria
-- Regional Innovation & Coworking HUB - Emilia-Romagna
 - Regional Innovation & Coworking HUB - Marche
-- Regional Innovation & Coworking HUB - Molise
 - Regus
-- Republic Europe
-- Rome Future Week
-- Rome Startup Week
 - Romoli - Innovation & Ecosystem Initiatives
-- Roundcapital S.R.L.
 - S&O Multi Family Office
 - Sei Ventures Innovativa S.B.
-- Sella Ventures
-- Seroba Life Sciences
-- Sicilia Rigenera
 - SIM - Startup & Innovation Management / Investment Sims
 - Sisspre - Italiana Sistemi e Servizi di Precisione S.R.L
 - Sistema Inchubatori di Impresa
 - Smart Working Hub
-- Social Innovation Monitor
-- Sofinnova Telethon Fund
 - Software Italiani
 - Star Tech Ventures
 - Starboost
@@ -363,53 +280,29 @@ allowlisted fields: COMPANY NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS
 - Start CUP Campania
 - Start CUP Lombardia
 - Start CUP Toscana
-- Start Magazine
-- Startan
 - Startup Turismo
 - Startup Weekend Bari
 - Startup Weekend Bolzano
 - Startup Weekend L’Aquila
-- Startup Weekend Mantova
 - Startup Weekend Milano
 - Startup Weekend Palermo
-- Startup Weekend Siena
 - Startup Weekend Verona
 - StartupGym
 - Startupper for a DAY
 - Stival Multi Family Office
 - Super Partes
-- Sviluppo Basilicata S.P.A.
 - Sviluppo Marche S.R.L.
 - Svim - Sviluppo Marche
-- Swiss Crowd SA
 - Synergo Capital Sgr
 - Talenti in Corso
-- TECH4PLANET
 - Techbbq
-- Techstars Startup Weekend Rimini 2026
-- The Assistant Academy
-- The Doers
-- TheBestEquity
 - Time2Work
-- To the Peak / Slush'D Bolzano
-- Tresquare Technologies
-- Uanema Ventures
 - Umbria Digital Innovation HUB
-- University Startup Challenge
-- UP to Youth - Associazione Microlab
 - Upidea! Startup Program
-- Vikivi
-- Vistage Italia
-- Viva Technology
 - Was 3
-- Weschool SRL
-- Wikiroom
-- Wise
-- WMS
 - Xyence
 - Youth Start-Up Challenge 2026 (luccagiovane)
 - Zcube
-- Zico Coworking
 
 ### Without description
 - Brembo Ventures

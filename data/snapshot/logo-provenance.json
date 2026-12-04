@@ -2196,6 +2196,66 @@
      "replaced": null
     }
    }
+  },
+  {
+   "source": "images sent by the owner in the chat (second batch)",
+   "approvedOn": "2026-12-04",
+   "logos": {
+    "irf_9f84914a65fe40": {
+     "name": "TDU Invest",
+     "file": "929.webp",
+     "sha256": "59c72c3a86831b97fc9f73377fac36ce156d8f16a0c4b31043403abddaa60c90",
+     "replaced": "/logos/players/f2d5f1a0901d0be0.webp"
+    },
+    "irf_d07b046c5921e0": {
+     "name": "Ribellasca",
+     "file": "931.webp",
+     "sha256": "b399523a8eeee3cf9fe4f1cd5579543fc663f5751ef18aa7b35742b47e8f2492",
+     "replaced": null
+    },
+    "irf_d639d520089e75": {
+     "name": "Portolano Cavallo",
+     "file": "933.webp",
+     "sha256": "ad79a8007b85df01ad89516ef6666b0bb6b628b689f7f8dff942b8190bc9c68d",
+     "replaced": "/logos/players/c5d340efaa6f8637.webp"
+    },
+    "irf_ec3620470529f1": {
+     "name": "Pa.L.Mer.",
+     "file": "936.webp",
+     "sha256": "6ac8ad36c56a0d0da55a2407112993f17f36143cd912d51dca5b73a4bcd6b099",
+     "replaced": null
+    },
+    "irf_671cd70ac401bc": {
+     "name": "I9FACTORY",
+     "file": "940.webp",
+     "sha256": "ca5d492421ec71b7b3bcf10156782369ab2773b51f4bd824d5beaa3c302025e8",
+     "replaced": null
+    },
+    "irf_9875e01d42985c": {
+     "name": "Bergamo Sviluppo - Azienda Speciale della Camera di Commercio di Bergamo",
+     "file": "957.webp",
+     "sha256": "f5dde06de808476146b42599d7f868e44fbbd8a50727c8e29f4903fa63e875ec",
+     "replaced": "/logos/players/c814ddb28b594540.webp"
+    },
+    "irf_d530e674d548f1": {
+     "name": "Fastweb",
+     "file": "961.webp",
+     "sha256": "66b2ae70a4f7a0c7591d138696241bf2b94b59a0036686b3f67a070513246a58",
+     "replaced": "/logos/players/4b169ef1e75bbd54.webp"
+    },
+    "irf_55b5b0aa3d1635": {
+     "name": "PNI Cube",
+     "file": "971.webp",
+     "sha256": "7dc61603461be44e97642460858689d0c46dec73e9e26d8d29fd381dc7ef1aea",
+     "replaced": "/logos/players/7dc61603461be44e.webp"
+    },
+    "irf_a618532dd23042": {
+     "name": "Appy LAB",
+     "file": "984.webp",
+     "sha256": "fe989f00ab4c38783d99a29e88d466eb1cb2a151a5504a4896e6e0870d22f53a",
+     "replaced": null
+    }
+   }
   }
  ]
 }
