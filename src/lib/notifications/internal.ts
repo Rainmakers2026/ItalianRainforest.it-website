@@ -1,5 +1,6 @@
 import 'server-only';
 import nodemailer, { type Transporter } from 'nodemailer';
+import { notificationAllowed } from '@/lib/integrations/guard';
 
 /**
  * Internal notifications: website backend → Brevo SMTP → INTERNAL_NOTIFICATION_EMAIL.
@@ -181,7 +182,8 @@ ${rows.map(([k, v]) => `<tr><td style="padding:9px 12px 9px 0;border-top:1px sol
 }
 
 export type NotifyResult =
-  { ok: true; messageId: string } | { ok: false; reason: 'not_configured' | 'invalid_recipient' | 'capped' | 'smtp_error'; code?: string };
+  | { ok: true; messageId: string }
+  | { ok: false; reason: 'not_configured' | 'invalid_recipient' | 'not_allowlisted' | 'capped' | 'smtp_error'; code?: string };
 
 /** Sends one internal notification. Never throws; awaited by the caller (serverless-safe). */
 export async function notifyInternal(n: NotificationInput): Promise<NotifyResult> {
@@ -189,6 +191,8 @@ export async function notifyInternal(n: NotificationInput): Promise<NotifyResult
   if (!c) return { ok: false, reason: 'not_configured' };
   const replyTo = clean(n.email, 200);
   if (!EMAIL.test(replyTo)) return { ok: false, reason: 'invalid_recipient' };
+  // Preview: only submissions from the authorised test addresses are notified.
+  if (!notificationAllowed(replyTo)) return { ok: false, reason: 'not_allowlisted' };
   if (capped()) {
     console.error(`[notify:${n.kind}] skipped: rate cap reached`);
     return { ok: false, reason: 'capped' };

@@ -116,6 +116,19 @@ export function outboundAllowed(flow: Flow, email: string, createdAt?: string | 
   return !tooOld(createdAt);
 }
 
+/**
+ * Internal notifications (team inbox): outside Production they are a test tool, so on Vercel
+ * Preview a notification about a submission leaves only when the submitter's address is in
+ * INTEGRATIONS_EMAIL_ALLOWLIST (empty = none): a real visitor of the Preview never triggers one.
+ * QA records never do. Production / local: unchanged (only the kill switch applies).
+ */
+export function notificationAllowed(email: string): boolean {
+  if (isQaTestAddress(email)) return false;
+  if (env('VERCEL_ENV') !== 'preview') return true;
+  if (!env('INTEGRATIONS_EMAIL_ALLOWLIST')) return false;
+  return allowlisted(email);
+}
+
 /** Non-secret summary for the reconciliation report (never a value of a secret, never an email). */
 export function guardSummary() {
   return {

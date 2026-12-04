@@ -43,7 +43,7 @@ const ENV = {
   BREVO_SMTP_FROM: INBOX,
   INTERNAL_NOTIFICATION_EMAIL: INBOX,
 };
-const EXTRA = ['VERCEL_ENV', 'INTERNAL_NOTIFICATIONS_DISABLED'];
+const EXTRA = ['VERCEL_ENV', 'INTERNAL_NOTIFICATIONS_DISABLED', 'INTEGRATIONS_EMAIL_ALLOWLIST'];
 
 type Mail = { from: { name: string; address: string }; to: string; replyTo: string; subject: string; text: string; html: string };
 const mails: Mail[] = [];
@@ -322,6 +322,24 @@ describe('safety', () => {
     expect(mails[0]!.text).toContain('Ambiente: Production');
     process.env.INTERNAL_NOTIFICATIONS_DISABLED = 'true';
     await post(suggest, '/api/suggest', upd());
+    expect(mails).toHaveLength(1);
+  });
+
+  it('Preview: only submissions from the allowlisted test address are notified (a real visitor never is)', async () => {
+    process.env.VERCEL_ENV = 'preview';
+    // No allowlist on Preview: closed.
+    await post(suggest, '/api/suggest', upd());
+    expect(mails).toHaveLength(0);
+    process.env.INTEGRATIONS_EMAIL_ALLOWLIST = 'info@italianrainforest.org';
+    await post(suggest, '/api/suggest', upd()); // the default test visitor is not the allowlisted address
+    expect(mails).toHaveLength(0);
+    expect(db.tables.database_update_requests).toHaveLength(2); // still stored
+    await post(suggest, '/api/suggest', upd({ email: 'INFO@italianrainforest.org' }));
+    expect(mails).toHaveLength(1);
+    expect(mails[0]!.subject.startsWith('[TEST PREVIEW] ')).toBe(true);
+    // QA records never, whatever the allowlist.
+    process.env.INTEGRATIONS_EMAIL_ALLOWLIST = '@example.com';
+    await post(suggest, '/api/suggest', upd({ email: 'test-irf-qa+n1@example.com' }));
     expect(mails).toHaveLength(1);
   });
 
