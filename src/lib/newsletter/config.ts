@@ -51,8 +51,9 @@ export function brevoConfig(): BrevoConfig | null {
       en: posInt('BREVO_WELCOME_TEMPLATE_ID_EN') ?? posInt('BREVO_RADAR_WELCOME_TEMPLATE_ID'),
     },
     webhookSecret: env('BREVO_WEBHOOK_SECRET').length >= 24 ? env('BREVO_WEBHOOK_SECRET') : null,
-    attributes: (env('BREVO_CONTACT_ATTRIBUTES') || 'FIRSTNAME,LASTNAME')
-      .split(',')
+    // IRF_UNSUBSCRIBE_URL (text attribute created in Brevo on 2026-12-04) carries the list-only
+    // unsubscribe link used by the RADAR campaigns; it is always written at the double opt-in.
+    attributes: [...(env('BREVO_CONTACT_ATTRIBUTES') || 'FIRSTNAME,LASTNAME').split(','), 'IRF_UNSUBSCRIBE_URL']
       .map((s) => s.trim().toUpperCase())
       .filter((a) => /^[A-Z][A-Z0-9_]{0,49}$/.test(a)),
   };

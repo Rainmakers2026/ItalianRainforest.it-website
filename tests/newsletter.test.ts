@@ -25,7 +25,7 @@ const db = createSupabaseMock(KEY);
 const ext = createIntegrationsMock({
   brevoKey: BREVO_KEY,
   listId: LIST,
-  attributes: ['FIRSTNAME', 'LASTNAME', 'LANGUAGE', 'SUPABASE_ID', 'SOURCE', 'SOURCE_FORM'],
+  attributes: ['FIRSTNAME', 'LASTNAME', 'LANGUAGE', 'SUPABASE_ID', 'SOURCE', 'SOURCE_FORM', 'IRF_UNSUBSCRIBE_URL'],
   airtablePat: PAT,
   baseId: BASE,
   subscribersTable: SUBS,
@@ -203,7 +203,37 @@ describe('dedicated form → Supabase PENDING → Brevo double opt-in', () => {
   it('only attributes that exist in Brevo are sent (BREVO_CONTACT_ATTRIBUTES)', async () => {
     process.env.BREVO_CONTACT_ATTRIBUTES = 'FIRSTNAME,LASTNAME';
     await post(newsletter, '/api/newsletter', form());
-    expect(Object.keys(ext.brevo.doiRequests[0]!.attributes).sort()).toEqual(['FIRSTNAME', 'LASTNAME']);
+    expect(Object.keys(ext.brevo.doiRequests[0]!.attributes).sort()).toEqual(['FIRSTNAME', 'IRF_UNSUBSCRIBE_URL', 'LASTNAME']);
+  });
+
+  it('the double opt-in stores the list-only unsubscribe link for the RADAR campaigns', async () => {
+    await subscribeAndConfirm();
+    const url = String(ext.brevo.contacts.get(EMAIL)!.attributes.IRF_UNSUBSCRIBE_URL);
+    expect(url).toMatch(/^http:\/\/localhost:3000\/it\/newsletter\/unsubscribe\?t=[\w.-]+$/);
+    // Same signed link as the welcome email: it opens the site page, which removes the RADAR list only.
+    expect(await service.unsubscribeState(new URL(url).searchParams.get('t')!)).toBe('subscribed');
+  });
+
+  it('cut-off: an old consent never leaves; a NEW consent after the go-live is served (same row)', async () => {
+    try {
+      // Consent given before the go-live (e.g. a visitor of the Preview): stored, held, no email
+      // (the dedicated form answers 503: no "check your inbox" without a real double opt-in).
+      process.env.INTEGRATIONS_SYNC_NOT_BEFORE = new Date(Date.now() + 60_000).toISOString();
+      expect((await post(newsletter, '/api/newsletter', form())).status).toBe(503);
+      expect(db.tables.newsletter_subscribers).toHaveLength(1);
+      expect(ext.brevo.doiRequests).toHaveLength(0);
+      // Go-live after that consent: the reconciliation still holds the old consent.
+      await new Promise((r) => setTimeout(r, 5));
+      process.env.INTEGRATIONS_SYNC_NOT_BEFORE = new Date().toISOString();
+      await new Promise((r) => setTimeout(r, 5));
+      await reconcileRoute.GET(new Request(`${ORIGIN}/api/newsletter/reconcile`, { headers: { authorization: `Bearer ${CRON}` } }));
+      expect(ext.brevo.doiRequests).toHaveLength(0);
+      // The same person subscribes again after the go-live: new consent → double opt-in.
+      expect((await post(newsletter, '/api/newsletter', form())).status).toBe(200);
+      expect(ext.brevo.doiRequests).toHaveLength(1);
+    } finally {
+      delete process.env.INTEGRATIONS_SYNC_NOT_BEFORE;
+    }
   });
 
   it('both checkboxes are mandatory; server-side validation and anti-bot', async () => {

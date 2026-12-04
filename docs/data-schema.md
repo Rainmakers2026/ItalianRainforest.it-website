@@ -72,7 +72,7 @@ one type. Guarded by `tests/taxonomy.test.ts`. Reconciliation with the master va
 | financial | RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS) | `regional-finance` | FINANZIARIE REGIONALI |
 | financial | CORPORATE VENTURE CAPITAL | `cvc` | CORPORATE VENTURE CAPITAL · CVC |
 | financial | EQUITY CROWDFUNDING PLATFORMS | `crowdfunding` | PIATTAFORME EQUITY CROWDFUNDING · CROWDFUNDING PLATFORM, CROWDFUNDING |
-| financial | FAMILY OFFICE | `family-office` | FAMILY OFFICE |
+| financial | FAMILY OFFICES / HOLDINGS | `family-office` | FAMILY OFFICES / HOLDINGS (master since 2026-12-04) · FAMILY OFFICES, FAMILY OFFICE |
 | financial | STARTUP BANKS | `banks` | BANCHE PER STARTUP |
 | environmental | INSTITUTIONS | `institution` | ISTITUZIONI · INSTITUTIONS |
 | environmental | MEDIA | `media` | MEDIA |

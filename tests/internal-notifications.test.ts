@@ -17,7 +17,7 @@ const db = createSupabaseMock(KEY);
 const ext = createIntegrationsMock({
   brevoKey: BREVO_KEY,
   listId: 7,
-  attributes: ['FIRSTNAME', 'LASTNAME', 'LANGUAGE', 'SUPABASE_ID', 'SOURCE', 'SOURCE_FORM'],
+  attributes: ['FIRSTNAME', 'LASTNAME', 'LANGUAGE', 'SUPABASE_ID', 'SOURCE', 'SOURCE_FORM', 'IRF_UNSUBSCRIBE_URL'],
   airtablePat: 'patNOTUSED',
   baseId: 'appNOTUSED0000001',
   subscribersTable: 'tblNOTUSEDSUBS001',

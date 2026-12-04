@@ -187,13 +187,14 @@ export const CATEGORIES = [
   {
     key: 'family-office',
     family: 'financial',
-    source: ["FAMILY OFFICES", "FAMILY OFFICE", "FAMILY OFFICES / HOLDINGS"],
+    // Master value since 2026-12-04; FAMILY OFFICES / FAMILY OFFICE kept for older data.
+    source: ["FAMILY OFFICES / HOLDINGS", "FAMILY OFFICES", "FAMILY OFFICE"],
     color: '#3A9D5F',
-    label: { it: 'FAMILY OFFICES', en: 'FAMILY OFFICES' },
-    short: { it: 'FAMILY OFFICES', en: 'FAMILY OFFICES' },
+    label: { it: 'FAMILY OFFICES / HOLDINGS', en: 'FAMILY OFFICES / HOLDINGS' },
+    short: { it: 'FAMILY OFFICES / HOLDINGS', en: 'FAMILY OFFICES / HOLDINGS' },
     definition: {
-      it: "Strutture che gestiscono il patrimonio di famiglie e investono anche in startup.",
-      en: "Firms managing family wealth that also invest in startups.",
+      it: "Family office e holding che gestiscono patrimoni familiari o partecipazioni e investono anche in startup.",
+      en: "Family offices and holding companies managing family wealth or shareholdings that also invest in startups.",
     },
   },
   {

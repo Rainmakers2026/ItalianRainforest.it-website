@@ -57,7 +57,7 @@ names, master relative order. Private and new columns are not in the files at al
 |---|---|
 | Personal enablers | UNIVERSITY COURSES (university), INFORMAL EDUCATION (training), MENTORS GROUPS (mentors), FOUNDERS GROUPS (founders) |
 | Business enablers | INCUBATORS / ACCELERATORS (incubator), PRIVATE INCUBATORS / ACCELERATORS (private-incubator), VENTURE BUILDER / STARTUP STUDIO (venture-builder), EVENTS / PRIZES AND AWARDS (events) |
-| Financial enablers | VC (vc), BUSINESS ANGEL NETWORK (angels), RDFIS (regional-finance), CORPORATE VENTURE CAPITAL (cvc), EQUITY CROWDFUNDING PLATFORMS (crowdfunding), FAMILY OFFICE (family-office), STARTUP BANKS (banks) |
+| Financial enablers | VC (vc), BUSINESS ANGEL NETWORK (angels), RDFIS (regional-finance), CORPORATE VENTURE CAPITAL (cvc), EQUITY CROWDFUNDING PLATFORMS (crowdfunding), FAMILY OFFICES / HOLDINGS (family-office; older values FAMILY OFFICES, FAMILY OFFICE), STARTUP BANKS (banks) |
 | Environmental enablers | INSTITUTIONS (institution), MEDIA (media), CATEGORY ASSOCIATIONS (associations), SCIENCE & TECHNOLOGY PARKS (science-parks), COWORKING (coworking) |
 
 Colours: one hue per family (`taxonomy.ts`), always paired with the label.

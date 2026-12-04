@@ -31,8 +31,9 @@ gate `src/lib/integrations/guard.ts`, except the internal SMTP notifications (ow
 | Airtable | former wrong ids (replaced 2026-12-04, never written) | `tblEqAtJKrziauUJd` (= Rainmakers' INNOVATE YOUR COMPANY), `tblXKnrJbGj76bC91`, `tbliqTuOPeHqo3g87` |
 | Airtable | RAINMAKERS OS master (read-only) | base `appvqTL4nbC6uzOQ6`, table `tblrIdWOLLeGADUuP`, view "IRF Public" `viw2ITK9e32SL2MsO` |
 | Brevo | lists | RADAR "Lista nuovi iscritti a Rainforest Radar" `7`; SIGNUP "LISTA SIGNUP CONTACTS ITALIAN RAINFOREST" `14`; GOCCE `6` (never touched) |
-| Brevo | templates (all inactive) | DOI "DOUBLE OPT-IN - RAINFOREST RADAR" `11` (`{{ params.DOIurl }}` present); RADAR welcome `2`; SIGNUP welcome `10`; sender domain today rainmakers.it (definitive sender postponed) |
-| Brevo | marketing webhook IRF Preview | `2718348` exists, event unsubscribed, **URL path `/it` and no auth — to correct by hand** to `/api/newsletter/brevo-webhook` + Bearer |
+| Brevo | templates (active, sender id 2 info@italianrainforest.org) | DOI "DOUBLE OPT-IN - RAINFOREST RADAR" `11` (tag `optin`, `{{ params.DOIurl }}`, no `{{ unsubscribe }}`); RADAR welcome `2` (site unsubscribe link `{{ params.UNSUBSCRIBE_URL }}`); SIGNUP welcome `10` (service email, no `{{ unsubscribe }}`) — categories in `docs/newsletter.md` § "Email categories and unsubscription" |
+| Brevo | contact attribute | `IRF_UNSUBSCRIBE_URL` (text, 2026-12-04): list-only unsubscribe link used by the RADAR campaigns |
+| Brevo | marketing webhook IRF | `2718348`, event unsubscribed, `/api/newsletter/brevo-webhook` on the Preview alias + Bearer (fixed by the owner 2026-12-04); real test: `npm run brevo:webhook-test` (pre-launch only) |
 | Vercel | project | `italian-rainforest-it-website` (team rainmakers3), Preview branch `preview/italianrainforest` |
 
 ## 3. Flows
@@ -63,7 +64,7 @@ blocklist and other lists never touched; a sign-up is not a newsletter consent.
 |---|---|
 | `INTEGRATIONS_DISABLED` | `all` or a list: `airtable, brevo_signup, brevo_radar, welcome, welcome_signup`. With `all` the Brevo / Airtable HTTP clients refuse every request (reads included) and the reconciliation returns before any flow |
 | `INTEGRATIONS_EMAIL_ALLOWLIST` | test recipients (`a@b.it`, `@b.it`, `qa+*@b.it`). **Preview without it: nothing leaves.** |
-| `INTEGRATIONS_SYNC_NOT_BEFORE` | ISO date: older rows are never processed |
+| `INTEGRATIONS_SYNC_NOT_BEFORE` | ISO date: rows created before it are never processed; for RADAR the reference is the latest consent (a new consent after the cut-off is served) |
 | `NEWSLETTER_WELCOME_ENABLED` / `SIGNUP_WELCOME_ENABLED` | `true` to send the welcome emails (off by default) |
 | `NEWSLETTER_WELCOME_ACTIVE_FROM` / `SIGNUP_WELCOME_ACTIVE_FROM` | ISO date, **mandatory** for the welcome: only a RADAR cycle confirmed / a registration created at or after it is welcomed; missing or invalid = no welcome |
 

@@ -92,7 +92,33 @@ export function linkify(s: string): string {
   return esc(s).replace(/https:\/\/[^\s<)"]+/g, (u) => `<a href="${u}" style="color:#4b61d1">${u}</a>`);
 }
 
-/** HTML of the Brevo campaign (same content as the NEWS article). Brevo adds the unsubscribe footer settings. */
+/**
+ * Footer of every RADAR campaign. First link: the subscriber's own signed site link
+ * (contact attribute IRF_UNSUBSCRIBE_URL, written at the double opt-in) → removed from the
+ * RADAR list only; every other list and communication is untouched. Second link: Brevo's
+ * mandatory `{{ unsubscribe }}`, an account-wide marketing opt-out (Brevo blocklist, also caught
+ * by the webhook / reconciliation) — kept so the legal opt-out never depends on our site.
+ */
+export function campaignFooter(locale: 'it' | 'en'): string {
+  const t =
+    locale === 'en'
+      ? {
+          why: 'You receive Rainforest Radar because you subscribed with double opt-in on ItalianRainforest.it.',
+          radar: 'Unsubscribe from Rainforest Radar',
+          radarNote: '(your other communications are not affected)',
+          all: 'Unsubscribe from all marketing emails',
+        }
+      : {
+          why: 'Ricevi Rainforest Radar perché ti sei iscritto con doppia conferma su ItalianRainforest.it.',
+          radar: 'Disiscriviti da Rainforest Radar',
+          radarNote: '(le altre comunicazioni non cambiano)',
+          all: 'Disiscriviti da tutte le email marketing',
+        };
+  const a = 'color:#6b7690;text-decoration:underline';
+  return `<p style="margin:28px 0 0;font-size:12px;line-height:1.5;color:#6b7690">${t.why}<br>{% if contact.IRF_UNSUBSCRIBE_URL %}<a href="{{ contact.IRF_UNSUBSCRIBE_URL }}" style="${a}">${t.radar}</a> ${t.radarNote} · {% endif %}<a href="{{ unsubscribe }}" style="${a}">${t.all}</a></p>`;
+}
+
+/** HTML of the Brevo campaign (same content as the NEWS article) with the RADAR footer. */
 export function campaignHtml(a: NewsArticle, articleUrl: string): string {
   const body: string[] = [];
   let list: string[] = [];
@@ -119,5 +145,6 @@ export function campaignHtml(a: NewsArticle, articleUrl: string): string {
 <h1 style="font-size:26px;line-height:1.2;margin:8px 0 18px;color:#14304f">${esc(a.title)}</h1>
 ${body.join('\n')}
 <p style="margin:24px 0 0"><a href="${esc(articleUrl)}" style="color:#4b61d1;font-weight:bold">${a.locale === 'en' ? 'Read it on Italian Rainforest' : 'Leggi su Italian Rainforest'}</a></p>
+${campaignFooter(a.locale)}
 </td></tr></table></td></tr></table></body></html>`;
 }

@@ -74,7 +74,7 @@ const it = {
       {
         icon: 'coins',
         title: 'Abilitatori finanziari',
-        text: 'Venture capital, corporate VC, business angel network, piattaforme di crowdfunding, family office, finanziarie regionali e banche a misura di startup: chi investe.',
+        text: 'Venture capital, corporate VC, business angel network, piattaforme di crowdfunding, family office e holding, finanziarie regionali e banche a misura di startup: chi investe.',
       },
       {
         icon: 'landmark',
@@ -124,7 +124,7 @@ const it = {
       business:
         'Fanno nascere e crescere le imprese: PUBLIC INCUBATORS / ACCELERATORS, PRIVATE INCUBATORS / ACCELERATORS, VENTURE BUILDERS / STARTUP STUDIOS e VENTURE CLIENTS.',
       financial:
-        'Portano capitale alle startup: VC FUNDS, BUSINESS ANGEL NETWORKS, RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS), CORPORATE VENTURE CAPITAL, EQUITY CROWDFUNDING PLATFORMS, FAMILY OFFICES e STARTUP BANKS.',
+        'Portano capitale alle startup: VC FUNDS, BUSINESS ANGEL NETWORKS, RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS), CORPORATE VENTURE CAPITAL, EQUITY CROWDFUNDING PLATFORMS, FAMILY OFFICES / HOLDINGS e STARTUP BANKS.',
       environmental:
         'Creano il contesto: INSTITUTIONS, MEDIA, CATEGORY ASSOCIATIONS, SCIENCE & TECHNOLOGY PARKS e COWORKING SPACES che tengono insieme l’ecosistema.',
     },

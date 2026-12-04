@@ -48,6 +48,19 @@ describe('news', () => {
     expect(html).toContain('RAINFOREST RADAR — Dicembre');
   });
 
+  it('Brevo HTML: RADAR-only unsubscribe first, Brevo account-wide opt-out kept', () => {
+    for (const locale of ['it', 'en'] as const) {
+      const html = campaignHtml(article({ locale }), `https://preview.example/${locale}/news/x`);
+      const radar = html.indexOf('href="{{ contact.IRF_UNSUBSCRIBE_URL }}"');
+      const all = html.indexOf('href="{{ unsubscribe }}"');
+      expect(radar).toBeGreaterThan(0);
+      expect(all).toBeGreaterThan(radar);
+      // A contact without the attribute still gets the mandatory opt-out, never an empty link.
+      expect(html).toMatch(/\{% if contact\.IRF_UNSUBSCRIBE_URL %\}<a href="\{\{ contact\.IRF_UNSUBSCRIBE_URL \}\}"[^]*?\{% endif %\}<a href="\{\{ unsubscribe \}\}"/);
+      expect(html).toContain(locale === 'en' ? 'Unsubscribe from Rainforest Radar' : 'Disiscriviti da Rainforest Radar');
+    }
+  });
+
   it('the site shows published articles only (none in the repository yet)', () => {
     expect(publishedNews('it').every((a) => a.status === 'PUBLISHED' || a.status === 'SENT')).toBe(true);
   });

@@ -76,7 +76,7 @@ const en: Dictionary = {
       {
         icon: 'coins',
         title: 'Financial enablers',
-        text: 'Venture capital, corporate VC, business angel networks, crowdfunding platforms, family offices, regional financial institutions and startup-friendly banks: who invests.',
+        text: 'Venture capital, corporate VC, business angel networks, crowdfunding platforms, family offices and holdings, regional financial institutions and startup-friendly banks: who invests.',
       },
       {
         icon: 'landmark',
@@ -126,7 +126,7 @@ const en: Dictionary = {
       business:
         'They start and grow companies: PUBLIC INCUBATORS / ACCELERATORS, PRIVATE INCUBATORS / ACCELERATORS, VENTURE BUILDERS / STARTUP STUDIOS and VENTURE CLIENTS.',
       financial:
-        'They bring capital to startups: VC FUNDS, BUSINESS ANGEL NETWORKS, RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS), CORPORATE VENTURE CAPITAL, EQUITY CROWDFUNDING PLATFORMS, FAMILY OFFICES and STARTUP BANKS.',
+        'They bring capital to startups: VC FUNDS, BUSINESS ANGEL NETWORKS, RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS), CORPORATE VENTURE CAPITAL, EQUITY CROWDFUNDING PLATFORMS, FAMILY OFFICES / HOLDINGS and STARTUP BANKS.',
       environmental:
         'They shape the context: INSTITUTIONS, MEDIA, CATEGORY ASSOCIATIONS, SCIENCE & TECHNOLOGY PARKS and COWORKING SPACES that hold the ecosystem together.',
     },

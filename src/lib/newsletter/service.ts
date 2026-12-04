@@ -274,7 +274,7 @@ export async function startDoubleOptIn(sub: Sub): Promise<boolean> {
   const secret = tokenSecret();
   if (!cfg || !secret || !sub.doi_cycle_id) return false;
   // Gate (kill switch, Preview test allowlist): stays PENDING, nothing is sent.
-  if (!outboundAllowed('brevo_radar', sub.email, sub.created_at)) return false;
+  if (!outboundAllowed('brevo_radar', sub.email, await latestConsentAt(sub))) return false;
   const locale = sub.locale === 'en' ? 'en' : 'it';
   const link = `${publicOrigin()}/api/newsletter/confirm?l=${locale}&t=${signConfirmToken(secret, sub.id, sub.doi_cycle_id)}`;
   try {
@@ -288,6 +288,9 @@ export async function startDoubleOptIn(sub: Sub): Promise<boolean> {
         SUPABASE_ID: sub.id,
         SOURCE: sub.source,
         SOURCE_FORM: sub.source_form,
+        // List-only unsubscribe link of this subscriber (same signed link as the welcome email):
+        // RADAR campaigns use it instead of Brevo's account-wide blocklist.
+        IRF_UNSUBSCRIBE_URL: unsubscribeUrl(sub),
       },
     });
     await patch(sub.id, {
@@ -501,7 +504,7 @@ export async function unsubscribeFromWebsite(token: string): Promise<'unsubscrib
 async function removeFromRadar(sub: Sub): Promise<'synced' | 'held' | 'error'> {
   const cfg = brevoConfig();
   if (!cfg) return 'held';
-  if (!outboundAllowed('brevo_radar', sub.email, sub.created_at)) {
+  if (!outboundAllowed('brevo_radar', sub.email, await latestConsentAt(sub))) {
     await patch(sub.id, { brevo_sync_status: 'PENDING' });
     return 'held';
   }
@@ -630,6 +633,24 @@ async function markUnsubscribed(sub: Sub, at: string, channel: 'BREVO' | 'WEBSIT
 // Airtable (one-way). ISCRITTI only for confirmed subscribers; DISISCRITTI verified before
 // the removal from ISCRITTI.
 // ---------------------------------------------------------------------------------------
+/**
+ * Reference time of the outbound gate (INTEGRATIONS_SYNC_NOT_BEFORE): the LATEST consent of the
+ * contact, not the creation of the row. A consent given before the go-live (Preview visitors,
+ * backlog) never leaves; the same person giving a new consent after the go-live is served,
+ * even though the row is older.
+ */
+async function latestConsentAt(sub: Sub): Promise<string> {
+  const { data, error } = await sb()
+    .from(T_EVENTS)
+    .select('occurred_at')
+    .eq('subscriber_id', sub.id)
+    .in('event_type', ['CONSENT_GIVEN', 'RESUBSCRIBE_REQUESTED'])
+    .order('occurred_at', { ascending: false })
+    .limit(1);
+  if (error) throw new DbError(T_EVENTS, error.code);
+  return (data?.[0] as { occurred_at?: string } | undefined)?.occurred_at ?? sub.created_at;
+}
+
 async function originalConsentAt(id: string): Promise<string | null> {
   const { data, error } = await sb()
     .from(T_EVENTS)
@@ -653,7 +674,7 @@ export async function syncAirtable(sub: Sub): Promise<'synced' | 'skipped' | 'er
     return 'error';
   }
   if (!cfg) return 'skipped';
-  if (!outboundAllowed('airtable', sub.email, sub.created_at)) return 'skipped'; // stays PENDING
+  if (!outboundAllowed('airtable', sub.email, await latestConsentAt(sub))) return 'skipped'; // stays PENDING
   try {
     if (sub.subscription_status === 'SUBSCRIBED' && sub.double_opt_in_confirmed && sub.newsletter_consent) {
       const recId = await upsertBySupabaseId(cfg, cfg.subscribersTableId, subscriberFields(sub));

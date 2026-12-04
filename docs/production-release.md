@@ -3,32 +3,31 @@
 **Not executed.** Every step needs the owner's explicit approval at the time it is run. A Preview
 check is not a Production authorisation. Follow the order below; each step has a check and a way
 back (§10). Never print a secret: generate, paste into the target, store in the password manager.
+The short version is the checklist in §15.
 
-## 0. State on 2026-12-04 (Preview, verified)
+## 0. State on 2026-12-04 (Preview, frozen)
 
 | Area | State |
 |---|---|
-| Public data | live view "IRF Public" → **1084 players** (0 startups, 0 inactive, 984 with logo, 954 geolocated), served live (`source: airtable`); monthly perimeter 2026-12 frozen on the same 1084 ids. The master value "FAMILY OFFICES / HOLDINGS" is accepted as FAMILY OFFICES (21) |
-| Supabase | migrations 01–12 applied; cron job 1 `irf-reconcile` → Preview alias, active since 2026-12-04 17:02 UTC, every run 200 |
-| Brevo | domain italianrainforest.org authenticated; sender id 2 "Italian Rainforest" `info@italianrainforest.org`; templates 2 / 10 / 11 active with that sender; lists 7 (RADAR) and 14 (SIGNUP) empty; webhook 2718348 → Preview, bearer = Preview secret |
-| Airtable | CRM tables in base IRF; master refused by the application before any request |
-| Real tests (only info@italianrainforest.org) | forms → Supabase → Airtable → Brevo SIGNUP → SIGNUP welcome → notifications: passed. RADAR: form → DOI → `/newsletter/confirmed` → SUBSCRIBED → welcome → `/newsletter/unsubscribe` → UNSUBSCRIBED (WEBSITE, list 7 only) → Airtable: passed (2026-12-04 20:10). All test data removed |
-| Held in Supabase, never sent | QA rows, the unverifiable sign-up of 2026-12-03, a gmail.com RADAR sign-up made on the public Preview (2026-12-04 17:32 UTC) |
+| Public data | live view "IRF Public" → **1084 players** (0 startups, 0 inactive, 984 with logo, 954 geolocated), served live; monthly perimeter 2026-12 = the same 1084 ids. Public label **FAMILY OFFICES / HOLDINGS** (21), as in the master; older values FAMILY OFFICES / FAMILY OFFICE map to it, filter key `family-office` unchanged (old links keep working) |
+| Supabase | migrations 01–12 applied; cron job 1 `irf-reconcile` → Preview alias, every run 200 |
+| Brevo | domain italianrainforest.org authenticated; sender id 2 "Italian Rainforest" `info@italianrainforest.org`; templates 2 / 10 / 11 active with that sender; lists 7 (RADAR) and 14 (SIGNUP) empty; webhook 2718348 → Preview, bearer = Preview secret; contact attribute `IRF_UNSUBSCRIBE_URL` |
+| Templates (2026-12-04) | 10: preheader + heading "Benvenuto nella community di Italian Rainforest", service footer (no Rainforest Radar wording), no `{{ unsubscribe }}`. 11: preheader, footer "without your confirmation you will not be subscribed", no `{{ unsubscribe }}`, tag `optin`. 2: site unsubscribe link. Backups: `C:/Users/charl/ItalianRainforest-data/brevo-templates-2026-12-04*/` |
+| Airtable | CRM tables in base IRF; master refused by the application before any request (§13) |
+| Real tests (only info@italianrainforest.org) | forms → Supabase → Airtable → Brevo SIGNUP → SIGNUP welcome → notifications: passed. RADAR T06 (DOI → `/newsletter/confirmed` → SUBSCRIBED → welcome → Airtable) and T07 (welcome link → `/newsletter/unsubscribe` → UNSUBSCRIBED WEBSITE, list 7 only → Airtable): passed 2026-12-04 20:10. Test data removed |
+| Not yet tested for real | Brevo campaign unsubscribe → webhook (§11; simulated tests only so far) |
+| Held, never sent | QA rows, the unverifiable sign-up of 2026-12-03, a real gmail.com sign-up from the public Preview (§12) |
 
 ## 1. Go / no-go preconditions (owner)
 
 1. **Privacy notice** approved by legal counsel; final `PRIVACY_POLICY_VERSION` / `NEWSLETTER_CONSENT_VERSION`
-   (`draft-2026-11` is refused for Production). The privacy page leaves draft mode.
-2. **Copy**: Brevo template 10 still says in its footer "Ricevi questa email perché ti sei iscritto a
-   Rainforest Radar" (SIGNUP welcome) — owner wording. Templates 10 and 11 use Brevo's `{{ unsubscribe }}`
-   (transactional blocklist of the sender: a recipient who clicks it no longer receives ANY transactional
-   email from info@, including a later RADAR double opt-in) — decide: keep, remove, or a site link as in
-   template 2. Never put `{{ unsubscribe }}` back in template 2 (real test 2026-12-04: it left the contact
-   in list 7).
-3. **Public data**: the IRF Public view passes `npm run data:live-check` ("OK — publishable").
-4. **Airtable CRM token scope**: it can technically write the whole base IRF (Airtable cannot restrict a
-   token to tables; the application blocks the master) — risk accepted or token narrowed.
-5. **Backups** of §4 done.
+   (`draft-2026-11` is refused for Production). The privacy page leaves draft mode. The SIGNUP welcome
+   footer names `info@italianrainforest.org` for data requests / objections: the notice must say the same.
+2. **Copy review** of the template 10 / 11 footers and of the campaign footer (§14) — wording by Claude.
+3. **Webhook real test** passed (§11) — recommended before the launch, while list 7 is empty.
+4. **Public data**: `npm run data:live-check` → "OK — publishable".
+5. **Airtable CRM token risk** (§13): accepted, or reduced with table editing permissions.
+6. **Backups** of §4 done.
 
 ## 2. Separation Preview / Production
 
@@ -37,20 +36,17 @@ may act on real contacts:
 
 | Concern | Preview after the launch | Production |
 |---|---|---|
-| Outbound gate | `INTEGRATIONS_DISABLED=all` (or allowlist = test address only) | `INTEGRATIONS_DISABLED` unset, allowlist empty |
+| Outbound gate | `INTEGRATIONS_DISABLED=all` | `INTEGRATIONS_DISABLED` unset, allowlist empty |
 | Internal notifications | `INTERNAL_NOTIFICATIONS_DISABLED=true` | `false` |
 | Reconciliation cron | none (job repointed) | Supabase job → `https://italianrainforest.it/api/newsletter/reconcile` |
 | Brevo webhook | none (webhook repointed) | `https://italianrainforest.it/api/newsletter/brevo-webhook` |
 | Secrets | Preview values | NEW values (§3) |
 | `NEWSLETTER_PUBLIC_URL` | stable Preview alias | `https://italianrainforest.it` |
 
-Why: two reconcilers or two webhooks on the same rows would race (the lease lock and the
-idempotency keys prevent duplicates, but the gates differ per environment). One cron, one
-webhook, one open gate.
+Two reconcilers or two webhooks on the same rows would race (lease lock and idempotency keys
+prevent duplicates, but the gates differ per environment): one cron, one webhook, one open gate.
 
 ## 3. Production secrets (generate, never reuse Preview values)
-
-Generate each value locally, paste it directly into Vercel, keep it in the password manager:
 
 ```
 node -e "process.stdout.write(require('crypto').randomBytes(32).toString('base64url'))" | clip
@@ -59,13 +55,13 @@ vercel env add NEWSLETTER_TOKEN_SECRET production --scope rainmakers3     # past
 
 | Secret | Notes |
 |---|---|
-| `NEWSLETTER_TOKEN_SECRET` | signs DOI and unsubscribe links; rotating it invalidates every link already emailed — set once, rotate only on compromise |
+| `NEWSLETTER_TOKEN_SECRET` | signs DOI and unsubscribe links (also the `IRF_UNSUBSCRIBE_URL` stored in Brevo); rotating it invalidates every link already sent or stored — set once, rotate only on compromise |
 | `NEWSLETTER_CRON_SECRET` | bearer of `/api/newsletter/reconcile`; the SAME value goes into Supabase Vault (§6 step 9) |
 | `CRON_SECRET`, `DATA_REFRESH_SECRET` | bearer of `/api/data/refresh` (Vercel Cron sends `CRON_SECRET`) |
 | `BREVO_WEBHOOK_SECRET` | ≥ 24 characters; the SAME value in the Brevo webhook "Token" field (§6 step 8) |
 | `BREVO_API_KEY` | preferably a new key named "IRF Production" |
 | `AIRTABLE_TOKEN` (read-only data) / `AIRTABLE_SYNC_PAT` (CRM write) | must differ (the site refuses equal tokens) |
-| `SUPABASE_SERVICE_ROLE_KEY` | server only, never `NEXT_PUBLIC_` |
+| `SUPABASE_SERVICE_ROLE_KEY`, `BREVO_SMTP_PASSWORD` | server only, never `NEXT_PUBLIC_` |
 
 ## 4. Backup (T-1 and right before the launch)
 
@@ -73,48 +69,51 @@ vercel env add NEWSLETTER_TOKEN_SECRET production --scope rainmakers3     # past
   `newsletter_consent_events`, `download_registrations`, `sharing_is_caring_registrations`,
   `database_update_requests`, `signup_welcome_emails` (Dashboard → Table editor → Export).
 - Airtable: CSV of the three CRM tables. Brevo: export of lists 7 and 14; templates 2 / 10 / 11 are
-  saved automatically by `brevo:launch-links --apply`.
+  saved by `brevo:launch-links --apply`.
 - Git: tag the release commit `release-2026-12-15`.
 
 ## 5. Environment variables (Vercel → Production)
 
-`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `PRIVACY_POLICY_VERSION`, `NEWSLETTER_CONSENT_VERSION`,
-**`NEWSLETTER_PUBLIC_URL=https://italianrainforest.it`** (DOI redirect + unsubscribe links — without it the
-confirmation never reaches the site), `NEXT_PUBLIC_SITE_URL=https://italianrainforest.it`,
-`NEWSLETTER_TOKEN_SECRET`, `NEWSLETTER_CRON_SECRET`, `CRON_SECRET`, `DATA_REFRESH_SECRET`,
-`DATA_REVALIDATE_SECONDS=21600`, `BREVO_API_KEY`, `BREVO_WEBHOOK_SECRET`, `BREVO_SMTP_HOST`,
-`BREVO_SMTP_PORT=587`, `BREVO_SMTP_USER`, `BREVO_SMTP_PASSWORD`, `BREVO_SMTP_FROM` (info@italianrainforest.org)
-(lists 7 / 14 and templates 2 / 10 / 11 are constants in the code, not variables),
-`INTERNAL_NOTIFICATION_EMAIL=info@italianrainforest.org`, `AIRTABLE_TOKEN`, `AIRTABLE_BASE_ID`,
-`AIRTABLE_TABLE`, `AIRTABLE_VIEW` (read-only data), `AIRTABLE_SYNC_PAT`, `AIRTABLE_SYNC_BASE_ID`,
-`AIRTABLE_USER_REQUESTS_TABLE_ID`, `AIRTABLE_NEWSLETTER_SUBSCRIBERS_TABLE_ID`,
-`AIRTABLE_NEWSLETTER_UNSUBSCRIBERS_TABLE_ID`, `EXPORT_COLUMNS=public`.
-Guard at first deploy: `INTEGRATIONS_DISABLED=all`, `NEWSLETTER_WELCOME_ENABLED=false`,
-`SIGNUP_WELCOME_ENABLED=false`, `INTERNAL_NOTIFICATIONS_DISABLED=true` (opened in §6 step 6).
-Compare names with `vercel env ls preview` (same set, Production values).
+Start from the Preview set (`vercel env ls preview --scope rainmakers3`, names only) and give
+each its Production value:
+- Data: `AIRTABLE_TOKEN`, `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE`, `AIRTABLE_VIEW`, `DATA_REVALIDATE_SECONDS=21600`,
+  `DATA_REFRESH_SECRET`, `CRON_SECRET`, `EXPORT_COLUMNS=public`, `NEXT_PUBLIC_SITE_URL=https://italianrainforest.it`.
+- Supabase / consent: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `PRIVACY_POLICY_VERSION`, `NEWSLETTER_CONSENT_VERSION`.
+- Newsletter: **`NEWSLETTER_PUBLIC_URL=https://italianrainforest.it`** (DOI redirect, unsubscribe links,
+  `IRF_UNSUBSCRIBE_URL` — without it the confirmation never reaches the site), `NEWSLETTER_TOKEN_SECRET`,
+  `NEWSLETTER_CRON_SECRET`.
+- Brevo: `BREVO_API_KEY`, `BREVO_LIST_ID=7`, `BREVO_SIGNUP_LIST_ID=14`, `BREVO_DOI_TEMPLATE_ID=11`,
+  `BREVO_RADAR_WELCOME_TEMPLATE_ID=2` (or `_IT` / `_EN`), `BREVO_SIGNUP_TEMPLATE_ID=10`, `BREVO_WEBHOOK_SECRET`,
+  `BREVO_CONTACT_ATTRIBUTES` (as Preview; `IRF_UNSUBSCRIBE_URL` is always added by the code),
+  `BREVO_SMTP_HOST`, `BREVO_SMTP_PORT=587`, `BREVO_SMTP_USER`, `BREVO_SMTP_PASSWORD`, `BREVO_SMTP_FROM`,
+  `INTERNAL_NOTIFICATION_EMAIL=info@italianrainforest.org`.
+- Airtable CRM: `AIRTABLE_SYNC_PAT`, `AIRTABLE_SYNC_BASE_ID`, `AIRTABLE_USER_REQUESTS_TABLE_ID`,
+  `AIRTABLE_NEWSLETTER_SUBSCRIBERS_TABLE_ID`, `AIRTABLE_NEWSLETTER_UNSUBSCRIBERS_TABLE_ID`.
+- Guard at first deploy: `INTEGRATIONS_DISABLED=all`, `NEWSLETTER_WELCOME_ENABLED=false`,
+  `SIGNUP_WELCOME_ENABLED=false`, `INTERNAL_NOTIFICATIONS_DISABLED=true` (opened in §6 step 6).
 
 ## 6. Launch day (in this order)
 
 1. **Freeze**: no Airtable master edits during the release; `npm run data:live-check` OK.
 2. **Backup** (§4).
 3. **Merge** `preview/italianrainforest` → `main` (pull request, review, no force-push). Production deploy
-   from `main`; check that the deployment sha = the merge commit and that it runs with the closed guard (§5).
+   from `main`; deployment sha = the merge commit; closed guard (§5).
 4. **Domain**: Vercel → project → Domains → add `italianrainforest.it` (+ `www` redirect); the owner sets the
    DNS records Vercel shows at the registrar (separate approval — DNS is never changed by Claude). Wait
    for the certificate; `https://italianrainforest.it/it` answers 200.
-5. **Public smoke test** (integrations still closed): `/it`, `/en`, map, database, filters, infographic,
-   FAQ numbers, embeds, `/api/players` (count = live check, 0 startups, no reserved field), robots /
-   sitemap with the official domain, `/it/privacy` final text.
+5. **Public smoke test** (integrations still closed): `/it`, `/en`, map, database, filters (FAMILY OFFICES /
+   HOLDINGS = 21), infographic, FAQ numbers, embeds, `/api/players` (count = live check, 0 startups, no
+   reserved field), robots / sitemap with the official domain, `/it/privacy` final text.
 6. **Open the gate** (Production only): `INTEGRATIONS_SYNC_NOT_BEFORE` = now (UTC, ISO), `INTEGRATIONS_DISABLED`
    removed, `NEWSLETTER_WELCOME_ENABLED=true` + `NEWSLETTER_WELCOME_ACTIVE_FROM` = now,
    `SIGNUP_WELCOME_ENABLED=true` + `SIGNUP_WELCOME_ACTIVE_FROM` = now, `INTERNAL_NOTIFICATIONS_DISABLED=false`;
-   redeploy. Every row created before "now" (QA, held real rows, Preview tests) is never sent.
+   redeploy. Every consent / registration given before "now" (QA, held real rows, Preview tests) is never sent.
 7. **Brevo template links**: `npm run brevo:launch-links` (dry run: template 2 has 2 Preview links), then
    `npm run brevo:launch-links -- --apply --backup-dir=C:/Users/charl/ItalianRainforest-data/brevo-launch`.
-   Only templates 2 / 10 / 11, only the link origin. Not before step 4 works (no link to a site not live).
+   Only templates 2 / 10 / 11, only the link origin. Not before step 4 works.
 8. **Webhook**: Brevo → Settings → Webhooks → 2718348 (marketing, `unsubscribed`): URL
    `https://italianrainforest.it/api/newsletter/brevo-webhook`, authentication Token = Production
-   `BREVO_WEBHOOK_SECRET`. Do not create a second IRF webhook. Never touch 2717970 (Rainmakers).
+   `BREVO_WEBHOOK_SECRET`. No second IRF webhook. Never touch 2717970 (Rainmakers).
    Check: a POST with a wrong token → 401.
 9. **Reconciliation cron** (Supabase SQL, verify the job id first — `select jobid, jobname from cron.job`):
    ```
@@ -128,16 +127,14 @@ Compare names with `vercel env ls preview` (same set, Production values).
    ```
    Check the next two runs: `cron.job_run_details` succeeded, `net._http_response` 200.
 10. **Close the Preview**: `INTEGRATIONS_DISABLED=all`, `INTERNAL_NOTIFICATIONS_DISABLED=true` on Preview,
-    redeploy the Preview (it keeps working for visual review, nothing leaves).
-11. **Monthly database sync** (already configured, unchanged): Vercel Cron `0 3 1 * *` → `/api/data/refresh`
-    (Production only, `CRON_SECRET`); GitHub Actions `monthly-data-sync.yml` opens the data pull request;
-    first ordinary run 2027-01-01.
+    redeploy the Preview (visual review only, nothing leaves).
+11. **Monthly database sync** (unchanged): Vercel Cron `0 3 1 * *` → `/api/data/refresh` (Production only,
+    `CRON_SECRET`); GitHub Actions `monthly-data-sync.yml` opens the data pull request; first run 2027-01-01.
 12. **Final real test** with the authorised address only (info@italianrainforest.org): RADAR form → DOI →
     `https://italianrainforest.it/it/newsletter/confirmed` → welcome (once) → "Unsubscribe" →
     `/it/newsletter/unsubscribe` → confirm; one download sign-up; one update request. Check Supabase,
     Airtable (USERS REQUESTS / SUBSCRIBED / UNSUBSCRIBED), Brevo lists 7 / 14, one internal notification
-    per submission (none from the Preview). Then delete only these test rows / records / the test contact
-    if it did not exist before, and restore list memberships.
+    per submission (none from the Preview). Then delete only these test rows / records / contact.
 
 ## 7. No double notifications, no double webhooks
 
@@ -149,9 +146,11 @@ Compare names with `vercel env ls preview` (same set, Production values).
 
 ## 8. Real contacts and backlog
 
-- `INTEGRATIONS_SYNC_NOT_BEFORE` = go-live time: nothing created before it is synced or emailed.
+- `INTEGRATIONS_SYNC_NOT_BEFORE` = go-live time. For RADAR the gate compares it with the contact's
+  **latest consent** (not the row creation): an old consent never leaves; a new consent given on the
+  live site is served even if the row is older (same person, new double opt-in).
 - Welcome `*_ACTIVE_FROM` = go-live time: never retroactive.
-- QA addresses `test-irf-qa+…@example.com` never leave. UNSUBSCRIBED / BLOCKED contacts are never reactivated.
+- QA addresses `test-irf-qa+…@example.com` never leave. UNSUBSCRIBED / BLOCKED never reactivated.
 - Never import historical contacts; never touch GOCCE or Rainmakers lists, templates, automations.
 
 ## 9. Monitoring (first week)
@@ -160,7 +159,8 @@ Compare names with `vercel env ls preview` (same set, Production values).
   `[notify:*]` (codes only).
 - Supabase: `brevo_sync_status = 'ERROR'` / `airtable_sync_status = 'ERROR'`, `WELCOME_FAILED` with
   `ambiguous: true`, `cron.job_run_details`, `net._http_response`.
-- Brevo transactional logs for templates 2 / 10 / 11 (delivered / bounced / blocked).
+- Brevo transactional logs for templates 2 / 10 / 11 (delivered / bounced / blocked); transactional
+  blocklist (`/v3/smtp/blockedContacts`) — a one-click `List-Unsubscribe` from a mail client lands there.
 
 ## 10. Rollback
 
@@ -168,6 +168,89 @@ Compare names with `vercel env ls preview` (same set, Production values).
 - Integrations: `INTEGRATIONS_DISABLED=all` + redeploy (nothing leaves; Supabase keeps storing).
 - Cron: `select cron.alter_job(job_id := <id>, active := false);`
 - Webhook: point 2718348 back to the Preview or disable it in the Brevo UI.
-- Templates: restore from the `--backup-dir` JSON (`htmlContent`) with a PUT, or edit in the Brevo UI.
+- Templates: restore `htmlContent` from the backup JSON with a PUT, or edit in the Brevo UI.
 - Domain: remove it from the project (the owner restores the previous DNS).
 - Database: migrations are additive — no schema rollback; data stays.
+
+## 11. Webhook test (real, before the launch, test contact only)
+
+Brevo fires webhook 2718348 only for a **campaign** unsubscription, so the real test needs a
+campaign. `npm run brevo:webhook-test` sends it to the RADAR list and refuses unless that list
+contains exactly the authorised test contact (checked at creation and again immediately before
+the send). Run it before the launch, while list 7 has no real subscriber. Locally the kill
+switch of `.env.local` blocks it: prefix the commands with `INTEGRATIONS_DISABLED=none`.
+
+1. Subscribe info@italianrainforest.org on the Preview (double opt-in, confirm). `npm run brevo:webhook-test` → "ready".
+2. `npm run brevo:webhook-test -- create` → draft `[IRF TEST] webhook unsubscribe …` (footer = real campaign footer).
+3. `npm run brevo:webhook-test -- send <id>`; open the email; check the first link points to
+   `/it/newsletter/unsubscribe?t=…` (list-only link from `IRF_UNSUBSCRIBE_URL`) but **click the second one**
+   (Brevo "Disiscriviti da tutte le email marketing").
+4. Checks: Brevo contact `emailBlacklisted = true`; Supabase row UNSUBSCRIBED, channel BREVO, one event
+   `brevo:unsubscribe:…`; Airtable record in UNSUBSCRIBED USERS, removed from SUBSCRIBED USERS; a second
+   delivery of the same event → `duplicate`.
+5. Cleanup: `npm run brevo:webhook-test -- unblock` (test contact only), delete the test rows (Supabase
+   subscriber + events, Airtable records), remove the contact from list 7 if still there.
+
+Simulated (mocks, every test run): webhook auth, batched / duplicate / stale / other-list / no-list events,
+list-only site unsubscription, Brevo failure + retry. Real so far: only the site path (T07).
+
+## 12. Real sign-up captured on the Preview (quarantined)
+
+- Row `b6673f93…` (gmail.com), 2026-12-04 17:32 UTC, PENDING, two CONSENT_GIVEN events (the visitor
+  retried: the Preview answered "unavailable" because the gate held the double opt-in), privacy
+  version `draft-2026-11`, no double opt-in ever sent, not in Brevo, not in Airtable.
+- It stays as it is: not deleted, not emailed, not moved. After the launch the cut-off (§8) keeps it held
+  for ever, because its consent predates the go-live and was given under a draft privacy notice.
+- If the same person subscribes on the live site, the new consent opens a normal double opt-in on the same
+  row (final privacy version, original consent history kept). Nobody contacts them otherwise.
+- Retention: delete it (subscriber + events) when the final privacy notice's retention period for
+  unconfirmed sign-ups expires, or on request; owner decision, manual SQL, logged.
+
+## 13. Airtable security — residual risk
+
+- Personal access tokens are scoped per base, never per table (all plans). `AIRTABLE_SYNC_PAT` can therefore
+  technically write every table of base IRF, including the master.
+- In place: application allowlist of the three CRM tables (`assertWritableTable()`, master refused before any
+  HTTP call); a separate read-only token for the data (`AIRTABLE_TOKEN`, refused if equal to the write
+  token); secrets only in server env.
+- Finer control available on Team / Business / Enterprise plans: **table editing permissions** (honoured by
+  the API). Restrict editing of the master table to named collaborators, and create the CRM token from a
+  dedicated collaborator who is not among them: the token then cannot modify the master even if the code
+  were wrong. Cost: one extra seat. Owner decision; nothing moved, no base or table changed.
+- Residual risk without it: a code defect or a leaked `AIRTABLE_SYNC_PAT` could alter the master. Mitigation:
+  revoke and regenerate the token; Airtable record history / snapshots to restore.
+
+## 14. Brevo copy changed on 2026-12-04 (for review)
+
+- Template 10 footer: "Email di servizio inviata in seguito alla registrazione sul sito ItalianRainforest.it:
+  non comporta l'iscrizione a Rainforest Radar né ad altre newsletter." (+ EN), then "Domande sui tuoi dati o
+  richieste di non essere più contattato: info@italianrainforest.org". Preheader "Benvenuto nella community di
+  Italian Rainforest".
+- Template 11 footer: "Ricevi questa email perché con questo indirizzo è stata richiesta l'iscrizione a
+  Rainforest Radar. Senza la tua conferma non verrai iscritto e non riceverai altre email." (+ EN), then
+  "Assistenza: info@italianrainforest.org". Preheader "Conferma la tua iscrizione a Rainforest Radar".
+- RADAR campaign footer (`campaignFooter()` in `src/lib/news.ts`): "Disiscriviti da Rainforest Radar (le altre
+  comunicazioni non cambiano) · Disiscriviti da tutte le email marketing".
+
+## 15. Final checklist — 15 December 2026
+
+Before (owner):
+- [ ] Privacy notice approved; final privacy / consent versions chosen
+- [ ] Template 10 / 11 footers and campaign footer approved (§14)
+- [ ] Webhook real test passed and cleaned up (§11) — or explicitly postponed
+- [ ] Airtable token risk accepted or table editing permissions set (§13)
+- [ ] Production secrets generated and stored (§3); Production variables set with the closed guard (§5)
+- [ ] `npm run data:live-check` OK; lint, typecheck, unit, build, e2e green on the release commit
+
+Launch day (in order, each with approval):
+- [ ] Freeze + backups (§4) + tag
+- [ ] Merge to `main`, Production deploy (guard closed)
+- [ ] Domain + DNS (owner) + certificate
+- [ ] Public smoke test
+- [ ] Gate opened with cut-off / activation dates = now, redeploy
+- [ ] `brevo:launch-links -- --apply`
+- [ ] Webhook 2718348 → Production URL + Production token (401 check)
+- [ ] Cron job → Production URL + Vault secret (two runs 200)
+- [ ] Preview closed (`INTEGRATIONS_DISABLED=all`, notifications off)
+- [ ] Final real test with info@ + cleanup
+- [ ] Monitoring for one week (§9); rollback ready (§10)

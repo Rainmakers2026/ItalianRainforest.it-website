@@ -188,7 +188,7 @@ const RADAR = {
 const ext = createIntegrationsMock({
   brevoKey: RADAR.brevoKey,
   listId: RADAR.listId,
-  attributes: ['FIRSTNAME', 'LASTNAME', 'LANGUAGE', 'SUPABASE_ID', 'SOURCE', 'SOURCE_FORM'],
+  attributes: ['FIRSTNAME', 'LASTNAME', 'LANGUAGE', 'SUPABASE_ID', 'SOURCE', 'SOURCE_FORM', 'IRF_UNSUBSCRIBE_URL'],
   airtablePat: RADAR.pat,
   baseId: RADAR.baseId,
   subscribersTable: RADAR.subs,

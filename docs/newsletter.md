@@ -117,16 +117,32 @@ Setup (Brevo UI, by the owner):
 4. Marketing webhook: event `unsubscribed`, URL `https://<site>/api/newsletter/brevo-webhook`,
    `auth: { type: "bearer", token: <BREVO_WEBHOOK_SECRET> }`.
 
-### Blocking check: GOCCE isolation
+### Email categories and unsubscription (verified 2026-12-04)
 
-The Brevo developer docs reached do not state whether the default campaign unsubscribe link
-blocklists the contact for the whole account (`emailBlacklisted`) or only removes them from
-the list (`listUnsubscribed`). If it blocklists account-wide, a RADAR unsubscription would
-also stop GOCCE (same Brevo account). **Do not activate the integration until this is
-verified** in the Brevo account (unsubscription page / list-level unsubscription settings,
-or a test contact). The code handles both: a list unsubscription of the RADAR list, or an
-account-level blocklist, both mean UNSUBSCRIBED for RADAR; a removal from another list is
-ignored.
+One Brevo account serves Italian Rainforest, Rainmakers and GOCCE, so an unsubscription must
+never reach further than the person asked. Verified behaviour of Brevo:
+- `{{ unsubscribe }}` in a **transactional** template adds the address to the transactional
+  blocklist of the sender (real test T07, 2026-12-04): no further transactional email (double
+  opt-in, welcome) reaches it, and it is NOT removed from the RADAR list.
+- `{{ unsubscribe }}` in a **campaign** blocklists the contact for every marketing campaign of
+  the account (Brevo docs and community; no list-only mode). Brevo also adds a
+  `List-Unsubscribe` header (Gmail / Outlook one-click) with the same effect.
+
+| Email | Category | Unsubscribe mechanism |
+|---|---|---|
+| Double opt-in (template 11) | service (confirmation of a request) | none needed: without the click nothing happens; footer says so. No `{{ unsubscribe }}` (it would block the confirmation of a later request) |
+| SIGNUP welcome (template 10) | service, once per registration | none (not marketing; does not subscribe to anything); footer: why it was received + `info@italianrainforest.org` for data requests / objection |
+| RADAR welcome (template 2) | first newsletter email after the double opt-in | site link `{{ params.UNSUBSCRIBE_URL }}` → `/newsletter/unsubscribe` → RADAR list only |
+| RADAR campaigns (`npm run news`) | newsletter (marketing) | 1) `{{ contact.IRF_UNSUBSCRIBE_URL }}` → same signed site link → RADAR list only; 2) Brevo `{{ unsubscribe }}` labelled "all marketing emails" (mandatory, account-wide; caught by the webhook) |
+| Internal notifications | internal SMTP to the team | not applicable |
+
+`IRF_UNSUBSCRIBE_URL` is a Brevo text attribute (created 2026-12-04) written at every double
+opt-in request (`startDoubleOptIn`), so it is on the contact when it joins the RADAR list. A
+contact without it still sees the mandatory Brevo link (`{% if %}` in `campaignFooter()`).
+Blocklists, objections and Brevo preferences are never lifted by the code; the only unblock is
+`npm run brevo:webhook-test -- unblock`, for the authorised test contact after a test.
+Both paths end as UNSUBSCRIBED for RADAR in Supabase (site: channel WEBSITE; Brevo: webhook,
+channel BREVO); a removal from another list is ignored.
 
 **Ambiguous events (no `list_id`, 2026-12-02).** An event without a list never unsubscribes on
 its own: the webhook asks Brevo (`GET /v3/contacts/{email}`) and applies UNSUBSCRIBED only if
@@ -251,8 +267,11 @@ worst the visitor receives a second confirmation email for the same cycle (same 
 - CRM base: **`appvqTL4nbC6uzOQ6`** (base IRF, CRM tables only), in `.env.local` and Vercel
   Preview as `AIRTABLE_SYNC_BASE_ID`.
 - Backlog quarantine: `INTEGRATIONS_SYNC_NOT_BEFORE=2026-12-04T14:30:00Z` (local and Preview):
-  rows created before it (QA rows and one unverifiable sign-up of 2026-12-03) are never synced
-  or emailed.
+  consents given before it (QA rows, one unverifiable sign-up of 2026-12-03, a real gmail.com
+  sign-up made on the public Preview on 2026-12-04) are never synced or emailed. The gate compares
+  the cut-off with the contact's LATEST consent (`latestConsentAt`, events CONSENT_GIVEN /
+  RESUBSCRIBE_REQUESTED), not with the row creation: the same person subscribing again after the
+  go-live gets a new double opt-in under the final privacy notice.
 
 ## 6. Reconciliation and error handling
 
