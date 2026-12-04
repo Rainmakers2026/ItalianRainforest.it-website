@@ -106,11 +106,13 @@ describe('official taxonomy', () => {
     expect(labelOf(categoryFromSource('BANCHE PER STARTUP')!).en).toBe('STARTUP BANKS');
   });
 
-  it('public snapshot: every player classified in one of the 21 types, counts add up per type and per kind', () => {
+  it('public snapshot: every player classified in one of the 21 types (or TO VERIFY / ABROAD), counts add up per type and per kind', () => {
     const snap = JSON.parse(readFileSync('data/snapshot/irf-records.json', 'utf8')) as { records: RawRecord[] };
     const players = buildPublicDataset(snap.records, { logos: {}, geo: {} } as never).players;
     const twenty = new Set<string>(CATEGORY_FAMILIES.flatMap((f) => f.categories));
-    expect(players.filter((p) => p.categories.length !== 1 || !twenty.has(p.categories[0]!)).map((p) => p.name)).toEqual([]);
+    // TO VERIFY and ABROAD are values of the master, public outside the four families (owner decision 2026-12-04).
+    const outside = new Set(['unclassified', 'abroad']);
+    expect(players.filter((p) => p.categories.length !== 1 || !(twenty.has(p.categories[0]!) || outside.has(p.categories[0]!))).map((p) => p.name)).toEqual([]);
     const stats = computeStats({
       players,
       updatedAt: '2026-11-24T00:00:00Z',
@@ -119,6 +121,7 @@ describe('official taxonomy', () => {
       warnings: [],
     } as never);
     expect(stats.categoryCounts.reduce((s, c) => s + c.count, 0)).toBe(stats.total);
-    expect(Object.values(stats.familyCounts as Record<string, number>).reduce((s, n) => s + n, 0)).toBe(stats.total);
+    const outsideCount = stats.categoryCounts.filter((c) => outside.has(c.key)).reduce((s, c) => s + c.count, 0);
+    expect(Object.values(stats.familyCounts as Record<string, number>).reduce((s, n) => s + n, 0) + outsideCount).toBe(stats.total);
   });
 });

@@ -1,0 +1,74 @@
+# Monthly data sync — 1st of every month, 03:00 UTC (first run: 2027-01-01).
+# Same pipeline as the extraordinary pre-launch sync of 2026-12-04: `npm run data:sync -- --write`
+# (docs/data-sync.md). It refreshes the static parts of the site (snapshot / reference, new
+# coordinates, new logos, infographic PNG / PDF, monthly perimeter, validation report), runs the
+# checks and opens a pull request: nothing is pushed to main or deployed without a review.
+# The live data itself (map, database, profiles, filters, counts, downloads, embeds) is refreshed
+# at the same time by the Vercel Cron in vercel.json (GET /api/data/refresh).
+#
+# Scheduled workflows run from the default branch: active once this file is on main.
+# Repository secrets needed (read-only Airtable token, never AIRTABLE_SYNC_PAT):
+#   AIRTABLE_TOKEN, AIRTABLE_BASE_ID, AIRTABLE_TABLE, AIRTABLE_VIEW
+name: Monthly data sync
+
+on:
+  schedule:
+    - cron: '0 3 1 * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: data-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '25'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Sync from Airtable "IRF Public" (read-only)
+        run: npm run data:sync -- --write
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
+          AIRTABLE_TABLE: ${{ secrets.AIRTABLE_TABLE }}
+          AIRTABLE_VIEW: ${{ secrets.AIRTABLE_VIEW }}
+          # Outbound integrations stay closed: the sync never calls Supabase, Brevo or SMTP.
+          INTEGRATIONS_DISABLED: all
+          INTERNAL_NOTIFICATIONS_DISABLED: 'true'
+
+      - name: Checks
+        run: |
+          npm run lint
+          npm run typecheck
+          npm test
+
+      - name: Open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          month=$(TZ=Europe/Rome date +%Y-%m)
+          branch="data-sync/${month}"
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard data public docs)" ]; then
+            echo "No change: nothing to publish."; exit 0
+          fi
+          git config user.name "irf-data-sync"
+          git config user.email "irf-data-sync@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data public/infographic public/logos docs/data-sync-report.md
+          git commit -m "Monthly data sync ${month} (IRF Public)"
+          git push origin "$branch"
+          gh pr create --base "${{ github.event.repository.default_branch }}" --head "$branch" \
+            --title "Monthly data sync ${month}" --body-file docs/data-sync-report.md

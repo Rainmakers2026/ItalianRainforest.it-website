@@ -142,7 +142,8 @@ describe('public APIs on the snapshot source (route handlers)', () => {
     // MAIN TYPE is the only classification: one category per player.
     expect(players.every((p) => p.categories.length === 1 && !!p.mainType)).toBe(true);
     // Publishable VENTURE BUILDER/STARTUP STUDIO players are included.
-    expect(players.filter((p) => (p.mainType ?? '').replace(/\s*\/\s*/g, '/') === 'VENTURE BUILDER/STARTUP STUDIO').length).toBeGreaterThan(10);
+    // (master label: VENTURE BUILDER/STARTUP STUDIO in the 2026-12-02 export, VENTURE BUILDERS / STARTUP STUDIOS since)
+    expect(players.filter((p) => /^VENTURE BUILDERS?\/STARTUP STUDIOS?$/.test((p.mainType ?? '').replace(/\s*\/\s*/g, '/'))).length).toBeGreaterThan(10);
   });
 
   it('complete download (GET scope=all): every public player, public columns only, CSV filename', async () => {

@@ -1,10 +1,11 @@
 {
- "_about": "Column names and order of the Rainmakers OS export, written by scripts/import-irf-csv.mjs. Names only: no values.",
- "source": "irf-database.csv",
+ "_about": "Column names and order of the Rainmakers OS master (Airtable table, Metadata API), written by scripts/data-sync.mts. Names only: no values.",
+ "source": "airtable",
  "columns": [
   "COMPANY NAME",
   "WEBSITE",
-  "REFERENCE",
+  "REFERENCE SURNAME",
+  "REFERENCE NAME",
   "SHORT DESCRIPTION",
   "INFORMATION SOURCE",
   "MAIN TYPE",
@@ -17,6 +18,7 @@
   "INDUSTRY",
   "STATUS",
   "GOOGLE MAPS LINK",
-  "LOGO"
+  "LOGO",
+  "Pasted field 1"
  ]
 }

@@ -264,6 +264,3358 @@
    "h": 246,
    "tone": "dark",
    "scrapedFrom": "https://www.opstart.it/frontend/assets/icons/square-opstart.svg"
+  },
+  "irf_9683c02dde87c0": {
+   "src": "/logos/players/373243533439736e.webp",
+   "onLight": null,
+   "w": 127,
+   "h": 103,
+   "tone": "dark",
+   "scrapedFrom": "https://resources.vino.com/vino75-front/3.0.5233/images/frontend/apple-touch-icon.png?v=2bQ5XX3G7p"
+  },
+  "irf_76296ad511ee5c": {
+   "src": "/logos/players/2dbd627aa940d26d.webp",
+   "onLight": null,
+   "w": 290,
+   "h": 390,
+   "tone": "dark",
+   "scrapedFrom": "https://www.parco3a.org/wp-content/uploads/2024/01/logo.svg"
+  },
+  "irf_b875d2eb2d93f0": {
+   "src": "/logos/players/2ca0519799ae1063.webp",
+   "onLight": "/logos/players/2ca0519799ae1063-d.webp",
+   "w": 640,
+   "h": 116,
+   "tone": "light",
+   "scrapedFrom": "https://5social.it/wp-content/uploads/2025/12/logo-5social-bianco.svg"
+  },
+  "irf_2e3eac9246b81d": {
+   "src": "/logos/players/75ee77bcf38ef9b9.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 112,
+   "tone": "dark",
+   "scrapedFrom": "https://91c.it/wp-content/themes/91c/images/91C-space.svg"
+  },
+  "irf_9792308f33f801": {
+   "src": "/logos/players/0b93ea69ab57b681.webp",
+   "onLight": null,
+   "w": 606,
+   "h": 66,
+   "tone": "dark",
+   "scrapedFrom": "https://imgcdn.agendadigitale.eu/wp-content/uploads/2024/01/30123707/agenda_digitale-1.png"
+  },
+  "irf_01324f5cde3499": {
+   "src": "/logos/players/49f926623223710d.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 153,
+   "tone": "dark",
+   "scrapedFrom": "https://www.ahk-italien.it/static/images/ahk-logos/ahk_italy.svg"
+  },
+  "irf_a3fb997f24f276": {
+   "src": "/logos/players/c1066868c608b68a.webp",
+   "onLight": null,
+   "w": 560,
+   "h": 89,
+   "tone": "dark",
+   "scrapedFrom": "https://www.festivalmetaverso.it/wp-content/uploads/2018/10/logo-ai-vr-2026.png"
+  },
+  "irf_0f81467ea2da62": {
+   "src": "/logos/players/e08837f0a6b106f3.webp",
+   "onLight": null,
+   "w": 335,
+   "h": 385,
+   "tone": "dark",
+   "scrapedFrom": "https://aimagister.it/wp-content/uploads/2024/06/cropped-cropped-cropped-cropped-AI-Magister_logo.png"
+  },
+  "irf_5b64636c5b0bf4": {
+   "src": "/logos/players/b5939c4c34a3829a.webp",
+   "onLight": null,
+   "w": 400,
+   "h": 85,
+   "tone": "dark",
+   "scrapedFrom": "https://cdn.prod.website-files.com/68b54775a30c0622e74644f3/6a4fc7c93edc15d4a16e75d7_Loghi%20sito%20AI%20Startup%20School.png"
+  },
+  "irf_e1f04c173651e8": {
+   "src": "/logos/players/4d393dd868a87063.webp",
+   "onLight": null,
+   "w": 220,
+   "h": 71,
+   "tone": "dark",
+   "scrapedFrom": "https://familyofficer.it/wp-content/uploads/2020/12/aifo_logo-new.jpg"
+  },
+  "irf_7d4016c69511dc": {
+   "src": "/logos/players/ade63bc629361076.webp",
+   "onLight": "/logos/players/ade63bc629361076-d.webp",
+   "w": 307,
+   "h": 459,
+   "tone": "light",
+   "scrapedFrom": "https://aifti.it/wp-content/uploads/2023/08/logo_aifti_coming_soon_v2.png"
+  },
+  "irf_78aac2f99dd7e4": {
+   "src": "/logos/players/e96adac37df055d0.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 153,
+   "tone": "dark",
+   "scrapedFrom": "https://aiternalex.com/wp-content/uploads/2022/07/Aiternalex_Logo.png"
+  },
+  "irf_5d2539113fed89": {
+   "src": "/logos/players/10855ddcff3072cd.webp",
+   "onLight": "/logos/players/10855ddcff3072cd-d.webp",
+   "w": 388,
+   "h": 200,
+   "tone": "light",
+   "scrapedFrom": "inline svg"
+  },
+  "irf_d852c275f50185": {
+   "src": "/logos/players/491419523ee9a41f.webp",
+   "onLight": null,
+   "w": 408,
+   "h": 133,
+   "tone": "dark",
+   "scrapedFrom": "https://cdn.prod.website-files.com/6853bc0ca4b5ba857d264fd1/6890d5b790ca52a57300e9e6_Logo.svg"
+  },
+  "irf_6f35563ac15d1e": {
+   "src": "/logos/players/c1775582a93e5460.webp",
+   "onLight": null,
+   "w": 333,
+   "h": 114,
+   "tone": "dark",
+   "scrapedFrom": "https://aixia.it/wp-content/uploads/2018/09/LOGO_AIIA_orizzontale.png"
+  },
+  "irf_32a982eb44e6da": {
+   "src": "/logos/players/9e1a17beec42066b.webp",
+   "onLight": null,
+   "w": 323,
+   "h": 101,
+   "tone": "dark",
+   "scrapedFrom": "https://www.algebris.com/wp-content/themes/algebris/assets/images/logo-dark.png"
+  },
+  "irf_6a2284071157c6": {
+   "src": "/logos/players/08fe84155333e7f5.webp",
+   "onLight": null,
+   "w": 373,
+   "h": 133,
+   "tone": "dark",
+   "scrapedFrom": "https://cdn.prod.website-files.com/68396f7da9b564854bd712be/68396f7da9b564854bd71557_Orange-logo%201.svg"
+  },
+  "irf_9cff3af3245aa1": {
+   "src": "/logos/players/0f0a690cc5846aa0.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 118,
+   "tone": "dark",
+   "scrapedFrom": "https://framerusercontent.com/images/P2jz99jlpiXlcoOGVza5gtnH8NQ.png"
+  },
+  "irf_d951cd9ad3097f": {
+   "src": "/logos/players/01a829a476ccedae.webp",
+   "onLight": "/logos/players/01a829a476ccedae-d.webp",
+   "w": 640,
+   "h": 202,
+   "tone": "light",
+   "scrapedFrom": "https://alba-robot.com/wp-content/uploads/2026/01/ALBA_LOGO_RETT_editable_RGB-1.png"
+  },
+  "irf_41107166981a00": {
+   "src": "/logos/players/c1c71325eb870ed4.webp",
+   "onLight": null,
+   "w": 255,
+   "h": 138,
+   "tone": "dark",
+   "scrapedFrom": "https://cdn.prod.website-files.com/5ba91ae507b43d82797197a7/5bb257deb8fdc2a4d036efd2_Logo%20AE%20mini.png"
+  },
+  "irf_404bf7965e40e6": {
+   "src": "/logos/players/bc991709430e4f04.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 88,
+   "tone": "dark",
+   "scrapedFrom": "https://amna.studio/wp-content/uploads/2024/10/amna_combination_mark_blue.svg"
+  },
+  "irf_1a8943f31d3953": {
+   "src": "/logos/players/09af22507a12dd10.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 213,
+   "tone": "dark",
+   "scrapedFrom": "https://www.ancilab.it/up/logo-ancilab-societa-benefit.svg"
+  },
+  "irf_3550e82d69571c": {
+   "src": "/logos/players/84d518bf9e4e639b.webp",
+   "onLight": null,
+   "w": 280,
+   "h": 121,
+   "tone": "dark",
+   "scrapedFrom": "https://angels4women.com/wp-content/uploads/2018/11/A4W-logo-piccolo.png"
+  },
+  "irf_c4f73265a1ae3f": {
+   "src": "/logos/players/338b80033930e254.webp",
+   "onLight": null,
+   "w": 200,
+   "h": 55,
+   "tone": "dark",
+   "scrapedFrom": "https://www.anitec-assinform.it/imgpub/2064130/0/0/aa_200_blu_su_trasparente.webp"
+  },
+  "irf_45a413d950f163": {
+   "src": "/logos/players/44751aebc5f5e2d6.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 131,
+   "tone": "dark",
+   "scrapedFrom": "https://www.aorticlab.ch/wp-content/uploads/2023/09/aorticlab-logo-claim.svg"
+  },
+  "irf_a618532dd23042": {
+   "src": "/logos/players/ab998eef399bdee2.webp",
+   "onLight": null,
+   "w": 197,
+   "h": 41,
+   "tone": "dark",
+   "scrapedFrom": "https://appylab.net/wp-content/uploads/2022/10/Logo-completo-orizzontale197.png"
+  },
+  "irf_c4c2efa3d08612": {
+   "src": "/logos/players/8c6d2d7a94c2caa1.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 60,
+   "tone": "dark",
+   "scrapedFrom": "https://www.altoadigeinnovazione.it/wp-content/uploads/2020/04/sito-brand.svg"
+  },
+  "irf_8227b8a3e9a142": {
+   "src": "/logos/players/8cfb1a06cb811ca3.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 88,
+   "tone": "dark",
+   "scrapedFrom": "https://ortopedia3d.net/ortopedia-3d-logo-horizontal.png"
+  },
+  "irf_2618665fb4ed15": {
+   "src": "/logos/players/3a14a89695aaa903.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 348,
+   "tone": "dark",
+   "scrapedFrom": "https://www.arti.puglia.it/wp-content/themes/italiawp2/images/logo-def.png"
+  },
+  "irf_0d6f4b228be535": {
+   "src": "/logos/players/16c6dfd4e44619e4.webp",
+   "onLight": "/logos/players/16c6dfd4e44619e4-d.webp",
+   "w": 640,
+   "h": 172,
+   "tone": "light",
+   "scrapedFrom": "https://www.artonauti.it/wp-content/uploads/logo_Artonauti_caldo-01-1.svg"
+  },
+  "irf_b10842f80aa5fe": {
+   "src": "/logos/players/93d06cd8ccaace61.webp",
+   "onLight": null,
+   "w": 172,
+   "h": 172,
+   "tone": "dark",
+   "scrapedFrom": "https://astraincubator.com/logo192.png"
+  },
+  "irf_45b1e55564a820": {
+   "src": "/logos/players/6db7f0cde300242e.webp",
+   "onLight": null,
+   "w": 437,
+   "h": 90,
+   "tone": "dark",
+   "scrapedFrom": "https://www.assosoftware.it/wp-content/uploads/2026/03/logo26.png"
+  },
+  "irf_984c3be39ba7d2": {
+   "src": "/logos/players/cec8037234d47c1c.webp",
+   "onLight": null,
+   "w": 134,
+   "h": 116,
+   "tone": "dark",
+   "scrapedFrom": "https://www.atsinnovation.it/img/ott/KcolWWaJui-134.png"
+  },
+  "irf_99a2ac41d64f86": {
+   "src": "/logos/players/53274fd3f9d4ff45.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 238,
+   "tone": "dark",
+   "scrapedFrom": "https://www.axon.productions/wp-content/uploads/2024/09/AXON_Logo_Nuovo-1024x395.png"
+  },
+  "irf_f450f57b3b1270": {
+   "src": "/logos/players/92bc2880469f19ab.webp",
+   "onLight": null,
+   "w": 474,
+   "h": 128,
+   "tone": "dark",
+   "scrapedFrom": "https://bacnetwork.it/wp-content/uploads/2024/11/Bac-Network-Logo-7-1.png"
+  },
+  "irf_4a0ad4a3ceaae2": {
+   "src": "/logos/players/5e01191060dfe52e.webp",
+   "onLight": null,
+   "w": 412,
+   "h": 116,
+   "tone": "dark",
+   "scrapedFrom": "https://badacare.com/wp-content/uploads/2018/10/badacare-logo-bc450.webp"
+  },
+  "irf_428a56a37b3d22": {
+   "src": "/logos/players/d5c9a48d646d7c0d.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 165,
+   "tone": "dark",
+   "scrapedFrom": "https://illimity.com/assets/img/logo-illimity.png"
+  },
+  "irf_97a55d0f5fe93b": {
+   "src": "/logos/players/cc51d814d6659e50.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 147,
+   "tone": "dark",
+   "scrapedFrom": "https://www.bancamediolanum.it/static-assets/images/elementi/menu/2022/07/26/logo-bancamediolanum-positivo.svg"
+  },
+  "irf_c089c83c43e3b9": {
+   "src": "/logos/players/fc2046de11e82293.webp",
+   "onLight": "/logos/players/fc2046de11e82293-d.webp",
+   "w": 177,
+   "h": 37,
+   "tone": "light",
+   "scrapedFrom": "https://sellalab.com/wp-content/uploads/2025/05/sellalab-logo-white.png"
+  },
+  "irf_fbed4c37f1474e": {
+   "src": "/logos/players/95e8eb505f844e20.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 165,
+   "tone": "dark",
+   "scrapedFrom": "https://www.bancobpm.it/media/2022/05/logoBancoBPM.svg"
+  },
+  "irf_d01bb021135a8e": {
+   "src": "/logos/players/c6e9e8dd8e68983b.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 191,
+   "tone": "dark",
+   "scrapedFrom": "https://www.banor.it/wp-content/uploads/2025/05/logo-banor.png"
+  },
+  "irf_d030bed9fa7bbc": {
+   "src": "/logos/players/0ac0d6377e41eba1.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 181,
+   "tone": "dark",
+   "scrapedFrom": "https://baps.it/wp-content/themes/bapr2021/assets/images/ML_BAPS_Pos_Colore_RGB.svg"
+  },
+  "irf_d66872563f4f4f": {
+   "src": "/logos/players/c4415951a1d79e4b.webp",
+   "onLight": null,
+   "w": 498,
+   "h": 501,
+   "tone": "dark",
+   "scrapedFrom": "https://www.basilicatacreativa.it/wp-content/uploads/2024/05/cropped-bc_logo.png"
+  },
+  "irf_2d06c612f9f8e6": {
+   "src": "/logos/players/905ec601a98d6355.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 214,
+   "tone": "dark",
+   "scrapedFrom": "https://beeco.world/wp-content/uploads/2025/04/beeco-logo-claim.svg"
+  },
+  "irf_9db14a2cca6af1": {
+   "src": "/logos/players/17cb5c8e4b7639a4.webp",
+   "onLight": null,
+   "w": 170,
+   "h": 130,
+   "tone": "dark",
+   "scrapedFrom": "https://static-www.cittadellascienza.it/wp-content/themes/EGP-master/images/logo-citta-della-scienza.png"
+  },
+  "irf_f3f98c6ac77af9": {
+   "src": "/logos/players/7c9f0b8b465dd052.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 212,
+   "tone": "dark",
+   "scrapedFrom": "https://www.tecnopolo.it/wp-content/uploads/2021/06/Tecnopolo-Brand-Manual-7.png"
+  },
+  "irf_4a4c42c3c297eb": {
+   "src": "/logos/players/332c4ca4fc663e63.webp",
+   "onLight": null,
+   "w": 326,
+   "h": 54,
+   "tone": "dark",
+   "scrapedFrom": "https://assobiotec.federchimica.it/Custom/Asset/logo.png"
+  },
+  "irf_9b215727221236": {
+   "src": "/logos/players/1c9b5e050609b04e.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 140,
+   "tone": "dark",
+   "scrapedFrom": "https://www.animalia.care/dev/wp-content/themes/animalia/img/logo.svg"
+  },
+  "irf_f51d76ba88e31a": {
+   "src": "/logos/players/1f59d98c22550aba.webp",
+   "onLight": null,
+   "w": 636,
+   "h": 137,
+   "tone": "dark",
+   "scrapedFrom": "https://bnl.it/images/bnlsite/loghi/BNL-logo-Mega-Menu-Def.png?v=1773779819073"
+  },
+  "irf_bc9c15bdb7f9ed": {
+   "src": "/logos/players/c30c3b7101035d52.webp",
+   "onLight": null,
+   "w": 617,
+   "h": 133,
+   "tone": "dark",
+   "scrapedFrom": "inline svg"
+  },
+  "irf_1eaeacbe58d9eb": {
+   "src": "/logos/players/08a11d3a888b50fa.webp",
+   "onLight": null,
+   "w": 198,
+   "h": 48,
+   "tone": "dark",
+   "scrapedFrom": "https://www.bper.it/image/layout_set_logo?img_id=2790454317&t=1796322841603"
+  },
+  "irf_466efb897897aa": {
+   "src": "/logos/players/f0d77d51fcaa897c.webp",
+   "onLight": "/logos/players/f0d77d51fcaa897c-d.webp",
+   "w": 156,
+   "h": 36,
+   "tone": "light",
+   "scrapedFrom": "https://www.brandongroup.it/wp-content/uploads/2022/11/brandon-logo-160.webp"
+  },
+  "irf_ee4552d95c0b69": {
+   "src": "/logos/players/0deff4996997b154.webp",
+   "onLight": null,
+   "w": 464,
+   "h": 396,
+   "tone": "dark",
+   "scrapedFrom": "https://static.wixstatic.com/media/df3eed_5d6cc487360c4d20953e8749650a9abb%7Emv2.png/v1/fit/w_2500,h_1330,al_c/df3eed_5d6cc487360c4d20953e8749650a9abb%7Emv2.png"
+  },
+  "irf_1bc6122d994bb6": {
+   "src": "/logos/players/99bc74f999ef4a14.webp",
+   "onLight": null,
+   "w": 100,
+   "h": 87,
+   "tone": "dark",
+   "scrapedFrom": "https://campuscoworkingmilano.it/wp-content/uploads/elementor/thumbs/LogoCampus_icona_nero-q1v5vbeteg8w2mmwj44hrzbm7s7thgx4j2isreg7oo.png"
+  },
+  "irf_bc354f09466ae2": {
+   "src": "/logos/players/f98c28adc9b429d0.webp",
+   "onLight": "/logos/players/f98c28adc9b429d0-d.webp",
+   "w": 429,
+   "h": 131,
+   "tone": "light",
+   "scrapedFrom": "https://www.campus-party.org/wp-content/uploads/sites/9/2017/11/logocp2x.png"
+  },
+  "irf_9653caab75acea": {
+   "src": "/logos/players/ebbb5b97f0dca707.webp",
+   "onLight": null,
+   "w": 500,
+   "h": 173,
+   "tone": "dark",
+   "scrapedFrom": "https://capitalcell.com/wp-content/uploads/2022/01/Innoventures-Capital-logo.png"
+  },
+  "irf_c3c60f0266be85": {
+   "src": "/logos/players/912203cece8b76bb.webp",
+   "onLight": null,
+   "w": 87,
+   "h": 68,
+   "tone": "dark",
+   "scrapedFrom": "https://catechnologies.org/wp-content/themes/onetone/images/logo.png"
+  },
+  "irf_046ffe59ddbc35": {
+   "src": "/logos/players/39dee3db097cb295.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 85,
+   "tone": "dark",
+   "scrapedFrom": "https://www.caracol-am.com/wp-content/themes/theme-metodo/img/logo.svg"
+  },
+  "irf_ede90fe7768dfe": {
+   "src": "/logos/players/82e85bb0b0391ff0.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 276,
+   "tone": "dark",
+   "scrapedFrom": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQd0V6jXAwMWzZucwxukTAi2JrgMJcDDb47009ue17vmQ6vGMBDcDvVFGfkwmSouGjp847TMJytpIl0inIcq89ujIe4Gs5WcdgKQ4m6Rz2mv0WAjk8o7nXJB02idJ3QHX71zYBdcuuXAV3CCppvQuBJ9wz48D5xCvRj6WuGCAjlpza5bDEYuiNcRsRhxcSg=w16383"
+  },
+  "irf_29d11956a25513": {
+   "src": "/logos/players/d16c6b36d548ade4.webp",
+   "onLight": null,
+   "w": 180,
+   "h": 180,
+   "tone": "dark",
+   "scrapedFrom": "https://www.casadellostudente.net/wp-content/uploads/2021/06/cropped-logo-ufficiale-180x180.png"
+  },
+  "irf_b1aa7075a279b3": {
+   "src": "/logos/players/bef965661dea2d88.webp",
+   "onLight": "/logos/players/bef965661dea2d88-d.webp",
+   "w": 640,
+   "h": 115,
+   "tone": "light",
+   "scrapedFrom": "https://cataniacreaimpresa.it/assets/images/logo/dbhub_w.png"
+  },
+  "irf_7b1ca17347575d": {
+   "src": "/logos/players/cd5f16287a8e19e0.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 83,
+   "tone": "dark",
+   "scrapedFrom": "https://www.cavok.it/wp-content/uploads/2026/05/Cavok_logo.svg"
+  },
+  "irf_67b86242af7a97": {
+   "src": "/logos/players/b8a7adf30631a302.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 135,
+   "tone": "dark",
+   "scrapedFrom": "https://www.chambre.it/uploads/tx_obladyficheidentity/Logo_CCI_France_Italie.png"
+  },
+  "irf_d6ef29dc53a0b7": {
+   "src": "/logos/players/115f797c5afeee3c.webp",
+   "onLight": null,
+   "w": 474,
+   "h": 532,
+   "tone": "dark",
+   "scrapedFrom": "https://www.cervellotik.com/wp-content/uploads/2018/03/favicon.png"
+  },
+  "irf_b9975d68f1b789": {
+   "src": "/logos/players/83f86c17e1990423.webp",
+   "onLight": "/logos/players/83f86c17e1990423-d.webp",
+   "w": 140,
+   "h": 180,
+   "tone": "light",
+   "scrapedFrom": "https://cast.systems/wp-content/uploads/2018/07/cropped-C-1-180x180.png"
+  },
+  "irf_0491fb5856633c": {
+   "src": "/logos/players/542cd2da5385323d.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 92,
+   "tone": "dark",
+   "scrapedFrom": "https://www.cetma.it/wp-content/themes/cetma-theme/assets/images/logo.png"
+  },
+  "irf_68779406cd8fba": {
+   "src": "/logos/players/b338e5a3efb8ed10.webp",
+   "onLight": null,
+   "w": 240,
+   "h": 156,
+   "tone": "dark",
+   "scrapedFrom": "https://dl.dropboxusercontent.com/s/cbk70lwskmueuny/CB-icon-transparent.png?dl=0"
+  },
+  "irf_4d9dfde7859fd4": {
+   "src": "/logos/players/1615800b6a3a4b12.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 160,
+   "tone": "dark",
+   "scrapedFrom": "https://www.cibustec.it/img/logo/cibustec-logo.svg"
+  },
+  "irf_bddf08f222ca89": {
+   "src": "/logos/players/58a0bbb5e417933a.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 152,
+   "tone": "dark",
+   "scrapedFrom": "https://cianoshapes.com/wp-content/uploads/2024/04/Ciano-LogoBLU-copia-scaled.webp"
+  },
+  "irf_4afe23ae2e43b9": {
+   "src": "/logos/players/bf374c247372c3a9.webp",
+   "onLight": null,
+   "w": 333,
+   "h": 467,
+   "tone": "dark",
+   "scrapedFrom": "https://www.iamb.ciheam.org/wp-content/uploads/2022/08/logo_chieam_color.svg"
+  },
+  "irf_3b1670c45b2471": {
+   "src": "/logos/players/0fec89e0e6160637.webp",
+   "onLight": "/logos/players/0fec89e0e6160637-d.webp",
+   "w": 391,
+   "h": 73,
+   "tone": "light",
+   "scrapedFrom": "https://www.cira.it/cira/assets/img/cira-logo-white.png"
+  },
+  "irf_780dbcfd101a53": {
+   "src": "/logos/players/656f43a2a24430b6.webp",
+   "onLight": null,
+   "w": 140,
+   "h": 384,
+   "tone": "dark",
+   "scrapedFrom": "https://www.ciliabiotech.com/logo.png"
+  },
+  "irf_764d877f23fee2": {
+   "src": "/logos/players/af4b8f48aeb3d984.webp",
+   "onLight": "/logos/players/af4b8f48aeb3d984-d.webp",
+   "w": 625,
+   "h": 83,
+   "tone": "light",
+   "scrapedFrom": "https://www.circeus.com/cdn/shop/files/Logo_Container.svg?v=1781593927&width=1000"
+  },
+  "irf_9753936be5dfc0": {
+   "src": "/logos/players/b63357ee3762c108.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 270,
+   "tone": "dark",
+   "scrapedFrom": "https://cdn.prod.website-files.com/66571282d73b5b548f1cfeae/66702153754e3732eadb8563_0_Cleantech_logo_darkblue.svg"
+  },
+  "irf_57a24f0c7e5601": {
+   "src": "/logos/players/505ffa5efa062452.webp",
+   "onLight": "/logos/players/505ffa5efa062452-d.webp",
+   "w": 640,
+   "h": 106,
+   "tone": "light",
+   "scrapedFrom": "https://www.civmilano.com/wp-content/uploads/2022/01/CIV_LOGO_EXPORT-BIANCO-1024x170.png"
+  },
+  "irf_ca9ad67a17a4bd": {
+   "src": "/logos/players/6a4f37773c9243bc.webp",
+   "onLight": null,
+   "w": 297,
+   "h": 261,
+   "tone": "dark",
+   "scrapedFrom": "https://www.webclear.global/icon.png"
+  },
+  "irf_8677c6d8cddebb": {
+   "src": "/logos/players/7fa1371be8ab1e2c.webp",
+   "onLight": null,
+   "w": 500,
+   "h": 500,
+   "tone": "dark",
+   "scrapedFrom": "https://www.cna.it/wp-content/themes/cna-2025/img/logo-print.png"
+  },
+  "irf_91fc8f12d8621e": {
+   "src": "/logos/players/d410110363cb266b.webp",
+   "onLight": "/logos/players/d410110363cb266b-d.webp",
+   "w": 523,
+   "h": 127,
+   "tone": "light",
+   "scrapedFrom": "https://www.co-box.it/wp-content/uploads/2025/05/Logo-Cobox-White.png"
+  },
+  "irf_5f05644f72f3be": {
+   "src": "/logos/players/7c0554e5e7ddf726.webp",
+   "onLight": "/logos/players/7c0554e5e7ddf726-d.webp",
+   "w": 640,
+   "h": 51,
+   "tone": "light",
+   "scrapedFrom": "https://cloverorthopedics.com/wp-content/uploads/2024/06/CLOVER-NEXT-LOGO-BIANCO-no-payoff-scaled.png"
+  },
+  "irf_f5862abdd680c1": {
+   "src": "/logos/players/87857afd9c2a23ea.webp",
+   "onLight": "/logos/players/87857afd9c2a23ea-d.webp",
+   "w": 167,
+   "h": 82,
+   "tone": "light",
+   "scrapedFrom": "https://www.comune.milano.it/documents/20121/33422/logo-comune-milano.png/131bb033-2f39-edb3-f685-1918542dcd62?version=1.0&t=1739286005912"
+  },
+  "irf_d0d838d15c88aa": {
+   "src": "/logos/players/ac9d81b824ac98a1.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 167,
+   "tone": "dark",
+   "scrapedFrom": "https://www.confartigianato.it/storage/2025/12/logo-Confa-80@2x.png"
+  },
+  "irf_c8e4cbf5af6865": {
+   "src": "/logos/players/97d7c67821845d9d.webp",
+   "onLight": "/logos/players/97d7c67821845d9d-d.webp",
+   "w": 640,
+   "h": 99,
+   "tone": "light",
+   "scrapedFrom": "https://www.confcommercio.it/documents/20126/4842272/logo_istituzionale-new_light.png"
+  },
+  "irf_b793c1d54c8e8f": {
+   "src": "/logos/players/3a2c6adde72cc25a.webp",
+   "onLight": null,
+   "w": 384,
+   "h": 117,
+   "tone": "dark",
+   "scrapedFrom": "https://www.concreteinvesting.com/_next/image?url=%2FconcreteLogoBlack.png&w=384&q=75"
+  },
+  "irf_2a92d93b9b9ae5": {
+   "src": "/logos/players/4bfc67ea2097c5bc.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 71,
+   "tone": "dark",
+   "scrapedFrom": "https://www.cnr.it/sites/all/themes/custom/cnr03_theme/img/cnrlogo.svg?tpiktl"
+  },
+  "irf_8cbe53b188c3c1": {
+   "src": "/logos/players/f6dfdd1b3b759f94.webp",
+   "onLight": "/logos/players/f6dfdd1b3b759f94-d.webp",
+   "w": 640,
+   "h": 219,
+   "tone": "light",
+   "scrapedFrom": "https://www.unict.it/sites/all/themes/id_theme_unict/logo.svg"
+  },
+  "irf_ee0a7f8bbf2ba2": {
+   "src": "/logos/players/91c661978d7013bd.webp",
+   "onLight": "/logos/players/91c661978d7013bd-d.webp",
+   "w": 640,
+   "h": 207,
+   "tone": "light",
+   "scrapedFrom": "https://www.unipd.it/_next/image?url=https%3A%2F%2Fwwwassets.unipd.it%2Fsites%2Fdefault%2Ffiles%2Fmedia%2F2025-09%2FMarchio%2520STD%2520WHITE.svg&w=640&q=75"
+  },
+  "irf_981e14fbdce291": {
+   "src": "/logos/players/04bcaaa890caeb69.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 143,
+   "tone": "dark",
+   "scrapedFrom": "https://www.connessionifuture.it/wp-content/uploads/2026/09/cropped-Connessioni-Future-2026.png"
+  },
+  "irf_611a36072fe64d": {
+   "src": "/logos/players/130e14ec5be588e1.webp",
+   "onLight": "/logos/players/130e14ec5be588e1-d.webp",
+   "w": 640,
+   "h": 251,
+   "tone": "light",
+   "scrapedFrom": "https://www.uniss.it/themes/custom/uniss_base/images/logouniss.svg"
+  },
+  "irf_200cd040ebb759": {
+   "src": "/logos/players/b1c8301f502258c6.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 172,
+   "tone": "dark",
+   "scrapedFrom": "https://www.uninsubria.it/themes/custom/uninsubria_base/images/SigilloAteneoTestoColori.svg"
+  },
+  "irf_ffd0dff6c53a03": {
+   "src": "/logos/players/8915e15d498c19ce.webp",
+   "onLight": "/logos/players/8915e15d498c19ce-d.webp",
+   "w": 640,
+   "h": 111,
+   "tone": "light",
+   "scrapedFrom": "https://portale.units.it/themes/custom/units_base/images/logo_100.svg"
+  },
+  "irf_43b84c18420312": {
+   "src": "/logos/players/7d8d4b792b34612b.webp",
+   "onLight": null,
+   "w": 600,
+   "h": 600,
+   "tone": "dark",
+   "scrapedFrom": "https://www.coopstartup.it/wp-content/uploads/2020/02/coopstartup2020.png"
+  },
+  "irf_65d06a8d55331b": {
+   "src": "/logos/players/08202b8f4708fb0c.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 47,
+   "tone": "dark",
+   "scrapedFrom": "https://components2.corriereobjects.it/rcs_cor_elezioni-layout/v1/assets/img/ext/logos/logo_corriere-black.svg?v=1"
+  },
+  "irf_4d3850c8ce954e": {
+   "src": "/logos/players/9feca02aa3702d90.webp",
+   "onLight": null,
+   "w": 283,
+   "h": 60,
+   "tone": "dark",
+   "scrapedFrom": "https://www.cowo.it/wp-content/uploads/La_Repubblica_logo-300x67-1.png"
+  },
+  "irf_c193d79965e128": {
+   "src": "/logos/players/556f491513beea4e.webp",
+   "onLight": "/logos/players/556f491513beea4e-d.webp",
+   "w": 640,
+   "h": 166,
+   "tone": "light",
+   "scrapedFrom": "https://www.coworkinglogin.it/wp-content/uploads/2018/05/Logo-white.svg"
+  },
+  "irf_f8697740915438": {
+   "src": "/logos/players/81203139145bf790.webp",
+   "onLight": "/logos/players/81203139145bf790-d.webp",
+   "w": 640,
+   "h": 217,
+   "tone": "light",
+   "scrapedFrom": "https://contaminationlab.unipi.it/wp-content/themes/unipi/images/cherubino-white.svg"
+  },
+  "irf_cb7dff501dcf57": {
+   "src": "/logos/players/4f17442c9d7938ad.webp",
+   "onLight": null,
+   "w": 350,
+   "h": 93,
+   "tone": "dark",
+   "scrapedFrom": "https://www.crowdfundingbuzz.it/wp-content/uploads/2014/12/cbuzz-header-form.png"
+  },
+  "irf_0c12d793a28b1a": {
+   "src": "/logos/players/6576e6f97cdbb606.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 115,
+   "tone": "dark",
+   "scrapedFrom": "https://www.cultina.it/wp-content/uploads/2023/02/logo.svg"
+  },
+  "irf_ef6c500b30f17a": {
+   "src": "/logos/players/3271c7ccf9c017eb.webp",
+   "onLight": null,
+   "w": 97,
+   "h": 35,
+   "tone": "dark",
+   "scrapedFrom": "https://www.cvc.com/media/brlp5sxf/cvc-282828-logo.png"
+  },
+  "irf_6f5e7529d6aa7a": {
+   "src": "/logos/players/2d5cbdbce5453c2e.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 128,
+   "tone": "dark",
+   "scrapedFrom": "https://datapizza.tech/images/datapizzaLogo.svg?dpl=dpl_3GJRLfreVeoMpP9ydNrHkeJHc2P4"
+  },
+  "irf_3b41fe5bca7115": {
+   "src": "/logos/players/18e32d28ed4a694b.webp",
+   "onLight": "/logos/players/18e32d28ed4a694b-d.webp",
+   "w": 56,
+   "h": 72,
+   "tone": "light",
+   "scrapedFrom": "https://www.deepoceancapital.it/wp-content/uploads/2016/09/resume_logo_1x.png"
+  },
+  "irf_d3c130e16962eb": {
+   "src": "/logos/players/a2f18126394d78c7.webp",
+   "onLight": null,
+   "w": 575,
+   "h": 154,
+   "tone": "dark",
+   "scrapedFrom": "https://country.db.com/italia/project/images/logo/deutsche-bank-italia.svg"
+  },
+  "irf_9c76d65eb2c347": {
+   "src": "/logos/players/0fe4cbeef6f5227d.webp",
+   "onLight": null,
+   "w": 547,
+   "h": 29,
+   "tone": "dark",
+   "scrapedFrom": "https://digitalhealthitalia.com/wp-content/uploads/2016/05/logoBlack.png"
+  },
+  "irf_32a8124191163f": {
+   "src": "/logos/players/5c4f48caf301f639.webp",
+   "onLight": null,
+   "w": 269,
+   "h": 69,
+   "tone": "dark",
+   "scrapedFrom": "https://www.dihlombardia.com/logo.png"
+  },
+  "irf_14dfc06edaed00": {
+   "src": "/logos/players/a09dc64806e5e64f.webp",
+   "onLight": null,
+   "w": 300,
+   "h": 112,
+   "tone": "dark",
+   "scrapedFrom": "https://leone.it/digital/assets/img/products/Loghi/logo-digital-distalizer.webp"
+  },
+  "irf_1fe9654bc46091": {
+   "src": "/logos/players/95f5d72acfbe5e8f.webp",
+   "onLight": "/logos/players/95f5d72acfbe5e8f-d.webp",
+   "w": 608,
+   "h": 225,
+   "tone": "light",
+   "scrapedFrom": "inline svg"
+  },
+  "irf_f76387778993c8": {
+   "src": "/logos/players/5703d5396640f4b0.webp",
+   "onLight": "/logos/players/5703d5396640f4b0-d.webp",
+   "w": 640,
+   "h": 132,
+   "tone": "light",
+   "scrapedFrom": "https://digithon.it/images/digithon_2026_logo_white@1x.svg"
+  },
+  "irf_a46274fba89ef7": {
+   "src": "/logos/players/b0be5a682853d629.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 165,
+   "tone": "dark",
+   "scrapedFrom": "https://tuotempo.com/hubfs/2025%20All%20brands%20logos/TuoTempo/new/logo-tuotempo-by-docplanner-primary-teal-gray.svg"
+  },
+  "irf_6de3cbffc13dde": {
+   "src": "/logos/players/f5581487d989e2a2.webp",
+   "onLight": null,
+   "w": 167,
+   "h": 210,
+   "tone": "dark",
+   "scrapedFrom": "https://cdn.prod.website-files.com/61a888508b7cccb7485cdac2/621f8f1d89ac5d5adbfd1533_webclip_dscovr.png"
+  },
+  "irf_732b3fdedfe9bb": {
+   "src": "/logos/players/0fbcebe303c6bdf9.webp",
+   "onLight": "/logos/players/0fbcebe303c6bdf9-d.webp",
+   "w": 640,
+   "h": 241,
+   "tone": "light",
+   "scrapedFrom": "https://www.dynamo-lab.com/wp-content/uploads/2023/03/LOGO_CIA.png"
+  },
+  "irf_f6e4db579fa94c": {
+   "src": "/logos/players/1bbf08d30e316364.webp",
+   "onLight": null,
+   "w": 309,
+   "h": 62,
+   "tone": "dark",
+   "scrapedFrom": "https://www.easyhealth.tech/_next/image?url=https%3A%2F%2Fassets.easyhealth.tech%2Fimages%2Flogo-easy-health.png&w=384&q=75"
+  },
+  "irf_9ba157e84ee5b7": {
+   "src": "/logos/players/9ed909bcae4a2acd.webp",
+   "onLight": "/logos/players/9ed909bcae4a2acd-d.webp",
+   "w": 596,
+   "h": 296,
+   "tone": "light",
+   "scrapedFrom": "https://eatableadventures.com/wp-content/uploads/2025/12/ea-logo.svg"
+  },
+  "irf_10fed945e9de84": {
+   "src": "/logos/players/6c78ad5c0fc332cd.webp",
+   "onLight": "/logos/players/6c78ad5c0fc332cd-d.webp",
+   "w": 122,
+   "h": 52,
+   "tone": "light",
+   "scrapedFrom": "https://ebn.eu/wp-content/uploads/2022/01/ebn-logo.png"
+  },
+  "irf_2c99d9a9178619": {
+   "src": "/logos/players/07d43087ec947039.webp",
+   "onLight": null,
+   "w": 390,
+   "h": 300,
+   "tone": "dark",
+   "scrapedFrom": "https://www.ecoarea.eu/wp-content/uploads/2026/01/logo-ecoarea.png"
+  },
+  "irf_46a745461d5e0f": {
+   "src": "/logos/players/096997edead19f5f.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 178,
+   "tone": "dark",
+   "scrapedFrom": "https://www.ecomill.it/assets/logo.svg"
+  },
+  "irf_d080d1ba4240df": {
+   "src": "/logos/players/75b9dfea802556cc.webp",
+   "onLight": null,
+   "w": 597,
+   "h": 64,
+   "tone": "dark",
+   "scrapedFrom": "https://www.raiseliguria.it/wp-content/uploads/2024/02/Ecosistema-Raise-Liguria-Logo.jpg"
+  },
+  "irf_e2ab93a63b5af0": {
+   "src": "/logos/players/f77c90baaee4d962.webp",
+   "onLight": null,
+   "w": 184,
+   "h": 71,
+   "tone": "dark",
+   "scrapedFrom": "https://www.eden.ventures/wp-content/uploads/2023/03/edenventures-logo.png"
+  },
+  "irf_c6c58c0156f752": {
+   "src": "/logos/players/e7588e86b08a9ab1.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 240,
+   "tone": "dark",
+   "scrapedFrom": "https://www.edih4dt.it/wp-content/uploads/2026/09/logo_completo.png"
+  },
+  "irf_f5645b5b420b9e": {
+   "src": "/logos/players/9cd9e810ec866ae0.webp",
+   "onLight": null,
+   "w": 200,
+   "h": 116,
+   "tone": "dark",
+   "scrapedFrom": "https://d13ma4x6hcb5cz.cloudfront.net/images/logo-eima.png"
+  },
+  "irf_dfa70f42d869f9": {
+   "src": "/logos/players/37bffdd35573876d.webp",
+   "onLight": null,
+   "w": 226,
+   "h": 54,
+   "tone": "dark",
+   "scrapedFrom": "https://www.elevatorhub.it/wp-content/uploads/2023/02/ELEVATOR_LOGO-1.png"
+  },
+  "irf_6ad802ff78231c": {
+   "src": "/logos/players/fac643b9c5def5a4.webp",
+   "onLight": null,
+   "w": 113,
+   "h": 52,
+   "tone": "dark",
+   "scrapedFrom": "https://static.wixstatic.com/media/269005_63da93ea53f343faad695c33db6abdb4~mv2.png/v1/fill/w_120,h_60,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Embed%20Capital%20logo%20final.png"
+  },
+  "irf_906842514a886a": {
+   "src": "/logos/players/d898bc2c689a7f44.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 83,
+   "tone": "dark",
+   "scrapedFrom": "inline svg"
+  },
+  "irf_58bb6dee1d1019": {
+   "src": "/logos/players/a6217f0101de4d13.webp",
+   "onLight": "/logos/players/a6217f0101de4d13-d.webp",
+   "w": 560,
+   "h": 145,
+   "tone": "light",
+   "scrapedFrom": "https://www.techbiomedical.it/wp-content/uploads/2026/07/Logo-Fondazione-Tech-Biomedical.png"
+  },
+  "irf_b56ba6f66429bf": {
+   "src": "/logos/players/826c64739dff4179.webp",
+   "onLight": null,
+   "w": 264,
+   "h": 97,
+   "tone": "dark",
+   "scrapedFrom": "https://openinnovability.enel.com/etc.clientlibs/enel-common/clientlibs/clientlib-bundle/resources/img/logo/logo-enel-v2.png"
+  },
+  "irf_5b6cbf3e478d72": {
+   "src": "/logos/players/69951194f3c0a1c6.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 143,
+   "tone": "dark",
+   "scrapedFrom": "https://www.ener2crowd.com/frontend/assets/img/logo-ener2crowd--grey.svg"
+  },
+  "irf_12cfa0e46b0169": {
+   "src": "/logos/players/f8af968ab01cec05.webp",
+   "onLight": "/logos/players/f8af968ab01cec05-d.webp",
+   "w": 431,
+   "h": 167,
+   "tone": "light",
+   "scrapedFrom": "https://www.eni.com/content/dam/enicom/images/loghi/logoEni.svg"
+  },
+  "irf_d8f4ade5675556": {
+   "src": "/logos/players/e75af73721da3aca.webp",
+   "onLight": "/logos/players/e75af73721da3aca-d.webp",
+   "w": 605,
+   "h": 160,
+   "tone": "light",
+   "scrapedFrom": "https://www.eni.com/joule/icons/logos/logo-joule-2024.svg"
+  },
+  "irf_4ff44da92b49af": {
+   "src": "/logos/players/4d9f2fe4d1c56059.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 98,
+   "tone": "dark",
+   "scrapedFrom": "https://enne3.it/media/images/logo.webp"
+  },
+  "irf_3c570030d51c0a": {
+   "src": "/logos/players/6f4163bfa3eeacf0.webp",
+   "onLight": null,
+   "w": 352,
+   "h": 301,
+   "tone": "dark",
+   "scrapedFrom": "https://enteracademy.it/wp-content/themes/Enter%20Academy/assets/images/LogoFallback.svg"
+  },
+  "irf_0582debd2d0003": {
+   "src": "/logos/players/5095508c3bfea3f7.webp",
+   "onLight": "/logos/players/5095508c3bfea3f7-d.webp",
+   "w": 640,
+   "h": 114,
+   "tone": "light",
+   "scrapedFrom": "https://eternacapital.com/svgs/eterna-logo-full-white.svg"
+  },
+  "irf_2031d3eb35270f": {
+   "src": "/logos/players/7f299ef25fd59ebb.webp",
+   "onLight": "/logos/players/7f299ef25fd59ebb-d.webp",
+   "w": 270,
+   "h": 360,
+   "tone": "light",
+   "scrapedFrom": "https://eseedra.com/favicon.png"
+  },
+  "irf_f4afeb698ce0a1": {
+   "src": "/logos/players/085dadef49dd0c5a.webp",
+   "onLight": "/logos/players/085dadef49dd0c5a-d.webp",
+   "w": 615,
+   "h": 109,
+   "tone": "light",
+   "scrapedFrom": "https://eurazeo.twic.pics/LOGOTYPE_EURAZEO_RVB_1_df2a2a97da.svg"
+  },
+  "irf_a0ea69cc96961a": {
+   "src": "/logos/players/4c80f6062bc6b35d.webp",
+   "onLight": null,
+   "w": 146,
+   "h": 246,
+   "tone": "dark",
+   "scrapedFrom": "inline svg"
+  },
+  "irf_0ca6df53ba9648": {
+   "src": "/logos/players/92fed7b796cefb82.webp",
+   "onLight": null,
+   "w": 568,
+   "h": 229,
+   "tone": "dark",
+   "scrapedFrom": "inline svg"
+  },
+  "irf_909f934267215b": {
+   "src": "/logos/players/60e9bf0f36a8aa91.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 150,
+   "tone": "dark",
+   "scrapedFrom": "https://exolvia.com/wp-content/uploads/2024/11/Exolvia_blue.png"
+  },
+  "irf_f8a59c9be13325": {
+   "src": "/logos/players/5539dd8164897a34.webp",
+   "onLight": null,
+   "w": 158,
+   "h": 150,
+   "tone": "dark",
+   "scrapedFrom": "https://fit2go.it/wp-content/uploads/2019/02/logo2.png"
+  },
+  "irf_67a34a603cb992": {
+   "src": "/logos/players/2195029dde7aae85.webp",
+   "onLight": "/logos/players/2195029dde7aae85-d.webp",
+   "w": 519,
+   "h": 192,
+   "tone": "light",
+   "scrapedFrom": "https://farosaccelerator.com/wp-content/uploads/2023/03/faros-logo.png"
+  },
+  "irf_2c54f96afeac8d": {
+   "src": "/logos/players/82f1a5132094a317.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 116,
+   "tone": "dark",
+   "scrapedFrom": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/files-blob/public/images/logo-federitaly-HVOXQRm5NQLFXfPQPiLv0AaiyNGXQY.png"
+  },
+  "irf_f3d88808ed7860": {
+   "src": "/logos/players/611e3a047a3f77ee.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 187,
+   "tone": "dark",
+   "scrapedFrom": "https://www.fare-impresa.it/wp-content/uploads/2025/07/Logo-fare-impresa1.png"
+  },
+  "irf_73ca685412e2a6": {
+   "src": "/logos/players/d51132bc9a4c0062.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 152,
+   "tone": "dark",
+   "scrapedFrom": "https://www.fiditoscana.it/wp-content/uploads/2024/05/fidi-toscana-logo-50_trasparente.png"
+  },
+  "irf_c8167ad0d106a4": {
+   "src": "/logos/players/5ec16fdc305e9779.webp",
+   "onLight": null,
+   "w": 279,
+   "h": 81,
+   "tone": "dark",
+   "scrapedFrom": "https://www.feeda.it/wp-content/uploads/2023/11/logo-feeda.png"
+  },
+  "irf_ed15419a195cf8": {
+   "src": "/logos/players/c298a9f4e20830ef.webp",
+   "onLight": "/logos/players/c298a9f4e20830ef-d.webp",
+   "w": 342,
+   "h": 526,
+   "tone": "light",
+   "scrapedFrom": "https://www.finaosta.com/wp-content/uploads/2025/01/logo_finaosta_negativo-1.png"
+  },
+  "irf_efa689dea367fb": {
+   "src": "/logos/players/dbfb8b3cb6e67535.webp",
+   "onLight": null,
+   "w": 232,
+   "h": 43,
+   "tone": "dark",
+   "scrapedFrom": "https://www.finlombarda.it/img/logo-finlombarda.png"
+  },
+  "irf_ee8c8a82f1b6da": {
+   "src": "/logos/players/ce74eeab546a7622.webp",
+   "onLight": "/logos/players/ce74eeab546a7622-d.webp",
+   "w": 640,
+   "h": 218,
+   "tone": "light",
+   "scrapedFrom": "https://www.fincalabra.it/web/templates/g5_helium/custom/images/grafiche_newsite/Logo-Fincalabra_new.webp"
+  },
+  "irf_0bdf5088be117e": {
+   "src": "/logos/players/99375e290682c4bc.webp",
+   "onLight": null,
+   "w": 84,
+   "h": 76,
+   "tone": "dark",
+   "scrapedFrom": "https://www.finmolise.it/images/logo-finmolise-grande.png"
+  },
+  "irf_b6334687859410": {
+   "src": "/logos/players/edd753af19e0af4d.webp",
+   "onLight": null,
+   "w": 52,
+   "h": 51,
+   "tone": "dark",
+   "scrapedFrom": "https://flyer.it/flyer/images/apple-touch-icon-57x57.png"
+  },
+  "irf_5ab503e3d071c0": {
+   "src": "/logos/players/083b7a55da88df80.webp",
+   "onLight": null,
+   "w": 587,
+   "h": 267,
+   "tone": "dark",
+   "scrapedFrom": "https://www.agrion.it/2021/wp-content/uploads/2024/11/logo-agrion.jpg"
+  },
+  "irf_6b0585de086694": {
+   "src": "/logos/players/81c1373c33d379ad.webp",
+   "onLight": "/logos/players/81c1373c33d379ad-d.webp",
+   "w": 640,
+   "h": 208,
+   "tone": "light",
+   "scrapedFrom": "https://fndx.vc/wp-content/uploads/Logo-FNDX-1.svg"
+  },
+  "irf_a906634a37337e": {
+   "src": "/logos/players/6422cd0af47aab11.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 212,
+   "tone": "dark",
+   "scrapedFrom": "https://irp.cdn-website.com/f5169555/dms3rep/multi/Logo_Color_02_vector.svg"
+  },
+  "irf_7ccaf034097de3": {
+   "src": "/logos/players/9ef4ed0266e93755.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 251,
+   "tone": "dark",
+   "scrapedFrom": "https://mondodigitale.org/themes/custom/bootstrap_fmd/logo.svg"
+  },
+  "irf_da628895f658aa": {
+   "src": "/logos/players/2af5b63446bfa467.webp",
+   "onLight": null,
+   "w": 188,
+   "h": 75,
+   "tone": "dark",
+   "scrapedFrom": "https://media.licdn.com/dms/image/v2/D4D0BAQEB-BOzV71bKg/company-logo_200_200/B4DZpP0WpGH0AI-/0/1762275717133?e=2147483647&v=beta&t=udacdHQC3UDl4Wiz9diYdfnNwNTcaH66eeAnxL0St-o"
+  },
+  "irf_ddaa8a96506cbd": {
+   "src": "/logos/players/21074ba9de39e7ae.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 159,
+   "tone": "dark",
+   "scrapedFrom": "https://startattractor.eu/wp-content/uploads/2026/02/banco-fiorentino-logo-transparent.png"
+  },
+  "irf_71ae750512c0d5": {
+   "src": "/logos/players/a8ffd2865bac20b1.webp",
+   "onLight": null,
+   "w": 200,
+   "h": 46,
+   "tone": "dark",
+   "scrapedFrom": "https://www.forcrowd.com/wp-content/uploads/2022/09/logo-forcrowd.png"
+  },
+  "irf_29ec82d82b1626": {
+   "src": "/logos/players/0cfbf76261abda01.webp",
+   "onLight": "/logos/players/0cfbf76261abda01-d.webp",
+   "w": 640,
+   "h": 205,
+   "tone": "light",
+   "scrapedFrom": "https://a.storyblok.com/f/229494/300x96/42ec629d33/ff-light.svg"
+  },
+  "irf_6539ee9bb4471f": {
+   "src": "/logos/players/219f728268f534d9.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 323,
+   "tone": "dark",
+   "scrapedFrom": "https://francedigitale.org/images/logo-france-digitale--left.svg"
+  },
+  "irf_a81382280d0b31": {
+   "src": "/logos/players/1dc17a420ffe9503.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 85,
+   "tone": "dark",
+   "scrapedFrom": "https://www.frontiers.health/sites/default/files/FH26_Ho_FullC_RGB_0.png"
+  },
+  "irf_802be9c617981b": {
+   "src": "/logos/players/7efc5efe2b91238f.webp",
+   "onLight": null,
+   "w": 349,
+   "h": 562,
+   "tone": "dark",
+   "scrapedFrom": "https://fi.co/assets/logo_plain-eb88d2988068de2be10d2a3f98573db2d73d6310a997e30776e8a869ca5a475e.png"
+  },
+  "irf_965b2485da227a": {
+   "src": "/logos/players/6b5326510e69e20d.webp",
+   "onLight": null,
+   "w": 529,
+   "h": 574,
+   "tone": "dark",
+   "scrapedFrom": "https://fucinacyberlab.com/wp-content/uploads/2026/09/logo-cyberwave-ok.png"
+  },
+  "irf_e9bc05ae62da58": {
+   "src": "/logos/players/655ceff55057ffc0.webp",
+   "onLight": "/logos/players/655ceff55057ffc0-d.webp",
+   "w": 640,
+   "h": 135,
+   "tone": "light",
+   "scrapedFrom": "https://www.futurea.it/logo-futurea-white.svg"
+  },
+  "irf_f586154fffca15": {
+   "src": "/logos/players/81299f609ffd4b69.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 134,
+   "tone": "dark",
+   "scrapedFrom": "https://www.garage94.com/dist/assets/Garage94_logo_3-CMYBQzp_.svg"
+  },
+  "irf_58ba1fbec9223f": {
+   "src": "/logos/players/ee2e04c779ccf492.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 240,
+   "tone": "dark",
+   "scrapedFrom": "https://futurefoodinstitute.org/wp-content/uploads/2021/11/FF-Primary-Logos-05.png"
+  },
+  "irf_5c939de3495172": {
+   "src": "/logos/players/e202e5198d64fa19.webp",
+   "onLight": null,
+   "w": 305,
+   "h": 61,
+   "tone": "dark",
+   "scrapedFrom": "https://www.geeksacademy.it/img/geeksacademy.png"
+  },
+  "irf_cb06cd97806f18": {
+   "src": "/logos/players/86768b2c83a4140b.webp",
+   "onLight": null,
+   "w": 509,
+   "h": 396,
+   "tone": "dark",
+   "scrapedFrom": "https://www.biverso.it/wp-content/uploads/Logo-BiVerso-Food-Lab.png"
+  },
+  "irf_5d46b82c738809": {
+   "src": "/logos/players/662ea392d16fff61.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 345,
+   "tone": "dark",
+   "scrapedFrom": "https://gateitaly.org/wp-content/uploads/2024/07/logo.svg"
+  },
+  "irf_67dd7ea1821b1b": {
+   "src": "/logos/players/c838001988fbe680.webp",
+   "onLight": null,
+   "w": 458,
+   "h": 155,
+   "tone": "dark",
+   "scrapedFrom": "https://www.gility.it/assets/gility-logo-blue-word.svg"
+  },
+  "irf_33ff5a82cc22c3": {
+   "src": "/logos/players/a7d97b032c06db46.webp",
+   "onLight": "/logos/players/a7d97b032c06db46-d.webp",
+   "w": 300,
+   "h": 169,
+   "tone": "light",
+   "scrapedFrom": "https://www.ice.it/it/themes/custom/ice/logo.png"
+  },
+  "irf_9f397dc0e827b5": {
+   "src": "/logos/players/d4284518856ab983.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 141,
+   "tone": "dark",
+   "scrapedFrom": "https://www.godesk.it/wp-content/uploads/2026/10/logo-godesk.png"
+  },
+  "irf_157a22a61e50cf": {
+   "src": "/logos/players/ff83cdae0ec00f9e.webp",
+   "onLight": "/logos/players/ff83cdae0ec00f9e-d.webp",
+   "w": 640,
+   "h": 121,
+   "tone": "light",
+   "scrapedFrom": "https://gobeyond.info/logo-bianco-home.svg"
+  },
+  "irf_6c84061e52975e": {
+   "src": "/logos/players/b6b7adf768429d9c.webp",
+   "onLight": null,
+   "w": 410,
+   "h": 80,
+   "tone": "dark",
+   "scrapedFrom": "https://goodfoodmakers.it/wp-content/uploads/2026/04/logo-header.png"
+  },
+  "irf_fdc900b5c9361e": {
+   "src": "/logos/players/2160281f0baa9847.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 260,
+   "tone": "dark",
+   "scrapedFrom": "https://altis.unicatt.it/content/dam/siti-web/altescuole/altis/it/img/ALTIS%20COMPLETO%20UCSC.png"
+  },
+  "irf_6ae40a4179b771": {
+   "src": "/logos/players/ad0cc19097510cd6.webp",
+   "onLight": null,
+   "w": 451,
+   "h": 150,
+   "tone": "dark",
+   "scrapedFrom": "https://www.h14.it/images/h14_logo.svg"
+  },
+  "irf_522de30817d713": {
+   "src": "/logos/players/f3f235fb3d30a892.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 270,
+   "tone": "dark",
+   "scrapedFrom": "https://harg.it/wp-content/uploads/2025/12/18baee8ea90af25fad9c8024e6382b1fc8839421.png"
+  },
+  "irf_88cb2ac5a5016d": {
+   "src": "/logos/players/2eea954552471e5a.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 160,
+   "tone": "dark",
+   "scrapedFrom": "https://www.grossetosviluppo.it/wp-content/uploads/2025/08/grosseto_sviluppo.png"
+  },
+  "irf_c175eac45415c9": {
+   "src": "/logos/players/3cb9e81da12aee90.webp",
+   "onLight": null,
+   "w": 546,
+   "h": 225,
+   "tone": "dark",
+   "scrapedFrom": "https://www.hlpy.co/images/logo.svg"
+  },
+  "irf_81298734ce64b4": {
+   "src": "/logos/players/1d81c717ed1da026.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 466,
+   "tone": "dark",
+   "scrapedFrom": "https://www.hopenstartup.it/hopenup/wp-content/uploads/2022/09/cropped-Logo-Hopen-Up-2000x2000-1.png"
+  },
+  "irf_721a423867ac5f": {
+   "src": "/logos/players/9def980a2d63ab42.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 134,
+   "tone": "dark",
+   "scrapedFrom": "https://hortomio.com/wp-content/uploads/2024/07/Logo-HortoMio-e1721056954265.png"
+  },
+  "irf_9fa030dfc74cd5": {
+   "src": "/logos/players/4efc5decc7000c6c.webp",
+   "onLight": "/logos/players/4efc5decc7000c6c-d.webp",
+   "w": 449,
+   "h": 72,
+   "tone": "light",
+   "scrapedFrom": "https://www.hubandspoke.it/wp-content/uploads/2021/02/hubspoke-web-logo.png"
+  },
+  "irf_aa5e1d7865707e": {
+   "src": "/logos/players/a1e5da311c9e4fb8.webp",
+   "onLight": null,
+   "w": 558,
+   "h": 143,
+   "tone": "dark",
+   "scrapedFrom": "https://huvant.com/wp-content/uploads/2024/01/huvant-logo.png"
+  },
+  "irf_2fa4f85fa9268d": {
+   "src": "/logos/players/b375d536b86fcef2.webp",
+   "onLight": null,
+   "w": 57,
+   "h": 57,
+   "tone": "dark",
+   "scrapedFrom": "https://www.hyaccelerator.com/etc.clientlibs/hy-accelerator/clientlibs/clientlib-react/resources/favicon/apple-touch-icon-57x57.png"
+  },
+  "irf_671cd70ac401bc": {
+   "src": "/logos/players/0e852c0b301f6b95.webp",
+   "onLight": null,
+   "w": 166,
+   "h": 87,
+   "tone": "dark",
+   "scrapedFrom": "https://www.i9factory.it/wp-content/uploads/2019/10/logoi9factory-1-1.jpg"
+  },
+  "irf_9a7ab0c4fed500": {
+   "src": "/logos/players/15913e277dc7113c.webp",
+   "onLight": null,
+   "w": 299,
+   "h": 133,
+   "tone": "dark",
+   "scrapedFrom": "https://www.iban.it/wp-content/uploads/2019/09/iban-blu.png"
+  },
+  "irf_51ccd9603bbc68": {
+   "src": "/logos/players/7c3517711558136f.webp",
+   "onLight": "/logos/players/7c3517711558136f-d.webp",
+   "w": 640,
+   "h": 105,
+   "tone": "light",
+   "scrapedFrom": "https://www.ictp.it/themes/custom/ictp/assets/loghi/newlogo-white.png"
+  },
+  "irf_f40da65eecc073": {
+   "src": "/logos/players/8efc8bac6af2563c.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 192,
+   "tone": "dark",
+   "scrapedFrom": "https://idea-re.net/wp-content/uploads/2018/11/Logo_IDEA-RE_grigio_trasparente.jpg"
+  },
+  "irf_36a83ab25c16b4": {
+   "src": "/logos/players/6a4e6248abd62d4c.webp",
+   "onLight": "/logos/players/6a4e6248abd62d4c-d.webp",
+   "w": 640,
+   "h": 134,
+   "tone": "light",
+   "scrapedFrom": "https://cdn.prod.website-files.com/68345a672ab3a50d23948c91/68347b8741ad25caa6db9799_Koinos_symbol-lettering_white.avif"
+  },
+  "irf_cd11f2a49d1159": {
+   "src": "/logos/players/48e4dea8fdbdc300.webp",
+   "onLight": null,
+   "w": 196,
+   "h": 82,
+   "tone": "dark",
+   "scrapedFrom": "https://www.ifoa.it/wp-content/themes/ifoa_theme/ifoa_custom/css/img/ifoa_logo_blu.png"
+  },
+  "irf_b45a9c1915dc6b": {
+   "src": "/logos/players/782d09da4433eba5.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 158,
+   "tone": "dark",
+   "scrapedFrom": "https://www.iigm.it/wp-content/themes/iigm/assets/iigm-logo.svg"
+  },
+  "irf_b8d1e8a72e1843": {
+   "src": "/logos/players/70554a5ce9fc3c5f.webp",
+   "onLight": null,
+   "w": 192,
+   "h": 179,
+   "tone": "dark",
+   "scrapedFrom": "https://www.imatra.com/logo192.png"
+  },
+  "irf_276adac6f57a62": {
+   "src": "/logos/players/32d62cf38c09ed63.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 71,
+   "tone": "dark",
+   "scrapedFrom": "https://impacters.it/assets/logo-impacters-Bx2XfWLw.png"
+  },
+  "irf_3e417bb75c6ee1": {
+   "src": "/logos/players/696935fb4673b4e8.webp",
+   "onLight": "/logos/players/696935fb4673b4e8-d.webp",
+   "w": 542,
+   "h": 508,
+   "tone": "light",
+   "scrapedFrom": "https://infinitearea.com/wp-content/uploads/2026/02/Logo-IA.svg"
+  },
+  "irf_9e47c1c9bafc1f": {
+   "src": "/logos/players/e86687395f128411.webp",
+   "onLight": "/logos/players/e86687395f128411-d.webp",
+   "w": 313,
+   "h": 158,
+   "tone": "light",
+   "scrapedFrom": "https://www.infn.it/wp-content/uploads/2023/09/logo.svg"
+  },
+  "irf_28e60d58517566": {
+   "src": "/logos/players/35713d962414e0f0.webp",
+   "onLight": "/logos/players/35713d962414e0f0-d.webp",
+   "w": 640,
+   "h": 161,
+   "tone": "light",
+   "scrapedFrom": "https://www.infocamere.it/dam/jcr:8612346c-547d-4a63-94b1-7268bcbb71c4/RI.2023-12-06-15-21-21.svg"
+  },
+  "irf_9845326acc8a58": {
+   "src": "/logos/players/3aceaa2a26fe62a2.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 333,
+   "tone": "dark",
+   "scrapedFrom": "https://www.inno-valley.it/wp-content/uploads/2025/07/Logo-Innovalley-1024x533.png"
+  },
+  "irf_bb8b1bd8bc0f35": {
+   "src": "/logos/players/992775118b46a277.webp",
+   "onLight": "/logos/players/992775118b46a277-d.webp",
+   "w": 516,
+   "h": 516,
+   "tone": "light",
+   "scrapedFrom": "https://innovami.it/assets/01m2t249stm4sfggfq891m48z5.svg"
+  },
+  "irf_7150f8de5089d0": {
+   "src": "/logos/players/e2f38de153468951.webp",
+   "onLight": null,
+   "w": 118,
+   "h": 163,
+   "tone": "dark",
+   "scrapedFrom": "https://www.innovation-nation.it/wp-content/themes/innovazione-child/images/logo.svg"
+  },
+  "irf_e87cdf4363130f": {
+   "src": "/logos/players/eddf4cbb4b3d0736.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 113,
+   "tone": "dark",
+   "scrapedFrom": "https://img.innovationpost.it/wp-content/uploads/2024/02/22104834/logo-innovation-post-2019POS-768x135.png"
+  },
+  "irf_7938e37d14cbbd": {
+   "src": "/logos/players/092c736b042bba8c.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 213,
+   "tone": "dark",
+   "scrapedFrom": "https://www.inrim.it/sites/default/files/2022-04/logoinrimhp%20%281%29.svg"
+  },
+  "irf_e720766a70cdce": {
+   "src": "/logos/players/ace97a8ec2e453e2.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 165,
+   "tone": "dark",
+   "scrapedFrom": "https://imprenditorenonseisolo.it/storage/media/2026/09/cropped-imprenditore-non-sei-solo-logo-def-6rrrvm.png"
+  },
+  "irf_fd6110f0146fe9": {
+   "src": "/logos/players/687a91d1dcb538ca.webp",
+   "onLight": "/logos/players/687a91d1dcb538ca-d.webp",
+   "w": 640,
+   "h": 93,
+   "tone": "light",
+   "scrapedFrom": "https://www.intesasanpaoloinnovationcenter.com/etc.clientlibs/digitalhub/clientlibs/clientlib-site/resources/images/logo-innovation.svg"
+  },
+  "irf_d4aa53c506af82": {
+   "src": "/logos/players/b3754e8aa5ea0052.webp",
+   "onLight": null,
+   "w": 551,
+   "h": 241,
+   "tone": "dark",
+   "scrapedFrom": "https://inventolab.com/img/logo-invento-new.png"
+  },
+  "irf_415ea11ac22c90": {
+   "src": "/logos/players/560384eec9db8e06.webp",
+   "onLight": "/logos/players/560384eec9db8e06-d.webp",
+   "w": 425,
+   "h": 240,
+   "tone": "light",
+   "scrapedFrom": "https://www.ip4fvg.it/wp-content/uploads/2023/04/logo-header-ip.svg"
+  },
+  "irf_ae8b66305f989a": {
+   "src": "/logos/players/aff77f8cc9953067.webp",
+   "onLight": null,
+   "w": 324,
+   "h": 96,
+   "tone": "dark",
+   "scrapedFrom": "https://www.irfis.it/wp-content/uploads/2026/01/logo-irfis.png"
+  },
+  "irf_0b874395873cbe": {
+   "src": "/logos/players/4be432c551c3b8b6.webp",
+   "onLight": "/logos/players/4be432c551c3b8b6-d.webp",
+   "w": 640,
+   "h": 233,
+   "tone": "light",
+   "scrapedFrom": "https://isires.it/wp-content/uploads/2025/12/isires_logo_orizzontale-bianco-scaled.png"
+  },
+  "irf_91a8db317bbd97": {
+   "src": "/logos/players/61d812b23ddb9c5b.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 212,
+   "tone": "dark",
+   "scrapedFrom": "https://www.isola.catania.it/_astro/isola-logo-horizontal-mono-on-light.B0KsgO7n.svg"
+  },
+  "irf_edf6ec4e350a01": {
+   "src": "/logos/players/21d4bbd15a855ecd.webp",
+   "onLight": "/logos/players/21d4bbd15a855ecd-d.webp",
+   "w": 640,
+   "h": 95,
+   "tone": "light",
+   "scrapedFrom": "https://www.istarter.it/wp-content/uploads/2024/08/logo-2.png"
+  },
+  "irf_0942b101ec62e7": {
+   "src": "/logos/players/7796943376ef64d2.webp",
+   "onLight": null,
+   "w": 157,
+   "h": 135,
+   "tone": "dark",
+   "scrapedFrom": "https://media.licdn.com/dms/image/v2/D4E0BAQGKpaExW3uirg/company-logo_200_200/B4EZXN22HEH0AI-/0/1742915461964/itsclimate_logo?e=2147483647&v=beta&t=szs_ePKDD11xILB17zzKstuwWp4n-KStem8sjXxtxHE"
+  },
+  "irf_55a5b3c4f5893a": {
+   "src": "/logos/players/fee9892869230ebe.webp",
+   "onLight": null,
+   "w": 503,
+   "h": 66,
+   "tone": "dark",
+   "scrapedFrom": "https://italcam.de/wp-content/uploads/2026/01/1-2.png"
+  },
+  "irf_8fbf80b985416b": {
+   "src": "/logos/players/49a367b8df0e0855.webp",
+   "onLight": null,
+   "w": 484,
+   "h": 314,
+   "tone": "dark",
+   "scrapedFrom": "http://www.italcare.it/img/logo.png"
+  },
+  "irf_e3de828c79fb9a": {
+   "src": "/logos/players/1df666f1cc136162.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 128,
+   "tone": "dark",
+   "scrapedFrom": "https://italiaagrifoodhub.com/wp-content/uploads/2026/05/itaih-logo-green.svg"
+  },
+  "irf_b52408b1d711e7": {
+   "src": "/logos/players/9b521b66832b3d70.webp",
+   "onLight": null,
+   "w": 236,
+   "h": 130,
+   "tone": "dark",
+   "scrapedFrom": "https://www.iegexpo.it/templates/yootheme/cache/77/logo_iegx65-77e7dfd3.png"
+  },
+  "irf_4792c1bd9bc2d3": {
+   "src": "/logos/players/f0f83d81e51fc1e3.webp",
+   "onLight": null,
+   "w": 284,
+   "h": 64,
+   "tone": "dark",
+   "scrapedFrom": "https://fondazioneri.it/wp-content/uploads/2023/03/logo-fondazione-definitivo-2.png"
+  },
+  "irf_b95ba35f6caf15": {
+   "src": "/logos/players/d8417d9dd8348645.webp",
+   "onLight": null,
+   "w": 94,
+   "h": 94,
+   "tone": "dark",
+   "scrapedFrom": "https://italiantechclub.odoo.com/web/image/website/1/logo/italianstechclub?unique=5854359"
+  },
+  "irf_0acca611c34fc8": {
+   "src": "/logos/players/3dcb249fb84f6d62.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 171,
+   "tone": "dark",
+   "scrapedFrom": "https://www.johncabot.edu/_global/images/logos/jcu-blue-with-tag-316x86.svg"
+  },
+  "irf_d1330637964823": {
+   "src": "/logos/players/aeff05425047f9ef.webp",
+   "onLight": null,
+   "w": 370,
+   "h": 112,
+   "tone": "dark",
+   "scrapedFrom": "https://www.itwiin.org/immagini/logo.jpg"
+  },
+  "irf_8b656b31e05ba9": {
+   "src": "/logos/players/1e1186eff0934b35.webp",
+   "onLight": null,
+   "w": 101,
+   "h": 141,
+   "tone": "dark",
+   "scrapedFrom": "https://media.licdn.com/dms/image/v2/C4D0BAQEsUk_XRpitvw/company-logo_200_200/company-logo_200_200/0/1631337456192?e=2147483647&v=beta&t=R_sNNR1SBA8EFjoLMkuERd8ZANLORl3C9Oc0_W01cKo"
+  },
+  "irf_0922c499067601": {
+   "src": "/logos/players/2d27a278838b7ef4.webp",
+   "onLight": null,
+   "w": 296,
+   "h": 76,
+   "tone": "dark",
+   "scrapedFrom": "https://www.jcube.org/wp-content/uploads/2026/08/logo-big.png"
+  },
+  "irf_be55747ccb3801": {
+   "src": "/logos/players/c4d9f50e44c37712.webp",
+   "onLight": "/logos/players/c4d9f50e44c37712-d.webp",
+   "w": 295,
+   "h": 129,
+   "tone": "light",
+   "scrapedFrom": "https://www.join.capital/wp-content/themes/join/img/join-logo-white.png"
+  },
+  "irf_c4001f32c53648": {
+   "src": "/logos/players/6a4e6248abd62d4c.webp",
+   "onLight": "/logos/players/6a4e6248abd62d4c-d.webp",
+   "w": 640,
+   "h": 134,
+   "tone": "light",
+   "scrapedFrom": "https://cdn.prod.website-files.com/68345a672ab3a50d23948c91/68347b8741ad25caa6db9799_Koinos_symbol-lettering_white.avif"
+  },
+  "irf_98ae030f1c86c3": {
+   "src": "/logos/players/5b85edfdf8da477f.webp",
+   "onLight": "/logos/players/5b85edfdf8da477f-d.webp",
+   "w": 640,
+   "h": 195,
+   "tone": "light",
+   "scrapedFrom": "https://images.squarespace-cdn.com/content/v1/5ff1a3958500a82fe9d9fa70/1609682480337-UG4P4F8WSO4JPOQ52UUH/Logo-carica-101-web-white.png?format=1500w"
+  },
+  "irf_bbaf426a533180": {
+   "src": "/logos/players/c32d8d976ef06ad3.webp",
+   "onLight": "/logos/players/c32d8d976ef06ad3-d.webp",
+   "w": 332,
+   "h": 118,
+   "tone": "light",
+   "scrapedFrom": "https://lafrenchtechitaly.com/wp-content/uploads/2023/07/La_French_Tech_Italy_Logo.png"
+  },
+  "irf_d9adb39e6880c9": {
+   "src": "/logos/players/eabdb4294dedcdaa.webp",
+   "onLight": null,
+   "w": 506,
+   "h": 422,
+   "tone": "dark",
+   "scrapedFrom": "https://www.latopsi.it/wp-content/uploads/2025/11/LOGO_la.to_.PSI_.png"
+  },
+  "irf_6e447bd1c0e07a": {
+   "src": "/logos/players/a0591a9bc936486a.webp",
+   "onLight": "/logos/players/a0591a9bc936486a-d.webp",
+   "w": 640,
+   "h": 256,
+   "tone": "light",
+   "scrapedFrom": "https://ladiets.org/wp-content/uploads/2025/10/logo-LADI-bianco-1024x409.png"
+  },
+  "irf_7221ada24dc09c": {
+   "src": "/logos/players/5cfa982e0144eda1.webp",
+   "onLight": "/logos/players/5cfa982e0144eda1-d.webp",
+   "w": 257,
+   "h": 71,
+   "tone": "light",
+   "scrapedFrom": "https://www.lazioinnova.it/app/themes/lazioinnova-2021-master-theme/images/logo-regionelazio.png"
+  },
+  "irf_494a42d1177ccc": {
+   "src": "/logos/players/9bfac686b33ba552.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 109,
+   "tone": "dark",
+   "scrapedFrom": "https://www.legacoop.coop/wp-content/uploads/2023/03/Legacoop_Bandiera_Bianca-scaled.webp"
+  },
+  "irf_95d5c565251dc9": {
+   "src": "/logos/players/2282243b7b4e9378.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 398,
+   "tone": "dark",
+   "scrapedFrom": "https://linarimedical.com/wp-content/themes/linarimedical/img/logo/logo_linari_medical_l_white.svg"
+  },
+  "irf_f592e832790d65": {
+   "src": "/logos/players/96eac20043c28ef1.webp",
+   "onLight": null,
+   "w": 252,
+   "h": 340,
+   "tone": "dark",
+   "scrapedFrom": "https://linksfoundation.com/wp-content/uploads/2022/01/1200px-Compagnia_di_San_Paolo-1.png"
+  },
+  "irf_53e976af07f29d": {
+   "src": "/logos/players/68c4df6966ae80e7.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 495,
+   "tone": "dark",
+   "scrapedFrom": "https://linos.co/logo-linos.svg"
+  },
+  "irf_289d466eece9c4": {
+   "src": "/logos/players/03f2d8c9b4e81f5b.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 292,
+   "tone": "dark",
+   "scrapedFrom": "https://lisalab.it/images/logo.png"
+  },
+  "irf_bfe1f98e9bf1dd": {
+   "src": "/logos/players/bd6aea481eacb1f8.webp",
+   "onLight": "/logos/players/bd6aea481eacb1f8-d.webp",
+   "w": 606,
+   "h": 269,
+   "tone": "light",
+   "scrapedFrom": "https://logbot.cloud/wp-content/uploads/2026/08/logo-logbot-1.png"
+  },
+  "irf_57725c4d36557d": {
+   "src": "/logos/players/cab11c02669dd4e9.webp",
+   "onLight": "/logos/players/cab11c02669dd4e9-d.webp",
+   "w": 298,
+   "h": 220,
+   "tone": "light",
+   "scrapedFrom": "https://aerospacelombardia.it/wp-content/uploads/aerospace-lombardia-logo.png"
+  },
+  "irf_760d1a2ffd3949": {
+   "src": "/logos/players/866e7bc15e39af7d.webp",
+   "onLight": "/logos/players/866e7bc15e39af7d-d.webp",
+   "w": 200,
+   "h": 57,
+   "tone": "light",
+   "scrapedFrom": "https://ulixessgr.it/wp-content/uploads/2021/09/logo-ulixes-bianco-trasparente.png"
+  },
+  "irf_19949ce95b5776": {
+   "src": "/logos/players/616fd638ecf816a5.webp",
+   "onLight": "/logos/players/616fd638ecf816a5-d.webp",
+   "w": 567,
+   "h": 105,
+   "tone": "light",
+   "scrapedFrom": "https://www.luogo-comune.com/wp-content/uploads/2020/04/logoL.png"
+  },
+  "irf_c60f99384bf873": {
+   "src": "/logos/players/a3620f16d9cf0c04.webp",
+   "onLight": null,
+   "w": 480,
+   "h": 431,
+   "tone": "dark",
+   "scrapedFrom": "https://www.m31.com/wp-content/uploads/2024/03/m31logo2024.png"
+  },
+  "irf_a8c64159531e00": {
+   "src": "/logos/players/dc00a6f4256ac8ef.webp",
+   "onLight": null,
+   "w": 489,
+   "h": 512,
+   "tone": "dark",
+   "scrapedFrom": "https://m63.it/icon-512.png"
+  },
+  "irf_9b526c3dea385f": {
+   "src": "/logos/players/4c2744479cb7c7db.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 119,
+   "tone": "dark",
+   "scrapedFrom": "https://images.squarespace-cdn.com/content/v1/609aa990bea3e76c8e86c18f/ccaaca28-785a-428a-9426-61da278e7c60/Website+logo_2.png?format=1500w"
+  },
+  "irf_396df0ea3ef9b9": {
+   "src": "/logos/players/c5438564bef672a4.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 179,
+   "tone": "dark",
+   "scrapedFrom": "https://magnisi.com/wp-content/uploads/2026/02/logo-magnisi.svg"
+  },
+  "irf_d2f34aea0c1e90": {
+   "src": "/logos/players/fde19e7ea0ee8847.webp",
+   "onLight": null,
+   "w": 236,
+   "h": 77,
+   "tone": "dark",
+   "scrapedFrom": "https://www.mednote.it/wp-content/uploads/2020/07/logo_sitomed.png"
+  },
+  "irf_33b63369443a92": {
+   "src": "/logos/players/6fbd4d49a2d91d1e.webp",
+   "onLight": null,
+   "w": 504,
+   "h": 167,
+   "tone": "dark",
+   "scrapedFrom": "data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='UTF-8'?%3e%3csvg%20width='121'%20height='40'%20clip-rule='evenodd'%20fill-rule='evenodd'%20stroke-linejoin='round'%20stroke-miterlimit='2'%20version='1.1'%20viewBox='0%200%20121%2040'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='m37.298%2011.028c2%200%203.863%200.375%205.588%201.124a14.859%2014.859%200%200%201%204.566%203.083%2014.311%2014.311%200%200%201%203.098%204.561c0.744%201.735%201.117%203.609%201.117%205.621v14.455h-5.684v-14.455a8.518%208.518%200%200%200-0.67-3.372%208.77%208.77%200%200%200-1.852-2.763%208.632%208.632%200%200%200-2.779-1.863%208.618%208.618%200%200%200-3.384-0.674c-1.193%200-2.31%200.225-3.353%200.674a8.702%208.702%200%200%200-4.599%204.626%208.518%208.518%200%200%200-0.67%203.372v14.455h-5.684v-14.455a8.518%208.518%200%200%200-0.671-3.372%208.77%208.77%200%200%200-1.852-2.763%208.617%208.617%200%200%200-2.778-1.863%208.623%208.623%200%200%200-3.385-0.674c-1.193%200-2.31%200.225-3.353%200.674a8.686%208.686%200%200%200-4.598%204.626%208.518%208.518%200%200%200-0.671%203.372v14.455h-5.684v-14.455c0-2.012%200.372-3.886%201.118-5.621a14.534%2014.534%200%200%201%203.065-4.561%2014.357%2014.357%200%200%201%204.567-3.083%2013.937%2013.937%200%200%201%205.556-1.124c2.384%200%204.566%200.525%206.546%201.573a14.475%2014.475%200%200%201%204.95%204.273%2014.368%2014.368%200%200%201%204.981-4.273c2.001-1.048%204.173-1.573%206.515-1.573z'%20fill='%2300b7fc'/%3e%3cpath%20d='M61.578%2019.814c-1.718%201.678-2.576%203.69-2.576%206.037%200%201.3.299%202.537.901%203.71l2.351-2.295%203.35-3.27a458.153%20458.153%200%200%201%203.414-3.301%20368.674%20368.674%200%200%200%202.544-2.453c-1.632-.796-3.36-1.07-5.185-.817-1.826.25-3.425%201.048-4.799%202.389zm14.364%2010.125L80%2033.899l-1.997%201.95a14.412%2014.412%200%200%201-4.702%203.082A14.6%2014.6%200%200%201%2067.762%2040c-1.933%200-3.779-.355-5.54-1.07a14.391%2014.391%200%200%201-4.702-3.08c-1.417-1.384-2.47-2.945-3.156-4.685a14.353%2014.353%200%200%201-1.031-5.314c0-1.802.344-3.563%201.031-5.282.686-1.72%201.739-3.27%203.156-4.654%201.417-1.383%203.016-2.421%204.799-3.112a14.916%2014.916%200%200%201%205.443-1.038c1.845%200%203.66.346%205.443%201.038%201.781.69%203.381%201.729%204.798%203.112L80%2017.865%2063.961%2033.523c1.632.797%203.36%201.059%205.186.786%201.824-.272%203.423-1.08%204.798-2.421l1.997-1.95z'%20fill='%2300B7FC'/%3e%3cpath%20d='m81.569%200h5.49v40h-5.49z'%20fill='%2300B9FF'/%3e%3cpath%20d='M112.05%2034.404V25.85c0-1.173-.22-2.273-.66-3.301a8.544%208.544%200%200%200-4.528-4.528%208.295%208.295%200%200%200-3.301-.66c-1.174%200-2.286.22-3.333.66a8.438%208.438%200%200%200-2.735%201.824%208.527%208.527%200%200%200-1.824%202.704%208.299%208.299%200%200%200-.66%203.3c0%201.175.22%202.287.66%203.334a8.427%208.427%200%200%200%201.824%202.736%208.436%208.436%200%200%200%202.735%201.823%208.52%208.52%200%200%200%203.333.66h8.489zm-8.489-22.64c1.97%200%203.804.369%205.502%201.102a14.255%2014.255%200%200%201%204.465%203.018%2014.257%2014.257%200%200%201%203.019%204.465c.733%201.698%201.1%203.532%201.1%205.502V40h-14.086a13.78%2013.78%200%200%201-5.471-1.1%2014.226%2014.226%200%200%201-4.528-3.05%2014.215%2014.215%200%200%201-3.05-4.528%2013.78%2013.78%200%200%201-1.1-5.471c0-1.97.366-3.804%201.1-5.502a13.966%2013.966%200%200%201%203.05-4.465%2014.525%2014.525%200%200%201%204.528-3.018%2013.797%2013.797%200%200%201%205.471-1.101z'%20fill='%2300B8FF'/%3e%3cpath%20d='M113.441%2013.1S109.13%201.967%2098.947%204.223c-10.181%202.257-9.071%2014.1-9.071%2014.1l.271%201.271s-.885.843-.713%201.297c0%200%20.23.408.948.248l23.176-5.138s4.745-.821%204.969-.958c0%200%202.039-.396%202.254-1.212%200%200%20.4-1.153-7.34-.731z'%20fill='%23FFC572'/%3e%3cpath%20d='M109.02%208.79s-5.282-3.596-9.566-2.473c0%200-4.07.617-7.69%207.016%200%200%201.59-5.892%207.637-7.648%200%200%204.601-1.36%209.618%203.106z'%20fill='%23fff'/%3e%3c/svg%3e"
+  },
+  "irf_f3f0496561d2e4": {
+   "src": "/logos/players/a3fed0714e081502.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 395,
+   "tone": "dark",
+   "scrapedFrom": "https://www.milanodigitalweek.com/img/MilanoDigitalWeek.svg"
+  },
+  "irf_9f78d267fbaede": {
+   "src": "/logos/players/0aa659898e655e6d.webp",
+   "onLight": "/logos/players/0aa659898e655e6d-d.webp",
+   "w": 335,
+   "h": 77,
+   "tone": "light",
+   "scrapedFrom": "https://www.bancaditalia.it/application/themes/bdi/images/header/logo.png"
+  },
+  "irf_725544de96fa7e": {
+   "src": "/logos/players/ab5fc6a6ba40c767.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 208,
+   "tone": "dark",
+   "scrapedFrom": "https://millionaire.it/images/logo_final2.png"
+  },
+  "irf_ea438bc706b999": {
+   "src": "/logos/players/a71fa850bef475b4.webp",
+   "onLight": null,
+   "w": 543,
+   "h": 188,
+   "tone": "dark",
+   "scrapedFrom": "https://www.mindmilano.it/wp-content/uploads/2022/02/mind_logo.svg"
+  },
+  "irf_3da3638e260834": {
+   "src": "/logos/players/10bf0847b12442c9.webp",
+   "onLight": null,
+   "w": 227,
+   "h": 35,
+   "tone": "dark",
+   "scrapedFrom": "https://mindthebridge.com/wp-content/uploads/2022/08/piccolo.png"
+  },
+  "irf_f2813b439ce631": {
+   "src": "/logos/players/8750cad0eb7145f4.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 135,
+   "tone": "dark",
+   "scrapedFrom": "https://www.mindspace.me/wp-content/uploads/2025/05/Mindspace_25_logo.svg"
+  },
+  "irf_c0da1b47b23361": {
+   "src": "/logos/players/ebf3118950a1f77d.webp",
+   "onLight": null,
+   "w": 554,
+   "h": 166,
+   "tone": "dark",
+   "scrapedFrom": "https://cdn.prod.website-files.com/64214a27f2602a1c5efdf09e/64214efce6ce5569ae18ddcd_navbar-logo.svg"
+  },
+  "irf_d9704c83c98c7e": {
+   "src": "/logos/players/4abb15d7eccc470c.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 319,
+   "tone": "dark",
+   "scrapedFrom": "https://moliseclab.unimol.it/wp-content/uploads/2023/10/logo-clab-bk-1.svg"
+  },
+  "irf_c4f53dc8bbf3da": {
+   "src": "/logos/players/1167bd7d5e9c775f.webp",
+   "onLight": "/logos/players/1167bd7d5e9c775f-d.webp",
+   "w": 80,
+   "h": 48,
+   "tone": "light",
+   "scrapedFrom": "https://www.molo12.com/wp-content/uploads/2017/04/Molo12-01-e1492791275751.png"
+  },
+  "irf_0108f570d99f3b": {
+   "src": "/logos/players/3a304490a6bacbfd.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 155,
+   "tone": "dark",
+   "scrapedFrom": "https://www.motorvalleyaccelerator.com/wp-content/themes/mva-theme/assets/images/misc/logo-color.png"
+  },
+  "irf_cd3baf525f5aa4": {
+   "src": "/logos/players/844bb11488803a03.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 186,
+   "tone": "dark",
+   "scrapedFrom": "https://www.murateideapark.it/images/logo/murate-idea-park-logo-viola.svg"
+  },
+  "irf_e55527a9913415": {
+   "src": "/logos/players/b6569079d0da98c7.webp",
+   "onLight": "/logos/players/b6569079d0da98c7-d.webp",
+   "w": 100,
+   "h": 122,
+   "tone": "light",
+   "scrapedFrom": "https://mlpdpabdkbhf.i.optimole.com/w:auto/h:auto/q:mauto/f:best/https://www.nastartup.it/wp-content/uploads/2026/08/NAStartUp_Brand_2026-1.png"
+  },
+  "irf_65834c3e23d33f": {
+   "src": "/logos/players/11c53c5ed2df3dbf.webp",
+   "onLight": null,
+   "w": 396,
+   "h": 78,
+   "tone": "dark",
+   "scrapedFrom": "https://www.ondealte.com/wp-content/uploads/2022/06/logo.svg"
+  },
+  "irf_14cfda12408194": {
+   "src": "/logos/players/ad6324664380d5f0.webp",
+   "onLight": null,
+   "w": 393,
+   "h": 540,
+   "tone": "dark",
+   "scrapedFrom": "https://www.netcoa.it/wp-content/uploads/2021/11/netcoa-logo.png"
+  },
+  "irf_7cfcd6a0ff0a0c": {
+   "src": "/logos/players/1725e03c06914ffd.webp",
+   "onLight": "/logos/players/1725e03c06914ffd-d.webp",
+   "w": 195,
+   "h": 65,
+   "tone": "light",
+   "scrapedFrom": "https://nesbad.it/wp-content/uploads/2020/12/NESBAD-IT-LOGO.png"
+  },
+  "irf_025da2b9a925fa": {
+   "src": "/logos/players/2c2e5502e875ea1a.webp",
+   "onLight": null,
+   "w": 113,
+   "h": 112,
+   "tone": "dark",
+   "scrapedFrom": "https://media.licdn.com/dms/image/v2/D4D0BAQF_7Uzc5zVRkg/company-logo_200_200/B4DZzUOVQ6IwAI-/0/1773087053586/netseeds_s_r_l_logo?e=2147483647&v=beta&t=ckyVDWWlQm6lyi1GNnUiSRnUZx1yiNXhdj_MSkKwUTY"
+  },
+  "irf_519e682bf4d7fa": {
+   "src": "/logos/players/e3259c76fc71f63b.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 179,
+   "tone": "dark",
+   "scrapedFrom": "https://neunoi.it/logo.svg"
+  },
+  "irf_4b414762b2c0af": {
+   "src": "/logos/players/3b8064cd16d24fc0.webp",
+   "onLight": "/logos/players/3b8064cd16d24fc0-d.webp",
+   "w": 372,
+   "h": 66,
+   "tone": "light",
+   "scrapedFrom": "https://www.nevasgr.com/content/dam/neva/images/isp-neva-sgr-white@2x.png"
+  },
+  "irf_b7209736d1d832": {
+   "src": "/logos/players/62a3fbf176001aa1.webp",
+   "onLight": "/logos/players/62a3fbf176001aa1-d.webp",
+   "w": 583,
+   "h": 256,
+   "tone": "light",
+   "scrapedFrom": "https://netval.it/logo-white.svg"
+  },
+  "irf_3dc016556c10c3": {
+   "src": "/logos/players/7754e71edfa574a7.webp",
+   "onLight": "/logos/players/7754e71edfa574a7-d.webp",
+   "w": 596,
+   "h": 120,
+   "tone": "light",
+   "scrapedFrom": "https://www.nextage.io/wp-content/uploads/2023/11/NextAge-logo-white.png"
+  },
+  "irf_38c9ab66d28f15": {
+   "src": "/logos/players/026aa9c9432b19a4.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 116,
+   "tone": "dark",
+   "scrapedFrom": "https://www.nextamina.com/wp-content/uploads/2021/11/logo-retina.png"
+  },
+  "irf_2d901d169b471a": {
+   "src": "/logos/players/d5fbfc88dc269b7e.webp",
+   "onLight": null,
+   "w": 150,
+   "h": 36,
+   "tone": "dark",
+   "scrapedFrom": "https://www.nextingcompany.com/imgs/logo-full-home-150px.png"
+  },
+  "irf_95ef8e7877655f": {
+   "src": "/logos/players/cbc63fb645b82a6d.webp",
+   "onLight": null,
+   "w": 619,
+   "h": 208,
+   "tone": "dark",
+   "scrapedFrom": "https://www.nextenergycapital.com/app/themes/nec/public/images/nec_lg.daebf2.svg"
+  },
+  "irf_3f39b311a30308": {
+   "src": "/logos/players/e748dc61e95b2b16.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 159,
+   "tone": "dark",
+   "scrapedFrom": "inline svg"
+  },
+  "irf_fc96f608abace8": {
+   "src": "/logos/players/08b7ee631f87044c.webp",
+   "onLight": null,
+   "w": 170,
+   "h": 140,
+   "tone": "dark",
+   "scrapedFrom": "https://notienofrills.com/wp-content/uploads/2025/12/cropped-NoTie-NoFrills-180x180.png"
+  },
+  "irf_cd20341202dc7f": {
+   "src": "/logos/players/0da69666559d3f40.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 130,
+   "tone": "dark",
+   "scrapedFrom": "https://skipsolabs-edison-innovation.s3.eu-west-1.amazonaws.com/frontend/OFFICINE_EDISON_INNOVATION_K.png"
+  },
+  "irf_4ef6f5e336e05a": {
+   "src": "/logos/players/85df96f0f4cbeaaf.webp",
+   "onLight": "/logos/players/85df96f0f4cbeaaf-d.webp",
+   "w": 640,
+   "h": 107,
+   "tone": "light",
+   "scrapedFrom": "https://www.ogs.it/themes/custom/italiagov/assets/logo_it.png"
+  },
+  "irf_a08f003d14afdd": {
+   "src": "/logos/players/81c960c3373dc6bf.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 337,
+   "tone": "dark",
+   "scrapedFrom": "https://okionetwork.com/img/logo-dark.svg"
+  },
+  "irf_3ffbdeb2362e06": {
+   "src": "/logos/players/9c22d7332619e645.webp",
+   "onLight": "/logos/players/9c22d7332619e645-d.webp",
+   "w": 640,
+   "h": 344,
+   "tone": "light",
+   "scrapedFrom": "https://www.openlabdigital.com/_next/static/media/openlab-company.fc430409.svg"
+  },
+  "irf_29cd9d7ed06a25": {
+   "src": "/logos/players/1124ad7fc9969343.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 137,
+   "tone": "dark",
+   "scrapedFrom": "https://www.abi.it/wp-content/uploads/2025/02/LOGO-PNG-1.png"
+  },
+  "irf_9f71ded726ba74": {
+   "src": "/logos/players/f5e233a39fce43e0.webp",
+   "onLight": null,
+   "w": 138,
+   "h": 133,
+   "tone": "dark",
+   "scrapedFrom": "https://www.openmarketplace.it/media/77f422_465e9f86d9d34ff887b5c2898f91635b-mv2_png/v1/fill/w_180-h_180-lg_1-usm_0.66_1.00_0.01/77f422_465e9f86d9d34ff887b5c2898f91635b-mv2.png"
+  },
+  "irf_5a5cb35dab9303": {
+   "src": "/logos/players/9bdd89fc3c193cac.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 78,
+   "tone": "dark",
+   "scrapedFrom": "https://static.aws.osservatori.net/images/OSSERVATORI-logo-ufficiale.svg"
+  },
+  "irf_3aafb632932c8c": {
+   "src": "/logos/players/5266c4277d6b4ca3.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 122,
+   "tone": "dark",
+   "scrapedFrom": "https://media.paginemediche.it/site/images/logo-paginemediche.svg"
+  },
+  "irf_5649008d46bd2a": {
+   "src": "/logos/players/4d72e883e00fc2c5.webp",
+   "onLight": null,
+   "w": 148,
+   "h": 71,
+   "tone": "dark",
+   "scrapedFrom": "https://www.parcoscientifico.eu/_astro/logo.C-BHiMaW_DJsLJ.webp"
+  },
+  "irf_229e76397f75e9": {
+   "src": "/logos/players/e19d13d71fed0f5a.webp",
+   "onLight": null,
+   "w": 168,
+   "h": 168,
+   "tone": "dark",
+   "scrapedFrom": "https://palazzodellaluce.com/wp-content/uploads/2026/07/cropped-PL_favicon-180x180.png"
+  },
+  "irf_f99b484a02ef10": {
+   "src": "/logos/players/03c234393d9c4ff3.webp",
+   "onLight": "/logos/players/03c234393d9c4ff3-d.webp",
+   "w": 640,
+   "h": 204,
+   "tone": "light",
+   "scrapedFrom": "https://www.unipr.it/themes/custom/unipr_2025/logo.svg"
+  },
+  "irf_837e290076ecd7": {
+   "src": "/logos/players/1f7caa4d1133ae58.webp",
+   "onLight": null,
+   "w": 184,
+   "h": 72,
+   "tone": "dark",
+   "scrapedFrom": "https://pear.vc/wp-content/uploads/2026/08/pear-logo.png"
+  },
+  "irf_f728dd06b805ce": {
+   "src": "/logos/players/016df06ca5974431.webp",
+   "onLight": null,
+   "w": 184,
+   "h": 24,
+   "tone": "dark",
+   "scrapedFrom": "https://static.wixstatic.com/media/cdbcad_824de853e78142f2a4beb51c5e4b2bc2~mv2.png/v1/crop/x_6,y_0,w_334,h_49/fill/w_184,h_27,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/PC%20Logo.png"
+  },
+  "irf_0c7ab645fee864": {
+   "src": "/logos/players/deb42cd65672fb1a.webp",
+   "onLight": null,
+   "w": 600,
+   "h": 126,
+   "tone": "dark",
+   "scrapedFrom": "https://www.pianoc.it/wp-content/themes/better_pianoc/img/pianoc-nopayoff-logo.png"
+  },
+  "irf_a394477ed2c212": {
+   "src": "/logos/players/b7bbd152a342e847.webp",
+   "onLight": null,
+   "w": 270,
+   "h": 82,
+   "tone": "dark",
+   "scrapedFrom": "https://binaries.pirelli.com/common/logo-pirelli2x.jpg"
+  },
+  "irf_599b609760ecd6": {
+   "src": "/logos/players/00798a06c43a70cc.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 79,
+   "tone": "dark",
+   "scrapedFrom": "inline svg"
+  },
+  "irf_36a074052c8e77": {
+   "src": "/logos/players/3b6b0814a8ec4ab6.webp",
+   "onLight": "/logos/players/3b6b0814a8ec4ab6-d.webp",
+   "w": 640,
+   "h": 118,
+   "tone": "light",
+   "scrapedFrom": "https://assets.cdn.filesafe.space/QSOO9BDzy096BgsGj9dH/media/6ad1db683cacdd911762960e.png"
+  },
+  "irf_0de9423fdd1311": {
+   "src": "/logos/players/0787612bb2625968.webp",
+   "onLight": "/logos/players/0787612bb2625968-d.webp",
+   "w": 640,
+   "h": 223,
+   "tone": "light",
+   "scrapedFrom": "https://www.planvenev.com/images/logo/planven_logo_bianco.svg"
+  },
+  "irf_43e2fcec949eb4": {
+   "src": "/logos/players/f9d36dccfcbdd845.webp",
+   "onLight": "/logos/players/f9d36dccfcbdd845-d.webp",
+   "w": 159,
+   "h": 57,
+   "tone": "light",
+   "scrapedFrom": "https://images.squarespace-cdn.com/content/v1/6687c082ff147104ac836aa9/c9363d05-4116-4916-85f7-fb73bfa481fc/Pley._white.png?format=1500w"
+  },
+  "irf_6f53b477c6bf5c": {
+   "src": "/logos/players/58eb532827b8abcb.webp",
+   "onLight": "/logos/players/58eb532827b8abcb-d.webp",
+   "w": 192,
+   "h": 196,
+   "tone": "light",
+   "scrapedFrom": "https://static.wixstatic.com/media/5437f5_4a2321cff3bd456db7cfa8e661823f21~mv2.png/v1/fill/w_200,h_198,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/PNICube_white_logo.png"
+  },
+  "irf_fb1c64be95d2e6": {
+   "src": "/logos/players/8de6f1845f536f72.webp",
+   "onLight": null,
+   "w": 250,
+   "h": 69,
+   "tone": "dark",
+   "scrapedFrom": "https://www.polotecnologicopavia.it/website/wp-content/uploads/2022/01/logo-polo.png"
+  },
+  "irf_6194d35ed982c6": {
+   "src": "/logos/players/b3b7e55207275d51.webp",
+   "onLight": null,
+   "w": 295,
+   "h": 96,
+   "tone": "dark",
+   "scrapedFrom": "https://www.polotecnologicolucchese.it/wp-content/uploads/2017/04/Logo-300X170.jpg"
+  },
+  "irf_43be3a240a8d14": {
+   "src": "/logos/players/6637d75acbec4cef.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 281,
+   "tone": "dark",
+   "scrapedFrom": "https://www.polito.it/themes/custom/polito_customizations/polito_logo_desktop.svg?v=1764328093"
+  },
+  "irf_27ea1a83d13c74": {
+   "src": "/logos/players/d63cc6a93432aa2c.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 208,
+   "tone": "dark",
+   "scrapedFrom": "https://www.2-0-3-1.com/wp-content/themes/venti/img/logo.png"
+  },
+  "irf_6d78de220d6154": {
+   "src": "/logos/players/8b27daf3620f3c23.webp",
+   "onLight": "/logos/players/8b27daf3620f3c23-d.webp",
+   "w": 194,
+   "h": 100,
+   "tone": "light",
+   "scrapedFrom": "https://www.ice.it/en/themes/custom/ice_estero/logo.png"
+  },
+  "irf_019bf1b57011a7": {
+   "src": "/logos/players/c2935acd654bf2df.webp",
+   "onLight": "/logos/players/c2935acd654bf2df-d.webp",
+   "w": 86,
+   "h": 64,
+   "tone": "light",
+   "scrapedFrom": "https://www.premioangi.com/wp-content/uploads/2026/01/logo-w-2026-1.png"
+  },
+  "irf_4935d8ec7252a3": {
+   "src": "/logos/players/15ff2db39e63097e.webp",
+   "onLight": null,
+   "w": 543,
+   "h": 480,
+   "tone": "dark",
+   "scrapedFrom": "https://proban.it/theme/img/logos/logo.png"
+  },
+  "irf_d709f478270a59": {
+   "src": "/logos/players/493f984334bd1ce3.webp",
+   "onLight": "/logos/players/493f984334bd1ce3-d.webp",
+   "w": 112,
+   "h": 42,
+   "tone": "light",
+   "scrapedFrom": "https://static.wixstatic.com/media/c0f4ae_2ef9c8abc2b04e0b9eebc8805095a8fc~mv2.png/v1/fill/w_116,h_50,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/LOGO%20PROMOS%20con%20CLAIM_OK_negativo.png"
+  },
+  "irf_10772a155e8091": {
+   "src": "/logos/players/b24d641adc5c8a5d.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 113,
+   "tone": "dark",
+   "scrapedFrom": "https://pugliatechs.com/_image?href=%2F_astro%2Fpugliatechs-logo.D2ICfit7.png&w=143&h=34&f=webp&fit=cover&position=center"
+  },
+  "irf_34db593a2bf7bf": {
+   "src": "/logos/players/cdccd384ebc689ab.webp",
+   "onLight": null,
+   "w": 114,
+   "h": 83,
+   "tone": "dark",
+   "scrapedFrom": "http://www.pepinieresvda.eu/wp-content/uploads/2021/08/logo-whitelettering-123x91.png"
+  },
+  "irf_3ecdec279e0f92": {
+   "src": "/logos/players/70537752aa76eecf.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 256,
+   "tone": "dark",
+   "scrapedFrom": "https://www.quantumleap-ip.com/wp-content/uploads/2024/06/ql_logo_colori.svg"
+  },
+  "irf_ab23243d3dbaf0": {
+   "src": "/logos/players/ac268b49adf711ff.webp",
+   "onLight": null,
+   "w": 400,
+   "h": 58,
+   "tone": "dark",
+   "scrapedFrom": "https://www.rationalbrain.it/wp-content/uploads/2024/02/cropped-rb.jpg"
+  },
+  "irf_404ff048c1336e": {
+   "src": "/logos/players/bd552fdd5aad643b.webp",
+   "onLight": "/logos/players/bd552fdd5aad643b-d.webp",
+   "w": 436,
+   "h": 150,
+   "tone": "light",
+   "scrapedFrom": "https://www.fira.it/wp-content/uploads/2020/07/logo_fira_new_w-1.png"
+  },
+  "irf_5377e712994502": {
+   "src": "/logos/players/46ba911d88d771f4.webp",
+   "onLight": "/logos/players/46ba911d88d771f4-d.webp",
+   "w": 640,
+   "h": 138,
+   "tone": "light",
+   "scrapedFrom": "https://skipsolabs-basilicata-open-lab.s3.eu-west-1.amazonaws.com/frontend/logo%20Basilicata%20Open%20Lab_montserrat_negativo.png"
+  },
+  "irf_8f6564e258942c": {
+   "src": "/logos/players/19e81d5af22dec6a.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 56,
+   "tone": "dark",
+   "scrapedFrom": "https://lanificiodigitale.com/assets/lanificio-digitale.png"
+  },
+  "irf_d66abe99622f93": {
+   "src": "/logos/players/0c41cbb37ef1dae4.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 212,
+   "tone": "dark",
+   "scrapedFrom": "https://tec4ifvg.it/imgpub/2078357/0/0/logo-online_nuovo.svg"
+  },
+  "irf_3af9e67e8f1369": {
+   "src": "/logos/players/5cfa982e0144eda1.webp",
+   "onLight": "/logos/players/5cfa982e0144eda1-d.webp",
+   "w": 257,
+   "h": 71,
+   "tone": "light",
+   "scrapedFrom": "https://www.lazioinnova.it/app/themes/lazioinnova-2021-master-theme/images/logo-regionelazio.png"
+  },
+  "irf_f2389e9dfc5183": {
+   "src": "/logos/players/e8237baab178a627.webp",
+   "onLight": null,
+   "w": 353,
+   "h": 100,
+   "tone": "dark",
+   "scrapedFrom": "https://www.filse.it/images/loghi/filse.jpg"
+  },
+  "irf_a1dae59f1bcd17": {
+   "src": "/logos/players/a030ab569e13a23c.webp",
+   "onLight": "/logos/players/a030ab569e13a23c-d.webp",
+   "w": 310,
+   "h": 90,
+   "tone": "light",
+   "scrapedFrom": "https://www.openinnovation.regione.lombardia.it/img/logo_regione_lombardia_bianco.png"
+  },
+  "irf_59eaef8cc668fd": {
+   "src": "/logos/players/cbd09f94dea23736.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 194,
+   "tone": "dark",
+   "scrapedFrom": "https://www.regione.piemonte.it/web/themes/custom/regionepiemonte/logo.svg"
+  },
+  "irf_dbc21275e17650": {
+   "src": "/logos/players/3a14a89695aaa903.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 348,
+   "tone": "dark",
+   "scrapedFrom": "https://www.arti.puglia.it/wp-content/themes/italiawp2/images/logo-def.png"
+  },
+  "irf_b4ca280cf9238a": {
+   "src": "/logos/players/8072fc86d3b433c3.webp",
+   "onLight": null,
+   "w": 399,
+   "h": 156,
+   "tone": "dark",
+   "scrapedFrom": "https://innois.it/wp-content/uploads/2024/03/logo-1.png"
+  },
+  "irf_5900eaf2006e06": {
+   "src": "/logos/players/537be0a3c52d5cb4.webp",
+   "onLight": null,
+   "w": 266,
+   "h": 86,
+   "tone": "dark",
+   "scrapedFrom": "https://www.sudinnovationsicily.it/assets/logo-sis-aps-hero.png"
+  },
+  "irf_2a370593f81b06": {
+   "src": "/logos/players/63abad7f2213a321.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 122,
+   "tone": "dark",
+   "scrapedFrom": "https://www.sviluppo.toscana.it/app/themes/sviluppo-toscana26/public/build/assets/logo-societa-regione-toscana-DR_UeegV.svg"
+  },
+  "irf_da6571ffa0f760": {
+   "src": "/logos/players/5163129f3b8cdadb.webp",
+   "onLight": null,
+   "w": 454,
+   "h": 208,
+   "tone": "dark",
+   "scrapedFrom": "inline svg"
+  },
+  "irf_691914364528d3": {
+   "src": "/logos/players/39ec3c62c07f2192.webp",
+   "onLight": null,
+   "w": 448,
+   "h": 82,
+   "tone": "dark",
+   "scrapedFrom": "https://www.sviluppumbria.it/image/layout_set_logo?img_id=688333&t=1793693643189"
+  },
+  "irf_bd30978e49dc80": {
+   "src": "/logos/players/c298a9f4e20830ef.webp",
+   "onLight": "/logos/players/c298a9f4e20830ef-d.webp",
+   "w": 342,
+   "h": 526,
+   "tone": "light",
+   "scrapedFrom": "https://www.finaosta.com/wp-content/uploads/2025/01/logo_finaosta_negativo-1.png"
+  },
+  "irf_45f92b942da26d": {
+   "src": "/logos/players/3abf89f366b8d7cd.webp",
+   "onLight": null,
+   "w": 346,
+   "h": 112,
+   "tone": "dark",
+   "scrapedFrom": "https://www.venetoinnovazione.it/wp-content/uploads/2023/05/logo-innoveneto-new.png"
+  },
+  "irf_0912f60446b435": {
+   "src": "/logos/players/f0566a881211f5ef.webp",
+   "onLight": "/logos/players/f0566a881211f5ef-d.webp",
+   "w": 532,
+   "h": 594,
+   "tone": "light",
+   "scrapedFrom": "https://www.mimit.gov.it/templates/ipamise/bootstrap-italia/svg/logo.svg"
+  },
+  "irf_1fe875e7b1c490": {
+   "src": "/logos/players/19688393f596a73f.webp",
+   "onLight": "/logos/players/19688393f596a73f-d.webp",
+   "w": 640,
+   "h": 162,
+   "tone": "light",
+   "scrapedFrom": "https://www.reseau-entreprendre.org/piemonte/wp-content/uploads/sites/82/2026/10/logo_piemonte_horizontal_blanc-scaled.png"
+  },
+  "irf_e8f7011234267f": {
+   "src": "/logos/players/e8a9df347eda0678.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 162,
+   "tone": "dark",
+   "scrapedFrom": "https://www.reseau-entreprendre.org/wp-content/uploads/2026/08/logo_re_couleur_fede.svg"
+  },
+  "irf_a0acf884f1a417": {
+   "src": "/logos/players/fc792fea5021f10f.webp",
+   "onLight": null,
+   "w": 67,
+   "h": 58,
+   "tone": "dark",
+   "scrapedFrom": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTcuNzM3MzIgMS4wODM2M0M3LjU5MjU5IDEuMTMwOTQgNy40NTM0MyAxLjE3ODI2IDcuNDMxMTcgMS4xODkzOUM3LjQwODkgMS4yMDA1MiA3LjI3ODA5IDEuMjQ1MDYgNy4xMzg5MyAxLjI4NjhDNy4wMDI1NSAxLjMyODU1IDYuODQ5NDcgMS4zODE0MyA2Ljc5OTM4IDEuNDAzN0M2Ljc1MjA2IDEuNDI1OTYgNi42ODgwNSAxLjQ0MjY2IDYuNjU3NDMgMS40NDI2NkM2LjYyNDAzIDEuNDQyNjYgNi41OTM0MiAxLjQ1MzggNi41ODUwNyAxLjQ2NzcxQzYuNTc2NzIgMS40ODE2MyA2LjUwMTU3IDEuNTA5NDYgNi40MjM2NCAxLjUyNjE2QzYuMzQyOTMgMS41NDU2NCA2LjI2NSAxLjU3MDY5IDYuMjQ4MyAxLjU4MTgyQzYuMjM0MzggMS41OTI5NiA2LjE3NTk0IDEuNjEyNDQgNi4xMjMwNiAxLjYyMzU3QzYuMDcwMTcgMS42MzQ3MSA2LjAxNDUxIDEuNjU0MTkgNS45OTc4MSAxLjY2NTMyQzUuOTgzODkgMS42NzY0NSA1Ljg1ODY1IDEuNzE4MiA1LjcxOTQ5IDEuNzU5OTVDNS41ODMxMSAxLjgwMTcgNS40NDM5NSAxLjg0OTAxIDUuNDEzMzQgMS44NjI5M0M1LjM4MjcyIDEuODc2ODUgNS4yMzUyMSAxLjkyNDE2IDUuMDg3NyAxLjk3MTQ3QzQuOTM3NDEgMi4wMTYwMSA0Ljc4OTkgMi4wNjYxIDQuNzYyMDYgMi4wODI4QzQuNzMxNDUgMi4wOTY3MiA0LjY4NDEzIDIuMTEwNjQgNC42NTYzIDIuMTEwNjRDNC42Mjg0NyAyLjExMDY0IDQuNTcyODEgMi4xMjczMyA0LjUzMTA2IDIuMTQ5NkM0LjQ4OTMxIDIuMTcxODcgNC40MTQxNiAyLjE5NjkyIDQuMzY0MDYgMi4yMDgwNUM0LjMxMzk3IDIuMjE5MTggNC4yNjEwOCAyLjIzODY2IDQuMjQ0MzkgMi4yNDk4QzQuMjMwNDcgMi4yNjA5MyA0LjE3NDgxIDIuMjgwNDEgNC4xMjc0OSAyLjI5MTU0TDQuMDM1NjQgMi4zMTEwM1YzLjM0MDgyVjQuMzcwNjFMNC4xNDE0MSA0LjM1MTEyQzQuMTk3MDcgNC4zMzk5OSA0LjI1ODMgNC4zMjMyOSA0LjI3MjIyIDQuMzEyMTZDNC4yODg5MiA0LjI5ODI0IDQuNDE0MTYgNC4yNTY0OSA0LjU1MDU0IDQuMjE0NzVDNC42ODk3IDQuMTczIDQuODM5OTkgNC4xMjAxMiA0Ljg5MDA5IDQuMDk3ODVDNC45Mzc0MSA0LjA3NTU4IDQuOTg3NSA0LjA1ODg5IDUuMDAxNDIgNC4wNTg4OUM1LjAxNTM0IDQuMDU4ODkgNS4xOTM0NiA0LjAwMzIyIDUuMzk5NDIgMy45MzM2NEM1LjYwNTM4IDMuODY0MDYgNS44MTk2OSAzLjc5NDQ4IDUuODcyNTcgMy43Nzc3OEM1LjkyNTQ1IDMuNzYxMDggNi4wMDg5NCAzLjczMDQ3IDYuMDU5MDQgMy43MDgyQzYuMTA2MzYgMy42ODU5MyA2LjE2NzU5IDMuNjY5MjQgNi4xOTgyIDMuNjY5MjRDNi4yMjYwMyAzLjY2OTI0IDYuMjgxNyAzLjY1MjU0IDYuMzIzNDUgMy42MzAyN0M2LjM2NTIgMy42MDggNi40NDAzNCAzLjU4Mjk2IDYuNDkwNDQgMy41NzE4MkM2LjU0MDU0IDMuNTYwNjkgNi41OTYyIDMuNTQxMjEgNi42MTAxMiAzLjUzMDA3QzYuNjI2ODIgMy41MTg5NCA2LjY3OTcgMy40OTk0NiA2LjcyOTggMy40ODgzM0M2Ljc3OTg5IDMuNDc3MTkgNi44NTUwNCAzLjQ1MjE0IDYuODk2NzkgMy40Mjk4OEM2LjkzODU0IDMuNDA3NjEgNi45ODU4NSAzLjM5MDkxIDcuMDA1MzMgMy4zOTA5MUM3LjAyNDgyIDMuMzkwOTEgNy4yNDQ2OSAzLjMyMTMzIDcuNDk3OTYgMy4yMzc4NEM3Ljc0ODQ1IDMuMTU0MzQgNy45OTMzOCAzLjA4NDc2IDguMDQzNDcgMy4wODQ3NkM4LjA5MDc5IDMuMDg0NzYgOC4xODgyIDMuMTA5ODEgOC4yNjA1NiAzLjEzNzY0QzguMzMyOTMgMy4xNjgyNiA4LjQ5MTU3IDMuMjIzOTIgOC42MTQwMyAzLjI2Mjg5QzguNzM2NDkgMy4zMDE4NSA4LjkwMDcgMy4zNTQ3MyA4Ljk3NTg1IDMuMzc5NzhDOS4wNTM3OCAzLjQwMjA1IDkuMTM0NDkgMy40MzI2NiA5LjE1Njc2IDMuNDQzOEM5LjE4MTgxIDMuNDU3NzEgOS4yNDMwNCAzLjQ3NzE5IDkuMjk1OTIgMy40ODgzM0M5LjM0ODggMy40OTk0NiA5LjQwNzI1IDMuNTE4OTQgOS40MjExNyAzLjUzMDA3QzkuNDM3ODYgMy41NDEyMSA5LjQ5MzUzIDMuNTYwNjkgOS41NDY0MSAzLjU3MTgyQzkuNTk5MjkgMy41ODI5NiA5LjY4IDMuNjEwNzkgOS43MjczMiAzLjYzMDI3QzkuNzcxODUgMy42NDk3NSA5LjkxMTAxIDMuNjk3MDcgMTAuMDMzNSAzLjczNjAzQzEwLjE1NTkgMy43NzUgMTAuMjk1MSAzLjgxOTUzIDEwLjMzOTYgMy44MzYyM0MxMC4zODY5IDMuODUwMTQgMTAuNzEyNiAzLjk1ODY5IDExLjA2MzMgNC4wNzI4QzExLjQxNjcgNC4xODk3IDExLjcyMjkgNC4yOTU0NiAxMS43NDc5IDQuMzA5MzdDMTEuNzczIDQuMzIzMjkgMTEuODM5OCA0LjM0Mjc3IDExLjg5NTQgNC4zNTExMkwxMS45OTU2IDQuMzcwNjFWMy4zNDA4MlYyLjMwODI0TDExLjg5ODIgMi4yODg3NkMxMS44NDUzIDIuMjgwNDEgMTEuODAwOCAyLjI2MDkzIDExLjgwMDggMi4yNDcwMUMxMS44MDA4IDIuMjMzMSAxMS43ODQxIDIuMjIxOTYgMTEuNzYxOCAyLjIyMTk2QzExLjcyMjkgMi4yMjE5NiAxMS4zMjc3IDIuMDk5NSAxMS4yMzAzIDIuMDU3NzVDMTEuMTMyOCAyLjAxMzIyIDkuODY5MjYgMS42MDk2NiA5LjgzMzA4IDEuNjA5NjZDOS44MTYzOCAxLjYwOTY2IDkuNzk2OSAxLjU5ODUyIDkuNzkxMzMgMS41ODczOUM5Ljc4Mjk4IDEuNTY3OTEgOS41ODgxNiAxLjUwMzg5IDkuMzMyMSAxLjQzNzFDOS4yNjUzMSAxLjQyMDQgOS4yMTI0MiAxLjM5NTM1IDkuMjEyNDIgMS4zODQyMkM5LjIxMjQyIDEuMzczMDggOS4xNTk1NCAxLjM1NjM4IDkuMDk1NTMgMS4zNDUyNUM5LjAyODczIDEuMzM0MTIgOC45NjQ3MiAxLjMxNDY0IDguOTQ4MDIgMS4zMDM1QzguOTM0MSAxLjI5MjM3IDguODA4ODYgMS4yNTA2MiA4LjY2OTcgMS4yMDg4N0M4LjUzMzMyIDEuMTY3MTMgOC4zOTQxNiAxLjExOTgxIDguMzYzNTQgMS4xMDU5QzguMzAyMzEgMS4wNzgwNiA4LjAzNzkxIDAuOTk3MzUgOC4wMTU2NCAxLjAwMDEzQzguMDA3MjkgMS4wMDAxMyA3Ljg4MjA1IDEuMDM5MSA3LjczNzMyIDEuMDgzNjNaIiBmaWxsPSIjMTQxQTMzIi8+CjxwYXRoIGQ9Ik0zLjk0MTAzIDQuNDU0MjhDMy45MTA0MiA0LjQ3MDk4IDMuODQ5MTkgNC40OTMyNSAzLjgwMTg3IDQuNTA3MTZDMy42OTMzMyA0LjUzNSAzLjQ1Mzk3IDQuNjEyOTMgMy4zODE2MSA0LjY0MzU0QzMuMzUwOTkgNC42NTc0NiAzLjI3MDI4IDQuNjgyNTEgMy4yMDA3IDQuNzAxOTlDMy4xMzExMiA0LjcxODY5IDMuMDY0MzIgNC43NDA5NSAzLjA0NzYyIDQuNzU0ODdDMy4wMzM3IDQuNzY2IDIuOTc1MjYgNC43ODU0OSAyLjkyMjM4IDQuNzk2NjJDMi44Njk0OSA0LjgwNzc1IDIuODEzODMgNC44MjcyMyAyLjc5NzEzIDQuODM4MzdDMi43ODMyMSA0Ljg0OTUgMi43Mjc1NSA0Ljg2ODk4IDIuNjc3NDUgNC44ODAxMkMyLjYyNzM1IDQuODkxMjUgMi41NTIyMSA0LjkxNjMgMi41MTA0NiA0LjkzODU2QzIuNDY4NzEgNC45NjA4MyAyLjQxODYxIDQuOTc3NTMgMi4zOTkxMyA0Ljk3NzUzQzIuMzc5NjUgNC45Nzc1MyAxLjgzMTM2IDUuMTU1NjUgMS4xODI4NyA1LjM3Mjc0TDAgNS43Njc5NlY2Ljc5MjE4QzAgNy40NDM0NiAwLjAxMTEzMjkgNy44MTY0MSAwLjAyNzgzMjEgNy44MTY0MUMwLjA1ODQ0NzUgNy44MTY0MSAyLjQ5OTMzIDcuMDE0ODQgMi41NjA1NiA2Ljk4NDIzQzIuNTgyODIgNi45NzMwOSAyLjcxNjQyIDYuOTI4NTYgMi44NTI4IDYuODg2ODFDMi45OTE5NiA2Ljg0MjI4IDMuMTQyMjUgNi43OTIxOCAzLjE5MjM1IDYuNzY5OTJDMy4yMzk2NiA2Ljc0NzY1IDMuMzAzNjggNi43MzA5NSAzLjMzMTUxIDYuNzMwOTVDMy4zNTkzNCA2LjczMDk1IDMuMzk1NTIgNi43MTk4MiAzLjQxMjIyIDYuNzA1OUMzLjQyNjE0IDYuNjk0NzcgMy41NTEzOCA2LjY1MDI0IDMuNjg3NzYgNi42MDg0OUMzLjgyNjkyIDYuNTY2NzQgMy45NTQ5NSA2LjUyNzc4IDMuOTc0NDMgNi41MjIyMUMzLjk5OTQ4IDYuNTExMDggNC4wMDc4MyA2LjI3NzI5IDQuMDA3ODMgNS40NjQ1OUM0LjAwNzgzIDQuODkxMjUgNC4wMDUwNSA0LjQyMDg4IDQuMDAyMjYgNC40MjA4OEMzLjk5NjcgNC40MjA4OCAzLjk2ODg2IDQuNDM3NTggMy45NDEwMyA0LjQ1NDI4WiIgZmlsbD0iIzE0MUEzMyIvPgo8cGF0aCBkPSJNMTIuMDU2OCA1LjQ2NzM3TDEyLjA2NTEgNi41MTY2NEwxMi4zMTI5IDYuNTk0NThDMTIuNDQ5MiA2LjYzOTExIDEyLjU4IDYuNjc1MjkgMTIuNTk5NSA2LjY3NTI5QzEyLjYxOSA2LjY3NTI5IDEyLjYzNTcgNi42ODY0MiAxMi42MzU3IDYuNzAzMTJDMTIuNjM1NyA2LjcxNzA0IDEyLjY1NTIgNi43MzA5NSAxMi42ODAyIDYuNzMwOTVDMTIuNzI3NiA2LjczMDk1IDEzLjE0NzggNi44NTg5OCAxMy4yMjAyIDYuODk3OTVDMTMuMjQ1MiA2LjkwOTA4IDEzLjMwNjUgNi45Mjg1NiAxMy4zNTkzIDYuOTM5NjlDMTMuNDEyMiA2Ljk1MDgzIDEzLjQ3MDcgNi45NzAzMSAxMy40ODQ2IDYuOTgxNDRDMTMuNTAxMyA2Ljk5MjU3IDEzLjc1NzMgNy4wNzg4NSAxNC4wNTUxIDcuMTczNDhDMTQuMzUyOSA3LjI3MDkgMTQuNjIyOSA3LjM1OTk2IDE0LjY1MzUgNy4zNzEwOUMxNC43MzcgNy40MDQ0OSAxNC45NzA4IDcuNDgyNDIgMTUuMDk4OSA3LjUxNTgyQzE1LjE2MDEgNy41MzI1MiAxNS4yMjQxIDcuNTU0NzggMTUuMjM4IDcuNTY1OTJDMTUuMjU0NyA3LjU3NzA1IDE1LjMxMDQgNy41OTY1MyAxNS4zNjMzIDcuNjA3NjdDMTUuNDE2MSA3LjYxODggMTUuNDc3NCA3LjYzODI4IDE1LjUwMjQgNy42NTIyQzE1LjU0NDIgNy42NzQ0NiAxNS45NjQ0IDcuODE2NDEgMTUuOTg5NSA3LjgxNjQxQzE1Ljk5NzggNy44MTY0MSAxNi4wMDA2IDcuMzUxNjEgMTUuOTk3OCA2Ljc4MzgzTDE1Ljk4OTUgNS43NDg0OEwxNS43ODA3IDUuNjg0NDZDMTUuNjY2NiA1LjY0ODI4IDE1LjU1MjUgNS42MDY1MyAxNS41Mjc1IDUuNTkyNjJDMTUuNTAyNCA1LjU3ODcgMTUuNDMyOCA1LjU1NjQ0IDE1LjM3NDQgNS41NDUzQzE1LjMxMzIgNS41MzQxNyAxNS4yNjAzIDUuNTE3NDcgMTUuMjUxOSA1LjUwNjM0QzE1LjI0MzYgNS40OTUyMSAxNS4xODc5IDUuNDcyOTQgMTUuMTI2NyA1LjQ1NjI0QzE0Ljk5NTkgNS40MjAwNiAxNC43NjIxIDUuMzQ0OTEgMTQuNjgxNCA1LjMxMTUxQzE0LjU5MjMgNS4yNzUzMyAxNC4zNTU3IDUuMjAwMTggMTQuMjQxNiA1LjE2OTU3QzE0LjE4MzIgNS4xNTU2NSAxNC4xMTY0IDUuMTMzMzkgMTQuMDg4NSA1LjExOTQ3QzE0LjA2MzUgNS4xMDU1NiAxMy45Mjk5IDUuMDU4MjQgMTMuNzkwNyA1LjAxNjQ5QzEzLjY1NDQgNC45NzQ3NCAxMy41MjkxIDQuOTMzIDEzLjUxMjQgNC45MjE4NkMxMy40OTg1IDQuOTA3OTUgMTMuNDM0NSA0Ljg4ODQ2IDEzLjM3MzMgNC44NzczM0MxMy4zMTIgNC44NjYyIDEzLjI1NjQgNC44NDk1IDEzLjI0OCA0LjgzODM3QzEzLjIzOTcgNC44MjcyMyAxMy4xODQgNC44MDQ5NyAxMy4xMjI4IDQuNzg4MjdDMTIuODExIDQuNzAxOTkgMTIuNjc3NSA0LjY1NzQ2IDEyLjY2OTEgNC42Mzc5OEMxMi42NjM1IDQuNjI2ODQgMTIuNjQ0MSA0LjYxNTcxIDEyLjYyMTggNC42MTU3MUMxMi41NzQ1IDQuNjE1NzEgMTIuMTU5OCA0LjQ4MjEyIDEyLjA5ODUgNC40NDg3MkMxMi4wNTQgNC40MjA4OCAxMi4wNTEyIDQuNDczNzcgMTIuMDU2OCA1LjQ2NzM3WiIgZmlsbD0iIzE0MUEzMyIvPgo8cGF0aCBkPSJNNy42OTU0MiA3LjQ0MzQ0QzcuNTcyOTYgNy40NjU3IDcuNDMzNzkgNy41MDE4OCA3LjM4MzcgNy41MjQxNUM3LjMzNjM4IDcuNTQ2NDEgNy4yODA3MiA3LjU2NTkgNy4yNTg0NSA3LjU2NTlDNy4yMzg5NyA3LjU2ODY4IDcuMTcyMTcgNy41OTA5NSA3LjExMDk0IDcuNjIxNTZDNy4wNDk3MSA3LjY1MjE4IDYuOTgyOTEgNy42NzQ0NCA2Ljk2NjIxIDcuNjc3MjNDNi45NDY3MyA3LjY3NzIzIDYuOTMwMDMgNy42ODgzNiA2LjkzMDAzIDcuNzAyMjdDNi45MzAwMyA3LjcxNjE5IDYuODkzODUgNy43NDEyNCA2Ljg0OTMyIDcuNzYwNzJDNi43NjU4MiA3Ljc5NDEyIDYuNDE1MTQgOC4xMTk3NiA2LjM1MzkxIDguMjE5OTVDNi4yMzcwMSA4LjQxMTk5IDYuMTc4NTcgOC41MjYxMSA2LjEyMDEyIDguNjg0NzVMNi4wNTYxIDguODYwMDlMNi4wNDQ5NyAxMC43ODYxTDYuMDM2NjIgMTIuNzE0OEg4LjAyOTRIMTAuMDIyMkwxMC4wMTM4IDEwLjgyNzhDMTAuMDA1NSA5LjA5MTEgMTAuMDAyNyA4LjkzMjQ2IDkuOTU1MzkgOC43OTA1MUM5Ljg5OTcyIDguNjI2MyA5Ljc5MTE4IDguMzY3NDYgOS43Njg5MSA4LjM0NTJDOS43NjA1NiA4LjMzNjg1IDkuNzE2MDMgOC4yNzU2MiA5LjY3MTUgOC4yMDYwNEM5LjQ3OTQ2IDcuOTE2NTggOS4wNTA4NCA3LjYxODc4IDguNzM2MzQgNy41NTE5OEM4LjY4MzQ2IDcuNTQwODUgOC42Mjc3OSA3LjUyMTM3IDguNjEzODggNy41MTAyM0M4LjU3NzcgNy40Nzk2MiA4LjExMDEyIDcuMzk4OSA4LjAwMTU3IDcuNDAxNjlDNy45NTcwNCA3LjQwMTY5IDcuODE3ODggNy40MjExNyA3LjY5NTQyIDcuNDQzNDRaIiBmaWxsPSIjMTQxQTMzIi8+CjxwYXRoIGQ9Ik0xLjk2MjE3IDkuMzQ5OTNDMS43ODk2MSA5LjM4MzMzIDEuMzU4MjEgOS41MTQxNCAxLjMyMjAzIDkuNTQ0NzVDMS4zMDgxMSA5LjU1ODY3IDEuMjcxOTMgOS41Njk4IDEuMjM4NTMgOS41Njk4QzEuMTYwNiA5LjU3MjU5IDAuOTEyODk0IDkuNjk3ODMgMC43Mzc1NTIgOS44MjU4NkMwLjcyMzYzNiA5LjgzNjk5IDAuNjM3MzU2IDkuOTEyMTQgMC41NDgyOTMgOS45OTAwN0MwLjQwMDc4MyAxMC4xMjM3IDAuMzY0NjAxIDEwLjE2ODIgMC4yNzI3NTUgMTAuMzQ5MUMwLjI1MzI3MyAxMC4zODgxIDAuMjMxMDA3IDEwLjQyNDMgMC4yMjI2NTcgMTAuNDMyNkMwLjE3NTM0MyAxMC40NzcxIDAuMTAyOTc5IDEwLjY5NyAwLjA1NTY2NDMgMTAuOTMwOEMwLjAwNTU2NjQzIDExLjE3ODUgMCAxMS4zMjYgMCAxMi45NDMxQzAgMTQuMjY3OSAwLjAwODM0OTY0IDE0LjY5MDkgMC4wMzMzOTg2IDE0LjY5MDlDMC4wNjk1ODA0IDE0LjY5MDkgMC4zOTggMTQuNTg3OSAwLjQ4NzA2MyAxNC41NDlDMC41ODQ0NzUgMTQuNTA3MiAwLjk3OTY5MiAxNC4zODQ4IDEuMDE4NjYgMTQuMzg0OEMxLjA0MDkyIDE0LjM4NDggMS4wNTc2MiAxNC4zNzM2IDEuMDU3NjIgMTQuMzU5N0MxLjA1NzYyIDE0LjM0MyAxLjExMzI5IDE0LjMyMzUgMS4xODI4NyAxNC4zMTI0QzEuMjUyNDUgMTQuMzA0MSAxLjMxMzY4IDE0LjI4NDYgMS4zMjIwMyAxNC4yNzM0QzEuMzMwMzggMTQuMjYyMyAxLjQwMjc0IDE0LjIzNDUgMS40ODA2NyAxNC4yMTc4QzEuNTYxMzggMTQuMTk4MyAxLjY0MjEgMTQuMTczMiAxLjY1NjAxIDE0LjE2MjFDMS42NzI3MSAxNC4xNTEgMS43MjgzOCAxNC4xMzE1IDEuNzgxMjYgMTQuMTIwNEMxLjgzNDE0IDE0LjEwOTIgMS44OTI1OSAxNC4wODk3IDEuOTA2NSAxNC4wNzg2QzEuOTIzMiAxNC4wNjc1IDIuMDQ4NDUgMTQuMDI1NyAyLjE4NDgyIDEzLjk4NEMyLjMyMzk4IDEzLjk0MjIgMi40NTQ4IDEzLjg5NzcgMi40NzcwNiAxMy44ODY2QzIuNDk5MzMgMTMuODc1NCAyLjYzMjkyIDEzLjgzMDkgMi43NjkzIDEzLjc4OTJDMi45MDg0NiAxMy43NDc0IDMuMDY0MzIgMTMuNjk3MyAzLjExNzIgMTMuNjc3OEMzLjI5ODExIDEzLjYxMSAzLjQwOTQ0IDEzLjU3MjEgMy41MDY4NSAxMy41NDdDMy41NTk3MyAxMy41MzAzIDMuNjI5MzEgMTMuNTA4MSAzLjY1OTkzIDEzLjQ5NDFDMy42OTA1NCAxMy40ODAyIDMuNzQ2MjEgMTMuNDYwNyAzLjc4NTE3IDEzLjQ1MjRDMy44MjQxNCAxMy40NDEzIDMuODg4MTUgMTMuNDE5IDMuOTMyNjggMTMuNDAyM0w0LjAwNzgzIDEzLjM2ODlWMTIuMTQ3MUM0LjAwNzgzIDExLjAyMjYgNC4wMDIyNiAxMC45MDg1IDMuOTUyMTYgMTAuNjk3QzMuOTIxNTUgMTAuNTcxOCAzLjg3NzAyIDEwLjQyOTggMy44NTQ3NSAxMC4zODgxQzMuODMyNDkgMTAuMzQzNSAzLjgxMyAxMC4yOTkgMy44MTMgMTAuMjg3OUMzLjgxMyAxMC4yMzIyIDMuNTc2NDMgOS45MjYwNSAzLjQzNDQ5IDkuODAwODFDMy4yMTc0IDkuNjA4NzcgMy4yMzEzMSA5LjYxNzEyIDMuMTAzMjggOS41NTAzMkMyLjkwMDExIDkuNDQxNzggMi43OTk5MSA5LjQwNTU5IDIuNTYzMzQgOS4zNjEwNkMyLjMxMDA3IDkuMzEzNzUgMi4xNzM2OSA5LjMxMzc1IDEuOTYyMTcgOS4zNDk5M1oiIGZpbGw9IiMxNDFBMzMiLz4KPHBhdGggZD0iTTEzLjQ0MyA5LjM2NjYzQzEzLjM0MjggOS4zODYxMSAxMy4yMjMxIDkuNDIyMjkgMTMuMTczIDkuNDQ0NTZDMTMuMTI1NyA5LjQ2NjgyIDEzLjA3ODQgOS40ODYzMSAxMy4wNjczIDkuNDg2MzFDMTMuMDU2MSA5LjQ4NjMxIDEyLjk3NTQgOS41MzA4NCAxMi44ODkxIDkuNTgzNzJDMTIuNjY5MyA5LjcxNDUzIDEyLjM4ODIgMTAuMDA0IDEyLjI4OCAxMC4xOTg4QzEyLjI0MzQgMTAuMjkwNyAxMi4xOTYxIDEwLjM2ODYgMTIuMTg3OCAxMC4zNzY5QzEyLjE3NjYgMTAuMzg1MyAxMi4xNTk5IDEwLjQzNTQgMTIuMTQ4OCAxMC40ODgzQzEyLjEzNzcgMTAuNTQxMSAxMi4xMTU0IDEwLjYwMjQgMTIuMDk1OSAxMC42MjQ2QzEyLjA0ODYgMTAuNjg1OSAxMi4wMzQ3IDEzLjM1NSAxMi4wODQ4IDEzLjM4NTZDMTIuMTA0MyAxMy4zOTk1IDEyLjIyNjcgMTMuNDQxMyAxMi4zNTc1IDEzLjQ4MDJDMTIuNDg4MyAxMy41MjIgMTIuNjE5MiAxMy41NjY1IDEyLjY0OTggMTMuNTc3NkMxMi42ODA0IDEzLjU5MTUgMTMuMDc1NiAxMy43MjUxIDEzLjUyNjUgMTMuODcyN0MxMy45Nzc0IDE0LjAyMDIgMTQuMzcyNiAxNC4xNTEgMTQuNDAzMiAxNC4xNjQ5QzE0LjQzMzggMTQuMTc2IDE0LjUxNDUgMTQuMjAxMSAxNC41ODQxIDE0LjIyMDZDMTQuNjUzNyAxNC4yMzczIDE0LjcyMzMgMTQuMjU5NSAxNC43MzcyIDE0LjI3MzRDMTQuNzUzOSAxNC4yODQ2IDE0LjgwOTUgMTQuMzA0MSAxNC44NjI0IDE0LjMxNTJDMTQuOTE1MyAxNC4zMjYzIDE0Ljk3MzggMTQuMzQ1OCAxNC45ODc3IDE0LjM1NjlDMTUuMDA0NCAxNC4zNjgxIDE1LjA2IDE0LjM4NzUgMTUuMTEyOSAxNC4zOTg3QzE1LjE2NTggMTQuNDA5OCAxNS4yMjQyIDE0LjQyOTMgMTUuMjM4MiAxNC40NDMyQzE1LjI1NDkgMTQuNDU0MyAxNS4zMTg5IDE0LjQ3NjYgMTUuMzc3MyAxNC40OTMzQzE1LjQzODYgMTQuNTA3MiAxNS42IDE0LjU2MDEgMTUuNzM5MSAxNC42MDQ2QzE1Ljg3NTUgMTQuNjUyIDE1Ljk5MjQgMTQuNjkwOSAxNS45OTggMTQuNjkwOUMxNi4wMDA4IDE0LjY5MDkgMTYuMDAwOCAxMy44MTE0IDE1Ljk5OCAxMi43MzQzQzE1Ljk4OTYgMTAuNjAyNCAxNi4wMDM1IDEwLjgwODMgMTUuODM5MyAxMC40NjA0QzE1Ljc4MDkgMTAuMzM1MiAxNS42NjQgMTAuMTYyNiAxNS41NjY2IDEwLjA1NjlDMTUuMzkxMiA5Ljg2NDgyIDE1LjA0ODkgOS42MzkzOCAxNC44MzE4IDkuNTcyNTlDMTQuNjQ1MyA5LjUxNjkyIDE0LjQ1ODkgOS40NTI5MSAxNC40MDMyIDkuNDI3ODZDMTQuMzA4NiA5LjM4MzMzIDEzLjkwNzggOS4zMTkzMSAxMy43NjMxIDkuMzIyMUMxMy42ODc5IDkuMzI0ODggMTMuNTQzMiA5LjM0NDM2IDEzLjQ0MyA5LjM2NjYzWiIgZmlsbD0iIzE0MUEzMyIvPgo8L3N2Zz4K"
+  },
+  "irf_b1a63e9bb7c70d": {
+   "src": "/logos/players/a430beb78306d0bf.webp",
+   "onLight": "/logos/players/a430beb78306d0bf-d.webp",
+   "w": 640,
+   "h": 432,
+   "tone": "light",
+   "scrapedFrom": "https://retailhub.tech/wp-content/uploads/2024/10/Logo_RetailHub_registed_white-1.png"
+  },
+  "irf_d07b046c5921e0": {
+   "src": "/logos/players/5397fd2cea6f1040.webp",
+   "onLight": "/logos/players/5397fd2cea6f1040-d.webp",
+   "w": 640,
+   "h": 166,
+   "tone": "light",
+   "scrapedFrom": "https://ribellasca.it/wp-content/uploads/2023/10/RIBELLASCA-Logo-ok.png"
+  },
+  "irf_34629ae2e6c6e3": {
+   "src": "/logos/players/4674ba59501e47f4.webp",
+   "onLight": "/logos/players/4674ba59501e47f4-d.webp",
+   "w": 640,
+   "h": 227,
+   "tone": "light",
+   "scrapedFrom": "https://rogotechnologies.it/wp-content/uploads/2024/09/LogoGraficoBianco.svg"
+  },
+  "irf_e5610b3db1f35d": {
+   "src": "/logos/players/67dbee458717344e.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 142,
+   "tone": "dark",
+   "scrapedFrom": "https://it.sblam.life/img/sblam-logotipo.svg"
+  },
+  "irf_e226348f89e815": {
+   "src": "/logos/players/1b47ce7999b5c533.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 500,
+   "tone": "dark",
+   "scrapedFrom": "https://scaleupitaly.com/wp-content/themes/scaleupitaly/images/logo.jpg"
+  },
+  "irf_49e3f75fd63389": {
+   "src": "/logos/players/57f2192d346b20ca.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 129,
+   "tone": "dark",
+   "scrapedFrom": "https://cdn.prod.website-files.com/60c61592c3ee5b9a0b6c342a/678a300cd91623e4f887e0fe_serenis%20logo%20digital%20(violet).svg"
+  },
+  "irf_4e7cd6c2159ac6": {
+   "src": "/logos/players/291eeb03b6d95a6f.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 139,
+   "tone": "dark",
+   "scrapedFrom": "https://cdn.sharebot.it/wp-content/uploads/2022/06/logoSharebot.jpg"
+  },
+  "irf_0e7d13380e50e9": {
+   "src": "/logos/players/a7d331b286ba6fe4.webp",
+   "onLight": null,
+   "w": 151,
+   "h": 38,
+   "tone": "dark",
+   "scrapedFrom": "https://www.setuproject.com/images/logo-setuproject.png"
+  },
+  "irf_703d9fd2addc3c": {
+   "src": "/logos/players/4dfdad4414135aab.webp",
+   "onLight": null,
+   "w": 524,
+   "h": 395,
+   "tone": "dark",
+   "scrapedFrom": "https://www.sicilyopenlab.it/assets/fav.png"
+  },
+  "irf_a8274a24779d5b": {
+   "src": "/logos/players/d8efcd4d74317242.webp",
+   "onLight": null,
+   "w": 255,
+   "h": 220,
+   "tone": "dark",
+   "scrapedFrom": "https://shetechitaly.org/wp-content/uploads/2020/04/Logo-very-h-res-1.png"
+  },
+  "irf_951216126cc0d4": {
+   "src": "/logos/players/bffd8c2a9d51d754.webp",
+   "onLight": "/logos/players/bffd8c2a9d51d754-d.webp",
+   "w": 640,
+   "h": 231,
+   "tone": "light",
+   "scrapedFrom": "https://www.siliconstartup.it/brand/silicon-startup-lockup-light.svg"
+  },
+  "irf_6d92c43799e0ef": {
+   "src": "/logos/players/95fd886d6f441e3d.webp",
+   "onLight": null,
+   "w": 52,
+   "h": 41,
+   "tone": "dark",
+   "scrapedFrom": "https://substackcdn.com/image/fetch/$s_!S6xY!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F11aa2a76-ab45-4073-84ef-524371011ce6%2Fapple-touch-icon-57x57.png"
+  },
+  "irf_7294a2916b2bbf": {
+   "src": "/logos/players/69798136a17f49fe.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 369,
+   "tone": "dark",
+   "scrapedFrom": "https://pull-the-rubbit-sios-813946973162-eu-central-1-an.s3.eu-central-1.amazonaws.com/og/2026/07/1785150260-9a954def.png"
+  },
+  "irf_16aac2db6ff875": {
+   "src": "/logos/players/2747f33ac132d759.webp",
+   "onLight": null,
+   "w": 604,
+   "h": 338,
+   "tone": "dark",
+   "scrapedFrom": "inline svg"
+  },
+  "irf_e0167507783f22": {
+   "src": "/logos/players/26c2807771f837a2.webp",
+   "onLight": "/logos/players/26c2807771f837a2-d.webp",
+   "w": 299,
+   "h": 73,
+   "tone": "light",
+   "scrapedFrom": "https://prd-webrepository.firabarcelona.com/wp-content/uploads/sites/42/2024/05/06145620/logo_tomorrow_city.png"
+  },
+  "irf_a5b324a1cb27fa": {
+   "src": "/logos/players/c5dd75ee7d8d6903.webp",
+   "onLight": "/logos/players/c5dd75ee7d8d6903-d.webp",
+   "w": 640,
+   "h": 241,
+   "tone": "light",
+   "scrapedFrom": "https://smartcupliguria.it/images/smartcup/svg/marchio-smartcup-bianco.svg"
+  },
+  "irf_5540d29008b137": {
+   "src": "/logos/players/1151d00e6533d2f2.webp",
+   "onLight": null,
+   "w": 588,
+   "h": 159,
+   "tone": "dark",
+   "scrapedFrom": "https://www.smau.it/bundles/smau/vectors/logo-smau.svg"
+  },
+  "irf_ed99d0fb4d1ae7": {
+   "src": "/logos/players/b375d536b86fcef2.webp",
+   "onLight": null,
+   "w": 57,
+   "h": 57,
+   "tone": "dark",
+   "scrapedFrom": "https://www.snam.it/etc.clientlibs/snam/clientlibs/clientlib-react/resources/favicon/apple-touch-icon-57x57.png"
+  },
+  "irf_11e6c1e20548ce": {
+   "src": "/logos/players/6984d900fb9bbbf2.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 67,
+   "tone": "dark",
+   "scrapedFrom": "https://www.softcarestudios.com/wp-content/uploads/2023/03/Group-13.png"
+  },
+  "irf_6203f1b0d674e6": {
+   "src": "/logos/players/1664905c121f4a06.webp",
+   "onLight": "/logos/players/1664905c121f4a06-d.webp",
+   "w": 341,
+   "h": 89,
+   "tone": "light",
+   "scrapedFrom": "https://images.squarespace-cdn.com/content/v1/680f53e8cceec04972a0a1a5/82e68576-1e6d-401c-95d5-2e24af8127a2/Space+K.png?format=1500w"
+  },
+  "irf_f220f4c95bb007": {
+   "src": "/logos/players/0d529e6eff8e5371.webp",
+   "onLight": "/logos/players/0d529e6eff8e5371-d.webp",
+   "w": 354,
+   "h": 138,
+   "tone": "light",
+   "scrapedFrom": "https://www.spafid.it/_next/image?url=%2Fassets%2Fsvg%2FMB_logo.svg&w=256&q=75"
+  },
+  "irf_eb2d60b1e801aa": {
+   "src": "/logos/players/d7e8bd31e91f6cef.webp",
+   "onLight": null,
+   "w": 520,
+   "h": 85,
+   "tone": "dark",
+   "scrapedFrom": "https://sprintaly.it/img/logo-lockup.webp"
+  },
+  "irf_f697fb9000e460": {
+   "src": "/logos/players/10fa442bb36290a0.webp",
+   "onLight": null,
+   "w": 548,
+   "h": 579,
+   "tone": "dark",
+   "scrapedFrom": "https://www.spazioconcrete.it/wp-content/uploads/2025/04/spazio-concrete_logo.png"
+  },
+  "irf_65f1b226a1f345": {
+   "src": "/logos/players/e4935c0c68d0bd4b.webp",
+   "onLight": "/logos/players/e4935c0c68d0bd4b-d.webp",
+   "w": 640,
+   "h": 276,
+   "tone": "light",
+   "scrapedFrom": "https://startcupcalabria.it/wp-content/themes/startcup-theme/assets/img/startcup-calabria-white.svg"
+  },
+  "irf_b5d976534e3c74": {
+   "src": "/logos/players/0f8ac6a50ea97db3.webp",
+   "onLight": null,
+   "w": 282,
+   "h": 123,
+   "tone": "dark",
+   "scrapedFrom": "https://www.startcupemiliaromagna.it/wp-content/uploads/2026/04/Logo-Start-Cup-300x138.png"
+  },
+  "irf_d8c851f8c8c9b0": {
+   "src": "/logos/players/a8d5942cb96afc33.webp",
+   "onLight": null,
+   "w": 255,
+   "h": 315,
+   "tone": "dark",
+   "scrapedFrom": "https://www.unicam.it/themes/custom/italiagov/unicam/webp/logo.webp"
+  },
+  "irf_6f3dcea2a5515c": {
+   "src": "/logos/players/7513dc021cb5f7c0.webp",
+   "onLight": "/logos/players/7513dc021cb5f7c0-d.webp",
+   "w": 640,
+   "h": 189,
+   "tone": "light",
+   "scrapedFrom": "https://www.uniba.it/it/++plone++design.plone.theme/unibalogo.png"
+  },
+  "irf_3f833d58793d93": {
+   "src": "/logos/players/7d2fb59c98b853fe.webp",
+   "onLight": "/logos/players/7d2fb59c98b853fe-d.webp",
+   "w": 136,
+   "h": 92,
+   "tone": "light",
+   "scrapedFrom": "https://startcupveneto.it/wp-content/uploads/2019/03/logo-150x92.png"
+  },
+  "irf_82067859f1b82c": {
+   "src": "/logos/players/aac7de17c6f079cf.webp",
+   "onLight": "/logos/players/aac7de17c6f079cf-d.webp",
+   "w": 640,
+   "h": 136,
+   "tone": "light",
+   "scrapedFrom": "https://www.start2impact.it/wp-content/uploads/2026/11/TEST-HOME-logo-white.png"
+  },
+  "irf_35b1249fec67d2": {
+   "src": "/logos/players/fd95057072c41e6d.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 111,
+   "tone": "dark",
+   "scrapedFrom": "https://www.startbase.it/bundles/marketingfactoryapp/html/src/images/logo/Logo.svg"
+  },
+  "irf_962c0406f483e3": {
+   "src": "/logos/players/5ae8fa53067c466c.webp",
+   "onLight": null,
+   "w": 377,
+   "h": 154,
+   "tone": "dark",
+   "scrapedFrom": "https://startupchecklist.it/img/wp/2023/04/sparring-startups-logor.webp"
+  },
+  "irf_9127277cfd8ac6": {
+   "src": "/logos/players/6d8a621e1e2a799b.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 146,
+   "tone": "dark",
+   "scrapedFrom": "https://storage.googleapis.com/gpt-engineer-file-uploads/vwStiqJH4KWVCQfYHM8lYUhqcRY2/social-images/social-1772273175253-Long_Logo_StartMeUp_Students_1920x1080.webp"
+  },
+  "irf_f25a371b950de9": {
+   "src": "/logos/players/58d5e6b73e766e3a.webp",
+   "onLight": null,
+   "w": 586,
+   "h": 228,
+   "tone": "dark",
+   "scrapedFrom": "https://www.startup-news.it/wp-content/uploads/2023/03/Logo-startup-news.webp"
+  },
+  "irf_b368f7dd9fbaf9": {
+   "src": "/logos/players/1b0a73ac43d2c403.webp",
+   "onLight": null,
+   "w": 148,
+   "h": 153,
+   "tone": "dark",
+   "scrapedFrom": "https://startupuniversity.it/wp-content/uploads/2019/11/favicon-startup.jpg"
+  },
+  "irf_5be417142e6e28": {
+   "src": "/logos/players/8d8719a5d4752f9f.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 226,
+   "tone": "dark",
+   "scrapedFrom": "https://startupvalencia.org/wp-content/uploads/2021/06/Startup-Valencia-Black-01-new-1.svg"
+  },
+  "irf_d40b588c2d4bce": {
+   "src": "/logos/players/e20030314b7c1300.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 115,
+   "tone": "dark",
+   "scrapedFrom": "https://cdn.bfldr.com/70W92OEX/as/6wprrjqn5745c5kcfc4wtm86/Techstars_Logo_Primary_Black"
+  },
+  "irf_9ad1abdd3f8610": {
+   "src": "/logos/players/1030a994f7ba24cb.webp",
+   "onLight": null,
+   "w": 403,
+   "h": 75,
+   "tone": "dark",
+   "scrapedFrom": "https://startupmarathon.it/wp-content/uploads/2022/05/logo-v_sum-1x.png"
+  },
+  "irf_02d33b67cefa6d": {
+   "src": "/logos/players/b7e999a71e1fe318.webp",
+   "onLight": "/logos/players/b7e999a71e1fe318-d.webp",
+   "w": 640,
+   "h": 225,
+   "tone": "light",
+   "scrapedFrom": "https://startupweekendroma.it/web/image/website/4/logo/Seedble%20%E2%80%94%20Techstarts%20%E2%80%94%20Startup%20Weekend%20Roma?unique=bb3d682"
+  },
+  "irf_af74f11c801410": {
+   "src": "/logos/players/3a0a7162e2b1569e.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 219,
+   "tone": "dark",
+   "scrapedFrom": "https://startupweekendsavona.com/_next/image?url=%2Fimages%2Fbrand%2Flockup-dark.png&w=750&q=75"
+  },
+  "irf_06fe78aaf6547a": {
+   "src": "/logos/players/ce02947f72c8ade1.webp",
+   "onLight": "/logos/players/ce02947f72c8ade1-d.webp",
+   "w": 640,
+   "h": 208,
+   "tone": "light",
+   "scrapedFrom": "inline svg"
+  },
+  "irf_e9710807b05ec6": {
+   "src": "/logos/players/1943ae43ad45a489.webp",
+   "onLight": "/logos/players/1943ae43ad45a489-d.webp",
+   "w": 47,
+   "h": 71,
+   "tone": "light",
+   "scrapedFrom": "https://www.lazioinnova.it/spazioattivo/app/themes/lazioinnova-2021-master-theme/images/logo-lazioinnova.png"
+  },
+  "irf_c86d1c39907ffc": {
+   "src": "/logos/players/b0bf8ace989965e6.webp",
+   "onLight": null,
+   "w": 262,
+   "h": 199,
+   "tone": "dark",
+   "scrapedFrom": "https://steamiamoci.it/wp-content/uploads/2020/05/logo.png"
+  },
+  "irf_0532564720616c": {
+   "src": "/logos/players/2858a1e84b450f0b.webp",
+   "onLight": null,
+   "w": 300,
+   "h": 263,
+   "tone": "dark",
+   "scrapedFrom": "https://alternativecapital.partners/wp-content/uploads/2023/02/flaticon-acp.png"
+  },
+  "irf_460c160adbfd24": {
+   "src": "/logos/players/ab372517503e7414.webp",
+   "onLight": null,
+   "w": 515,
+   "h": 211,
+   "tone": "dark",
+   "scrapedFrom": "https://startupswithoutborders.org/wp-content/uploads/2019/03/swb_balck_H.png"
+  },
+  "irf_19539f7433bbb4": {
+   "src": "/logos/players/4cddfd18a5c5af7e.webp",
+   "onLight": "/logos/players/4cddfd18a5c5af7e-d.webp",
+   "w": 640,
+   "h": 375,
+   "tone": "light",
+   "scrapedFrom": "https://www.stimplavim.com/wp-content/uploads/2024/02/Logo-Scontornato-1024x600.png"
+  },
+  "irf_96828706e09e40": {
+   "src": "/logos/players/537be0a3c52d5cb4.webp",
+   "onLight": null,
+   "w": 266,
+   "h": 86,
+   "tone": "dark",
+   "scrapedFrom": "https://sudinnovationsicily.it/assets/logo-sis-aps-hero.png"
+  },
+  "irf_4461186f476273": {
+   "src": "/logos/players/f84279ca30c8df09.webp",
+   "onLight": null,
+   "w": 235,
+   "h": 80,
+   "tone": "dark",
+   "scrapedFrom": "https://www.sviluppoumbria.it/logo-maspoint.png"
+  },
+  "irf_893795a551dc31": {
+   "src": "/logos/players/63abad7f2213a321.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 122,
+   "tone": "dark",
+   "scrapedFrom": "https://www.sviluppo.toscana.it/app/themes/sviluppo-toscana26/public/build/assets/logo-societa-regione-toscana-DR_UeegV.svg"
+  },
+  "irf_4db58737a7a5fe": {
+   "src": "/logos/players/1b1065a284aefbda.webp",
+   "onLight": null,
+   "w": 538,
+   "h": 79,
+   "tone": "dark",
+   "scrapedFrom": "https://www.t2i.it/wp-content/uploads/2023/04/logo-t2i.png"
+  },
+  "irf_4df7e5b049c653": {
+   "src": "/logos/players/18a1459c7a0ab5c3.webp",
+   "onLight": null,
+   "w": 143,
+   "h": 150,
+   "tone": "dark",
+   "scrapedFrom": "https://cdn.talentgarden.com/images/favicon/apple-touch-icon.png"
+  },
+  "irf_ff45f62ea28708": {
+   "src": "/logos/players/4c952bef2465ca7b.webp",
+   "onLight": null,
+   "w": 472,
+   "h": 88,
+   "tone": "dark",
+   "scrapedFrom": "https://techup.dd-re.it/wp-content/uploads/2024/07/tech-up-accelerator-dd-RE_ori.webp"
+  },
+  "irf_7f54f0cec8037d": {
+   "src": "/logos/players/873df226ddf6d4c2.webp",
+   "onLight": null,
+   "w": 512,
+   "h": 512,
+   "tone": "dark",
+   "scrapedFrom": "https://tech4fem.it/wp-content/uploads/2025/02/tech4fem-icon-rounded.png"
+  },
+  "irf_21c342c6924517": {
+   "src": "/logos/players/3ab93f7f403484f0.webp",
+   "onLight": "/logos/players/3ab93f7f403484f0-d.webp",
+   "w": 640,
+   "h": 52,
+   "tone": "light",
+   "scrapedFrom": "https://cdn.jsdelivr.net/gh/UniversitaDellaCalabria/unicms-template-unical@1.9.4/src/unicms_template_unical/static/images/logo_unical_white.svg"
+  },
+  "irf_5498eacf71ae40": {
+   "src": "/logos/players/e20030314b7c1300.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 115,
+   "tone": "dark",
+   "scrapedFrom": "https://cdn.bfldr.com/70W92OEX/as/6wprrjqn5745c5kcfc4wtm86/Techstars_Logo_Primary_Black"
+  },
+  "irf_5db6f767a1097f": {
+   "src": "/logos/players/7c9f0b8b465dd052.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 212,
+   "tone": "dark",
+   "scrapedFrom": "https://www.tecnopolo.it/wp-content/uploads/2021/06/Tecnopolo-Brand-Manual-7.png"
+  },
+  "irf_170aed1faaf4ce": {
+   "src": "/logos/players/649708c06052ac99.webp",
+   "onLight": null,
+   "w": 576,
+   "h": 224,
+   "tone": "dark",
+   "scrapedFrom": "https://www.teenventures.it/Logo.png"
+  },
+  "irf_9023e588fb764c": {
+   "src": "/logos/players/5ed4ad7e300c6573.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 115,
+   "tone": "dark",
+   "scrapedFrom": "https://thevaluefoundry.it/images/svg/logo-full-width.svg"
+  },
+  "irf_be1905f1f51c62": {
+   "src": "/logos/players/818c28c6ef1126e8.webp",
+   "onLight": null,
+   "w": 180,
+   "h": 180,
+   "tone": "dark",
+   "scrapedFrom": "https://substackcdn.com/icons/substack/apple-touch-icon.png"
+  },
+  "irf_798950738a1b1b": {
+   "src": "/logos/players/378174e98ec1bfbd.webp",
+   "onLight": null,
+   "w": 200,
+   "h": 182,
+   "tone": "dark",
+   "scrapedFrom": "data:image/png;base64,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"
+  },
+  "irf_826a4d64c77271": {
+   "src": "/logos/players/54e109a5ce6e4ea3.webp",
+   "onLight": null,
+   "w": 399,
+   "h": 144,
+   "tone": "dark",
+   "scrapedFrom": "https://www.the-hive.it/wp-content/uploads/2021/10/logo.png"
+  },
+  "irf_413ba218be8e83": {
+   "src": "/logos/players/444b5345c7c65463.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 211,
+   "tone": "dark",
+   "scrapedFrom": "https://www.theorema.it/wp-content/uploads/2025/07/Theorema_V2_color-2_website.png"
+  },
+  "irf_597a700c717a78": {
+   "src": "/logos/players/a5a88521978c5194.webp",
+   "onLight": null,
+   "w": 409,
+   "h": 151,
+   "tone": "dark",
+   "scrapedFrom": "https://irp.cdn-website.com/982cc059/dms3rep/multi/opt/logo+threebot-1920w.png"
+  },
+  "irf_dec19bdf1478f2": {
+   "src": "/logos/players/34f3555ad3365fde.webp",
+   "onLight": null,
+   "w": 311,
+   "h": 59,
+   "tone": "dark",
+   "scrapedFrom": "https://tipspa.it/wp-content/uploads/2025/10/logo.png"
+  },
+  "irf_ebcde20e041c85": {
+   "src": "/logos/players/96a1921a512a876f.webp",
+   "onLight": null,
+   "w": 180,
+   "h": 171,
+   "tone": "dark",
+   "scrapedFrom": "https://static.wixstatic.com/media/6c482d_b9129c3d3d12443b9d223dd17525211e%7Emv2.jpg/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/6c482d_b9129c3d3d12443b9d223dd17525211e%7Emv2.jpg"
+  },
+  "irf_e781fccec090c5": {
+   "src": "/logos/players/a11f8d9ee84ac495.webp",
+   "onLight": "/logos/players/a11f8d9ee84ac495-d.webp",
+   "w": 640,
+   "h": 139,
+   "tone": "light",
+   "scrapedFrom": "https://www.tosettivalue.it/core/views/69fbde302c/dist/images/logo-white.svg"
+  },
+  "irf_73ed41c4d8d555": {
+   "src": "/logos/players/fcdd4785405da9aa.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 130,
+   "tone": "dark",
+   "scrapedFrom": "https://torinotechmap.it/wp-content/uploads/2023/04/logo23-totem-b.svg"
+  },
+  "irf_2536384fb9f754": {
+   "src": "/logos/players/5b778365e1f5ac6d.webp",
+   "onLight": "/logos/players/5b778365e1f5ac6d-d.webp",
+   "w": 168,
+   "h": 80,
+   "tone": "light",
+   "scrapedFrom": "https://treesrl.wpengine.com/wp-content/themes/HighendWP-child/images/logo-header.png"
+  },
+  "irf_561e04fc1b8800": {
+   "src": "/logos/players/25f14141a9ddf026.webp",
+   "onLight": null,
+   "w": 316,
+   "h": 82,
+   "tone": "dark",
+   "scrapedFrom": "https://www.trentinoinvest.it/wp/wp-content/uploads/2026/11/Logo-TS-ITA-RGB-Orizzontale-colori-Blu-Verde-1.png"
+  },
+  "irf_748bd283ef3832": {
+   "src": "/logos/players/05ea769fb234f6e5.webp",
+   "onLight": null,
+   "w": 239,
+   "h": 96,
+   "tone": "dark",
+   "scrapedFrom": "https://www.ustart.it/images/logo2018.png"
+  },
+  "irf_1e4216961bf3ae": {
+   "src": "/logos/players/17dac4ee14f7a589.webp",
+   "onLight": null,
+   "w": 126,
+   "h": 124,
+   "tone": "dark",
+   "scrapedFrom": "https://next.ulule.com/assets/img/common/apple-touch-icon.png"
+  },
+  "irf_88751ca78108d9": {
+   "src": "/logos/players/0741d3d423c756d3.webp",
+   "onLight": null,
+   "w": 92,
+   "h": 42,
+   "tone": "dark",
+   "scrapedFrom": "https://umbriabusinessgroup.it/wp-content/uploads/2018/01/logo-ubg173x43.jpg"
+  },
+  "irf_3f9ec809038170": {
+   "src": "/logos/players/ed7be1dda4974282.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 178,
+   "tone": "dark",
+   "scrapedFrom": "https://www.unfoldtomorrow.com/__l5e/assets-v1/ecb56dcd-6b1b-4805-95b1-4657d92170d9/unfold-tomorrow-logo.png"
+  },
+  "irf_8c6ae88f7dd4b6": {
+   "src": "/logos/players/48a5ee1f7ea31856.webp",
+   "onLight": null,
+   "w": 127,
+   "h": 33,
+   "tone": "dark",
+   "scrapedFrom": "https://unicorntrainers.it/wp-content/uploads/2016/09/logo_small.jpg"
+  },
+  "irf_fb136d26e90a72": {
+   "src": "/logos/players/835e07943aa0b77e.webp",
+   "onLight": "/logos/players/835e07943aa0b77e-d.webp",
+   "w": 640,
+   "h": 162,
+   "tone": "light",
+   "scrapedFrom": "https://unige.it/frontend/logo/24.svg"
+  },
+  "irf_b46a888db82308": {
+   "src": "/logos/players/0f0c79d9ffc07064.webp",
+   "onLight": null,
+   "w": 391,
+   "h": 83,
+   "tone": "dark",
+   "scrapedFrom": "https://www.unioncamere.gov.it/sites/default/files/logo_0_0.png"
+  },
+  "irf_7b5402cf0aa9a9": {
+   "src": "/logos/players/71210663ff548210.webp",
+   "onLight": null,
+   "w": 261,
+   "h": 105,
+   "tone": "dark",
+   "scrapedFrom": "https://www.unipol.com/sites/default/files/styles/crop_350x350/public/images/2024-11/1_unipol-assicurazioni.png?itok=yZOOpU49"
+  },
+  "irf_62f8f26d25a74d": {
+   "src": "/logos/players/0023321b734e3f99.webp",
+   "onLight": null,
+   "w": 372,
+   "h": 447,
+   "tone": "dark",
+   "scrapedFrom": "https://www.unisannio.it/themes/custom/unisannio/images/Logo_header.png"
+  },
+  "irf_46a138ca9e840b": {
+   "src": "/logos/players/0ebd887457d238cf.webp",
+   "onLight": "/logos/players/0ebd887457d238cf-d.webp",
+   "w": 640,
+   "h": 373,
+   "tone": "light",
+   "scrapedFrom": "https://www.unimi.it/themes/custom/unimi/img/LogoHeader.svg"
+  },
+  "irf_2f84f896677512": {
+   "src": "/logos/players/356dbaa296eb38b3.webp",
+   "onLight": null,
+   "w": 150,
+   "h": 162,
+   "tone": "dark",
+   "scrapedFrom": "https://en.unimib.it/sites/default/files/logo.png"
+  },
+  "irf_2dc9e99cef33b0": {
+   "src": "/logos/players/bed03e65275d37d4.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 132,
+   "tone": "dark",
+   "scrapedFrom": "https://cdn.prod.website-files.com/5f6a0cf34321ff5cb0f32a69/612cd290992cfd4ea47a10ff_logo.svg"
+  },
+  "irf_52a69034eeb89d": {
+   "src": "/logos/players/27c54e29a67dcdf1.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 90,
+   "tone": "dark",
+   "scrapedFrom": "https://www.upsurgeon.com/wp-content/uploads/2023/03/upsurgeon_logo_black_1024x144.png"
+  },
+  "irf_da2fe52f8b1598": {
+   "src": "/logos/players/bd3b005a2dbf1a15.webp",
+   "onLight": "/logos/players/bd3b005a2dbf1a15-d.webp",
+   "w": 455,
+   "h": 93,
+   "tone": "light",
+   "scrapedFrom": "https://www.networkandknowledge.it/images/www/logo2.png"
+  },
+  "irf_ce5fb1b1f977c3": {
+   "src": "/logos/players/1fe99b484d8212fe.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 320,
+   "tone": "dark",
+   "scrapedFrom": "https://www.vegapark.ve.it/wp-content/themes/vega17/images/logo.svg"
+  },
+  "irf_d1f0c1d70e69a6": {
+   "src": "/logos/players/112e379ac083086d.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 332,
+   "tone": "dark",
+   "scrapedFrom": "https://www.venetosviluppo.it/images/layout/logo-veneto-sviluppo.svg"
+  },
+  "irf_c0062fa2e27dc3": {
+   "src": "/logos/players/76e1d20b4435d143.webp",
+   "onLight": null,
+   "w": 154,
+   "h": 98,
+   "tone": "dark",
+   "scrapedFrom": "https://static.wixstatic.com/media/b2aedd_7c2701ead0314b9fad2bbbf3fd617b62~mv2.png/v1/fill/w_164,h_160,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Logo%20Sfondo%20Scuro.png"
+  },
+  "irf_4e24797ea7001d": {
+   "src": "/logos/players/a48c2275a03e4039.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 83,
+   "tone": "dark",
+   "scrapedFrom": "https://www.venturebottega.com/vb-logo-horizontal-blue.svg"
+  },
+  "irf_034f5ab225cac7": {
+   "src": "/logos/players/7bd61c463308221d.webp",
+   "onLight": "/logos/players/7bd61c463308221d-d.webp",
+   "w": 543,
+   "h": 262,
+   "tone": "light",
+   "scrapedFrom": "https://www.ventureup.it/wp-content/uploads/2021/12/logo-venturup.svg"
+  },
+  "irf_ef43ff93290f30": {
+   "src": "/logos/players/6fca3912a903fa7f.webp",
+   "onLight": null,
+   "w": 600,
+   "h": 600,
+   "tone": "dark",
+   "scrapedFrom": "https://vesperholding.it/favicon.svg"
+  },
+  "irf_cacc18b1023814": {
+   "src": "/logos/players/dee9451e0d1f27e6.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 242,
+   "tone": "dark",
+   "scrapedFrom": "https://www.vgen.it/wp-content/uploads/2021/07/logo_vgen_blue-e1661249568413-768x317.png"
+  },
+  "irf_837d7405740b8c": {
+   "src": "/logos/players/4810b79b464e16ee.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 171,
+   "tone": "dark",
+   "scrapedFrom": "https://www.visiononmotion.com/wp-content/uploads/2020/03/Schermata-2020-03-14-alle-10.54.14.png"
+  },
+  "irf_1422c5d7cd6b10": {
+   "src": "/logos/players/8876f1f5afe865a9.webp",
+   "onLight": "/logos/players/8876f1f5afe865a9-d.webp",
+   "w": 167,
+   "h": 48,
+   "tone": "light",
+   "scrapedFrom": "https://www.vitaaccelerator.it/sites/default/files/logo-vita.png"
+  },
+  "irf_2f160bd501064b": {
+   "src": "/logos/players/93b7b6d9da9edd69.webp",
+   "onLight": null,
+   "w": 469,
+   "h": 136,
+   "tone": "dark",
+   "scrapedFrom": "https://vittoriahub.com/wp-content/uploads/2026/02/vittoriaassicurazioni-logo.svg"
+  },
+  "irf_a460e4aa2ab346": {
+   "src": "/logos/players/ed369eb16f74ad9d.webp",
+   "onLight": null,
+   "w": 172,
+   "h": 171,
+   "tone": "dark",
+   "scrapedFrom": "http://vz19.it/wp-content/uploads/2016/01/vz19-logo.png"
+  },
+  "irf_51e7520e376eb2": {
+   "src": "/logos/players/c9bbb8ddee9f26b8.webp",
+   "onLight": "/logos/players/c9bbb8ddee9f26b8-d.webp",
+   "w": 498,
+   "h": 100,
+   "tone": "light",
+   "scrapedFrom": "https://www.walliance.it/assets/images/icons/logo-walliance-white.svg"
+  },
+  "irf_33fbc30a429230": {
+   "src": "/logos/players/7e7c2c414544d875.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 286,
+   "tone": "dark",
+   "scrapedFrom": "https://waospaces.it/_next/image?url=%2Fwao-logo.png&w=1920&q=75&dpl=dpl_BHpC6nDiyPiv65Rtn8LtPhMNbTej"
+  },
+  "irf_f7afc7e387067a": {
+   "src": "/logos/players/e08a15fdb0eddfce.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 198,
+   "tone": "dark",
+   "scrapedFrom": "https://www.vrforcare.com/wp-content/uploads/2021/06/logo.svg"
+  },
+  "irf_584ef3dd4eb02f": {
+   "src": "/logos/players/8e486d8e4468a223.webp",
+   "onLight": null,
+   "w": 106,
+   "h": 106,
+   "tone": "dark",
+   "scrapedFrom": "https://www.wemakefuture.it/cdn/?url=storage.ibrida.io/public/uploader/1e612981-2f64-4293-aab6-957fe31e6a07.png&h=110&w=110&t=fit&output=png"
+  },
+  "irf_f6373cedde43f2": {
+   "src": "/logos/players/2e976f4b25bcc706.webp",
+   "onLight": "/logos/players/2e976f4b25bcc706-d.webp",
+   "w": 640,
+   "h": 203,
+   "tone": "light",
+   "scrapedFrom": "https://cdn.prod.website-files.com/68c7ec1f96cc6ad7785f822a/69830b292c49be6103de909c_Logo_Vento_White.svg"
+  },
+  "irf_6e7cb9c7b155bb": {
+   "src": "/logos/players/6c67859958667059.webp",
+   "onLight": null,
+   "w": 400,
+   "h": 121,
+   "tone": "dark",
+   "scrapedFrom": "https://www.wecaretechnologies.it/wp-content/uploads/2019/02/Logo_wecare_revisione_ULTIMO.png"
+  },
+  "irf_85bf1ad259584b": {
+   "src": "/logos/players/61158178029d27c6.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 162,
+   "tone": "dark",
+   "scrapedFrom": "https://wm-landing.cdn.prismic.io/wm-landing/65744d9d531ac2845a25d662_Logo-primary.svg"
+  },
+  "irf_05d8670740e1d1": {
+   "src": "/logos/players/7845065f6c92250f.webp",
+   "onLight": null,
+   "w": 640,
+   "h": 154,
+   "tone": "dark",
+   "scrapedFrom": "https://cdn.prod.website-files.com/623791e8aed6280895cc371e/63d8d5ccacde2901c6a08902_WeSportUP.svg"
+  },
+  "irf_495c20ff516f17": {
+   "src": "/logos/players/8e486d8e4468a223.webp",
+   "onLight": null,
+   "w": 106,
+   "h": 106,
+   "tone": "dark",
+   "scrapedFrom": "https://www.wemakefuture.it/cdn/?url=storage.ibrida.io/public/uploader/1e612981-2f64-4293-aab6-957fe31e6a07.png&h=110&w=110&t=fit&output=png"
+  },
+  "irf_883129e0ce58b4": {
+   "src": "/logos/players/a23b2f786bbfa6bd.webp",
+   "onLight": null,
+   "w": 160,
+   "h": 59,
+   "tone": "dark",
+   "scrapedFrom": "https://media.licdn.com/dms/image/v2/D4D0BAQG4Uq59MO_i1A/company-logo_200_200/company-logo_200_200/0/1732571617474/womenstartupit_logo?e=2147483647&v=beta&t=yRdJJi1yFFh6L2-Sk0Vsd4Ftp8gp0su13Gg3rHiistM"
+  },
+  "irf_0f7510d69f85f4": {
+   "src": "/logos/players/6881236d040fee65.webp",
+   "onLight": null,
+   "w": 128,
+   "h": 106,
+   "tone": "dark",
+   "scrapedFrom": "https://backoffice.yptrainer.com/assets/4ab1d1b5-c472-47b5-8e12-70c56d88d4ab?width=128&quality=100"
+  },
+  "irf_920d52d5e9ac45": {
+   "src": "/logos/players/e701441b00248df4.webp",
+   "onLight": "/logos/players/e701441b00248df4-d.webp",
+   "w": 300,
+   "h": 93,
+   "tone": "light",
+   "scrapedFrom": "https://youngbusinessforum.com/wp-content/uploads/2020/02/logo-angi-w-300x93.png"
+  },
+  "irf_e19834c16198c8": {
+   "src": "/logos/players/a73c75d20482ebcd.webp",
+   "onLight": null,
+   "w": 136,
+   "h": 110,
+   "tone": "dark",
+   "scrapedFrom": "https://www.zenithaccelerator.it/apple-touch-icon.png"
   }
  }
 }

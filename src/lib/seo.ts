@@ -42,7 +42,7 @@ export function homeMetadata(locale: Locale, stats: DatasetStats): Metadata {
 }
 
 /**
- * "UNIVERSITY COURSES (1), INFORMAL EDUCATION (31), …" — the 20 official player types, official
+ * "UNIVERSITY COURSES (1), INFORMAL EDUCATION (31), …" — the official public player types, official
  * English names, in the official order (kinds of enablers first), with the live counts (0 too).
  */
 export function categoryList(stats: DatasetStats, locale: Locale) {

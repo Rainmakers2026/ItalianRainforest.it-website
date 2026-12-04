@@ -147,6 +147,13 @@ for (const r of master.slice(1)) {
   else enablerNames.add(name);
 }
 for (const n of enablerNames) startupNames.delete(n); // same name used by an enabler too
+// Former startups reclassified by the owner in the master (reviewed list, MAIN TYPE no longer STARTUP):
+// public under their new type. The check follows the review only: the reviewed type must match.
+const reclassified = new Map<string, string>();
+if (existsSync('data/source/startup-reclassified.json')) {
+  const rev = JSON.parse(readFileSync('data/source/startup-reclassified.json', 'utf8')) as { names: Record<string, string[]> };
+  for (const [type, names] of Object.entries(rev.names)) for (const n of names) reclassified.set(n.trim().toLowerCase(), type);
+}
 const leaks = (t: string) => {
   const low = t.toLowerCase();
   return [...reservedValues].filter((v) => low.includes(v.toLowerCase()));
@@ -348,10 +355,14 @@ try {
     !players.some((p) => (p.mainType ?? '').replace(/\s+/g, ' ').trim().toUpperCase() === 'STARTUP'),
     'no MAIN TYPE = STARTUP in the public dataset',
   );
-  const leakedStartups = players.filter((p) => startupNames.has(p.name.trim().toLowerCase())).map((p) => p.name);
+  const leakedStartups = players
+    .filter((p) => startupNames.has(p.name.trim().toLowerCase()))
+    .filter((p) => reclassified.get(p.name.trim().toLowerCase()) !== (p.mainType ?? '').replace(/\s+/g, ' ').trim().toUpperCase())
+    .map((p) => p.name);
   check(leakedStartups.length === 0, 'no startup of the master appears among the public players', leakedStartups.slice(0, 5).join(', '));
   // Master spelling "VENTURE BUILDER/STARTUP STUDIO", view spelling with spaces around the slash.
-  const vbCount = players.filter((p) => (p.mainType ?? '').replace(/\s*\/\s*/g, '/').toUpperCase() === 'VENTURE BUILDER/STARTUP STUDIO').length;
+  // Master label: VENTURE BUILDER/STARTUP STUDIO (2026-12-02 export), VENTURE BUILDERS / STARTUP STUDIOS since.
+  const vbCount = players.filter((p) => /^VENTURE BUILDERS?\/STARTUP STUDIOS?$/.test((p.mainType ?? '').replace(/\s*\/\s*/g, '/').toUpperCase())).length;
   check(
     vbCount > 10,
     `VENTURE BUILDER/STARTUP STUDIO included (${vbCount})`,
@@ -389,7 +400,7 @@ try {
       `${p}: no reserved name or value in HTML / RSC payload`,
       [...leaks(html), ...reservedNameLeaks(html)].slice(0, 3).join(', '),
     );
-    const leaked = [...startupNames].filter((n) => n.length > 5 && html.toLowerCase().includes(`"name":"${n}"`));
+    const leaked = [...startupNames].filter((n) => !reclassified.has(n) && n.length > 5 && html.toLowerCase().includes(`"name":"${n}"`));
     check(leaked.length === 0, `${p}: no startup in the page payload`, leaked.slice(0, 3).join(', '));
     check(secretLeaks(html).length === 0, `${p}: no Supabase key, URL or key name in the page`, secretLeaks(html).join(', '));
     for (const [, src] of html.matchAll(/<script[^>]+src="([^"]+\.js[^"]*)"/g)) scripts.add(src!);

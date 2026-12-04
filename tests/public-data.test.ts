@@ -1,7 +1,8 @@
 /**
  * P0 public data rules (CLAUDE.md "Public data rules"). These tests read the real
  * master export (data/source/irf-database.csv, with its public view overlaid when present)
- * and the generated public snapshot, so
+ * shaped by the importer's rules (tests/support/csv-master.ts), and the published snapshot
+ * (data/snapshot/irf-records.json, written from the live view by `npm run data:sync`), so
  * they keep guarding the site after every database update:
  *   - no record with MAIN TYPE = STARTUP is public (exact match, spaces/case normalised);
  *   - VENTURE BUILDER/STARTUP STUDIO and every other enabler type stays public;
@@ -22,6 +23,7 @@ import { exportTable, RESERVED_EXPORT_COLUMNS, toCsv } from '@/lib/export';
 import { toXlsx } from '@/lib/xlsx';
 import { inflateRawSync } from 'node:zlib';
 import { applyFilters, DEFAULT_FILTERS } from '@/lib/filters';
+import { csvPublicSnapshot } from './support/csv-master';
 
 /** One file of a zip (the XLSX container). */
 function unzipEntry(zip: Buffer, name: string): string {
@@ -88,8 +90,10 @@ const startupKeys = [...master].filter(([, m]) => isStartup(m.mainType)).map(([k
 // Publishable enablers: not a startup and not marked INACTIVE.
 const enablerKeys = [...master].filter(([, m]) => !isStartup(m.mainType) && !m.inactive).map(([k]) => k);
 
-// ---------- public dataset (same path as the data provider) ----------
-const snapshot = JSON.parse(readFileSync('data/snapshot/irf-records.json', 'utf8')) as { exportDate: string; records: RawRecord[] };
+// ---------- public dataset of the master fixture (importer rules, same path as the data provider) ----------
+const snapshot = csvPublicSnapshot();
+// The published snapshot (live view, `npm run data:sync`): guarded by the same rules.
+const published = JSON.parse(readFileSync('data/snapshot/irf-records.json', 'utf8')) as { exportDate: string; records: RawRecord[] };
 const lookups: Lookups = {
   logos: { ...JSON.parse(readFileSync('data/snapshot/logos-scraped.json', 'utf8')).logos, ...JSON.parse(readFileSync('data/snapshot/logos.json', 'utf8')).logos },
   geo: JSON.parse(readFileSync('data/snapshot/geocode-cache.json', 'utf8')),
@@ -105,7 +109,7 @@ describe('startup exclusion (MAIN TYPE = STARTUP, exact match)', () => {
 
   it('no startup is in the public dataset', () => {
     for (const k of startupKeys) expect(publicKeys.has(k), master.get(k)!.name).toBe(false);
-    expect(snapshot.records.some((r) => isStartup(String(r.fields['MAIN TYPE (EXPORT)'] ?? r.fields['MAIN TYPE'] ?? '')))).toBe(false);
+    for (const s of [snapshot, published]) expect(s.records.some((r) => isStartup(String(r.fields['MAIN TYPE (EXPORT)'] ?? r.fields['MAIN TYPE'] ?? '')))).toBe(false);
   });
 
   it('every enabler of the master is public, once', () => {
@@ -167,16 +171,23 @@ describe('reserved fields never reach the browser', () => {
   const secondaryOnly = new Set<string>();
   for (const k of enablerKeys) secondaryOnly.add((original.get(k)?.[col('SECONDARY TYPE')] ?? '').trim().toUpperCase());
 
-  it('the snapshot only holds allowlisted fields', () => {
+  it('the snapshot (fixture and published) only holds allowlisted fields', () => {
     const allowed = new Set(['COMPANY NAME', 'WEBSITE', 'SHORT DESCRIPTION', 'MAIN TYPE', 'MAIN TYPE (EXPORT)', 'ADDRESS', 'ADDRESS CHECK', 'REGION', 'PROVINCE', 'CITY', 'INDUSTRY', 'STATUS', 'SECONDARY TYPE', 'LOGO FLAG', 'LOGO', 'Latitude', 'Longitude', 'GEO PRECISION']);
-    for (const r of snapshot.records) for (const k of Object.keys(r.fields)) expect(allowed.has(k), k).toBe(true);
+    const both = [...snapshot.records, ...published.records];
+    for (const r of both) for (const k of Object.keys(r.fields)) expect(allowed.has(k), k).toBe(true);
     // SECONDARY TYPE (profile only, owner decision 2026-12-04): official public types only, never STARTUP(S).
-    for (const r of snapshot.records) {
+    for (const r of both) {
       for (const v of (r.fields['SECONDARY TYPE'] as string[] | undefined) ?? []) {
         expect(categoryFromSource(v), v).not.toBeNull();
         expect(v).not.toMatch(/^STARTUPS?$/i);
       }
     }
+  });
+
+  it('published snapshot: no email address or phone number in any value (not even inside a description)', () => {
+    const values = published.records.flatMap((r) => Object.entries(r.fields).filter(([k]) => k !== 'LOGO').flatMap(([, v]) => (Array.isArray(v) ? v : [v])).filter((v): v is string => typeof v === 'string'));
+    expect(values.filter((v) => /[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(v) && !/^https?:\/\//i.test(v))).toEqual([]);
+    expect(values.filter((v) => /(?:\+|00)39[\s./-]?\d{2,4}[\s./-]?\d{3,4}/.test(v))).toEqual([]);
   });
 
   it('public players carry only schema fields', () => {
@@ -237,7 +248,7 @@ describe('MAIN TYPE is the only public classification', () => {
     const sum = stats.categoryCounts.reduce((a, c) => a + c.count, 0);
     expect(sum).toBe(stats.total);
     const fam = CATEGORY_FAMILIES.reduce((a, f) => a + stats.familyCounts[f.key], 0);
-    const other = stats.categoryCounts.filter((c) => c.key === 'other' || c.key === 'unclassified').reduce((a, c) => a + c.count, 0);
+    const other = stats.categoryCounts.filter((c) => c.key === 'other' || c.key === 'unclassified' || c.key === 'abroad').reduce((a, c) => a + c.count, 0);
     expect(fam + other).toBe(stats.total);
   });
 

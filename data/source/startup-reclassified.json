@@ -1,0 +1,13 @@
+{
+ "_about": "Organisations with MAIN TYPE STARTUP in the 2026-12-02 CSV export (data/source/irf-database.csv) that the owner reclassified in the Airtable master on 2026-12-04, after reviewing them one by one. They are public under their new MAIN TYPE (the exclusion rule is MAIN TYPE exactly STARTUP / STARTUPS). Used only by the checks (scripts/e2e.mts): any other former startup that becomes public fails the e2e until the owner reviews it. Names only.",
+ "reviewedOn": "2026-12-04",
+ "names": {
+  "TO VERIFY": ["3ND", "5SOCIAL", "ATS Innovation", "Axon", "Birsa", "CA Technologies", "Casella E Associati", "Cavok", "Clear S.B.", "Digital Service Leone", "Eidos Engineering", "GARAGE94", "Genomia", "Healthy Aging Research Group in Sigla H.A.R.G. S.B.", "Hopen UP", "Imatra", "Italcare", "La.to.psi - Laboratorio Torinese di Psicologia Clinica e Psicoterapia Siglabile La.to.psi", "Medmob", "Nesbad Italy", "Stim Plavim"],
+  "VENTURE CLIENTS": ["Angel", "Arduino", "Dottori.it", "Fortitude Group", "Giomi Innovation And Research", "Linari Medical", "Maxmedical Group", "MMImicro", "OVH SRL", "Power2Cloud", "Riso Gallo", "Theorema", "Trenord Srl."],
+  "INFORMAL EDUCATION": ["AQ TAX", "Consulting/34", "FL20 Studio S.T.P. S.B.", "Food Partners", "Frequenze Impresa Sociale - Sociale A R.L.", "Jacobacci&Partners", "KITE ADVISORY", "La&P / Startup Legal", "LATTANZIO KIBS", "Looking For Value Srl - Business Consulting", "McDermott Will & Emery", "Ricci E Radaelli - Notai Associati", "Ristofarm Del", "RSM Italy", "Studio Ab - Avv. Antonio Biasi", "Uno Quattro Studio Legale", "VLF IP"],
+  "VENTURE BUILDERS / STARTUP STUDIOS": ["FoolFarm"],
+  "PRIVATE INCUBATORS / ACCELERATORS": ["InfinityHub", "Innovits"],
+  "VC FUNDS": ["Nextalia Ventures", "Planven IV Parallel"],
+  "EQUITY CROWDFUNDING PLATFORMS": ["Opstart"]
+ }
+}

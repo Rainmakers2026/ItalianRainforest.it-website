@@ -86,8 +86,12 @@ Full text: `docs/PRD.md` § "Public data visibility & player type classification
 6. **No hardcoded numbers.** KPIs come from `computeStats()` on the public dataset; the
    per-type counts always add up to the total.
 7. **Tests guard it** (see "Validation" below). After every database update run
-   `npm run data:import`, `npm run infographic:build` and `npm test`; never ship with a
-   failing test.
+   `npm run data:sync -- --write` (live view: snapshot, coordinates, logos, infographic, monthly
+   perimeter, report) and `npm test`; never ship with a failing test. `npm run data:import`
+   (CSV export) refuses to replace a live snapshot without `--replace-live-snapshot`. The tests
+   compare master → public dataset on the CSV fixture (`tests/support/csv-master.ts`) and guard
+   the published snapshot separately (parity with the live rules, no startup, no reserved or
+   contact value — descriptions carrying an email / phone are dropped by `shape-record.mjs`).
 
 ## Downloads (P0 — updates 1–4/6, full text: `docs/PRD.md` § "Public database download")
 
@@ -267,8 +271,9 @@ Before every push, all of these pass (fix the cause, never weaken a test):
 - One shaping module for live and snapshot: `src/lib/data/shape-record.mjs` (empty / header /
   credential-like rows dropped, exact STARTUP, INACTIVE, dedupe, CRM notes). Parity tested.
 - Refresh every 6 h (`DATA_REVALIDATE_SECONDS=21600`, `unstable_cache` tag `irf-dataset`, ISR 21600);
-  without visits only through `/api/data/refresh` (bearer `DATA_REFRESH_SECRET` / `CRON_SECRET`) called by
-  a scheduler — not configured (needs authorization).
+  without visits only through `/api/data/refresh` (bearer `DATA_REFRESH_SECRET` / `CRON_SECRET`), called by
+  the Vercel Cron `0 3 1 * *` (`vercel.json`, Production only). One sync pipeline for the one-off pre-launch
+  sync (2026-12-04) and the monthly one (first 2027-01-01): `npm run data:sync` — `docs/data-sync.md`.
 - Validation before publishing (`assessLive`): ≥ 50 players, ≥ 85 % of the reference snapshot, no type
   with ≥ 10 players dropping to 0. Refused or failed read → last good dataset, else the snapshot; never
   an empty or partial dataset. Back-off after a failure.

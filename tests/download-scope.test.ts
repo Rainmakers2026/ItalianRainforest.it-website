@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { dedupe, normalizeRecord, type Lookups, type RawRecord } from '@/lib/data/normalize';
 import type { PublicPlayer } from '@/lib/data/schema';
 import { exportTable, MASTER_COLUMNS, parseExportScope, RESERVED_EXPORT_COLUMNS, selectForExport, toCsv } from '@/lib/export';
+import { PRIVATE_FILE_COLUMNS, PUBLIC_FILE_COLUMNS } from './support/public-columns';
 import { applyFilters, DEFAULT_FILTERS, FILTER_PARAM_KEYS, parseFilters, serializeFilters, type Filters } from '@/lib/filters';
 
 const snapshot = JSON.parse(readFileSync('data/snapshot/irf-records.json', 'utf8')) as { records: RawRecord[] };
@@ -124,10 +125,17 @@ describe('the master file is never downloadable', () => {
 
 describe('downloads keep the Rainmakers OS master structure', () => {
   const masterHeader = readFileSync('data/source/irf-database.csv', 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/)[0]!.split(',').map((h) => h.trim());
-  const schema = (JSON.parse(readFileSync('data/snapshot/export-schema.json', 'utf8')) as { columns: string[] }).columns;
+  const meta = JSON.parse(readFileSync('data/snapshot/export-schema.json', 'utf8')) as { source: string; columns: string[] };
+  const schema = meta.columns;
 
-  it('the export schema is aligned automatically to the master export (names, number, order)', () => {
-    expect(schema).toEqual(masterHeader);
+  it('the export schema is aligned automatically to the master (names, number, order)', () => {
+    // Written by the importer from the CSV export, or by `npm run data:sync` from the Airtable
+    // table (Metadata API): either way the master's own columns, unique, in its order.
+    expect(new Set(schema).size).toBe(schema.length);
+    if (meta.source === 'airtable') {
+      const pub = (c: string) => (PUBLIC_FILE_COLUMNS as readonly string[]).includes(c);
+      expect(schema.filter(pub)).toEqual(masterHeader.filter(pub));
+    } else expect(schema).toEqual(masterHeader);
     expect(MASTER_COLUMNS).toEqual(schema); // documented fallback in sync with the master
   });
 
@@ -135,7 +143,9 @@ describe('downloads keep the Rainmakers OS master structure', () => {
     const cols = [...schema, 'SOME FUTURE COLUMN'];
     const rows = exportTable(players, cols);
     for (const r of rows) expect(r).toHaveLength(cols.length);
-    for (const c of [...RESERVED_EXPORT_COLUMNS, 'SOME FUTURE COLUMN']) {
+    const privateCols = [...new Set([...RESERVED_EXPORT_COLUMNS, ...PRIVATE_FILE_COLUMNS, 'SOME FUTURE COLUMN'])].filter((c) => cols.includes(c));
+    expect(privateCols.length).toBeGreaterThanOrEqual(7);
+    for (const c of privateCols) {
       const i = cols.indexOf(c);
       expect(rows.every((r) => r[i] === ''), c).toBe(true);
     }

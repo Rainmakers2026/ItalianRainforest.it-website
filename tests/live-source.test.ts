@@ -1,14 +1,15 @@
 /**
  * Live source: Airtable RAINMAKERS OS, view "IRF Public" (read-only).
  *
- * ALL SIMULATED: Airtable is a stubbed `fetch` serving fixtures built from the real public view
- * and master export (data/source/*), plus private values and junk rows. No real Airtable
- * request, no Airtable record is ever modified. The real read is a separate, read-only check:
+ * ALL SIMULATED: Airtable is a stubbed `fetch` serving fixtures built from the published
+ * snapshot (data/snapshot/irf-records.json, itself written from the real view by
+ * `npm run data:sync`), plus private values and junk rows. No real Airtable request, no
+ * Airtable record is ever modified. The real read is a separate, read-only check:
  * `npm run data:live-check`.
  *
  * Guards:
  *   - the allowlist (frozen), requested fields, second filter, GET only, pagination;
- *   - parity: the live path and the snapshot importer share the same rules (shape-record.mjs);
+ *   - parity: the live rules reproduce the published snapshot exactly (shape-record.mjs, idempotent);
  *   - junk rows (empty, pasted header, credential-like values) never published;
  *   - additions, edits and deletions in the master appear at the next refresh;
  *   - validation: a view missing a whole type is refused, the last good dataset stays;
@@ -22,8 +23,6 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { PUBLIC_FILE_COLUMNS } from './support/public-columns';
 import type { RawRecord } from '@/lib/data/normalize';
 import type { PublicPlayer } from '@/lib/data/schema';
-// @ts-expect-error plain ESM helper shared with the importer
-import { overlayPublicView, VIEW_FILE } from '../scripts/lib/public-view.mjs';
 
 vi.mock('server-only', () => ({}));
 const revalidated: string[] = [];
@@ -33,7 +32,7 @@ vi.mock('next/cache', () => ({
   unstable_cache: (fn: () => unknown) => fn,
 }));
 
-// ---------- fixtures (from the real sources) ----------
+// ---------- fixtures (from the published snapshot) ----------
 function parseCsv(t: string): string[][] {
   const rows: string[][] = [];
   let row: string[] = [];
@@ -56,13 +55,6 @@ function parseCsv(t: string): string[][] {
   if (f || row.length) row.push(f), rows.push(row);
   return rows;
 }
-const normName = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '');
-const [mHeader, ...mRows] = parseCsv(readFileSync('data/source/irf-database.csv', 'utf8').replace(/^﻿/, ''));
-const header = mHeader!.map((h) => h.trim());
-const source: string[][] = existsSync(VIEW_FILE)
-  ? overlayPublicView(header, mRows, parseCsv(readFileSync(VIEW_FILE, 'utf8').replace(/^﻿/, '')), normName).rows
-  : mRows;
-const C = (n: string) => header.indexOf(n);
 const snapshot = JSON.parse(readFileSync('data/snapshot/irf-records.json', 'utf8')) as { records: RawRecord[] };
 
 const COLUMNS = ['COMPANY NAME', 'WEBSITE', 'REFERENCE', 'SHORT DESCRIPTION', 'INFORMATION SOURCE', 'MAIN TYPE', 'SECONDARY TYPE', 'ADDRESS', 'REGION', 'CITY', 'EMAIL', 'PHONE', 'INDUSTRY', 'STATUS', 'GOOGLE MAPS LINK', 'LOGO', 'Pasted field 1'];
@@ -70,28 +62,30 @@ const PRIVATE_MARK = 'PRIVATEVALUE7Q';
 // A credential-shaped value (synthetic, built at run time): it must never be published.
 const FAKE_PAT = `pat${'Zq9'.repeat(5).slice(0, 14)}.${'c0ffee'.repeat(11).slice(0, 64)}`;
 
+const joined = (v: unknown) => (Array.isArray(v) ? v.join(';') : (v as string | undefined) ?? undefined);
 type AirRec = { id: string; createdTime: string; fields: Record<string, unknown> };
 function airtableRecords(): AirRec[] {
-  const out: AirRec[] = source.map((r, i) => ({
+  const out: AirRec[] = snapshot.records.map((r, i) => ({
     id: `rec${String(i).padStart(5, '0')}`,
     createdTime: '2026-01-01T00:00:00.000Z',
     fields: {
-      'COMPANY NAME': r[C('COMPANY NAME')],
-      WEBSITE: r[C('WEBSITE')],
-      'SHORT DESCRIPTION': r[C('SHORT DESCRIPTION')],
-      'MAIN TYPE': r[C('MAIN TYPE')],
-      ADDRESS: r[C('ADDRESS')],
-      REGION: r[C('REGION')],
-      CITY: r[C('CITY')],
-      INDUSTRY: r[C('INDUSTRY')],
-      STATUS: r[C('STATUS')],
+      'COMPANY NAME': r.fields['COMPANY NAME'],
+      WEBSITE: r.fields.WEBSITE ?? undefined,
+      'SHORT DESCRIPTION': r.fields['SHORT DESCRIPTION'] ?? undefined,
+      'MAIN TYPE': r.fields['MAIN TYPE'],
+      ADDRESS: r.fields.ADDRESS ?? undefined,
+      REGION: r.fields.REGION ?? undefined,
+      CITY: r.fields.CITY ?? undefined,
+      INDUSTRY: joined(r.fields.INDUSTRY),
+      STATUS: r.fields.STATUS ?? undefined,
       // Private columns: a misbehaving source returns them anyway.
       EMAIL: `${PRIVATE_MARK.toLowerCase()}${i}@private.example`,
       PHONE: `+39 0${i} ${PRIVATE_MARK}`,
       REFERENCE: `REF ${PRIVATE_MARK} ${i}`,
       'INFORMATION SOURCE': `SRC ${PRIVATE_MARK}`,
-      // Free text outside the taxonomy: dropped by the SECONDARY TYPE allowlist, never published.
-      'SECONDARY TYPE': `SEC ${PRIVATE_MARK}`,
+      // Real tags plus free text outside the taxonomy: the free text is dropped by the
+      // SECONDARY TYPE allowlist, never published.
+      'SECONDARY TYPE': [joined(r.fields['SECONDARY TYPE']), `SEC ${PRIVATE_MARK}`].filter(Boolean).join(';'),
       LOGO: 'SI',
       'Pasted field 1': `PASTED ${PRIVATE_MARK}`,
     },
@@ -149,14 +143,19 @@ describe('allowlist and shared rules', () => {
     expect(liveRequestFields([...COLUMNS, 'BOARD NOTES'])).not.toContain('BOARD NOTES');
   });
 
-  it('parity: the live rules on the public view reproduce the snapshot exactly', async () => {
+  it('parity: the live rules on the public view reproduce the published snapshot exactly', async () => {
+    // The snapshot is written by `npm run data:sync` from the live path: shaping its public
+    // fields again changes nothing (one rule set, shape-record.mjs, idempotent).
     const { createShaper } = await import('@/lib/data/shape-record.mjs');
     const { PROVINCES, REGIONS } = await import('@/lib/geo/territories');
     const displayText = JSON.parse(readFileSync('data/source/display-text.json', 'utf8')).entries;
     const typeMap = JSON.parse(readFileSync('data/source/player-type-overrides.json', 'utf8'));
     const { shapeRows } = createShaper({ regions: REGIONS, provinces: PROVINCES, displayText, typeMap });
     const { records } = shapeRows(
-      source.map((r) => ({ name: r[C('COMPANY NAME')], website: r[C('WEBSITE')], description: r[C('SHORT DESCRIPTION')], type: r[C('MAIN TYPE')], address: r[C('ADDRESS')], region: r[C('REGION')], city: r[C('CITY')], industry: r[C('INDUSTRY')], status: r[C('STATUS')], secondaryType: r[C('SECONDARY TYPE')] })),
+      snapshot.records.map((r) => {
+        const f = r.fields;
+        return { name: f['COMPANY NAME'], website: f.WEBSITE, description: f['SHORT DESCRIPTION'], type: f['MAIN TYPE'], address: f.ADDRESS, region: f.REGION, city: f.CITY, industry: f.INDUSTRY, status: f.STATUS, secondaryType: joined(f['SECONDARY TYPE']) };
+      }),
     );
     const strip = (f: Record<string, unknown>) => {
       const { LOGO: _l, Latitude: _a, Longitude: _b, 'GEO PRECISION': _g, ...rest } = f;
@@ -181,9 +180,17 @@ describe('allowlist and shared rules', () => {
       { name: 'Beta', type: ' startup ' },
       { name: 'Gamma', type: 'VENTURE BUILDER / STARTUP STUDIO' },
       { name: 'Delta', type: 'VC', status: 'INACTIVE' },
+      // Contact details inside the description (EMAIL / PHONE are reserved): the description is dropped.
+      { name: 'Epsilon', type: 'VC', description: 'Email: info@epsilon.example.' },
+      { name: 'Zeta', type: 'VC', description: 'Seed fund. Tel: 02 1234567' },
+      { name: 'Eta', type: 'VC', description: 'Seed fund. Call +39 333 1234567' },
+      { name: 'Theta', type: 'VC', description: 'Actualités récentes 578 630 1089 30 1109 1040 38 507 342 1459 1112 430 1308 69' },
+      { name: 'Iota', type: 'VC', description: 'Founded in 2019, 120 startups, 35 M€ invested in 12 deals.' },
     ]);
-    expect(records.map((r) => r.fields['COMPANY NAME'])).toEqual(['Alpha', 'Gamma']);
+    expect(records.map((r) => r.fields['COMPANY NAME'])).toEqual(['Alpha', 'Gamma', 'Epsilon', 'Zeta', 'Eta', 'Theta', 'Iota']);
     expect(records[0]!.fields['SHORT DESCRIPTION']).toBe('Seed fund.');
+    expect(records.slice(2, 6).map((r) => r.fields['SHORT DESCRIPTION'])).toEqual([null, null, null, null]);
+    expect(records[6]!.fields['SHORT DESCRIPTION']).toBe('Founded in 2019, 120 startups, 35 M€ invested in 12 deals.');
     expect(report).toMatchObject({ empty: 2, header: 2, secretLike: ['recS'], startups: ['Beta'], inactive: ['Delta'] });
     expect(JSON.stringify({ records, report })).not.toContain(FAKE_PAT);
   });
@@ -263,8 +270,8 @@ describe('live source end to end (stubbed Airtable)', () => {
   it('additions, edits and deletions in the master appear at the next refresh', async () => {
     const { getDataset, resetDatasetCache } = await freshProvider();
     const before = await getDataset();
-    const victim = fixture.find((r) => r.fields['COMPANY NAME'] === '20 FUND')!;
-    const edited = fixture.find((r) => r.fields['COMPANY NAME'] === '360 CAPITAL')!;
+    const victim = fixture.find((r) => String(r.fields['COMPANY NAME']).toUpperCase() === '20 FUND')!;
+    const edited = fixture.find((r) => String(r.fields['COMPANY NAME']).toUpperCase() === '360 CAPITAL')!;
     fixture = fixture.filter((r) => r !== victim);
     edited.fields['SHORT DESCRIPTION'] = 'New description from the master';
     fixture.push({ id: 'recNEW', createdTime: '', fields: { 'COMPANY NAME': 'Brand New Ventures', 'MAIN TYPE': 'VC', REGION: 'LOMBARDIA', CITY: 'MILANO', STATUS: 'ACTIVE' } });

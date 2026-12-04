@@ -109,7 +109,7 @@ const en: Dictionary = {
     text: 'It is an **open, always up-to-date** mapping that anyone can share: with **two lines of code** the map and the database can be added to any company or personal website.',
     categoriesTitle: 'The Rainforest categories',
     categoriesLead:
-      'Every organisation has at least one player type. Player types are grouped into four kinds of enablers: personal, business, financial and environmental.',
+      'Every organisation has one player type, its main one. Player types are grouped into four kinds of enablers: personal, business, financial and environmental.',
     families: {
       personal: 'Personal enablers',
       business: 'Business enablers',
@@ -466,7 +466,7 @@ const en: Dictionary = {
     eyebrow: 'FAQ',
     chartTitle: 'Enablers by player type',
     chartTotal: 'enablers',
-    chartNote: 'An organisation can have several player types: percentages are based on type assignments.',
+    chartNote: 'Each organisation is counted once, under its main player type.',
     title: 'Frequently Asked Questions',
     items: [
       {
@@ -491,7 +491,7 @@ const en: Dictionary = {
       },
       {
         q: 'How are organisations categorised?',
-        a: 'By player type, the “Player type” column of the database. The official classification has 20 player types, always shown with their English name, grouped into the four kinds of enablers: {familyList}. In detail: {categoryList}. Each organisation has one type only, its main one; today the {active} organisations listed fall into {categories} of the 20 types.',
+        a: 'By player type, the “Player type” column of the database. The official classification has {officialTypes} player types, always shown with their English name, grouped into the four kinds of enablers: {familyList}. In detail: {categoryList}. Each organisation has one type only, its main one; today the {active} organisations listed fall into {categories} of the {officialTypes} types, plus {outside} in TO VERIFY (type being verified) or ABROAD (based outside Italy).',
       },
       {
         q: 'How is the data verified?',

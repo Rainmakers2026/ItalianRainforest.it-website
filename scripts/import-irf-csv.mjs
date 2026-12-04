@@ -32,16 +32,29 @@
 //   - writes docs/data-quality.md with everything that needs a human check.
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { copyFile, mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { logoColor, logoHash, processLogo } from './lib/logo-image.mjs';
 import { overlayPublicView, VIEW_FILE } from './lib/public-view.mjs';
+import { parkUnusedLogos } from './lib/logo-park.mjs';
 import { createShaper, normName } from '../src/lib/data/shape-record.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const csvPath = path.resolve(process.argv[2] ?? path.join(root, 'data/source/irf-database.csv'));
-const logoDir = process.argv[3] ? path.resolve(process.argv[3]) : null;
+const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const csvPath = path.resolve(args[0] ?? path.join(root, 'data/source/irf-database.csv'));
+const logoDir = args[1] ? path.resolve(args[1]) : null;
+
+// Since 2026-12-04 the snapshot is written from the live view (`npm run data:sync`): a CSV
+// export would silently replace it with an older list. Only on explicit request.
+{
+  const snapPath = path.join(root, 'data/snapshot/irf-records.json');
+  const current = existsSync(snapPath) ? JSON.parse(await readFile(snapPath, 'utf8')).source ?? '' : '';
+  if (String(current).startsWith('airtable') && !process.argv.includes('--replace-live-snapshot')) {
+    console.error('The snapshot comes from the live Airtable view (npm run data:sync). Use `npm run data:sync -- --write`,\nor pass --replace-live-snapshot to replace it with this CSV export on purpose.');
+    process.exit(1);
+  }
+}
 
 // ---------- CSV ----------
 function parseCsv(t) {
@@ -74,7 +87,7 @@ const header = rows.shift().map((h) => h.trim());
 // Public view of the master (scripts/lib/public-view.mjs): when present it is the latest list
 // of players and of their public fields; the master keeps structure, INDUSTRY, STATUS, LOGO.
 const viewPath = path.join(root, VIEW_FILE);
-const useView = !process.argv[2] && existsSync(viewPath);
+const useView = !args[0] && existsSync(viewPath);
 let viewReport = null;
 if (useView) {
   const merged = overlayPublicView(header, rows, parseCsv((await readFile(viewPath, 'utf8')).replace(/^﻿/, '')), normName);
@@ -196,17 +209,8 @@ for (const r of records) {
   else if (r._logoFlag === 'SI') report.logoMissing.push(r.fields['COMPANY NAME']);
   if (logos[r.id] && r._logoFlag !== 'SI') report.logoNoFlag.push(r.fields['COMPANY NAME']);
 }
-// Only logos of public players stay in public/: the others (startups, renamed or removed
-// organisations) are moved to data/logos/unpublished/ and come back if needed again.
-{
-  const pubDir = path.join(root, 'public/logos/players');
-  const parkDir = path.join(root, 'data/logos/unpublished');
-  await mkdir(parkDir, { recursive: true });
-  const used = new Set(records.flatMap((r) => [r.fields.LOGO?.src, r.fields.LOGO?.onLight]).filter((s) => s?.startsWith('/logos/players/')).map((s) => path.basename(s)));
-  for (const f of await readdir(parkDir)) if (used.has(f) && !existsSync(path.join(pubDir, f))) await rename(path.join(parkDir, f), path.join(pubDir, f));
-  report.unpublishedLogos = 0;
-  for (const f of await readdir(pubDir)) if (!used.has(f)) await rename(path.join(pubDir, f), path.join(parkDir, f)), report.unpublishedLogos++;
-}
+// Only logos of public players stay in public/ (scripts/lib/logo-park.mjs, shared with data:sync).
+report.unpublishedLogos = (await parkUnusedLogos(root, records.map((r) => r.fields.LOGO))).unpublished;
 
 // ---------- geocoding cache (filled by scripts/geocode-irf.mjs) ----------
 const geoPath = path.join(root, 'data/snapshot/geocode-cache.json');

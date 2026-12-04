@@ -107,7 +107,7 @@ const it = {
     text: 'È una mappatura **aperta e sempre aggiornata**, che chiunque può diffondere: con **due righe di codice** si possono inserire mappa e database sul sito della propria azienda o sul proprio sito personale.',
     categoriesTitle: 'Le categorie della Rainforest',
     categoriesLead:
-      'Ogni organizzazione appartiene ad almeno una tipologia di player. Le tipologie si raggruppano in quattro tipi di abilitatori: personali, di business, finanziari e ambientali.',
+      'Ogni organizzazione appartiene a una sola tipologia di player, quella principale. Le tipologie si raggruppano in quattro tipi di abilitatori: personali, di business, finanziari e ambientali.',
     families: {
       personal: 'Abilitatori personali',
       business: 'Abilitatori di business',
@@ -464,7 +464,7 @@ const it = {
     eyebrow: 'FAQ',
     chartTitle: 'Gli abilitatori per tipologia di player',
     chartTotal: 'abilitatori',
-    chartNote: 'Un’organizzazione può appartenere a più tipologie: le percentuali sono calcolate sulle assegnazioni.',
+    chartNote: 'Ogni organizzazione è contata una sola volta, nella sua tipologia principale.',
     title: 'Domande Frequenti',
     items: [
       {
@@ -489,7 +489,7 @@ const it = {
       },
       {
         q: 'Come sono classificate le organizzazioni?',
-        a: 'Per tipologia di player, la colonna «Player type» del database. La classificazione ufficiale prevede 20 player type, sempre indicati con il nome inglese, raggruppati nei quattro tipi di abilitatori: {familyList}. Nel dettaglio: {categoryList}. Ogni organizzazione ha una sola tipologia, quella principale; oggi le {active} organizzazioni mappate rientrano in {categories} delle 20 tipologie.',
+        a: 'Per tipologia di player, la colonna «Player type» del database. La classificazione ufficiale prevede {officialTypes} player type, sempre indicati con il nome inglese, raggruppati nei quattro tipi di abilitatori: {familyList}. Nel dettaglio: {categoryList}. Ogni organizzazione ha una sola tipologia, quella principale; oggi le {active} organizzazioni mappate rientrano in {categories} delle {officialTypes} tipologie, più {outside} in TO VERIFY (tipologia in verifica) o ABROAD (sede all’estero).',
       },
       {
         q: 'Come vengono verificati i dati?',

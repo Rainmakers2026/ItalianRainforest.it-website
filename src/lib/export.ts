@@ -16,11 +16,15 @@ import { applyFilters, parseFilters } from '@/lib/filters';
  * only through an explicit, approved change to PUBLIC_VALUES (frozen by the tests).
  */
 
-/** The documented structure of the master export (fallback when the import schema is missing). */
+/**
+ * The documented structure of the master (Airtable RAINMAKERS OS, 2026-12-04; fallback when the
+ * schema metadata is missing). Names only; the files keep only the approved public columns.
+ */
 export const MASTER_COLUMNS = [
   'COMPANY NAME',
   'WEBSITE',
-  'REFERENCE',
+  'REFERENCE SURNAME',
+  'REFERENCE NAME',
   'SHORT DESCRIPTION',
   'INFORMATION SOURCE',
   'MAIN TYPE',
@@ -34,6 +38,7 @@ export const MASTER_COLUMNS = [
   'STATUS',
   'GOOGLE MAPS LINK',
   'LOGO',
+  'Pasted field 1',
 ] as const;
 
 /** Private master columns: never in the files (nor anywhere public). Everything outside PUBLIC_VALUES is private too. */

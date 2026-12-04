@@ -69,7 +69,7 @@ describe('steps 7–11: the file', () => {
   });
 
   it('a new master column is left out automatically (private by default)', () => {
-    const f = buildExport(players, [...schema, 'SOME FUTURE COLUMN', 'Pasted field 1'], sp('scope=all'));
+    const f = buildExport(players, [...new Set([...schema, 'SOME FUTURE COLUMN', 'Pasted field 1'])], sp('scope=all'));
     expect(f.columns).toEqual([...PUBLIC_FILE_COLUMNS]);
   });
 
@@ -93,7 +93,18 @@ describe('the master is read-only and never sent to the browser', () => {
     const meta = JSON.parse(readFileSync('data/snapshot/export-schema.json', 'utf8')) as Record<string, unknown>;
     expect(Object.keys(meta).sort()).toEqual(['_about', 'columns', 'source']);
     const master = readFileSync('data/source/irf-database.csv', 'utf8').replace(/^﻿/, '').split(/\r?\n/);
-    expect((meta.columns as string[]).join(',')).toBe(master[0]!.split(',').map((h) => h.trim()).join(','));
+    const columns = meta.columns as string[];
+    if (meta.source === 'airtable') {
+      // Live master (Metadata API, `npm run data:sync`): field names only — no record value; the
+      // public columns keep the master's relative order.
+      const snap = JSON.parse(readFileSync('data/snapshot/irf-records.json', 'utf8')) as { records: { fields: Record<string, unknown> }[] };
+      const values = new Set(snap.records.flatMap((r) => Object.entries(r.fields).filter(([k]) => k !== 'GEO PRECISION' && k !== 'ADDRESS CHECK').map(([, v]) => v)).filter((v): v is string => typeof v === 'string').map((v) => v.toUpperCase()));
+      expect(columns.every((c) => typeof c === 'string' && c.length > 0 && c.length <= 64)).toBe(true);
+      expect(columns.filter((c) => values.has(c.toUpperCase()))).toEqual([]);
+      const csvHeader = master[0]!.split(',').map((h) => h.trim());
+      const shared = (c: string) => csvHeader.includes(c) && columns.includes(c);
+      expect(columns.filter(shared)).toEqual(csvHeader.filter(shared));
+    } else expect(columns.join(',')).toBe(master[0]!.split(',').map((h) => h.trim()).join(','));
   });
 
   it('every consumer uses the same public dataset builder', () => {

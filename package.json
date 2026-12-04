@@ -28,7 +28,8 @@
     "infographic:build": "node --import ./scripts/register-ts.mjs scripts/build-infographic.mts",
     "brand:prepare": "node scripts/prepare-brand.mjs",
     "logos:scrape": "node scripts/scrape-logos.mjs",
-    "news": "node --conditions=react-server --import ./scripts/register-ts.mjs scripts/news.mts"
+    "news": "node --conditions=react-server --import ./scripts/register-ts.mjs scripts/news.mts",
+    "data:sync": "node --conditions=react-server --import ./scripts/register-ts.mjs scripts/data-sync.mts"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.119.0",

@@ -52,7 +52,9 @@ describe('IRF database import', () => {
     for (const t of ['INCUBATOR/ACCELERATOR', 'INCUBATOR / ACCELERATOR', 'BANCHE PER STARTUP', 'PERCORSI FORMATIVI PRIVATI', 'VENTURE BUILDER/STARTUP STUDIO', 'VC', 'MEDIA', 'PST', 'BAN/CLUB DEAL', 'ASSOCIATIONS', 'EMPOWERMENT PROGRAM', 'CROWDFUNDING PLATFORM', 'INSTITUTIONS', 'CORSI DI FORMAZIONE', 'FAMILY OFFICE', 'CVC', 'COWORKING', 'Altri abilitatori'])
       expect(categoryFromSource(t), t).not.toBeNull();
     expect(categoryFromSource('STARTUP')).toBeNull();
-    expect(players.some((p) => p.categories.includes('unclassified'))).toBe(false);
+    // Every player has an official type; TO VERIFY / ABROAD are the master's own values (outside the
+    // families, owner decision 2026-12-04); a MAIN TYPE outside the taxonomy ('other') never happens.
+    expect(players.filter((p) => p.categories.includes('other')).map((p) => p.name)).toEqual([]);
   });
 
   it('keeps logos and positions from the lookups', () => {

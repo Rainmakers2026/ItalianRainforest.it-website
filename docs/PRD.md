@@ -460,9 +460,9 @@ filtered downloads, embeds, Sharing is Caring, APIs, sitemap.
 
 **Refresh.** Every 6 h (`DATA_REVALIDATE_SECONDS=21600`): shared data cache (tag `irf-dataset`) and ISR
 pages. Without visits: `GET /api/data/refresh` with `Authorization: Bearer <DATA_REFRESH_SECRET>` (or
-Vercel's `CRON_SECRET`), disabled without a secret, answering counts only. The scheduler is not
-configured: Vercel Hobby runs crons once a day and only on Production; alternatives (Supabase pg_cron
-+ pg_net, GitHub Actions) need explicit authorization.
+Vercel's `CRON_SECRET`), disabled without a secret, answering counts only. Scheduler (owner decision
+2026-12-04): Vercel Cron `0 3 1 * *` (1st of the month, 03:00 UTC, Production only) plus the monthly
+GitHub Actions run of `npm run data:sync` (pull request) — see `docs/data-sync.md`.
 
 **Never empty, never partial.** A read is published only if it passes validation (≥ 50 players, ≥ 85 %
 of the reference, no type with ≥ 10 players going to 0). Otherwise, and on any Airtable error, the last

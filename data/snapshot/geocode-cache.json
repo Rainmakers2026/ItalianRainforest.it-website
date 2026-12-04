@@ -54,13 +54,13 @@
   "precision": "address"
  },
  "irf_76296ad511ee5c": {
-  "sig": "|||Umbria",
+  "sig": "UMBRIA, ITALY|unparsed||Umbria",
   "lat": 42.96592,
   "lng": 12.49024,
   "precision": "region"
  },
  "irf_8ad3ff716105d6": {
-  "sig": "||Bolzano|Trentino-Alto Adige",
+  "sig": "BOLZANO, TRENTINO-ALTO ADIGE, ITALY|unparsed|Bolzano|Trentino-Alto Adige",
   "lat": 46.49848,
   "lng": 11.35474,
   "precision": "city"
@@ -174,13 +174,13 @@
   "precision": "address"
  },
  "irf_b176562b18d25e": {
-  "sig": "|||Lombardia",
-  "lat": 45.57037,
-  "lng": 9.77325,
-  "precision": "region"
+  "sig": "LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
  },
  "irf_519ba91a5a5b4a": {
-  "sig": "Via Wolfgang Amadeus Mozart, 12, 20122 Milano MI, Italy|ok|Milano|Lombardia",
+  "sig": "VIA WOLFGANG AMADEUS MOZART, 12, 20122 MILANO MI, ITALY|ok|Milano|Lombardia",
   "lat": 45.4688,
   "lng": 9.20185,
   "precision": "address"
@@ -228,10 +228,10 @@
   "precision": "address"
  },
  "irf_77c358ebf7afdd": {
-  "sig": "|||Lombardia",
-  "lat": 45.57037,
-  "lng": 9.77325,
-  "precision": "region"
+  "sig": "LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
  },
  "irf_29ea4a7d2d25ea": {
   "sig": "VIA JACOPO DA MONTAGNANA, 40, 35100 PADOVA PD, ITALY|ok|Padova|Veneto",
@@ -276,10 +276,10 @@
   "precision": "address"
  },
  "irf_141e53af53a809": {
-  "sig": "|||Lombardia",
-  "lat": 45.57037,
-  "lng": 9.77325,
-  "precision": "region"
+  "sig": "LOMBARDIA, ITALY|unparsed|Trento|Lombardia",
+  "lat": 45.55417,
+  "lng": 10.22268,
+  "precision": "city"
  },
  "irf_19ac2c4a3e6c56": {
   "sig": "VIA BORGONUOVO, 14, 20121 MILANO MI, ITALY|ok|Milano|Lombardia",
@@ -324,7 +324,7 @@
   "precision": "address"
  },
  "irf_c44058075f8e98": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -474,7 +474,7 @@
   "precision": "address"
  },
  "irf_ea947078248380": {
-  "sig": "Via della Guastalla, 15, 20122 Milano MI, Italy|ok|Milano|Lombardia",
+  "sig": "VIA DELLA GUASTALLA, 15, 20122 MILANO MI, ITALY|ok|Milano|Lombardia",
   "lat": 45.46049,
   "lng": 9.19865,
   "precision": "address"
@@ -570,10 +570,10 @@
   "precision": "address"
  },
  "irf_af7aa1125995bf": {
-  "sig": "VIA PER CERNOBBIO 11, 22100 COMO CO, ITALY|region-mismatch|Bologna|Emilia-Romagna",
-  "lat": 44.49382,
-  "lng": 11.34263,
-  "precision": "city"
+  "sig": "VIA PER CERNOBBIO 11, 22100 COMO CO|ok|Como|Lombardia",
+  "lat": 45.82015,
+  "lng": 9.06477,
+  "precision": "address"
  },
  "irf_0a274d3b9ddbb9": {
   "sig": "VIA CAVOUR, 22074 LOMAZZO CO, ITALY|ok|Lomazzo|Lombardia",
@@ -624,7 +624,7 @@
   "precision": "address"
  },
  "irf_9ee1d5becae5fb": {
-  "sig": "Via Ospedale, 121, 09100 Cagliari CA, Italy|ok|Cagliari|Sardegna",
+  "sig": "VIA OSPEDALE, 121, 09100 CAGLIARI CA, ITALY|ok|Cagliari|Sardegna",
   "lat": 39.22205,
   "lng": 9.11412,
   "precision": "address"
@@ -648,7 +648,7 @@
   "precision": "address"
  },
  "irf_0f3a9d3198e577": {
-  "sig": "||Roma|Lazio",
+  "sig": "ROME, ITALY|unparsed|Roma|Lazio",
   "lat": 41.89332,
   "lng": 12.48293,
   "precision": "city"
@@ -684,10 +684,10 @@
   "precision": "address"
  },
  "irf_14e51a4c8ec0b3": {
-  "sig": "|||Lazio",
-  "lat": 41.98016,
-  "lng": 12.7668,
-  "precision": "region"
+  "sig": "LAZIO, ITALY|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
  },
  "irf_6979ce2825cb3f": {
   "sig": "VIA TRASIMENO, 52100 AREZZO AR, ITALY|ok|Arezzo|Toscana",
@@ -714,10 +714,10 @@
   "precision": "address"
  },
  "irf_af5269abf298c8": {
-  "sig": "|||Lombardia",
-  "lat": 45.57037,
-  "lng": 9.77325,
-  "precision": "region"
+  "sig": "LOMBARDIA, ITALY|unparsed|London|Lombardia",
+  "lat": 45.53167,
+  "lng": 9.1394,
+  "precision": "city"
  },
  "irf_357b4a63bdfaa6": {
   "sig": "VIA PIERO VIVARELLI, 9/2, 41125 MODENA MO, ITALY|ok|Modena|Emilia-Romagna",
@@ -750,13 +750,13 @@
   "precision": "city"
  },
  "irf_ace8f89851d1e6": {
-  "sig": "||Bologna|Emilia-Romagna",
+  "sig": "BOLOGNA, EMILIA-ROMAGNA, ITALY|unparsed|Bologna|Emilia-Romagna",
   "lat": 44.49382,
   "lng": 11.34263,
   "precision": "city"
  },
  "irf_31032110b94441": {
-  "sig": "Piazza Gaudenzio Sella, 1a, 13900 Biella BI, Italy|ok|Biella|Piemonte",
+  "sig": "PIAZZA GAUDENZIO SELLA, 1A, 13900 BIELLA BI, ITALY|ok|Biella|Piemonte",
   "lat": 45.56115,
   "lng": 8.05442,
   "precision": "address"
@@ -816,21 +816,21 @@
   "precision": "address"
  },
  "irf_7c52dae125021c": {
-  "sig": "||Catania|Sicilia",
+  "sig": "CATANIA, SICILIA, ITALY|unparsed|Catania|Sicilia",
   "lat": 37.50236,
   "lng": 15.08737,
   "precision": "city"
  },
  "irf_9a938e51fb5fec": {
-  "sig": "VIA AMICO CANOBIO, 4, 28100 NOVARA NO, ITALY|region-mismatch|Milano|Lombardia",
-  "lat": 45.46419,
-  "lng": 9.18963,
-  "precision": "city"
+  "sig": "VIA MARSALA 29H, 00185 ROMA RM|ok|Roma|Lazio",
+  "lat": 41.9014,
+  "lng": 12.50353,
+  "precision": "address"
  },
  "irf_4ff44da92b49af": {
-  "sig": "VIA DIOMEDE, 71051 SAN NICOLA DI TREMITI FG, ITALY|unparsed|Foggia|Puglia",
-  "lat": 41.46205,
-  "lng": 15.54326,
+  "sig": "VIA DIOMEDE, 71051 SAN NICOLA DI TREMITI FG, ITALY|unparsed|Sannicola|Puglia",
+  "lat": 40.09446,
+  "lng": 18.06343,
   "precision": "city"
  },
  "irf_4a2836a119c89a": {
@@ -888,10 +888,10 @@
   "precision": "address"
  },
  "irf_66a8fd93f7c7b0": {
-  "sig": "|||Campania",
-  "lat": 40.86067,
-  "lng": 14.84398,
-  "precision": "region"
+  "sig": "VIA PONTE DEI GRANILI 32, NAPOLI|unparsed|Napoli|Campania",
+  "lat": 40.83588,
+  "lng": 14.24877,
+  "precision": "city"
  },
  "irf_38a6ab57db7238": {
   "sig": "||Napoli|Campania",
@@ -930,7 +930,7 @@
   "precision": "address"
  },
  "irf_c74aba0836a8b0": {
-  "sig": "|||Lazio",
+  "sig": "LAZIO, ITALY|unparsed||Lazio",
   "lat": 41.98016,
   "lng": 12.7668,
   "precision": "region"
@@ -942,9 +942,9 @@
   "precision": "address"
  },
  "irf_67182f981bbdb4": {
-  "sig": "VIA TORQUATO TARAMELLI, 12, 20124 MILANO MI, ITALY|ok|Milano|Lombardia",
-  "lat": 45.49036,
-  "lng": 9.19364,
+  "sig": "VIA BANCHI DI SOTTO 34, 53100 SIENA SI|ok|Siena|Toscana",
+  "lat": 43.31917,
+  "lng": 11.33201,
   "precision": "address"
  },
  "irf_6566368d2391dd": {
@@ -960,7 +960,7 @@
   "precision": "address"
  },
  "irf_a901897ec64e63": {
-  "sig": "Via Melchiorre Gioia, 11, 10121 Torino TO, Italy|ok|Torino|Piemonte",
+  "sig": "VIA MELCHIORRE GIOIA, 11, 10121 TORINO TO, ITALY|ok|Torino|Piemonte",
   "lat": 45.06513,
   "lng": 7.67657,
   "precision": "address"
@@ -972,15 +972,15 @@
   "precision": "address"
  },
  "irf_fef69ada7de375": {
-  "sig": "VIA EDMUND MACH, 38098 SAN MICHELE ALL'ADIGE TN, ITALY|region-mismatch|Cagliari|Sardegna",
-  "lat": 39.2172,
-  "lng": 9.11331,
-  "precision": "city"
+  "sig": "VIA SAN SALVATORE DA HORTA, 2, 09124 CAGLIARI CA|ok|Cagliari|Sardegna",
+  "lat": 39.21499,
+  "lng": 9.11653,
+  "precision": "address"
  },
  "irf_714a681aa83f80": {
-  "sig": "VIALE ORTLES, 22, 20139 MILANO MI, ITALY|region-mismatch|Trento|Trentino-Alto Adige",
-  "lat": 46.06642,
-  "lng": 11.12576,
+  "sig": "VIA E. MACH, 1, 38098|unparsed|Milano|Trentino-Alto Adige",
+  "lat": 46.23663,
+  "lng": 11.05212,
   "precision": "city"
  },
  "irf_2bf1fcdbb73c54": {
@@ -1008,15 +1008,15 @@
   "precision": "address"
  },
  "irf_b1b8b4f0159c01": {
-  "sig": "VIA GIOVANNI BOVIO, 6, 28100 NOVARA NO, ITALY|region-mismatch|Ancona|Marche",
-  "lat": 43.61701,
-  "lng": 13.5171,
-  "precision": "city"
+  "sig": "VIA THOMAS EDISON, 6, 60027 OSIMO AN|ok|Osimo|Marche",
+  "lat": 43.52938,
+  "lng": 13.51189,
+  "precision": "address"
  },
  "irf_a8a5a8bb6fff1f": {
-  "sig": "VIA ROMA, 90133 PALERMO PA, ITALY|ok|Palermo|Sicilia",
-  "lat": 38.12133,
-  "lng": 13.36121,
+  "sig": "VIA BOVIO, 6, 28100 NOVARA NO|ok|Novara|Piemonte",
+  "lat": 45.44929,
+  "lng": 8.6359,
   "precision": "address"
  },
  "irf_605e510bd7a2db": {
@@ -1038,10 +1038,10 @@
   "precision": "address"
  },
  "irf_475e12f0a1f3c8": {
-  "sig": "VIA SAN MARCO, 21A, 20121 MILANO MI, ITALY|region-mismatch|Siena|Toscana",
-  "lat": 43.31855,
-  "lng": 11.33165,
-  "precision": "city"
+  "sig": "VIA FIORENTINA, 1, 53100 SIENA SI|ok|Siena|Toscana",
+  "lat": 43.33257,
+  "lng": 11.30539,
+  "precision": "address"
  },
  "irf_77362b73a41d43": {
   "sig": "Via Pietro Orseolo, 3, 20144 Milano MI, Italy|ok|Milano|Lombardia",
@@ -1050,7 +1050,7 @@
   "precision": "address"
  },
  "irf_0144823f079304": {
-  "sig": "Piazzale Portello, 20156 Milano MI, Italy|ok|Milano|Lombardia",
+  "sig": "PIAZZALE PORTELLO, 20156 MILANO MI, ITALY|ok|Milano|Lombardia",
   "lat": 45.49056,
   "lng": 9.14557,
   "precision": "address"
@@ -1068,15 +1068,15 @@
   "precision": "address"
  },
  "irf_568add4102ac5c": {
-  "sig": "Via Morimondo, 26b, 20143 Milano MI, Italy|ok|Milano|Lombardia",
+  "sig": "VIA MORIMONDO, 26B, 20143 MILANO MI, ITALY|ok|Milano|Lombardia",
   "lat": 45.44481,
   "lng": 9.15046,
   "precision": "address"
  },
  "irf_471aa8dd32b4de": {
-  "sig": "Via Tortona, 4, 20144 Milano MI, Italy|ok|Milano|Lombardia",
-  "lat": 45.45512,
-  "lng": 9.16933,
+  "sig": "VIA TORTONA, 4, 20144 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.45473,
+  "lng": 9.1689,
   "precision": "address"
  },
  "irf_b86f8db387f83a": {
@@ -1092,16 +1092,16 @@
   "precision": "address"
  },
  "irf_c01949f626df12": {
-  "sig": "VIA UGO BASSI, 7, 20159 MILANO MI, ITALY|ok|Milano|Lombardia",
-  "lat": 45.48917,
-  "lng": 9.18493,
+  "sig": "VIA LOCCHI, 19, 34143 TRIESTE TS|ok|Trieste|Friuli-Venezia Giulia",
+  "lat": 45.64101,
+  "lng": 13.76128,
   "precision": "address"
  },
  "irf_e9cdbbf203a6b5": {
-  "sig": "VIA XII OTTOBRE, 2/101A, 16121 – GENOVA, ITALY|unparsed|Genova|Liguria",
-  "lat": 44.40726,
-  "lng": 8.93386,
-  "precision": "city"
+  "sig": "VIA XII OTTOBRE, 2/101A, 16121 GENOVA GE|ok|Genova|Liguria",
+  "lat": 44.40896,
+  "lng": 8.93849,
+  "precision": "address"
  },
  "irf_cd5f714188c4c7": {
   "sig": "VIA PRIMO MAGGIO, 156, 60131 ANCONA AN, ITALY|ok|Ancona|Marche",
@@ -1188,7 +1188,7 @@
   "precision": "address"
  },
  "irf_7b32292b6f13ae": {
-  "sig": "||Roma|Lazio",
+  "sig": "ROMA, LAZIO, ITALY|unparsed|Roma|Lazio",
   "lat": 41.89332,
   "lng": 12.48293,
   "precision": "city"
@@ -1212,10 +1212,10 @@
   "precision": "address"
  },
  "irf_e302202ccd0743": {
-  "sig": "PIAZZA MONSIGNOR GIUSEPPE ALMICI, 25100 BRESCIA BS, ITALY|region-mismatch|Trento|Trentino-Alto Adige",
-  "lat": 46.06642,
-  "lng": 11.12576,
-  "precision": "city"
+  "sig": "PIAZZA MONSIGNOR GIUSEPPE ALMICI, 25100 BRESCIA BS, ITALY|ok|Brescia|Lombardia",
+  "lat": 45.52414,
+  "lng": 10.21731,
+  "precision": "address"
  },
  "irf_8efaa50f85db3f": {
   "sig": "VIA G.B. CACCIAMALI, 52, 25125 BRESCIA BS, ITALY|ok|Brescia|Lombardia",
@@ -1248,10 +1248,10 @@
   "precision": "address"
  },
  "irf_b81c8201acfc76": {
-  "sig": "|||Lombardia",
-  "lat": 45.57037,
-  "lng": 9.77325,
-  "precision": "region"
+  "sig": "LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
  },
  "irf_e787fc3cc0be44": {
   "sig": "|||Piemonte",
@@ -1272,28 +1272,28 @@
   "precision": "address"
  },
  "irf_9a1cd93688a6af": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
  },
  "irf_effd0d19fdfc9c": {
-  "sig": "||Bolzano|Trentino-Alto Adige",
-  "lat": 46.49848,
-  "lng": 11.35474,
-  "precision": "city"
+  "sig": "PIAZZA DELLA PARROCCHIA, 11 I, 39100 BOLZANO BZ, ITALY|ok|Bolzano|Trentino-Alto Adige",
+  "lat": 46.49725,
+  "lng": 11.35391,
+  "precision": "address"
  },
  "irf_0a34548ae4c557": {
-  "sig": "VIA AOSTA, 4A, 20155 MILANO MI, ITALY|region-mismatch|Bari|Puglia",
+  "sig": "VIALE VOLGA C/O FIERA DEL LEVANTE PAD.129, 70132 BARI BA|ok|Bari|Puglia",
   "lat": 41.12578,
   "lng": 16.86203,
   "precision": "city"
  },
  "irf_f94b744fd57474": {
-  "sig": "VIALE DELLO SCALO SAN LORENZO, 57-59, 00185 ROMA RM, ITALY|region-mismatch|Milano|Lombardia",
-  "lat": 45.46419,
-  "lng": 9.18963,
-  "precision": "city"
+  "sig": "VIA AOSTA 4, 20155 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.49198,
+  "lng": 9.16622,
+  "precision": "address"
  },
  "irf_eef2b9419ce263": {
   "sig": "VIA PALERMO 41, 00184 – ROME, ITALY|unparsed|Roma|Lazio",
@@ -1314,10 +1314,10 @@
   "precision": "address"
  },
  "irf_1f2a8ff15ad297": {
-  "sig": "VIA PETROSA, 50015 SESTO FIORENTINO FI, ITALY|region-mismatch|Avellino|Campania",
-  "lat": 40.9142,
-  "lng": 14.78888,
-  "precision": "city"
+  "sig": "VIA TIENGO, 15, 82100 BENEVENTO BN|ok|Benevento|Campania",
+  "lat": 41.13491,
+  "lng": 14.77828,
+  "precision": "address"
  },
  "irf_fa786739084b24": {
   "sig": "P.ZZA S.MARCO, 4, 50121 FIRENZE FI, ITALY|ok|Firenze|Toscana",
@@ -1428,10 +1428,10 @@
   "precision": "address"
  },
  "irf_3142c4353376d8": {
-  "sig": "|||Lombardia",
-  "lat": 45.57037,
-  "lng": 9.77325,
-  "precision": "region"
+  "sig": "LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
  },
  "irf_6986d75ae6ce4f": {
   "sig": "PIAZZA DUCA D'AOSTA, 20124 MILANO MI, ITALY|ok|Milano|Lombardia",
@@ -1470,10 +1470,10 @@
   "precision": "address"
  },
  "irf_22de54b24e47d7": {
-  "sig": "|||Piemonte",
-  "lat": 45.06074,
-  "lng": 7.92355,
-  "precision": "region"
+  "sig": "PIEMONTE, ITALY|unparsed|Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
  },
  "irf_522381f877667d": {
   "sig": "VIA VINCENZO MONTI 72/2, 20129 MILANO MI, ITALY|ok|Milano|Lombardia",
@@ -1500,7 +1500,7 @@
   "precision": "address"
  },
  "irf_c7a863b1dd0483": {
-  "sig": "Via Giovanni Maria Angioy, 34, 09124 Cagliari CA, Italy|ok|Cagliari|Sardegna",
+  "sig": "VIA GIOVANNI MARIA ANGIOY, 34, 09124 CAGLIARI CA, ITALY|ok|Cagliari|Sardegna",
   "lat": 39.21645,
   "lng": 9.11139,
   "precision": "address"
@@ -1524,7 +1524,7 @@
   "precision": "address"
  },
  "irf_0332e995c1dfcf": {
-  "sig": "Via Borromei 2, 20122 Milano MI, Italy|ok|Milano|Lombardia",
+  "sig": "VIA BORROMEI 2, 20122 MILANO MI, ITALY|ok|Milano|Lombardia",
   "lat": 45.464,
   "lng": 9.18203,
   "precision": "address"
@@ -1536,10 +1536,10 @@
   "precision": "address"
  },
  "irf_da738bfb0bd0d7": {
-  "sig": "|||Lombardia",
-  "lat": 45.57037,
-  "lng": 9.77325,
-  "precision": "region"
+  "sig": "LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
  },
  "irf_20b9a720aae8ea": {
   "sig": "Via Marco Aurelio, 26 A, 00184 Roma RM, Italy|ok|Roma|Lazio",
@@ -1548,7 +1548,7 @@
   "precision": "address"
  },
  "irf_ec1a64cafd2367": {
-  "sig": "|||Lazio",
+  "sig": "LAZIO, ITALY|unparsed||Lazio",
   "lat": 41.98016,
   "lng": 12.7668,
   "precision": "region"
@@ -1632,7 +1632,7 @@
   "precision": "address"
  },
  "irf_c915d65ca9ce3b": {
-  "sig": "||Roma|Lazio",
+  "sig": "ROMA, LAZIO, ITALY|unparsed|Roma|Lazio",
   "lat": 41.89332,
   "lng": 12.48293,
   "precision": "city"
@@ -1650,10 +1650,10 @@
   "precision": "address"
  },
  "irf_396df0ea3ef9b9": {
-  "sig": "|||Sicilia",
-  "lat": 37.58779,
-  "lng": 14.15505,
-  "precision": "region"
+  "sig": "SICILIA, ITALY|unparsed|Palermo|Sicilia",
+  "lat": 38.11123,
+  "lng": 13.35244,
+  "precision": "city"
  },
  "irf_d20bd0e1cb2416": {
   "sig": "VIA COPERNICO, 38, 20124 MILANO MI, ITALY|ok|Milano|Lombardia",
@@ -1686,22 +1686,22 @@
   "precision": "address"
  },
  "irf_00fd38335591e4": {
-  "sig": "Via Dante 15, 20123 Milan, Italy|unparsed|Milano|Lombardia",
+  "sig": "VIA DANTE 15, 20123 MILAN, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
  },
  "irf_bcd7b53772d8b3": {
-  "sig": "||Ragusa|Sicilia",
+  "sig": "RAGUSA, SICILIA, ITALY|unparsed|Ragusa|Sicilia",
   "lat": 36.92571,
   "lng": 14.73075,
   "precision": "city"
  },
  "irf_8438a96c7a8191": {
-  "sig": "||Milano|Lombardia",
-  "lat": 45.46419,
-  "lng": 9.18963,
-  "precision": "city"
+  "sig": "VIA RIVA DI TRENTO, 11/A, 20139 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.43803,
+  "lng": 9.21431,
+  "precision": "address"
  },
  "irf_8ce4ee75eed1d8": {
   "sig": "VIA ANTONIO ZANOLINI, 38, 40126 BOLOGNA BO, ITALY|ok|Bologna|Emilia-Romagna",
@@ -1710,9 +1710,9 @@
   "precision": "address"
  },
  "irf_2368409471696e": {
-  "sig": "VIALE UMBERTO TUPINI, 00144 ROMA RM, ITALY|ok|Roma|Lazio",
-  "lat": 41.83397,
-  "lng": 12.46243,
+  "sig": "VIA ANTONIO ZANOLINI 38/A, 40126 BOLOGNA BO, ITALY|ok|Bologna|Emilia-Romagna",
+  "lat": 44.49447,
+  "lng": 11.35729,
   "precision": "address"
  },
  "irf_897e662b8640f2": {
@@ -1728,7 +1728,7 @@
   "precision": "address"
  },
  "irf_6b7b7e52cfc35e": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -1740,7 +1740,7 @@
   "precision": "address"
  },
  "irf_2344cc01909a33": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -1770,16 +1770,16 @@
   "precision": "address"
  },
  "irf_351399881b027e": {
-  "sig": "PIAZZA SAN SILVESTRO 8, 00187 ROME RM, ITALY|ok|Roma|Lazio",
+  "sig": "PIAZZA SAN SILVESTRO 8, 00187 ROMA RM|ok|Roma|Lazio",
   "lat": 41.9023,
   "lng": 12.48093,
   "precision": "address"
  },
  "irf_00a9f12035134e": {
-  "sig": "VIA EMILIA, 155, 47921 RIMINI RN, ITALY|region-mismatch|Rimini|Lombardia",
-  "lat": 45.43968,
-  "lng": 9.16837,
-  "precision": "city"
+  "sig": "VIA EMILIA, 155, 47921 RIMINI RN, ITALY|ok|Rimini|Emilia-Romagna",
+  "lat": 44.07196,
+  "lng": 12.52646,
+  "precision": "address"
  },
  "irf_ec293ca926f923": {
   "sig": "VIA DEL TIRATOIO 1, 50124 FIRENZE FI, ITALY|ok|Firenze|Toscana",
@@ -1806,7 +1806,7 @@
   "precision": "address"
  },
  "irf_e050a9a9f9e1d6": {
-  "sig": "||Venezia|Veneto",
+  "sig": "VENEZIA, VENETO, ITALY|unparsed|Venezia|Veneto",
   "lat": 45.43719,
   "lng": 12.33459,
   "precision": "city"
@@ -1860,10 +1860,10 @@
   "precision": "city"
  },
  "irf_a28f16481853b8": {
-  "sig": "|||Piemonte",
-  "lat": 45.06074,
-  "lng": 7.92355,
-  "precision": "region"
+  "sig": "PIEMONTE, ITALY|unparsed|Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
  },
  "irf_19ac584ffb74a5": {
   "sig": "VIA AURELIO SAFFI 29, 20123 MILANO MI, ITALY|ok|Milano|Lombardia",
@@ -1884,10 +1884,10 @@
   "precision": "address"
  },
  "irf_c5eb7b8f88a10c": {
-  "sig": "VIA MONFERRATO, 83, 20097 SAN GIULIANO MILANESE MI, ITALY|ok|San Giuliano Milanese|Lombardia",
-  "lat": 45.40141,
-  "lng": 9.25762,
-  "precision": "address"
+  "sig": "LOCALITÀ SA ILLETTA, 09123 CAGLIARI CA, ITALY|ok|Cagliari|Sardegna",
+  "lat": 39.2172,
+  "lng": 9.11331,
+  "precision": "city"
  },
  "irf_1678c180607465": {
   "sig": "Viale Michelangiolo, 3, 50126 Firenze FI, Italy|ok|Firenze|Toscana",
@@ -1908,10 +1908,10 @@
   "precision": "address"
  },
  "irf_ad7fcd1d09e8d7": {
-  "sig": "|||Lombardia",
-  "lat": 45.57037,
-  "lng": 9.77325,
-  "precision": "region"
+  "sig": "LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
  },
  "irf_3e91adc4a3e57e": {
   "sig": "VIA VISCONTI DI MODRONE, 12, 20122 MILANO MI, ITALY|ok|Milano|Lombardia",
@@ -1944,9 +1944,9 @@
   "precision": "address"
  },
  "irf_137f465ba0be06": {
-  "sig": "VIA DELLA GALASSIA, 00079 ROCCA PRIORA RM, ITALY|ok|Rocca Priora|Lazio",
-  "lat": 41.78373,
-  "lng": 12.74836,
+  "sig": "STRADALE VINCENZO LANCIA, 57, 95121 CATANIA CT, ITALY|ok|Catania|Sicilia",
+  "lat": 37.43451,
+  "lng": 15.04897,
   "precision": "address"
  },
  "irf_5649008d46bd2a": {
@@ -1956,9 +1956,9 @@
   "precision": "address"
  },
  "irf_90242b47d22adb": {
-  "sig": "VIA ALBERT EINSTEIN, 26900 LODI LO, ITALY|ok|Lodi|Lombardia",
-  "lat": 45.30315,
-  "lng": 9.47987,
+  "sig": "VIA TARAMELLI, 24, 27100 PAVIA PV, ITALY|ok|Pavia|Lombardia",
+  "lat": 45.20024,
+  "lng": 9.14142,
   "precision": "address"
  },
  "irf_56c2984b6e2997": {
@@ -1974,13 +1974,13 @@
   "precision": "address"
  },
  "irf_3bba3996786f99": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
  },
  "irf_dde0e353c571eb": {
-  "sig": "||Trento|Trentino-Alto Adige",
+  "sig": "TRENTO, TRENTINO-ALTO ADIGE, ITALY|unparsed|Trento|Trentino-Alto Adige",
   "lat": 46.06642,
   "lng": 11.12576,
   "precision": "city"
@@ -2016,22 +2016,22 @@
   "precision": "address"
  },
  "irf_49b574077c6a3f": {
-  "sig": "|||Lazio",
-  "lat": 41.98016,
-  "lng": 12.7668,
-  "precision": "region"
+  "sig": "LAZIO, ITALY|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
  },
  "irf_a50a2783efe3cb": {
-  "sig": "|||Piemonte",
-  "lat": 45.06074,
-  "lng": 7.92355,
-  "precision": "region"
+  "sig": "VIA VINCENZO VELA, 3, 10128 TORINO TO, ITALY|ok|Torino|Piemonte",
+  "lat": 45.06318,
+  "lng": 7.67156,
+  "precision": "address"
  },
  "irf_dec726a460ea78": {
-  "sig": "VIA MAGONA, 57023 CECINA LI, ITALY|ok|Cecina|Toscana",
-  "lat": 43.31508,
-  "lng": 10.52078,
-  "precision": "address"
+  "sig": "VIA GIOVANNI DURANDO 38/39, 20158 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
  },
  "irf_9371be6eee05ef": {
   "sig": "VIA MARIO GIUNTINI, 56023 CASCINA PI, ITALY|ok|Cascina|Toscana",
@@ -2064,7 +2064,7 @@
   "precision": "address"
  },
  "irf_40eab5d9c44311": {
-  "sig": "Via Chiossetto, 8, 20122 Milano MI, Italy|ok|Milano|Lombardia",
+  "sig": "VIA CHIOSSETTO, 8, 20122 MILANO MI, ITALY|ok|Milano|Lombardia",
   "lat": 45.46426,
   "lng": 9.20051,
   "precision": "address"
@@ -2088,10 +2088,10 @@
   "precision": "address"
  },
  "irf_7e4f76aea7e8f1": {
-  "sig": "Via Giovanni Durando, 20158 Milano MI, Italy|ok|Milano|Lombardia",
-  "lat": 45.50388,
-  "lng": 9.16425,
-  "precision": "address"
+  "sig": "VIALE MAJNO 18, 20129 MILANO, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
  },
  "irf_2f665f3c780e9f": {
   "sig": "VIALE LUIGI MAJNO, 18, 20129 MILANO MI, ITALY|ok|Milano|Lombardia",
@@ -2106,7 +2106,7 @@
   "precision": "address"
  },
  "irf_e4ffb7bd879b89": {
-  "sig": "|||Lombardia",
+  "sig": "LOMBARDIA, ITALY|unparsed||Lombardia",
   "lat": 45.57037,
   "lng": 9.77325,
   "precision": "region"
@@ -2154,13 +2154,13 @@
   "precision": "address"
  },
  "irf_3760a96312a4e7": {
-  "sig": "|||Emilia-Romagna",
-  "lat": 44.5257,
-  "lng": 11.03944,
-  "precision": "region"
+  "sig": "VIA SICILIA, 21, 42122 REGGIO NELL'EMILIA RE|ok|Reggio nell'Emilia|Emilia-Romagna",
+  "lat": 44.6918,
+  "lng": 10.65707,
+  "precision": "address"
  },
  "irf_18050e57167499": {
-  "sig": "Piazza Giuseppe Mazzini, 27, 00195 Roma RM, Italy|ok|Roma|Lazio",
+  "sig": "PIAZZA GIUSEPPE MAZZINI, 27, 00195 ROMA RM, ITALY|ok|Roma|Lazio",
   "lat": 41.91637,
   "lng": 12.46268,
   "precision": "address"
@@ -2172,7 +2172,7 @@
   "precision": "address"
  },
  "irf_f8f08fdaa8084b": {
-  "sig": "Via Brenta, 24020 Gorle BG, Italy|ok|Gorle|Lombardia",
+  "sig": "VIA BRENTA, 24020 GORLE BG, ITALY|ok|Gorle|Lombardia",
   "lat": 45.70514,
   "lng": 9.7186,
   "precision": "address"
@@ -2184,10 +2184,10 @@
   "precision": "address"
  },
  "irf_8cdfe9f5b8fefb": {
-  "sig": "|||Liguria",
-  "lat": 44.47776,
-  "lng": 8.70263,
-  "precision": "region"
+  "sig": "LIGURIA, ITALY|unparsed|Genova|Liguria",
+  "lat": 44.40726,
+  "lng": 8.93386,
+  "precision": "city"
  },
  "irf_f7a9a1f31b3de6": {
   "sig": "CORSO GIUSEPPE GARIBALDI, 49, 47121 FORLÌ FC, ITALY|ok|Forlì|Emilia-Romagna",
@@ -2196,7 +2196,7 @@
   "precision": "address"
  },
  "irf_4ab6e410768e6b": {
-  "sig": "Piazza Giuseppe Grandi, 20135 Milano MI, Italy|ok|Milano|Lombardia",
+  "sig": "PIAZZA GIUSEPPE GRANDI, 20135 MILANO MI, ITALY|ok|Milano|Lombardia",
   "lat": 45.46207,
   "lng": 9.21996,
   "precision": "address"
@@ -2208,10 +2208,10 @@
   "precision": "address"
  },
  "irf_2650b588021f39": {
-  "sig": "VIA GIUSEPPE DI VITTORIO, 23, 20068 PESCHIERA, ITALY|unparsed|Peschiera Borromeo|Lombardia",
-  "lat": 45.43185,
-  "lng": 9.31148,
-  "precision": "city"
+  "sig": "VIA GIUSEPPE DI VITTORIO, 23, 20068 PESCHIERA BORROMEO MI|ok|Peschiera Borromeo|Lombardia",
+  "lat": 45.4339,
+  "lng": 9.28959,
+  "precision": "address"
  },
  "irf_065a83cdbc405e": {
   "sig": "['501 KINGS HIGHWAY EAST', 'SUITE 400'], 06825 FAIRFIELD CT, ITALY|ok|Fairfield|Sicilia",
@@ -2232,10 +2232,10 @@
   "precision": "city"
  },
  "irf_9d528613a17e62": {
-  "sig": "|||Emilia-Romagna",
-  "lat": 44.5257,
-  "lng": 11.03944,
-  "precision": "region"
+  "sig": "VIA UGO BASSI, 7, 40121 BOLOGNA BO, ITALY|ok|Bologna|Emilia-Romagna",
+  "lat": 44.49532,
+  "lng": 11.34043,
+  "precision": "address"
  },
  "irf_19b25856e1c150": {
   "sig": "VIA GIUSEPPE FRUA 20, 20146 MILANO MI, ITALY|ok|Milano|Lombardia",
@@ -2274,7 +2274,7 @@
   "precision": "address"
  },
  "irf_16baef3fa177ff": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -2310,10 +2310,10 @@
   "precision": "city"
  },
  "irf_211e7e986f3ab5": {
-  "sig": "|||Sicilia",
-  "lat": 37.58779,
-  "lng": 14.15505,
-  "precision": "region"
+  "sig": "SICILIA, ITALY|unparsed|Palermo|Sicilia",
+  "lat": 38.11123,
+  "lng": 13.35244,
+  "precision": "city"
  },
  "irf_fce2e8c9a5dc37": {
   "sig": "VIA MARIA VITTORIA, 10123 TORINO TO, ITALY|ok|Torino|Piemonte",
@@ -2358,7 +2358,7 @@
   "precision": "address"
  },
  "irf_4926070e3bf3a9": {
-  "sig": "|||Puglia",
+  "sig": "PUGLIA, ITALY|unparsed||Puglia",
   "lat": 40.98425,
   "lng": 16.621,
   "precision": "region"
@@ -2442,7 +2442,7 @@
   "precision": "address"
  },
  "irf_768d22849bb049": {
-  "sig": "Via San Martino, 17, 20122 Milano MI, Italy|ok|Milano|Lombardia",
+  "sig": "VIA SAN MARTINO, 17, 20122 MILANO MI, ITALY|ok|Milano|Lombardia",
   "lat": 45.45316,
   "lng": 9.19033,
   "precision": "address"
@@ -2472,13 +2472,13 @@
   "precision": "city"
  },
  "irf_ebaac8e9e77049": {
-  "sig": "VIALE GIUSEPPE MAZZINI, 46, 50132 FIRENZE FI, ITALY|region-mismatch|Firenze|Basilicata",
-  "lat": 40.64856,
-  "lng": 15.79626,
-  "precision": "city"
+  "sig": "VIALE GIUSEPPE MAZZINI, 46, 50132 FIRENZE FI, ITALY|ok|Firenze|Toscana",
+  "lat": 43.77506,
+  "lng": 11.27348,
+  "precision": "address"
  },
  "irf_b472f7a2045b5f": {
-  "sig": "||Firenze|Toscana",
+  "sig": "FIRENZE, TOSCANA, ITALY|unparsed|Firenze|Toscana",
   "lat": 43.7698,
   "lng": 11.25564,
   "precision": "city"
@@ -2490,7 +2490,7 @@
   "precision": "address"
  },
  "irf_f2949222f8ebd0": {
-  "sig": "||Bolzano|Trentino-Alto Adige",
+  "sig": "BOLZANO, TRENTINO-ALTO ADIGE, ITALY|unparsed|Bolzano|Trentino-Alto Adige",
   "lat": 46.49848,
   "lng": 11.35474,
   "precision": "city"
@@ -2520,16 +2520,16 @@
   "precision": "address"
  },
  "irf_5246564a70b94b": {
-  "sig": "STRADA VICINALE TRE VASCHE, 67100 L'AQUILA AQ, ITALY|region-mismatch|Bologna|Emilia-Romagna",
-  "lat": 44.49382,
-  "lng": 11.34263,
-  "precision": "city"
+  "sig": "VIA PIERO GOBETTI 101, 40129 BOLOGNA BO|ok|Bologna|Emilia-Romagna",
+  "lat": 44.52379,
+  "lng": 11.33879,
+  "precision": "address"
  },
  "irf_709e9e87882e65": {
-  "sig": "VIA ALDO FERRARESI, 44122 FERRARA FE, ITALY|ok|Ferrara|Emilia-Romagna",
-  "lat": 44.83132,
-  "lng": 11.59671,
-  "precision": "address"
+  "sig": "LOC. BOSCHETTO DI PILE, 67100 L'AQUILA AQ|ok|L'Aquila|Abruzzo",
+  "lat": 42.34892,
+  "lng": 13.39797,
+  "precision": "city"
  },
  "irf_b4b3feb2fc91fa": {
   "sig": "VIA QUINTO BUCCI, 47522 CESENA FC, ITALY|ok|Cesena|Emilia-Romagna",
@@ -2568,10 +2568,10 @@
   "precision": "address"
  },
  "irf_8cb77ea575dc5f": {
-  "sig": "VIA ARDITO DESIO, 00131 ROMA RM, ITALY|region-mismatch|Rimini|Emilia-Romagna",
-  "lat": 44.05939,
-  "lng": 12.56844,
-  "precision": "city"
+  "sig": "VIA ARDITO DESIO, 00131 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.9357,
+  "lng": 12.63489,
+  "precision": "address"
  },
  "irf_f7d77a699db388": {
   "sig": "||Roma|Lazio",
@@ -2604,7 +2604,7 @@
   "precision": "address"
  },
  "irf_f33abc138e647e": {
-  "sig": "||Lecce|Puglia",
+  "sig": "LECCE, PUGLIA, ITALY|unparsed|Lecce|Puglia",
   "lat": 40.35704,
   "lng": 18.17185,
   "precision": "city"
@@ -2640,13 +2640,13 @@
   "precision": "address"
  },
  "irf_cfce4948511f07": {
-  "sig": "|||Toscana",
-  "lat": 43.45865,
-  "lng": 11.13892,
-  "precision": "region"
+  "sig": "TOSCANA, ITALY|unparsed|Firenze|Toscana",
+  "lat": 43.7698,
+  "lng": 11.25564,
+  "precision": "city"
  },
  "irf_008b96364e4626": {
-  "sig": "Via Passirio, 15, 38121 Trento TN, Italy|ok|Trento|Trentino-Alto Adige",
+  "sig": "VIA PASSIRIO, 15, 38121 TRENTO TN, ITALY|ok|Trento|Trentino-Alto Adige",
   "lat": 46.10116,
   "lng": 11.11196,
   "precision": "address"
@@ -2670,10 +2670,10 @@
   "precision": "address"
  },
  "irf_7ce75d930dc556": {
-  "sig": "|||Lombardia",
-  "lat": 45.57037,
-  "lng": 9.77325,
-  "precision": "region"
+  "sig": "LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
  },
  "irf_d07edc17a5eea1": {
   "sig": "VIA CARLO MARIA MARTINI, 1, 20122 MILANO MI, ITALY|ok|Milano|Lombardia",
@@ -2688,9 +2688,9 @@
   "precision": "address"
  },
  "irf_c98a8122ed665f": {
-  "sig": "||Lombardia|Lombardia",
-  "lat": 45.5234,
-  "lng": 9.75995,
+  "sig": "LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
   "precision": "city"
  },
  "irf_5a71b408ab3505": {
@@ -2730,7 +2730,7 @@
   "precision": "address"
  },
  "irf_26ef5836b2dea5": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -2742,25 +2742,25 @@
   "precision": "address"
  },
  "irf_6fe10d1481d5ca": {
-  "sig": "||Lombardia|Lombardia",
-  "lat": 45.5234,
-  "lng": 9.75995,
+  "sig": "LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
   "precision": "city"
  },
  "irf_ecde6e8788c626": {
-  "sig": "||Bergamo|Lombardia",
+  "sig": "BERGAMO, LOMBARDIA, ITALY|unparsed|Bergamo|Lombardia",
   "lat": 45.69449,
   "lng": 9.66987,
   "precision": "city"
  },
  "irf_9cc2a6889f2d60": {
-  "sig": "||Como|Lombardia",
+  "sig": "COMO, LOMBARDIA, ITALY|unparsed|Como|Lombardia",
   "lat": 45.81156,
   "lng": 9.08304,
   "precision": "city"
  },
  "irf_2b73179cdb96c6": {
-  "sig": "Corso Venezia, 48, 20121 Milano MI, Italy|ok|Milano|Lombardia",
+  "sig": "CORSO VENEZIA, 48, 20121 MILANO MI, ITALY|ok|Milano|Lombardia",
   "lat": 45.47282,
   "lng": 9.20366,
   "precision": "address"
@@ -2772,9 +2772,9 @@
   "precision": "address"
  },
  "irf_a62568dc102263": {
-  "sig": "||Veneto|Veneto",
-  "lat": 45.99786,
-  "lng": 12.29647,
+  "sig": "VENETO, ITALY|unparsed|Vicenza|Veneto",
+  "lat": 45.54628,
+  "lng": 11.55668,
   "precision": "city"
  },
  "irf_c5222573333375": {
@@ -2880,7 +2880,7 @@
   "precision": "address"
  },
  "irf_659009390a2407": {
-  "sig": "||Roma|Lazio",
+  "sig": "ROMA, LAZIO, ITALY|unparsed|Roma|Lazio",
   "lat": 41.89332,
   "lng": 12.48293,
   "precision": "city"
@@ -2928,7 +2928,7 @@
   "precision": "address"
  },
  "irf_9cb7ed447f1a19": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -2958,7 +2958,7 @@
   "precision": "address"
  },
  "irf_08e46da1e77128": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -2976,10 +2976,10 @@
   "precision": "city"
  },
  "irf_be1c65b2ffbda8": {
-  "sig": "||Milano|Lombardia",
-  "lat": 45.46419,
-  "lng": 9.18963,
-  "precision": "city"
+  "sig": "VIA COLA MONTANO, 36, 20159 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.4904,
+  "lng": 9.18629,
+  "precision": "address"
  },
  "irf_3e988b035114fe": {
   "sig": "VIA MONTE NAPOLEONE 21, 20121 MILANO (MI), ITALIA|unparsed|Milano|Lombardia",
@@ -3018,7 +3018,7 @@
   "precision": "city"
  },
  "irf_9cff3af3245aa1": {
-  "sig": "|||Lombardia",
+  "sig": "LOMBARDIA, ITALY|unparsed|Bergamo And Milan|Lombardia",
   "lat": 45.57037,
   "lng": 9.77325,
   "precision": "region"
@@ -3054,13 +3054,13 @@
   "precision": "city"
  },
  "irf_d030bed9fa7bbc": {
-  "sig": "|||Sicilia",
-  "lat": 37.58779,
-  "lng": 14.15505,
-  "precision": "region"
+  "sig": "VIALE EUROPA,65, 97100 RAGUSA RG, ITALY|ok|Ragusa|Sicilia",
+  "lat": 36.92729,
+  "lng": 14.7077,
+  "precision": "address"
  },
  "irf_536c425c1ed223": {
-  "sig": "|||Sicilia",
+  "sig": "SICILIA, ITALY|unparsed||Sicilia",
   "lat": 37.58779,
   "lng": 14.15505,
   "precision": "region"
@@ -3078,10 +3078,10 @@
   "precision": "address"
  },
  "irf_b1aa7075a279b3": {
-  "sig": "|||Sicilia",
-  "lat": 37.58779,
-  "lng": 14.15505,
-  "precision": "region"
+  "sig": "SICILIA, ITALY|unparsed|Catania|Sicilia",
+  "lat": 37.50236,
+  "lng": 15.08737,
+  "precision": "city"
  },
  "irf_d6ef29dc53a0b7": {
   "sig": "VIA DELL’EDILIZIA 4|unparsed|Potenza|Basilicata",
@@ -3096,7 +3096,7 @@
   "precision": "city"
  },
  "irf_df90e9363b80b2": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -3114,7 +3114,7 @@
   "precision": "address"
  },
  "irf_eee0ec80610507": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -3132,45 +3132,45 @@
   "precision": "city"
  },
  "irf_b6334687859410": {
-  "sig": "VIA DEL|unparsed|Roma|Lazio",
-  "lat": 41.89332,
-  "lng": 12.48293,
-  "precision": "city"
+  "sig": "VIA DEL VERANO, 39, 00185 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.89852,
+  "lng": 12.52011,
+  "precision": "address"
  },
  "irf_bb4944a1536f8e": {
-  "sig": "|||Sicilia",
-  "lat": 37.58779,
-  "lng": 14.15505,
-  "precision": "region"
+  "sig": "VIA G. LEOPARDI, 6, 40122 BOLOGNA BO|ok|Bologna|Emilia-Romagna",
+  "lat": 44.68019,
+  "lng": 11.33581,
+  "precision": "address"
  },
  "irf_e9bc05ae62da58": {
-  "sig": "|||Sicilia",
+  "sig": "SICILIA, ITALY|unparsed||Sicilia",
   "lat": 37.58779,
   "lng": 14.15505,
   "precision": "region"
  },
  "irf_9b3eb269703904": {
-  "sig": "|||Sicilia",
+  "sig": "SICILIA, ITALY|unparsed||Sicilia",
   "lat": 37.58779,
   "lng": 14.15505,
   "precision": "region"
  },
  "irf_86a02dcf8a160f": {
-  "sig": "VIA DELL’ANNUNCIATA 31|unparsed|Milano|Lombardia",
-  "lat": 45.46419,
-  "lng": 9.18963,
-  "precision": "city"
+  "sig": "VIA DELL’ANNUNCIATA, 31, 20121 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.47292,
+  "lng": 9.19022,
+  "precision": "address"
  },
  "irf_1b716999905f44": {
-  "sig": "VIA CAMPO DI MARTE, 06124 PERUGIA PG, ITALY|region-mismatch|Benevento|Campania",
-  "lat": 41.12956,
-  "lng": 14.78246,
-  "precision": "city"
+  "sig": "VIA CESARE BECCARIA N.28, 82100 BENEVENTO BN|ok|Benevento|Campania",
+  "lat": 41.1373,
+  "lng": 14.80069,
+  "precision": "address"
  },
  "irf_b3560f4b47ae21": {
-  "sig": "VIA DEI MILLE 1 NAPOLI 80121 – (ITALY)|unparsed|Facebook|Lazio",
-  "lat": 42.37365,
-  "lng": 11.48553,
+  "sig": "VIA DEI MILLE 1 NAPOLI 80121 – (ITALY)|unparsed|Giffoni Valle Piana|Campania",
+  "lat": 40.71811,
+  "lng": 14.94235,
   "precision": "city"
  },
  "irf_5d46b82c738809": {
@@ -3180,16 +3180,16 @@
   "precision": "city"
  },
  "irf_67dd7ea1821b1b": {
-  "sig": "VIA ANTONIO LOCATELLI 4|unparsed|Privacy|Lombardia",
-  "lat": 45.57037,
-  "lng": 9.77325,
-  "precision": "region"
- },
- "irf_36a83ab25c16b4": {
-  "sig": "VIA FATEBENEFRATELLI 9|unparsed|Milano|Lombardia",
+  "sig": "VIA ANTONIO LOCATELLI 4, MILANO, 20124 PRIVACY, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
+ },
+ "irf_36a83ab25c16b4": {
+  "sig": "VIA FATEBENEFRATELLI, 9, 20121 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.47311,
+  "lng": 9.19158,
+  "precision": "address"
  },
  "irf_61c2f144364540": {
   "sig": "VIA DI GIÙ 8, 48022 LUGO (RA)|unparsed|Lugo|Emilia-Romagna",
@@ -3198,10 +3198,10 @@
   "precision": "city"
  },
  "irf_91a8db317bbd97": {
-  "sig": "||Catania|Sicilia",
-  "lat": 37.50236,
-  "lng": 15.08737,
-  "precision": "city"
+  "sig": "PIAZZA CARDINALE PAPPALARDO, 23, 95131 CATANIA CT, ITALY|ok|Catania|Sicilia",
+  "lat": 37.50184,
+  "lng": 15.09091,
+  "precision": "address"
  },
  "irf_37438e1f7a9f0b": {
   "sig": "CORSO MATTEOTTI 1, 20121 MILANO (SEDE LEGALE); PIAZZA MIGNANELLI 3, 00187 ROMA (SEDE OPERATIVA)|unparsed|Milano|Lombardia",
@@ -3240,10 +3240,10 @@
   "precision": "city"
  },
  "irf_4b414762b2c0af": {
-  "sig": "CORSO CASTELFIDARDO 22|unparsed|Torino|Piemonte",
-  "lat": 45.06776,
-  "lng": 7.68249,
-  "precision": "city"
+  "sig": "CORSO CASTELFIDARDO, 22, 10128 TORINO TO, ITALY|ok|Torino|Piemonte",
+  "lat": 45.06669,
+  "lng": 7.65965,
+  "precision": "address"
  },
  "irf_2d901d169b471a": {
   "sig": "VIA FAUSTO|unparsed|Quarto|Campania",
@@ -3252,19 +3252,19 @@
   "precision": "city"
  },
  "irf_92332ce95d505c": {
-  "sig": "|||Sicilia",
+  "sig": "SICILIA, ITALY|unparsed||Sicilia",
   "lat": 37.58779,
   "lng": 14.15505,
   "precision": "region"
  },
  "irf_599b609760ecd6": {
-  "sig": "|||Sicilia",
+  "sig": "SICILIA, ITALY|unparsed||Sicilia",
   "lat": 37.58779,
   "lng": 14.15505,
   "precision": "region"
  },
  "irf_36a074052c8e77": {
-  "sig": "|||Sicilia",
+  "sig": "SICILIA, ITALY|unparsed||Sicilia",
   "lat": 37.58779,
   "lng": 14.15505,
   "precision": "region"
@@ -3276,19 +3276,19 @@
   "precision": "city"
  },
  "irf_c5125a4239f856": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
  },
  "irf_24d6eca01ce9f8": {
-  "sig": "|||Sicilia",
+  "sig": "SICILIA, ITALY|unparsed||Sicilia",
   "lat": 37.58779,
   "lng": 14.15505,
   "precision": "region"
  },
  "irf_e5610b3db1f35d": {
-  "sig": "||Bergamo|Lombardia",
+  "sig": "BERGAMO, LOMBARDIA, ITALY|unparsed|Bergamo|Lombardia",
   "lat": 45.69449,
   "lng": 9.66987,
   "precision": "city"
@@ -3300,49 +3300,49 @@
   "precision": "city"
  },
  "irf_70e274f1147680": {
-  "sig": "|||Sicilia",
-  "lat": 37.58779,
-  "lng": 14.15505,
-  "precision": "region"
+  "sig": "VIALE AFRICA, 31, 95121 CATANIA CT, ITALY|ok|Catania|Sicilia",
+  "lat": 37.51221,
+  "lng": 15.10331,
+  "precision": "address"
  },
  "irf_703d9fd2addc3c": {
-  "sig": "|||Sicilia",
-  "lat": 37.58779,
-  "lng": 14.15505,
-  "precision": "region"
+  "sig": "PIAZZA CAVALLOTTI N., 1, 98122 MESSINA, ITALY|unparsed|Messina|Sicilia",
+  "lat": 38.19376,
+  "lng": 15.55421,
+  "precision": "city"
  },
  "irf_2e813f526f452c": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
  },
  "irf_858540ac3b2713": {
-  "sig": "||Bari|Puglia",
+  "sig": "BARI, PUGLIA, ITALY|unparsed|Bari|Puglia",
   "lat": 41.12578,
   "lng": 16.86203,
   "precision": "city"
  },
  "irf_7c2097256910bf": {
-  "sig": "||Bolzano|Trentino-Alto Adige",
+  "sig": "BOLZANO, TRENTINO-ALTO ADIGE, ITALY|unparsed|Bolzano|Trentino-Alto Adige",
   "lat": 46.49848,
   "lng": 11.35474,
   "precision": "city"
  },
  "irf_9da0a20449d3e0": {
-  "sig": "||L’aquila|Abruzzo",
+  "sig": "L’AQUILA, ABRUZZO, ITALY|unparsed|L'Aquila|Abruzzo",
   "lat": 42.34892,
   "lng": 13.39797,
   "precision": "city"
  },
  "irf_fcf34495ada34f": {
-  "sig": "||Mantova|Lombardia",
+  "sig": "MANTOVA, LOMBARDIA, ITALY|unparsed|Mantova|Lombardia",
   "lat": 45.15667,
   "lng": 10.79172,
   "precision": "city"
  },
  "irf_608d5750ab027e": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -3354,7 +3354,7 @@
   "precision": "city"
  },
  "irf_4e50bca8d532cd": {
-  "sig": "||Palermo|Sicilia",
+  "sig": "PALERMO, SICILIA, ITALY|unparsed|Palermo|Sicilia",
   "lat": 38.11123,
   "lng": 13.35244,
   "precision": "city"
@@ -3378,34 +3378,34 @@
   "precision": "city"
  },
  "irf_af74f11c801410": {
-  "sig": "||Savona|Liguria",
+  "sig": "CORSO GIUSEPPE MAZZINI, 1, 17100 SAVONA, ITALY|unparsed|Savona|Liguria",
   "lat": 44.30803,
   "lng": 8.48103,
   "precision": "city"
  },
  "irf_559d75e72e0afb": {
-  "sig": "||Siena|Toscana",
+  "sig": "SIENA, TOSCANA, ITALY|unparsed|Siena|Toscana",
   "lat": 43.31855,
   "lng": 11.33165,
   "precision": "city"
  },
  "irf_cc53b6c4ea0456": {
-  "sig": "||Verona|Veneto",
+  "sig": "VERONA, VENETO, ITALY|unparsed|Verona|Veneto",
   "lat": 45.4385,
   "lng": 10.99241,
   "precision": "city"
  },
  "irf_0532564720616c": {
-  "sig": "CORSO VENEZIA 16|unparsed|Milano|Lombardia",
-  "lat": 45.46419,
-  "lng": 9.18963,
-  "precision": "city"
+  "sig": "CORSO VENEZIA, 16, 20121 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46912,
+  "lng": 9.19967,
+  "precision": "address"
  },
  "irf_96828706e09e40": {
-  "sig": "|||Sicilia",
-  "lat": 37.58779,
-  "lng": 14.15505,
-  "precision": "region"
+  "sig": "PIAZZA CARDINALE PAPPALARDO, 23, 95131 CATANIA CT, ITALY|ok|Catania|Sicilia",
+  "lat": 37.50184,
+  "lng": 15.09091,
+  "precision": "address"
  },
  "irf_9799fc130b3ad9": {
   "sig": "VIA NICCOLÒ TOMMASEO 74/B, 35131 PADOVA PD, ITALY|ok|Padova|Veneto",
@@ -3420,7 +3420,7 @@
   "precision": "city"
  },
  "irf_7317c7c1a9ce48": {
-  "sig": "PIAZZALE EUROPA 1, REGGIO EMILIA|unparsed|Reggio nell'Emilia|Emilia-Romagna",
+  "sig": "PIAZZALE EUROPA 1, REGGIO EMILIA|unparsed|Reggio Emilia|Emilia-Romagna",
   "lat": 44.69784,
   "lng": 10.6305,
   "precision": "city"
@@ -3438,7 +3438,7 @@
   "precision": "city"
  },
  "irf_52a69034eeb89d": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -3456,9 +3456,3231 @@
   "precision": "city"
  },
  "irf_e19834c16198c8": {
-  "sig": "|||Sicilia",
-  "lat": 37.58779,
-  "lng": 14.15505,
+  "sig": "SICILIA, ITALY|unparsed|Palermo|Sicilia",
+  "lat": 38.11123,
+  "lng": 13.35244,
+  "precision": "city"
+ },
+ "irf_8887bbf82d6821": {
+  "sig": "VIA PORRETTANA, 48, 40037 SASSO MARCONI BO, ITALY|ok|Sasso Marconi|Emilia-Romagna",
+  "lat": 44.44453,
+  "lng": 11.27133,
+  "precision": "address"
+ },
+ "irf_9683c02dde87c0": {
+  "sig": "||Pisa|Toscana",
+  "lat": 43.71594,
+  "lng": 10.40186,
+  "precision": "city"
+ },
+ "irf_b875d2eb2d93f0": {
+  "sig": "PIAZZA MONTE GRAPPA, 4, 21200 VARESE VA, ITALY|ok|Varese|Lombardia",
+  "lat": 45.81713,
+  "lng": 8.82634,
+  "precision": "address"
+ },
+ "irf_2e3eac9246b81d": {
+  "sig": "VIA FILIPPO CORRIDONI, 91, 50134 FIRENZE FI, ITALY|ok|Firenze|Toscana",
+  "lat": 43.79503,
+  "lng": 11.2408,
+  "precision": "address"
+ },
+ "irf_654bf2c47fcacc": {
+  "sig": "PIAZZA ARMANDO DIAZ 5, 20123 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_5d2539113fed89": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_7a74816e7515a6": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_4b1052b7f3dfe1": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_9792308f33f801": {
+  "sig": "VIA LUIGI RUSSOLO 9, 20138 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_a3fb997f24f276": {
+  "sig": "VIA LIVORNO, 60, 10144 TORINO TO|ok|Torino|Piemonte",
+  "lat": 45.08913,
+  "lng": 7.67026,
+  "precision": "address"
+ },
+ "irf_0f81467ea2da62": {
+  "sig": "PIAZZALE DE MATTHAEIS 9, 03100 FROSINONE (FR)|unparsed|Frosinone|Lazio",
+  "lat": 41.64071,
+  "lng": 13.35092,
+  "precision": "city"
+ },
+ "irf_64319647f66fc1": {
+  "sig": "VIA SARFATTI 25, 20136 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_e1f04c173651e8": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_78aac2f99dd7e4": {
+  "sig": "LARGO DEI CHIAVARI, 82, 00186 ROMA RM|ok|Roma|Lazio",
+  "lat": 41.89621,
+  "lng": 12.47402,
+  "precision": "address"
+ },
+ "irf_6f35563ac15d1e": {
+  "sig": "VIA GIAN DOMENICO ROMAGNOSI 18/A, 00196 ROMA (C/O CNR-ISTC)|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_d951cd9ad3097f": {
+  "sig": "VIA VINCENZO|unparsed|Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_32a982eb44e6da": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_c4c2efa3d08612": {
+  "sig": "||Bolzano|Trentino-Alto Adige",
+  "lat": 46.49848,
+  "lng": 11.35474,
+  "precision": "city"
+ },
+ "irf_404bf7965e40e6": {
+  "sig": "||Terni|Umbria",
+  "lat": 42.56414,
+  "lng": 12.64055,
+  "precision": "city"
+ },
+ "irf_238af8c4051e00": {
+  "sig": "VIA MOZART 2, 20122 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.41633,
+  "lng": 9.04797,
+  "precision": "address"
+ },
+ "irf_03e2f471a0525c": {
+  "sig": "VIA AOSTA, 4A, 20155 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.49211,
+  "lng": 9.166,
+  "precision": "address"
+ },
+ "irf_3550e82d69571c": {
+  "sig": "VIA AOSTA 4, 20155 MILANO (MI), ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_c4f73265a1ae3f": {
+  "sig": "VIA G. SACCHI, 7, 20121 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_45a413d950f163": {
+  "sig": "VIA RIBES, 5, 10010 COLLERETTO, ITALY|unparsed|Colleretto Giacosa|Piemonte",
+  "lat": 45.43189,
+  "lng": 7.79959,
+  "precision": "city"
+ },
+ "irf_a618532dd23042": {
+  "sig": "VIA GIOVANNI SUZZANI 225, 20162 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_8227b8a3e9a142": {
+  "sig": "VIA BONAVENTURA VERACROCE 18, 70021 ACQUAVIVA DELLE FONTI BA|ok|Acquaviva Delle Fonti|Puglia",
+  "lat": 40.89896,
+  "lng": 16.8387,
+  "precision": "address"
+ },
+ "irf_ddcce6b2d46a55": {
+  "sig": "||Trieste|Friuli-Venezia Giulia",
+  "lat": 45.64965,
+  "lng": 13.77728,
+  "precision": "city"
+ },
+ "irf_9bcdcbca3ae3f7": {
+  "sig": "||Venezia|Veneto",
+  "lat": 45.43719,
+  "lng": 12.33459,
+  "precision": "city"
+ },
+ "irf_b34c6a6c525339": {
+  "sig": "VIA PIERO GOBETTI 101, 40129 BOLOGNA BO|ok|Bologna|Emilia-Romagna",
+  "lat": 44.52379,
+  "lng": 11.33879,
+  "precision": "address"
+ },
+ "irf_2618665fb4ed15": {
+  "sig": "VIA GIULIO PETRONI 15/F.1, 70124 BARI BA|ok|Bari|Puglia",
+  "lat": 41.09151,
+  "lng": 16.86594,
+  "precision": "address"
+ },
+ "irf_0d6f4b228be535": {
+  "sig": "VIA SAN CALOCERO 2, 20123 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_ccf339d98b16fe": {
+  "sig": "CORSO VENEZIA, 47/49, 20121 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46785,
+  "lng": 9.19844,
+  "precision": "address"
+ },
+ "irf_a0cf6c24408547": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_45b1e55564a820": {
+  "sig": "VIA G. SACCHI, 7, 20121 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_984c3be39ba7d2": {
+  "sig": "VIA PONTACCIO, 14, 20121 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.4725,
+  "lng": 9.18524,
+  "precision": "address"
+ },
+ "irf_03a507fc8f8129": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_f46c3dfc9239a6": {
+  "sig": "LUNGO DORA COLLETTA PIETRO, 75, 10153 TORINO TO, ITALY|ok|Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_99a2ac41d64f86": {
+  "sig": "VIA LEPANTO I TRAVERSA, 18, 80045 POMPEI NA|ok|Pompei|Campania",
+  "lat": 40.74903,
+  "lng": 14.50643,
+  "precision": "address"
+ },
+ "irf_f450f57b3b1270": {
+  "sig": "CORSO INGHILTERRA 41, TORINO|unparsed|Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_dc1e35298e2e01": {
+  "sig": "VIA BERGOGNONE 34, 20144 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.45187,
+  "lng": 9.16251,
+  "precision": "address"
+ },
+ "irf_4a0ad4a3ceaae2": {
+  "sig": "VIA BRA 16, 10042 NICHELINO TO, ITALY|ok|Nichelino|Piemonte",
+  "lat": 44.98905,
+  "lng": 7.6417,
+  "precision": "address"
+ },
+ "irf_428a56a37b3d22": {
+  "sig": "VIA SOPERGA, 9, 20127 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.48677,
+  "lng": 9.2082,
+  "precision": "address"
+ },
+ "irf_97a55d0f5fe93b": {
+  "sig": "VIA ENNIO DORIS - MILANO, 3, 20079 BASIGLIO, ITALY|unparsed|Basiglio|Lombardia",
+  "lat": 45.3484,
+  "lng": 9.16409,
+  "precision": "city"
+ },
+ "irf_c089c83c43e3b9": {
+  "sig": "||Biella|Piemonte",
+  "lat": 45.56641,
+  "lng": 8.05428,
+  "precision": "city"
+ },
+ "irf_fbed4c37f1474e": {
+  "sig": "PIAZZA F. MEDA, 4, 20121 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_d01bb021135a8e": {
+  "sig": "VIA DANTE 15, 20123 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46734,
+  "lng": 9.18324,
+  "precision": "address"
+ },
+ "irf_e1314ac3a1e4da": {
+  "sig": "||Parma|Emilia-Romagna",
+  "lat": 44.80153,
+  "lng": 10.32798,
+  "precision": "city"
+ },
+ "irf_d66872563f4f4f": {
+  "sig": "VIA LANERA SNC, 75100 MATERA|unparsed|Matera|Basilicata",
+  "lat": 40.66703,
+  "lng": 16.60633,
+  "precision": "city"
+ },
+ "irf_9897bafdeea900": {
+  "sig": "||Bergamo|Lombardia",
+  "lat": 45.69449,
+  "lng": 9.66987,
+  "precision": "city"
+ },
+ "irf_3ce5cd31a27568": {
+  "sig": "C.SO ITALIA 22, 20122 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_2d06c612f9f8e6": {
+  "sig": "VIA GIORDANIA 227, 58100 GROSSETO|unparsed|Grosseto|Toscana",
+  "lat": 42.75973,
+  "lng": 11.11374,
+  "precision": "city"
+ },
+ "irf_ca9e3a381a8e02": {
+  "sig": "VIA VILLA MINELLI 1, 31050 PONZANO VENETO TV|ok|Ponzano Veneto|Veneto",
+  "lat": 45.70881,
+  "lng": 12.2191,
+  "precision": "address"
+ },
+ "irf_fbf6526ab3b7c9": {
+  "sig": "HAARDTER STRASSE 13 67433 NEUSTADT AN DER WEINSTRASSE|ok|Neustadt|Marche",
+  "lat": 43.34584,
+  "lng": 13.14159,
   "precision": "region"
+ },
+ "irf_9db14a2cca6af1": {
+  "sig": "VIA COROGLIO 57/104, 80124 NAPOLI|unparsed|Napoli|Campania",
+  "lat": 40.83588,
+  "lng": 14.24877,
+  "precision": "city"
+ },
+ "irf_f3f98c6ac77af9": {
+  "sig": "VIA GIACOMO PERONI 442/444, 00131 ROMA|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_510e18f938af7e": {
+  "sig": "||Messina|Sicilia",
+  "lat": 38.19376,
+  "lng": 15.55421,
+  "precision": "city"
+ },
+ "irf_259b07fec95425": {
+  "sig": "VIA RIBES, 5, 10010 COLLERETTO GIACOSA TO, ITALY|ok|Colleretto Giacosa|Piemonte",
+  "lat": 45.44126,
+  "lng": 7.82625,
+  "precision": "address"
+ },
+ "irf_4a4c42c3c297eb": {
+  "sig": "VIA GIOVANNI DA PROCIDA 11, 20149 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_8142a1af23fdc2": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_72e69e99043b41": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_9b215727221236": {
+  "sig": "VIA G. GUARESCHI 16, 20851 LISSONE MB|ok|Lissone|Lombardia",
+  "lat": 45.61077,
+  "lng": 9.24084,
+  "precision": "city"
+ },
+ "irf_f51d76ba88e31a": {
+  "sig": "VIALE ALTIERO SPINELLI, 30, 00157 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.9099,
+  "lng": 12.53349,
+  "precision": "address"
+ },
+ "irf_bc9c15bdb7f9ed": {
+  "sig": "VIA SARFATTI 25, 20136 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_dfd7a9d140f997": {
+  "sig": "||Pesaro|Marche",
+  "lat": 43.90981,
+  "lng": 12.91312,
+  "precision": "city"
+ },
+ "irf_1eaeacbe58d9eb": {
+  "sig": "||Modena|Emilia-Romagna",
+  "lat": 44.64589,
+  "lng": 10.92557,
+  "precision": "city"
+ },
+ "irf_466efb897897aa": {
+  "sig": "VIA VANNELLA GAETANI, 27, 80121 NAPOLI NA, ITALY|ok|Napoli|Campania",
+  "lat": 40.83299,
+  "lng": 14.24246,
+  "precision": "address"
+ },
+ "irf_79ee1436252d46": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_92ebc5919b01bf": {
+  "sig": "VIA VINCENZO MONTI 27, 20123 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46879,
+  "lng": 9.17176,
+  "precision": "address"
+ },
+ "irf_213c35ad4f1464": {
+  "sig": "||Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_c3c60f0266be85": {
+  "sig": "BARI, PUGLIA, ITALY|unparsed|Bari|Puglia",
+  "lat": 41.12578,
+  "lng": 16.86203,
+  "precision": "city"
+ },
+ "irf_1bc6122d994bb6": {
+  "sig": "VIA FRIULI 68, MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_bc354f09466ae2": {
+  "sig": "VIA SANT'ANTONIO 8, BEREGUARDO, 27021 PAVIA PV|ok|Pavia|Lombardia",
+  "lat": 45.25626,
+  "lng": 9.02894,
+  "precision": "address"
+ },
+ "irf_594c01bd33b84b": {
+  "sig": "VIA ROMA 76, 31020 VILLORBA TV|ok|Villorba|Veneto",
+  "lat": 45.73768,
+  "lng": 12.24954,
+  "precision": "address"
+ },
+ "irf_ede90fe7768dfe": {
+  "sig": "STRADA TORRE SANTA CATERINA 5, 73048 NARDÒ LE, ITALY|ok|Nardò|Puglia",
+  "lat": 40.14025,
+  "lng": 17.989,
+  "precision": "address"
+ },
+ "irf_b9975d68f1b789": {
+  "sig": "VIA SARAGAT, 84, 41126 MODENA MO, ITALY|ok|Modena|Emilia-Romagna",
+  "lat": 44.64011,
+  "lng": 10.89878,
+  "precision": "address"
+ },
+ "irf_7b1ca17347575d": {
+  "sig": "VIA DEL GREGGE, 100, 21015 LONATE POZZOLO VA|ok|Lonate Pozzolo|Lombardia",
+  "lat": 45.59648,
+  "lng": 8.71205,
+  "precision": "address"
+ },
+ "irf_67b86242af7a97": {
+  "sig": "VIA LEONE XIII, 14, 20145 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.47493,
+  "lng": 9.16312,
+  "precision": "address"
+ },
+ "irf_34c1bb06fa4e4a": {
+  "sig": "PIAZZA GIUSEPPE VERDI, 10, 00198 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.91951,
+  "lng": 12.49485,
+  "precision": "address"
+ },
+ "irf_201e9a3d3d911c": {
+  "sig": "VIA NAZIONALE DELLE PUGLIE, N. 7, 80013 CASALNUOVO DI NAPOLI NA|unparsed|Casalnuovo Di Napoli|Campania",
+  "lat": 40.90453,
+  "lng": 14.35108,
+  "precision": "city"
+ },
+ "irf_0491fb5856633c": {
+  "sig": "||Brindisi|Puglia",
+  "lat": 40.63754,
+  "lng": 17.9455,
+  "precision": "city"
+ },
+ "irf_1788fe5256e9b4": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_2080f8ce81629c": {
+  "sig": "VIA MERAVIGLI 2, 20123 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_68779406cd8fba": {
+  "sig": "VIA MERAVIGLI 3, 20123 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46582,
+  "lng": 9.18433,
+  "precision": "address"
+ },
+ "irf_bddf08f222ca89": {
+  "sig": "BERGAMO, LOMBARDIA, ITALY|unparsed|Bergamo|Lombardia",
+  "lat": 45.69449,
+  "lng": 9.66987,
+  "precision": "city"
+ },
+ "irf_4d9dfde7859fd4": {
+  "sig": "||Parma|Emilia-Romagna",
+  "lat": 44.80153,
+  "lng": 10.32798,
+  "precision": "city"
+ },
+ "irf_bc8977b3ab459d": {
+  "sig": "VIA XX SETTEMBRE, 48, 25121 BRESCIA BS, ITALY|ok|Brescia|Lombardia",
+  "lat": 45.62969,
+  "lng": 10.19311,
+  "precision": "address"
+ },
+ "irf_4afe23ae2e43b9": {
+  "sig": "VIA CEGLIE, 9, 70010 VALENZANO BA, ITALY|ok|Valenzano|Puglia",
+  "lat": 41.05331,
+  "lng": 16.8783,
+  "precision": "address"
+ },
+ "irf_780dbcfd101a53": {
+  "sig": "CORSO REGINA MARGHERITA, 93, 10124 TORINO TO, ITALY|ok|Torino|Piemonte",
+  "lat": 45.0736,
+  "lng": 7.69229,
+  "precision": "address"
+ },
+ "irf_3b1670c45b2471": {
+  "sig": "VIA MAIORISE, 81043 CAPUA CE|ok|Capua|Campania",
+  "lat": 41.11583,
+  "lng": 14.1908,
+  "precision": "address"
+ },
+ "irf_764d877f23fee2": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_57a24f0c7e5601": {
+  "sig": "VIA BORGONUOVO 5, 20121 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_9753936be5dfc0": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_ca9ad67a17a4bd": {
+  "sig": "VIA PIERO GOBETTI, 101, 40129 BOLOGNA BO, ITALY|ok|Bologna|Emilia-Romagna",
+  "lat": 44.52379,
+  "lng": 11.33879,
+  "precision": "address"
+ },
+ "irf_5f05644f72f3be": {
+  "sig": "VIA TIMAVO, 34, 20124 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.49052,
+  "lng": 9.19872,
+  "precision": "address"
+ },
+ "irf_8677c6d8cddebb": {
+  "sig": "PIAZZA MARIANO ARMELLINI, 9A, 00162 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.91816,
+  "lng": 12.52243,
+  "precision": "address"
+ },
+ "irf_98f2f59855fabb": {
+  "sig": "||Pavia|Lombardia",
+  "lat": 45.186,
+  "lng": 9.15464,
+  "precision": "city"
+ },
+ "irf_2046d824313691": {
+  "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_91fc8f12d8621e": {
+  "sig": "VIA DELL'INNOVAZIONE DIGITALE 3, 26100 CREMONA|unparsed|Cremona|Lombardia",
+  "lat": 45.13348,
+  "lng": 10.02487,
+  "precision": "city"
+ },
+ "irf_1e8626dc07c75d": {
+  "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_4dbf1b0aa8267c": {
+  "sig": "||Ravenna|Emilia-Romagna",
+  "lat": 44.41614,
+  "lng": 12.20176,
+  "precision": "city"
+ },
+ "irf_93ba00d0cfe279": {
+  "sig": "VIAMOCI LAST UPDATE: 13/10/2026 UNIVERSITÀ CA’ FOSCARI DORSODURO 3246, 30123 VENEZIA VE|ok|Venezia|Veneto",
+  "lat": 45.43719,
+  "lng": 12.33459,
+  "precision": "city"
+ },
+ "irf_f5862abdd680c1": {
+  "sig": "PIAZZA DELLA SCALA, 2, 20121 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.4667,
+  "lng": 9.19046,
+  "precision": "address"
+ },
+ "irf_b793c1d54c8e8f": {
+  "sig": "VIA PIETRO MASCAGNI, 24, 20122 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.4663,
+  "lng": 9.2044,
+  "precision": "address"
+ },
+ "irf_248d42479d73e7": {
+  "sig": "VIA DELLA COLONNA ANTONINA 52, ROMA|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_d0d838d15c88aa": {
+  "sig": "VIA SAN GIOVANNI IN LATERANO, 152, 00184 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_c8e4cbf5af6865": {
+  "sig": "PIAZZA G. G. BELLI, 2, 00153 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_06e114f1b803c5": {
+  "sig": "CORSO GIUSEPPE MAZZINI, 151, 63100 ASCOLI PICENO AP|ok|Ascoli Piceno|Marche",
+  "lat": 42.85497,
+  "lng": 13.5748,
+  "precision": "address"
+ },
+ "irf_981e14fbdce291": {
+  "sig": "||Sassari|Sardegna",
+  "lat": 40.72347,
+  "lng": 8.56127,
+  "precision": "city"
+ },
+ "irf_7e7e3bec40dff9": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_f0993a4292b1c6": {
+  "sig": "VIA ARETINA, 265, 50136 FIRENZE FI, ITALY|ok|Firenze|Toscana",
+  "lat": 43.76826,
+  "lng": 11.29675,
+  "precision": "address"
+ },
+ "irf_a21540560ccd8d": {
+  "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_8cbe53b188c3c1": {
+  "sig": "PIAZZA UNIVERSITÀ, 2, 95131 CATANIA CT|ok|Catania|Sicilia",
+  "lat": 37.50365,
+  "lng": 15.08716,
+  "precision": "address"
+ },
+ "irf_ee0a7f8bbf2ba2": {
+  "sig": "VIA 8 FEBBRAIO, 2, 35122 PADOVA PD, ITALY|ok|Padova|Veneto",
+  "lat": 45.40665,
+  "lng": 11.87744,
+  "precision": "address"
+ },
+ "irf_f8697740915438": {
+  "sig": "PIAZZA SAN PAOLO RIPA D’ARNO, 16, 56126 PISA PI, ITALY|ok|Pisa|Toscana",
+  "lat": 43.71594,
+  "lng": 10.40186,
+  "precision": "city"
+ },
+ "irf_611a36072fe64d": {
+  "sig": "PIAZZA UNIVERSITÀ 21, 07100 SASSARI SS|ok|Sassari|Sardegna",
+  "lat": 40.725,
+  "lng": 8.55991,
+  "precision": "address"
+ },
+ "irf_200cd040ebb759": {
+  "sig": "VIA VALLEGGIO, 11, 22100 COMO CO|ok|Como|Lombardia",
+  "lat": 45.80168,
+  "lng": 9.09541,
+  "precision": "address"
+ },
+ "irf_ffd0dff6c53a03": {
+  "sig": "VIA FABIO SEVERO, 40, 34127 TRIESTE TS, ITALY|ok|Trieste|Friuli-Venezia Giulia",
+  "lat": 45.65707,
+  "lng": 13.78394,
+  "precision": "address"
+ },
+ "irf_5bc7b5779d770c": {
+  "sig": "VIA OSTIENSE 92, 00154 ROMA|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_65d06a8d55331b": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_4d3850c8ce954e": {
+  "sig": "VIA VENTURA 3, 20134 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_96799b3f2dcc08": {
+  "sig": "VIA 1 MAGGIO 20, ANCONA|unparsed|Ancona|Marche",
+  "lat": 43.61701,
+  "lng": 13.5171,
+  "precision": "city"
+ },
+ "irf_0226897c0b1039": {
+  "sig": "VIA GALLA PLACIDIA, 12, 20131 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.48559,
+  "lng": 9.2294,
+  "precision": "address"
+ },
+ "irf_c193d79965e128": {
+  "sig": "VIA PRIVATA STEFANARDO DA VIMERCATE, 28, 20128 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.50664,
+  "lng": 9.22806,
+  "precision": "address"
+ },
+ "irf_cb7dff501dcf57": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_234d3d0b8973c5": {
+  "sig": "VIA CASELLA 40, 59100 PRATO PO, ITALY|ok|Prato|Toscana",
+  "lat": 43.89788,
+  "lng": 11.10691,
+  "precision": "address"
+ },
+ "irf_14b9d68a19346f": {
+  "sig": "VIA ROCKEFELLER 54, SASSARI|unparsed|Sassari|Sardegna",
+  "lat": 40.72347,
+  "lng": 8.56127,
+  "precision": "city"
+ },
+ "irf_0c12d793a28b1a": {
+  "sig": "VIA GIARDINI, 156B, 09127 CAGLIARI CA|ok|Cagliari|Sardegna",
+  "lat": 39.22422,
+  "lng": 9.11963,
+  "precision": "address"
+ },
+ "irf_ef6c500b30f17a": {
+  "sig": "VIA PRIVATA FRATELLI GABBA 4, 20121 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_cb7eb316eccbdd": {
+  "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_d5c55476bcf6f2": {
+  "sig": "VIA FLAMINIA 215, 00196 ROMA (RM)|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_6f5e7529d6aa7a": {
+  "sig": "VIALE SARCA 222, 20126 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.5215,
+  "lng": 9.21245,
+  "precision": "address"
+ },
+ "irf_2292c3735c432c": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_3b41fe5bca7115": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_3e808ece8227f5": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_2cd6a2e7b0430b": {
+  "sig": "VIA 29 MAGGIO 6, 41037 MIRANDOLA, ITALY|unparsed|Mirandola|Emilia-Romagna",
+  "lat": 44.88721,
+  "lng": 11.06611,
+  "precision": "city"
+ },
+ "irf_d9e1fdd8c29fb6": {
+  "sig": "VIA POLIDORO DA CARAVAGGIO 30B, 20156 MILAN, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_d3c130e16962eb": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_1fe9654bc46091": {
+  "sig": "VIA S.M. IN GRADI N.4, 01100 VITERBO VT|ok|Viterbo|Lazio",
+  "lat": 42.41684,
+  "lng": 12.10511,
+  "precision": "city"
+ },
+ "irf_32a8124191163f": {
+  "sig": "VIA PANTANO, 9, 20122 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46015,
+  "lng": 9.19151,
+  "precision": "address"
+ },
+ "irf_14dfc06edaed00": {
+  "sig": "VIA COPERNICO, 38, 20125 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.48845,
+  "lng": 9.20191,
+  "precision": "address"
+ },
+ "irf_f76387778993c8": {
+  "sig": "||Bisceglie|Puglia",
+  "lat": 41.24078,
+  "lng": 16.50191,
+  "precision": "city"
+ },
+ "irf_070f72d53dd1e6": {
+  "sig": "||Trento|Trentino-Alto Adige",
+  "lat": 46.06642,
+  "lng": 11.12576,
+  "precision": "city"
+ },
+ "irf_d32c40e77db7a3": {
+  "sig": "VIA GIOVANNI VERGA 4, FERRARA|unparsed|Ferrara|Emilia-Romagna",
+  "lat": 44.83727,
+  "lng": 11.61865,
+  "precision": "city"
+ },
+ "irf_a46274fba89ef7": {
+  "sig": "VIA UGO BASSI 11, 40122, BOLOGNA, ITALY|unparsed|Bologna|Emilia-Romagna",
+  "lat": 44.49382,
+  "lng": 11.34263,
+  "precision": "city"
+ },
+ "irf_4c855c02e432a1": {
+  "sig": "||Biella|Piemonte",
+  "lat": 45.56641,
+  "lng": 8.05428,
+  "precision": "city"
+ },
+ "irf_6de3cbffc13dde": {
+  "sig": "VIA RUGGERO BONGHI 1, 20141 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_732b3fdedfe9bb": {
+  "sig": "VIALE GRAMSCI, 1, 20099 SESTO SAN GIOVANNI MI|ok|Sesto San Giovanni|Lombardia",
+  "lat": 45.5348,
+  "lng": 9.23174,
+  "precision": "address"
+ },
+ "irf_4f07c2ca9faf02": {
+  "sig": "VIA GIUSEPPE MAZZINI 9, 20123 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_f6e4db579fa94c": {
+  "sig": "VIA ARCIVESCOVO CALABIANA 6, 20139 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.44386,
+  "lng": 9.20808,
+  "precision": "address"
+ },
+ "irf_9ba157e84ee5b7": {
+  "sig": "VIALE DEL LAVORO 8, 37135 VERONA|unparsed|Verona|Veneto",
+  "lat": 45.4385,
+  "lng": 10.99241,
+  "precision": "city"
+ },
+ "irf_2c99d9a9178619": {
+  "sig": "||Rimini|Emilia-Romagna",
+  "lat": 44.05939,
+  "lng": 12.56844,
+  "precision": "city"
+ },
+ "irf_46a745461d5e0f": {
+  "sig": "VIA RIGOLA, 7, 20159 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.49242,
+  "lng": 9.18668,
+  "precision": "address"
+ },
+ "irf_d080d1ba4240df": {
+  "sig": "VIA PESCHIERA, 16, 16122 GENOVA GE, ITALY|ok|Genova|Liguria",
+  "lat": 44.41037,
+  "lng": 8.94322,
+  "precision": "address"
+ },
+ "irf_42921ea5c6d9c8": {
+  "sig": "||Catania|Sicilia",
+  "lat": 37.50236,
+  "lng": 15.08737,
+  "precision": "city"
+ },
+ "irf_e2ab93a63b5af0": {
+  "sig": "VIA CAMPERIO 4A, 20123 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_c6c58c0156f752": {
+  "sig": "VIA GIULIO PETRONI 15, 70124 BARI BA, ITALY|ok|Bari|Puglia",
+  "lat": 41.11621,
+  "lng": 16.86852,
+  "precision": "address"
+ },
+ "irf_61a744de50998d": {
+  "sig": "VIA LOMBARDO, 2, 20138 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.45339,
+  "lng": 9.20859,
+  "precision": "address"
+ },
+ "irf_0d4fadd454750b": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_6ad802ff78231c": {
+  "sig": "VIA CROCEFISSO 21, 20122 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_906842514a886a": {
+  "sig": "VIA DEL LAURO, 9, 20121 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46852,
+  "lng": 9.18581,
+  "precision": "address"
+ },
+ "irf_58bb6dee1d1019": {
+  "sig": "VIA PO 12, 00198 ROMA RM|ok|Roma|Lazio",
+  "lat": 41.91234,
+  "lng": 12.49381,
+  "precision": "address"
+ },
+ "irf_b56ba6f66429bf": {
+  "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_5b6cbf3e478d72": {
+  "sig": "VIA KRAMER 21, 20129 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46996,
+  "lng": 9.2086,
+  "precision": "address"
+ },
+ "irf_7ffcc1d6b7f109": {
+  "sig": "VIA FALCONE, 30/A, 43121 PARMA PR, ITALY|ok|Parma|Emilia-Romagna",
+  "lat": 44.81175,
+  "lng": 10.32907,
+  "precision": "address"
+ },
+ "irf_d8f4ade5675556": {
+  "sig": "||San Donato Milanese|Lombardia",
+  "lat": 45.41807,
+  "lng": 9.27165,
+  "precision": "city"
+ },
+ "irf_12cfa0e46b0169": {
+  "sig": "||San Donato Milanese|Lombardia",
+  "lat": 45.41807,
+  "lng": 9.27165,
+  "precision": "city"
+ },
+ "irf_cf83bd7376a606": {
+  "sig": "||Bologna|Emilia-Romagna",
+  "lat": 44.49382,
+  "lng": 11.34263,
+  "precision": "city"
+ },
+ "irf_3b4e3032ab7384": {
+  "sig": "PIAZZA SOLFERINO 11, 10121 TURIN, ITALY|unparsed|Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_a0ea69cc96961a": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_f65a43cc4d9870": {
+  "sig": "VIA PUPINIA, 41, 00133 ROMA RM|ok|Roma|Lazio",
+  "lat": 41.86109,
+  "lng": 12.63873,
+  "precision": "address"
+ },
+ "irf_909f934267215b": {
+  "sig": "VIA PADERNO 2, 24068 SERIATE BG|ok|Seriate|Lombardia",
+  "lat": 45.67898,
+  "lng": 9.71476,
+  "precision": "address"
+ },
+ "irf_17ac0b985dd0c7": {
+  "sig": "VIA ALESSANDRIA 220, 00198 ROMA RM|ok|Roma|Lazio",
+  "lat": 41.91248,
+  "lng": 12.50348,
+  "precision": "address"
+ },
+ "irf_f8a59c9be13325": {
+  "sig": "VIALE KASMAN, 9, 16043 CHIAVARI GE, ITALY|ok|Chiavari|Liguria",
+  "lat": 44.31379,
+  "lng": 9.33575,
+  "precision": "address"
+ },
+ "irf_67a34a603cb992": {
+  "sig": "VIA ALESSANDRIA 220, 00198 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.91248,
+  "lng": 12.50348,
+  "precision": "address"
+ },
+ "irf_d530e674d548f1": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_2c54f96afeac8d": {
+  "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_c8167ad0d106a4": {
+  "sig": "VIALE VOLGA C/O FIERA DEL LEVANTE, PAD. 129, 70132 BARI BA|ok|Bari|Puglia",
+  "lat": 41.12578,
+  "lng": 16.86203,
+  "precision": "city"
+ },
+ "irf_1dfe101ebd0cf7": {
+  "sig": "PESCARA PE, ITALY|unparsed|Pescara|Abruzzo",
+  "lat": 42.46961,
+  "lng": 14.20593,
+  "precision": "city"
+ },
+ "irf_73ca685412e2a6": {
+  "sig": "|||Toscana",
+  "lat": 43.45865,
+  "lng": 11.13892,
+  "precision": "region"
+ },
+ "irf_5ece4eec7490c0": {
+  "sig": "VIA GRETO DI CORNIGLIANO, 6, 16152 GENOVA GE, ITALY|ok|Genova|Liguria",
+  "lat": 44.42531,
+  "lng": 8.88667,
+  "precision": "address"
+ },
+ "irf_26f33344d05cc0": {
+  "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_ed15419a195cf8": {
+  "sig": "VIA FESTAZ 22, 11100 AOSTA AO, ITALY|ok|Aosta|Valle d'Aosta",
+  "lat": 45.73731,
+  "lng": 7.3204,
+  "precision": "city"
+ },
+ "irf_ee8c8a82f1b6da": {
+  "sig": "C/O CITTADELLA REGIONALE, VIALE EUROPA, LOC. GERMANETO, 88100 CATANZARO|unparsed|Catanzaro|Calabria",
+  "lat": 38.90764,
+  "lng": 16.59605,
+  "precision": "city"
+ },
+ "irf_efa689dea367fb": {
+  "sig": "VIA SAN MARCO, 21, 20121 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.47562,
+  "lng": 9.18824,
+  "precision": "address"
+ },
+ "irf_0bdf5088be117e": {
+  "sig": "VIA PASCOLI 68, 86100 CAMPOBASSO CB, ITALY|ok|Campobasso|Molise",
+  "lat": 41.55077,
+  "lng": 14.66413,
+  "precision": "address"
+ },
+ "irf_92f1fca8afc618": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_40aa1328104b58": {
+  "sig": "VIA PIAVE 8, 36066 SANDRIGO (VI)|unparsed|Sandrigo|Veneto",
+  "lat": 45.65096,
+  "lng": 11.60137,
+  "precision": "city"
+ },
+ "irf_6b0585de086694": {
+  "sig": "PIAZZA DE' CALDERINI 6, 40124 BOLOGNA|unparsed|Bologna|Emilia-Romagna",
+  "lat": 44.49382,
+  "lng": 11.34263,
+  "precision": "city"
+ },
+ "irf_5ab503e3d071c0": {
+  "sig": "VIA FALICETTO, 24, 12030 MANTA, ITALY|unparsed|Manta|Piemonte",
+  "lat": 44.61515,
+  "lng": 7.48843,
+  "precision": "city"
+ },
+ "irf_a906634a37337e": {
+  "sig": "||Cherasco|Piemonte",
+  "lat": 44.64008,
+  "lng": 7.8588,
+  "precision": "city"
+ },
+ "irf_da628895f658aa": {
+  "sig": "GIARDINI BALTIMORA 1, 16129 GENOVA|unparsed|Genova|Liguria",
+  "lat": 44.40726,
+  "lng": 8.93386,
+  "precision": "city"
+ },
+ "irf_ddaa8a96506cbd": {
+  "sig": "PIAZZA S. PAOLO A RIPA D'ARNO 16, 56125 PISA|unparsed|Pisa|Toscana",
+  "lat": 43.71594,
+  "lng": 10.40186,
+  "precision": "city"
+ },
+ "irf_9d0cec79f7a4c7": {
+  "sig": "||Verona|Veneto",
+  "lat": 45.4385,
+  "lng": 10.99241,
+  "precision": "city"
+ },
+ "irf_71ae750512c0d5": {
+  "sig": "VIA GAETANO GIARDINO 1, 20123 MILANO (MI)|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_0ddc3624efc1ba": {
+  "sig": "||Casalecchio Di Reno|Emilia-Romagna",
+  "lat": 44.47602,
+  "lng": 11.27569,
+  "precision": "city"
+ },
+ "irf_ed273348fbcb16": {
+  "sig": "CORSO DEL MEZZOGIORNO, 10, 71122 FOGGIA, ITALY|unparsed|Foggia|Puglia",
+  "lat": 41.46205,
+  "lng": 15.54326,
+  "precision": "city"
+ },
+ "irf_a81382280d0b31": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_b6cb215d600982": {
+  "sig": "CORSO MONFORTE 15, 20122 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.4669,
+  "lng": 9.19957,
+  "precision": "address"
+ },
+ "irf_58ba1fbec9223f": {
+  "sig": "||Bologna|Emilia-Romagna",
+  "lat": 44.49382,
+  "lng": 11.34263,
+  "precision": "city"
+ },
+ "irf_f586154fffca15": {
+  "sig": "NAPOLI, CAMPANIA, ITALY|unparsed|Napoli|Campania",
+  "lat": 40.83588,
+  "lng": 14.24877,
+  "precision": "city"
+ },
+ "irf_cb06cd97806f18": {
+  "sig": "VIALE DELLA REPUBBLICA 22, 31020 VILLORBA TV, ITALY|ok|Villorba|Veneto",
+  "lat": 45.69144,
+  "lng": 12.25024,
+  "precision": "address"
+ },
+ "irf_5c939de3495172": {
+  "sig": "VIALE DEL POGGIO FIORITO 27, ROMA|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_b1d3234715e8a0": {
+  "sig": "VIA PRIVATA GIOVANNINO DE GRASSI, 11, 20123 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.46442,
+  "lng": 9.17124,
+  "precision": "address"
+ },
+ "irf_65f563c87357a4": {
+  "sig": "PIAZZA MASSARI 6, 70122 BARI BA|ok|Bari|Puglia",
+  "lat": 41.12611,
+  "lng": 16.86625,
+  "precision": "address"
+ },
+ "irf_5fa61b67068984": {
+  "sig": "ITALY, VIA MONTENAPOLEONE 8, MILAN|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_33ff5a82cc22c3": {
+  "sig": "VIA LISZT 21, 00144 ROMA|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_9f397dc0e827b5": {
+  "sig": "VIA DELLA TECNICA, 18 ·, 85100 POTENZA PZ|ok|Potenza|Basilicata",
+  "lat": 40.62216,
+  "lng": 15.79733,
+  "precision": "address"
+ },
+ "irf_6c84061e52975e": {
+  "sig": "VIALE GIUSEPPE FANIN, 48, 40127 BOLOGNA BO, ITALY|ok|Bologna|Emilia-Romagna",
+  "lat": 44.51396,
+  "lng": 11.40733,
+  "precision": "address"
+ },
+ "irf_1bd0d5e1163817": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_888140b6547943": {
+  "sig": "VIA ALDO MORO 1, 84081 BARONISSI|unparsed|Baronissi|Campania",
+  "lat": 40.74694,
+  "lng": 14.76999,
+  "precision": "city"
+ },
+ "irf_65488b4e6701fd": {
+  "sig": "||Romano D'Ezzelino|Veneto",
+  "lat": 45.79403,
+  "lng": 11.75627,
+  "precision": "city"
+ },
+ "irf_88cb2ac5a5016d": {
+  "sig": "VIA GIORDANIA 227-229, 58100 SCARLINO GR|ok|Scarlino|Toscana",
+  "lat": 42.9074,
+  "lng": 10.85197,
+  "precision": "city"
+ },
+ "irf_541c1a40d1a395": {
+  "sig": "VIA DI VALLE LUPARA 10, 00148 ROMA|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_9aaf642781bf8e": {
+  "sig": "PIAZZA DIAZ 5, 20123 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.46203,
+  "lng": 9.19039,
+  "precision": "address"
+ },
+ "irf_fdc900b5c9361e": {
+  "sig": "LARGO A. GEMELLI 1, 20123 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_6ae40a4179b771": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_d43dba082b4481": {
+  "sig": "VIA ALBERTINI 36, ANCONA|unparsed|Ancona|Marche",
+  "lat": 43.61701,
+  "lng": 13.5171,
+  "precision": "city"
+ },
+ "irf_4eb86b37ce5aa3": {
+  "sig": "VIA COMOLLI, 57, 20861 BRUGHERIO MB, ITALY|ok|Brugherio|Lombardia",
+  "lat": 45.56417,
+  "lng": 9.30021,
+  "precision": "address"
+ },
+ "irf_433e940d00ac73": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_522de30817d713": {
+  "sig": "VIA CEFALONIA, 70, 25124 BRESCIA BS, ITALY|ok|Brescia|Lombardia",
+  "lat": 45.52498,
+  "lng": 10.21551,
+  "precision": "address"
+ },
+ "irf_c175eac45415c9": {
+  "sig": "VIA ABBADESSE, 20, 20124 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.48985,
+  "lng": 9.19612,
+  "precision": "address"
+ },
+ "irf_81298734ce64b4": {
+  "sig": "VIA DEL TOPPO, 12, 06128 PERUGIA PG, ITALY|ok|Perugia|Umbria",
+  "lat": 43.10334,
+  "lng": 12.3698,
+  "precision": "address"
+ },
+ "irf_721a423867ac5f": {
+  "sig": "GROSSETO, TOSCANA, ITALY|unparsed|Grosseto|Toscana",
+  "lat": 42.75973,
+  "lng": 11.11374,
+  "precision": "city"
+ },
+ "irf_9fa030dfc74cd5": {
+  "sig": "VIA ROMA 235, 09123 CAGLIARI|unparsed|Cagliari|Sardegna",
+  "lat": 39.2172,
+  "lng": 9.11331,
+  "precision": "city"
+ },
+ "irf_a818df4d62d848": {
+  "sig": "VIALE RITA LEVI-MONTALCINI 1, 20157 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_aa5e1d7865707e": {
+  "sig": "VIALE ORTLES 22/4, 20135 – MILANO, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_2fa4f85fa9268d": {
+  "sig": "||San Donato Milanese|Lombardia",
+  "lat": 45.41807,
+  "lng": 9.27165,
+  "precision": "city"
+ },
+ "irf_41b7d2891ca1e3": {
+  "sig": "VIALE G. P. USBERTI 181A, 43124 PARMA (PR)|unparsed|Parma|Emilia-Romagna",
+  "lat": 44.80153,
+  "lng": 10.32798,
+  "precision": "city"
+ },
+ "irf_33adc5a16cd935": {
+  "sig": "CORSO CASTELFIDARDO, 30/A, 10129 TORINO TO, ITALY|ok|Torino|Piemonte",
+  "lat": 45.06511,
+  "lng": 7.65772,
+  "precision": "address"
+ },
+ "irf_671cd70ac401bc": {
+  "sig": "VICOLO SAN TIBURZIO, 3, 43123 PARMA PR, ITALY|ok|Parma|Emilia-Romagna",
+  "lat": 44.80027,
+  "lng": 10.32686,
+  "precision": "address"
+ },
+ "irf_9a7ab0c4fed500": {
+  "sig": "VIA AOSTA 4 C/O IMPACT HUB MILANO, 20155 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_a9eb88dc169ce7": {
+  "sig": "||Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_51ccd9603bbc68": {
+  "sig": "STRADA COSTIERA, 11 -­ I-­, 34151 TRIESTE TS, ITALY|ok|Trieste|Friuli-Venezia Giulia",
+  "lat": 45.69897,
+  "lng": 13.72712,
+  "precision": "address"
+ },
+ "irf_cd11f2a49d1159": {
+  "sig": "VIA GIANNA GIGLIOLI VALLE, 5-7-11, 42124 REGGIO NELL'EMILIA RE|ok|Reggio nell'Emilia|Emilia-Romagna",
+  "lat": 44.71374,
+  "lng": 10.62218,
+  "precision": "address"
+ },
+ "irf_4a02c159900f6c": {
+  "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_b45a9c1915dc6b": {
+  "sig": "||Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_3b5ded497c327e": {
+  "sig": "||Siena|Toscana",
+  "lat": 43.31855,
+  "lng": 11.33165,
+  "precision": "city"
+ },
+ "irf_276adac6f57a62": {
+  "sig": "||Firenze|Toscana",
+  "lat": 43.7698,
+  "lng": 11.25564,
+  "precision": "city"
+ },
+ "irf_f9018ed03821d0": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_be51ebbfdd0b7c": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_5dbaa99db829f4": {
+  "sig": "VIA LODOVICO MONTEGANI 23, MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_e9b4ff48021466": {
+  "sig": "||Caserta|Campania",
+  "lat": 41.07205,
+  "lng": 14.33129,
+  "precision": "city"
+ },
+ "irf_e82e96e8bbd11a": {
+  "sig": "||Firenze|Toscana",
+  "lat": 43.7698,
+  "lng": 11.25564,
+  "precision": "city"
+ },
+ "irf_3e417bb75c6ee1": {
+  "sig": "VIA SAN GAETANO, 113/A, 31044 MONTEBELLUNA TV|ok|Montebelluna|Veneto",
+  "lat": 45.76926,
+  "lng": 12.0438,
+  "precision": "address"
+ },
+ "irf_9e47c1c9bafc1f": {
+  "sig": "PIAZZA DEI CAPRETTARI, 70, 00186 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.89801,
+  "lng": 12.47565,
+  "precision": "address"
+ },
+ "irf_28e60d58517566": {
+  "sig": "VIA G. B. MORGAGNI 13, 00161 ROMA|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_b3ece450a96fb7": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_bb8b1bd8bc0f35": {
+  "sig": "||Imola|Emilia-Romagna",
+  "lat": 44.35351,
+  "lng": 11.71412,
+  "precision": "city"
+ },
+ "irf_e87cdf4363130f": {
+  "sig": "VIA LUIGI RUSSOLO 9, 20138 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_954a5db46b59eb": {
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_7938e37d14cbbd": {
+  "sig": "STRADA DELLE CACCE, 91, 10135 TORINO TO, ITALY|ok|Torino|Piemonte",
+  "lat": 45.01488,
+  "lng": 7.64021,
+  "precision": "address"
+ },
+ "irf_ef18a81f0ba652": {
+  "sig": "VIA IN² – INSQUARED HOLDING SRL VIA CUORE IMMACOLATO DI MARIA 12, 20141 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_f4fbf6b2198f58": {
+  "sig": "||Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_fd6110f0146fe9": {
+  "sig": "PIAZZA SAN CARLO, 156, 10121 TORINO TO, ITALY|ok|Torino|Piemonte",
+  "lat": 45.06792,
+  "lng": 7.68272,
+  "precision": "address"
+ },
+ "irf_d4aa53c506af82": {
+  "sig": "VIA AMPERE 61/A, 20154 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_415ea11ac22c90": {
+  "sig": "VIA PADRICIANO 99, 34149 TRIESTE TS, ITALY|ok|Trieste|Friuli-Venezia Giulia",
+  "lat": 45.6493,
+  "lng": 13.8158,
+  "precision": "address"
+ },
+ "irf_86d5bece0030ca": {
+  "sig": "VIA NUBI DI MAGELLANO, 30, 42123 REGGIO NELL'EMILIA RE|ok|Reggio nell'Emilia|Emilia-Romagna",
+  "lat": 44.68642,
+  "lng": 10.59796,
+  "precision": "address"
+ },
+ "irf_ae8b66305f989a": {
+  "sig": "VIA GIOVANNI BONANNO 47, 90143 PALERMO|unparsed|Palermo|Sicilia",
+  "lat": 38.11123,
+  "lng": 13.35244,
+  "precision": "city"
+ },
+ "irf_0b874395873cbe": {
+  "sig": "CORSO VITTORIO EMANUELE II 6, 10123 TORINO|unparsed|Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_e8a8fc1c1b4f1f": {
+  "sig": "VIALE LIEGI, 26, 00198 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.92102,
+  "lng": 12.4966,
+  "precision": "address"
+ },
+ "irf_8fbf80b985416b": {
+  "sig": "STRADA DELLO STABILIMENTO, 05035 NARNI TR, ITALY|ok|Narni|Umbria",
+  "lat": 42.50029,
+  "lng": 12.48212,
+  "precision": "address"
+ },
+ "irf_e3de828c79fb9a": {
+  "sig": "VIALE DEL LAVORO 8, 37135 VERONA|unparsed|Verona|Veneto",
+  "lat": 45.4385,
+  "lng": 10.99241,
+  "precision": "city"
+ },
+ "irf_6038d59a1745b5": {
+  "sig": "VIA BREMBO 27, 20139 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.4445,
+  "lng": 9.20724,
+  "precision": "address"
+ },
+ "irf_b52408b1d711e7": {
+  "sig": "VIA EMILIA 155, 47921 RIMINI RN|ok|Rimini|Emilia-Romagna",
+  "lat": 44.07196,
+  "lng": 12.52646,
+  "precision": "address"
+ },
+ "irf_4a369eef6d555c": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_4792c1bd9bc2d3": {
+  "sig": "||Genova|Liguria",
+  "lat": 44.40726,
+  "lng": 8.93386,
+  "precision": "city"
+ },
+ "irf_0acca611c34fc8": {
+  "sig": "VIA DELLA LUNGARA 233, 00165 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.8925,
+  "lng": 12.46755,
+  "precision": "address"
+ },
+ "irf_d1330637964823": {
+  "sig": "RIVACY (GDPR) ITWIIN A.P.S. ETS STR. PROV. PER CASAMASSIMA KM 3, 70010 VALENZANO BA|ok|Valenzano|Puglia",
+  "lat": 41.04533,
+  "lng": 16.88509,
+  "precision": "city"
+ },
+ "irf_8b656b31e05ba9": {
+  "sig": "VIA CARLO BO 1, 20143 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_0922c499067601": {
+  "sig": "VIA DELLA BARCHETTA 1, 60035 JESI (AN)|unparsed|Jesi|Marche",
+  "lat": 43.52337,
+  "lng": 13.25602,
+  "precision": "city"
+ },
+ "irf_be55747ccb3801": {
+  "sig": "VIA DELL’UNIONE 1, 20123 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.46243,
+  "lng": 9.18715,
+  "precision": "address"
+ },
+ "irf_86a2c51a0f9086": {
+  "sig": "VIA VITO VOLTERRA 7, 60123 ANCONA|unparsed|Ancona|Marche",
+  "lat": 43.61701,
+  "lng": 13.5171,
+  "precision": "city"
+ },
+ "irf_67f891a72924d7": {
+  "sig": "VIA MASINI, 40/2, 40126 BOLOGNA BO, ITALY|ok|Bologna|Emilia-Romagna",
+  "lat": 44.52827,
+  "lng": 11.22777,
+  "precision": "address"
+ },
+ "irf_c4001f32c53648": {
+  "sig": "VIA FATEBENEFRATELLI 9, 20121 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_98ae030f1c86c3": {
+  "sig": "VIA ALESSANDRO MANZONI, 12, 20121 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46847,
+  "lng": 9.19178,
+  "precision": "address"
+ },
+ "irf_c5c72f37f9d170": {
+  "sig": "VIA SANTA CROCE, 26, 38122 TRENTO TN|ok|Trento|Trentino-Alto Adige",
+  "lat": 46.0643,
+  "lng": 11.12326,
+  "precision": "address"
+ },
+ "irf_d9adb39e6880c9": {
+  "sig": "VIA GOFFREDO CASALIS 35, 10143 TORINO TO|ok|Torino|Piemonte",
+  "lat": 45.07648,
+  "lng": 7.65868,
+  "precision": "address"
+ },
+ "irf_7221ada24dc09c": {
+  "sig": "VIA MARCO AURELIO, 26 A, 00184 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.88819,
+  "lng": 12.49564,
+  "precision": "address"
+ },
+ "irf_f65037732a7e3e": {
+  "sig": "CORSO DI PORTA ROMANA, 61, 20122 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.45669,
+  "lng": 9.19498,
+  "precision": "address"
+ },
+ "irf_494a42d1177ccc": {
+  "sig": "VIA GUATTANI 9, 00161 ROMA|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_07a6932a03def0": {
+  "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_46e1210bf42754": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_95d5c565251dc9": {
+  "sig": "VIA GAETANO MALASOMA, 26, 56121 PISA PI, ITALY|ok|Pisa|Toscana",
+  "lat": 43.68459,
+  "lng": 10.43992,
+  "precision": "address"
+ },
+ "irf_f592e832790d65": {
+  "sig": "TORINO, ITALY|unparsed|Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_53e976af07f29d": {
+  "sig": "VICOLO CARMELITANI SCALZI 1, 37122 VERONA|unparsed|Verona|Veneto",
+  "lat": 45.4385,
+  "lng": 10.99241,
+  "precision": "city"
+ },
+ "irf_1a5743b2134772": {
+  "sig": "VIA ALESSANDRO MANZONI 21, 20121 MILAN, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_289d466eece9c4": {
+  "sig": "||Fisciano|Campania",
+  "lat": 40.77281,
+  "lng": 14.79944,
+  "precision": "city"
+ },
+ "irf_bfe1f98e9bf1dd": {
+  "sig": "GALLERIA SPAGNA, 35, 35127 PADOVA PD|ok|Padova|Veneto",
+  "lat": 45.38887,
+  "lng": 11.92774,
+  "precision": "address"
+ },
+ "irf_57725c4d36557d": {
+  "sig": "||Varese|Lombardia",
+  "lat": 45.81755,
+  "lng": 8.82635,
+  "precision": "city"
+ },
+ "irf_8df6ae66c90777": {
+  "sig": "VIA NOMENTANA 216, 00162 ROMA|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_b6cf6a89f6b7f2": {
+  "sig": "VIA NOMENTANA 216, 00162 ROMA|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_19949ce95b5776": {
+  "sig": "VIA G. MATTEOTTI 21, BOLOGNA|unparsed|Bologna|Emilia-Romagna",
+  "lat": 44.49382,
+  "lng": 11.34263,
+  "precision": "city"
+ },
+ "irf_6a74a560ffd34b": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_c60f99384bf873": {
+  "sig": "VIA NICCOLÒ TOMMASEO 77, 35131 PADOVA PD|ok|Padova|Veneto",
+  "lat": 45.41232,
+  "lng": 11.8939,
+  "precision": "address"
+ },
+ "irf_9b526c3dea385f": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_e84730bdfc53fa": {
+  "sig": "VIA DE’ BURRÒ, 147, 00186 ROMA RM|ok|Roma|Lazio",
+  "lat": 41.89953,
+  "lng": 12.47974,
+  "precision": "address"
+ },
+ "irf_191af39b990789": {
+  "sig": "CORSO CASTELFIDARDO, 30A, 10129 TORINO TO, ITALY|ok|Torino|Piemonte",
+  "lat": 45.06525,
+  "lng": 7.65779,
+  "precision": "address"
+ },
+ "irf_032118186eeb8f": {
+  "sig": "VIA PRÀ DI RISI, 5B, 33080 ZOPPOLA PN|ok|Zoppola|Friuli-Venezia Giulia",
+  "lat": 45.95779,
+  "lng": 12.73588,
+  "precision": "address"
+ },
+ "irf_da53db059f2661": {
+  "sig": "||Bologna|Emilia-Romagna",
+  "lat": 44.49382,
+  "lng": 11.34263,
+  "precision": "city"
+ },
+ "irf_915da124300075": {
+  "sig": "VIA SANTA MARTA 19, 20123 MILAN, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_d2f34aea0c1e90": {
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_33b63369443a92": {
+  "sig": "PIAZZA CASTELLO, 26, 20121 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.47175,
+  "lng": 9.18083,
+  "precision": "address"
+ },
+ "irf_cd8e838b3a5179": {
+  "sig": "VIA SILVIO PELLICO 8, 62012 CIVITANOVA MARCHE (MC)|unparsed|Civitanova Marche|Marche",
+  "lat": 43.30552,
+  "lng": 13.72293,
+  "precision": "city"
+ },
+ "irf_d01bf521a76572": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_f3f0496561d2e4": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_9f78d267fbaede": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_725544de96fa7e": {
+  "sig": "CORSO XXII MARZO 19, 20129 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_ea438bc706b999": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_3da3638e260834": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_1e17828ac00b51": {
+  "sig": "VIA CASTIGLIONE, 136, 40136 BOLOGNA BO|ok|Bologna|Emilia-Romagna",
+  "lat": 44.48321,
+  "lng": 11.34886,
+  "precision": "address"
+ },
+ "irf_c0da1b47b23361": {
+  "sig": "PIAZZA CITTÀ DI LOMBARDIA N. 1, 20124 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.48672,
+  "lng": 9.19606,
+  "precision": "address"
+ },
+ "irf_d9704c83c98c7e": {
+  "sig": "||Campobasso|Molise",
+  "lat": 41.55979,
+  "lng": 14.66027,
+  "precision": "city"
+ },
+ "irf_c4f53dc8bbf3da": {
+  "sig": "VIA CORTE DEI MESAGNESI 30, 73100 LECCE|unparsed|Lecce|Puglia",
+  "lat": 40.35704,
+  "lng": 18.17185,
+  "precision": "city"
+ },
+ "irf_afb48ebe2d4488": {
+  "sig": "VIA GIAMPIETRINO 24, 20156 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.50334,
+  "lng": 9.15277,
+  "precision": "address"
+ },
+ "irf_0108f570d99f3b": {
+  "sig": "VIA FRANCESCO SELMI 15, 41121 MODENA|unparsed|Modena|Emilia-Romagna",
+  "lat": 44.64589,
+  "lng": 10.92557,
+  "precision": "city"
+ },
+ "irf_cd3baf525f5aa4": {
+  "sig": "PIAZZA MADONNA DELLA NEVE 8, 50122 FIRENZE|unparsed|Firenze|Toscana",
+  "lat": 43.7698,
+  "lng": 11.25564,
+  "precision": "city"
+ },
+ "irf_e55527a9913415": {
+  "sig": "||Napoli|Campania",
+  "lat": 40.83588,
+  "lng": 14.24877,
+  "precision": "city"
+ },
+ "irf_65834c3e23d33f": {
+  "sig": "VIA SILE 41, 31056 RONCADE TV, ITALY|ok|Roncade|Veneto",
+  "lat": 45.56461,
+  "lng": 12.42801,
+  "precision": "address"
+ },
+ "irf_7cfcd6a0ff0a0c": {
+  "sig": "VIA DEL FONDITORE, 10, 40138 BOLOGNA BO|ok|Bologna|Emilia-Romagna",
+  "lat": 44.50245,
+  "lng": 11.40441,
+  "precision": "address"
+ },
+ "irf_b7209736d1d832": {
+  "sig": "||Pavia|Lombardia",
+  "lat": 45.186,
+  "lng": 9.15464,
+  "precision": "city"
+ },
+ "irf_519e682bf4d7fa": {
+  "sig": "VIA ALLORO 64, 90133 PALERMO PA|ok|Palermo|Sicilia",
+  "lat": 38.11549,
+  "lng": 13.36822,
+  "precision": "address"
+ },
+ "irf_3dc016556c10c3": {
+  "sig": "||Ancona|Marche",
+  "lat": 43.61701,
+  "lng": 13.5171,
+  "precision": "city"
+ },
+ "irf_7e69a72ec8867a": {
+  "sig": "VIA BOITO, 8, 20121 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46841,
+  "lng": 9.1879,
+  "precision": "address"
+ },
+ "irf_38c9ab66d28f15": {
+  "sig": "VIA GIACOMO PERONI 452, 00131 ROMA (RM)|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_95ef8e7877655f": {
+  "sig": "GALLERIA PASSARELLA, 2, 20122 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.46546,
+  "lng": 9.19691,
+  "precision": "address"
+ },
+ "irf_1631702962f984": {
+  "sig": "FORO BONAPARTE, 22 MILANO ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_264a7b160fde80": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_243c0cc7a3eb5e": {
+  "sig": "MILANO, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_34e64d835d8614": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_4ef6f5e336e05a": {
+  "sig": "BORGO GROTTA GIGANTE 42/C, 34010 SGONICO TS|ok|Sgonico|Friuli-Venezia Giulia",
+  "lat": 45.70946,
+  "lng": 13.76391,
+  "precision": "address"
+ },
+ "irf_a08f003d14afdd": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_29cd9d7ed06a25": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_3ffbdeb2362e06": {
+  "sig": "VIALE BUON PASTORE, 43, 41124 MODENA MO|ok|Modena|Emilia-Romagna",
+  "lat": 44.63866,
+  "lng": 10.92286,
+  "precision": "address"
+ },
+ "irf_4d9e54ea1e2a5d": {
+  "sig": "VIALE MICHELANGIOLO, 5, 50125 FIRENZE FI, ITALY|ok|Firenze|Toscana",
+  "lat": 43.75919,
+  "lng": 11.26951,
+  "precision": "address"
+ },
+ "irf_7b41d8a8da269d": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_441468b1f9ceef": {
+  "sig": "VIA DON CARLO BOLOGNINI, 12, 24125 BERGAMO BG, ITALY|ok|Bergamo|Lombardia",
+  "lat": 45.69449,
+  "lng": 9.66987,
+  "precision": "city"
+ },
+ "irf_5a5cb35dab9303": {
+  "sig": "VIA LAMBRUSCHINI 4B - EDIFICIO, 26B, 20156 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_2064f60c660443": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_766bedb8da34b4": {
+  "sig": "CORSO MASSIMO D'AZEGLIO 8, 10126 TORINO TO|ok|Torino|Piemonte",
+  "lat": 45.0584,
+  "lng": 7.68692,
+  "precision": "address"
+ },
+ "irf_3aafb632932c8c": {
+  "sig": "VIA RUGGERO BOSCOVICH, 31, 20124 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.48138,
+  "lng": 9.20502,
+  "precision": "address"
+ },
+ "irf_229e76397f75e9": {
+  "sig": "VIA SAN NICOLÒ 42, 31100 TREVISO|unparsed|Treviso|Veneto",
+  "lat": 45.66585,
+  "lng": 12.24554,
+  "precision": "city"
+ },
+ "irf_e80b5eaffa5741": {
+  "sig": "ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_f99b484a02ef10": {
+  "sig": "VIA UNIVERSITÀ, 12 - I, 43121 PARMA PR, ITALY|ok|Parma|Emilia-Romagna",
+  "lat": 44.80153,
+  "lng": 10.32798,
+  "precision": "city"
+ },
+ "irf_a3e4bab3df7a34": {
+  "sig": "VIA FRANCESCO CRISPI, 90, 00187 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.90545,
+  "lng": 12.48593,
+  "precision": "address"
+ },
+ "irf_c443ca727af8d9": {
+  "sig": "LINIENSTRASSE 40, 10119 BERLIN, GERMANY|unparsed|Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_0c7ab645fee864": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_a394477ed2c212": {
+  "sig": "VIALE PIERO E ALBERTO PIRELLI 25, 20126 MILANO, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_7035a7b5b7b518": {
+  "sig": "VIA MONDADORI, 1, 20054 SEGRATE MI|ok|Segrate|Lombardia",
+  "lat": 45.47484,
+  "lng": 9.2989,
+  "precision": "address"
+ },
+ "irf_6f53b477c6bf5c": {
+  "sig": "||Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_55b5b0aa3d1635": {
+  "sig": "||Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_563d9077ba99be": {
+  "sig": "PIAZZA LEONARDO DA VINCI 32, 20133 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_43be3a240a8d14": {
+  "sig": "||Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_6194d35ed982c6": {
+  "sig": "VIA DELLA CHIESA XXXII TRAV. I 231, SORBANO DEL GIUDICE, 55100 LUCCA|unparsed|Lucca|Toscana",
+  "lat": 43.84284,
+  "lng": 10.50288,
+  "precision": "city"
+ },
+ "irf_f58d75d4878978": {
+  "sig": "||Pordenone|Friuli-Venezia Giulia",
+  "lat": 45.95625,
+  "lng": 12.65972,
+  "precision": "city"
+ },
+ "irf_7054c3b517708b": {
+  "sig": "VIALE RINALDO PIAGGIO, 32, 56025 PONTEDERA PI, ITALY|ok|Pontedera|Toscana",
+  "lat": 43.66159,
+  "lng": 10.62806,
+  "precision": "address"
+ },
+ "irf_6806812d4408b0": {
+  "sig": "VIALE EUROPA, 190, 00144 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.83051,
+  "lng": 12.46806,
+  "precision": "address"
+ },
+ "irf_7ec3f67d1d8fe0": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_27ea1a83d13c74": {
+  "sig": "VIA DURINI 24, 20122 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.46525,
+  "lng": 9.19847,
+  "precision": "address"
+ },
+ "irf_9bd63bb3680328": {
+  "sig": "||Rovereto|Trentino-Alto Adige",
+  "lat": 45.88655,
+  "lng": 11.04524,
+  "precision": "city"
+ },
+ "irf_019bf1b57011a7": {
+  "sig": "VIA FLAMINIA 215, 00196 ROMA RM|ok|Roma|Lazio",
+  "lat": 41.92222,
+  "lng": 12.47149,
+  "precision": "address"
+ },
+ "irf_0fc6c149e98692": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_4935d8ec7252a3": {
+  "sig": "VIA CARLO GOMES 4, 20131 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.48376,
+  "lng": 9.21157,
+  "precision": "address"
+ },
+ "irf_34b3f82b9a7564": {
+  "sig": "||Rovereto|Trentino-Alto Adige",
+  "lat": 45.88655,
+  "lng": 11.04524,
+  "precision": "city"
+ },
+ "irf_4bd3aa47392a41": {
+  "sig": "VIA TURATI 40, 20121 MILANO, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_fdb44cec08f304": {
+  "sig": "|||Puglia",
+  "lat": 40.98425,
+  "lng": 16.621,
+  "precision": "region"
+ },
+ "irf_558e4e8af888a4": {
+  "sig": "VIA DELLE DALIE, 70026 MODUGNO (BARI)|unparsed|Bari|Puglia",
+  "lat": 41.12578,
+  "lng": 16.86203,
+  "precision": "city"
+ },
+ "irf_1ed3923f55399c": {
+  "sig": "|||Puglia",
+  "lat": 40.98425,
+  "lng": 16.621,
+  "precision": "region"
+ },
+ "irf_10772a155e8091": {
+  "sig": "VIA NAZIONALE 24, 70128 BARI BA|ok|Bari|Puglia",
+  "lat": 41.15081,
+  "lng": 16.77925,
+  "precision": "address"
+ },
+ "irf_c25906718662f8": {
+  "sig": "VIA JACOPO PALMA, 16, 20146 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.46507,
+  "lng": 9.14061,
+  "precision": "address"
+ },
+ "irf_34db593a2bf7bf": {
+  "sig": "VIA LAVORATORI VITTIME DEL COL DU MONT 24, 11100 AOSTA AO, ITALY|ok|Aosta|Valle d'Aosta",
+  "lat": 45.73731,
+  "lng": 7.3204,
+  "precision": "city"
+ },
+ "irf_c28e28aa0b158d": {
+  "sig": "||Villasanta|Lombardia",
+  "lat": 45.60415,
+  "lng": 9.29991,
+  "precision": "city"
+ },
+ "irf_404ff048c1336e": {
+  "sig": "VIALE G. MARCONI, 157, 65126 PESCARA PE|ok|Pescara|Abruzzo",
+  "lat": 42.46961,
+  "lng": 14.20593,
+  "precision": "city"
+ },
+ "irf_5377e712994502": {
+  "sig": "||Potenza|Basilicata",
+  "lat": 40.6384,
+  "lng": 15.80221,
+  "precision": "city"
+ },
+ "irf_0eefab8528a1e1": {
+  "sig": "||Catanzaro|Calabria",
+  "lat": 38.90764,
+  "lng": 16.59605,
+  "precision": "city"
+ },
+ "irf_8f6564e258942c": {
+  "sig": "PIAZZA E. DE NICOLA, 46, 80139 NAPOLI NA, ITALY|ok|Napoli|Campania",
+  "lat": 40.83588,
+  "lng": 14.24877,
+  "precision": "city"
+ },
+ "irf_44b219ff7dbc48": {
+  "sig": "||Bologna|Emilia-Romagna",
+  "lat": 44.49382,
+  "lng": 11.34263,
+  "precision": "city"
+ },
+ "irf_d66abe99622f93": {
+  "sig": "||Trieste|Friuli-Venezia Giulia",
+  "lat": 45.64965,
+  "lng": 13.77728,
+  "precision": "city"
+ },
+ "irf_3af9e67e8f1369": {
+  "sig": "VIA MARCO AURELIO, 26 A, 00184 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.88819,
+  "lng": 12.49564,
+  "precision": "address"
+ },
+ "irf_f2389e9dfc5183": {
+  "sig": "PIAZZA DE FERRARI 1, 16121 GENOVA GE|ok|Genova|Liguria",
+  "lat": 44.40721,
+  "lng": 8.93472,
+  "precision": "address"
+ },
+ "irf_a1dae59f1bcd17": {
+  "sig": "PIAZZA CITTÀ DI LOMBARDIA, 1, 20124 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.48604,
+  "lng": 9.19596,
+  "precision": "address"
+ },
+ "irf_54bfa9fa83b851": {
+  "sig": "||Ancona|Marche",
+  "lat": 43.61701,
+  "lng": 13.5171,
+  "precision": "city"
+ },
+ "irf_59e13e44871f3b": {
+  "sig": "||Campobasso|Molise",
+  "lat": 41.55979,
+  "lng": 14.66027,
+  "precision": "city"
+ },
+ "irf_59eaef8cc668fd": {
+  "sig": "PIAZZA PIEMONTE 1, 10127 TORINO TO|ok|Torino|Piemonte",
+  "lat": 45.02464,
+  "lng": 7.66344,
+  "precision": "address"
+ },
+ "irf_dbc21275e17650": {
+  "sig": "VIA GIULIO PETRONI 15/F.1, 70124 BARI BA|ok|Bari|Puglia",
+  "lat": 41.09151,
+  "lng": 16.86594,
+  "precision": "address"
+ },
+ "irf_b4ca280cf9238a": {
+  "sig": "VIA SAN SALVATORE DA HORTA 2, 09124 CAGLIARI CA, ITALY|ok|Cagliari|Sardegna",
+  "lat": 39.21499,
+  "lng": 9.11653,
+  "precision": "address"
+ },
+ "irf_5900eaf2006e06": {
+  "sig": "||Palermo|Sicilia",
+  "lat": 38.11123,
+  "lng": 13.35244,
+  "precision": "city"
+ },
+ "irf_2a370593f81b06": {
+  "sig": "||Firenze|Toscana",
+  "lat": 43.7698,
+  "lng": 11.25564,
+  "precision": "city"
+ },
+ "irf_da6571ffa0f760": {
+  "sig": "||Trento|Trentino-Alto Adige",
+  "lat": 46.06642,
+  "lng": 11.12576,
+  "precision": "city"
+ },
+ "irf_691914364528d3": {
+  "sig": "||Perugia|Umbria",
+  "lat": 43.11196,
+  "lng": 12.38901,
+  "precision": "city"
+ },
+ "irf_bd30978e49dc80": {
+  "sig": "VIA FESTAZ, 22, 11100 AOSTA AO, ITALY|ok|Aosta|Valle d'Aosta",
+  "lat": 45.73731,
+  "lng": 7.3204,
+  "precision": "city"
+ },
+ "irf_45f92b942da26d": {
+  "sig": "VIA DELLE INDUSTRIE, 19/D, 30175 VENEZIA, ITALY|unparsed|Venezia|Veneto",
+  "lat": 45.43719,
+  "lng": 12.33459,
+  "precision": "city"
+ },
+ "irf_0912f60446b435": {
+  "sig": "VIA VENETO, 33, 00187 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.90557,
+  "lng": 12.48817,
+  "precision": "address"
+ },
+ "irf_ea6a344e27604d": {
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_e8f7011234267f": {
+  "sig": "PIAZZALE CADORNA 2, MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_1fe875e7b1c490": {
+  "sig": "CORSO BRESCIA 39, 10152 TORINO|unparsed|Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_b1a63e9bb7c70d": {
+  "sig": "VIA PRIVATA OSLAVIA 7, 20134 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_a0acf884f1a417": {
+  "sig": "VIA BORGONUOVO 14, 20121 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_d07b046c5921e0": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_34629ae2e6c6e3": {
+  "sig": "VIA CASSIA, 931, 00189 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.97212,
+  "lng": 12.43054,
+  "precision": "address"
+ },
+ "irf_dac91753dacabb": {
+  "sig": "VIA ALVISE CADAMOSTO 14, ROMA|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_5f8b8af5b1dd1a": {
+  "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_f531d9b5b01704": {
+  "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_fa86650b5d89d2": {
+  "sig": "VIA PAOLO SACCHI 58, 10128 TORINO|unparsed|Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_6991de4f0a241f": {
+  "sig": "VIA MONTE NAPOLEONE 21, MILANO (), 20121 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.46898,
+  "lng": 9.19421,
+  "precision": "address"
+ },
+ "irf_7d9d5f110e5a7c": {
+  "sig": "||Bologna|Emilia-Romagna",
+  "lat": 44.49382,
+  "lng": 11.34263,
+  "precision": "city"
+ },
+ "irf_a33cfbf9421438": {
+  "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_838210dbc067ec": {
+  "sig": "||Pula|Sardegna",
+  "lat": 39.00743,
+  "lng": 9.00165,
+  "precision": "city"
+ },
+ "irf_9eda6df54fc05e": {
+  "sig": "||Padova|Veneto",
+  "lat": 45.39844,
+  "lng": 11.89568,
+  "precision": "city"
+ },
+ "irf_60ef6366a1286a": {
+  "sig": "VIA DELLE MANTELLATE 3, 50129 FIRENZE FI|ok|Firenze|Toscana",
+  "lat": 43.78215,
+  "lng": 11.25956,
+  "precision": "address"
+ },
+ "irf_b482130bb5003e": {
+  "sig": "VIA QUINTINO SELLA 23, 13900 BIELLA BI, ITALY|ok|Biella|Piemonte",
+  "lat": 45.56007,
+  "lng": 8.09105,
+  "precision": "address"
+ },
+ "irf_5b691e516dce22": {
+  "sig": "ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_49e3f75fd63389": {
+  "sig": "CORSO DI PORTA VIGENTINA 13, 20122 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.45462,
+  "lng": 9.19592,
+  "precision": "address"
+ },
+ "irf_cfc0d42bd0ad47": {
+  "sig": "VIA MERAVIGLI 2, 20123 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_0e7d13380e50e9": {
+  "sig": "VIA CAVOUR 2, 22074 LOMAZZO CO|ok|Lomazzo|Lombardia",
+  "lat": 45.69742,
+  "lng": 9.03564,
+  "precision": "address"
+ },
+ "irf_42b165585b6e17": {
+  "sig": "VIA SANTA MARGHERITA 4, 09124 CAGLIARI CA, ITALY|ok|Cagliari|Sardegna",
+  "lat": 39.21833,
+  "lng": 9.11349,
+  "precision": "address"
+ },
+ "irf_4e7cd6c2159ac6": {
+  "sig": "VIA MONTELLO, 18, 23895 NIBIONNO LC, ITALY|ok|Nibionno|Lombardia",
+  "lat": 45.75788,
+  "lng": 9.26873,
+  "precision": "address"
+ },
+ "irf_a8274a24779d5b": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_951216126cc0d4": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_9b5786833b964a": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_7294a2916b2bbf": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_16aac2db6ff875": {
+  "sig": "VIA BARUFFALDI N. 22, 44121 FERRARA FE|ok|Ferrara|Emilia-Romagna",
+  "lat": 44.8375,
+  "lng": 11.61776,
+  "precision": "address"
+ },
+ "irf_bc5e18109d20fa": {
+  "sig": "||Potenza|Basilicata",
+  "lat": 40.6384,
+  "lng": 15.80221,
+  "precision": "city"
+ },
+ "irf_a5b324a1cb27fa": {
+  "sig": "PIAZZA DE FERRARI 1, 16121 GENOVA GE|ok|Genova|Liguria",
+  "lat": 44.40721,
+  "lng": 8.93472,
+  "precision": "address"
+ },
+ "irf_5540d29008b137": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_ed99d0fb4d1ae7": {
+  "sig": "||San Donato Milanese|Lombardia",
+  "lat": 45.41807,
+  "lng": 9.27165,
+  "precision": "city"
+ },
+ "irf_88f356fbcffa0a": {
+  "sig": "||Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_e924eed9a56efd": {
+  "sig": "VIA VARESE 16B, 00185 ROMA RM|ok|Roma|Lazio",
+  "lat": 41.90348,
+  "lng": 12.50485,
+  "precision": "address"
+ },
+ "irf_11e6c1e20548ce": {
+  "sig": "VIA CANTONI, 2/2, 42016 GUASTALLA RE, ITALY|ok|Guastalla|Emilia-Romagna",
+  "lat": 44.9205,
+  "lng": 10.65465,
+  "precision": "address"
+ },
+ "irf_6203f1b0d674e6": {
+  "sig": "VIA LOCATELLI 4, 20124 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_f220f4c95bb007": {
+  "sig": "VIA FILODRAMMATICI, 10, 20121 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.46764,
+  "lng": 9.18801,
+  "precision": "address"
+ },
+ "irf_21de3bb5f6f90a": {
+  "sig": "VIA CASSA DI RISPARMIO, 12 I, 39100 BOLZANO BZ, ITALY|ok|Bolzano|Trentino-Alto Adige",
+  "lat": 46.50078,
+  "lng": 11.3495,
+  "precision": "address"
+ },
+ "irf_49f18dd64e08e3": {
+  "sig": "VIA DEL PONTE ALLE MOSSE 32-38 ROSSO, 50144 FIRENZE FI, ITALY|ok|Firenze|Toscana",
+  "lat": 43.7698,
+  "lng": 11.25564,
+  "precision": "city"
+ },
+ "irf_f697fb9000e460": {
+  "sig": "VIA ROMANELLO DA FORLI 25, 00176 ROMA|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_a961cc50721e83": {
+  "sig": "PIAZZA DELL'ABBADIA 1/2, SIENA|unparsed|Siena|Toscana",
+  "lat": 43.31855,
+  "lng": 11.33165,
+  "precision": "city"
+ },
+ "irf_10116f1aa484d5": {
+  "sig": "VIA PICCINNI, 182, 70121 BARI BA, ITALY|ok|Bari|Puglia",
+  "lat": 41.00181,
+  "lng": 16.80052,
+  "precision": "address"
+ },
+ "irf_eb2d60b1e801aa": {
+  "sig": "VIA BRUINO 24, 10138 TORINO TO|ok|Torino|Piemonte",
+  "lat": 45.07408,
+  "lng": 7.65486,
+  "precision": "address"
+ },
+ "irf_3598d0b82397f6": {
+  "sig": "VIALE TUNISIA 22, 20124 MILAN, ITALY.|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_5fd68fc51c6337": {
+  "sig": "PIAZZA LUIGI DA PORTO, 20, 35129 PADOVA PD|ok|Padova|Veneto",
+  "lat": 45.41094,
+  "lng": 11.90135,
+  "precision": "address"
+ },
+ "irf_b1b1818762ed2b": {
+  "sig": "||Potenza|Basilicata",
+  "lat": 40.6384,
+  "lng": 15.80221,
+  "precision": "city"
+ },
+ "irf_65f1b226a1f345": {
+  "sig": "||Rende|Calabria",
+  "lat": 39.33199,
+  "lng": 16.18438,
+  "precision": "city"
+ },
+ "irf_137a9a5961aa28": {
+  "sig": "||Napoli|Campania",
+  "lat": 40.83588,
+  "lng": 14.24877,
+  "precision": "city"
+ },
+ "irf_b5d976534e3c74": {
+  "sig": "||Bologna|Emilia-Romagna",
+  "lat": 44.49382,
+  "lng": 11.34263,
+  "precision": "city"
+ },
+ "irf_3a9d209f9877b4": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_d8c851f8c8c9b0": {
+  "sig": "PIAZZA CAVOUR 19/F, 62032 CAMERINO MC|ok|Camerino|Marche",
+  "lat": 43.1357,
+  "lng": 13.06827,
+  "precision": "address"
+ },
+ "irf_6285a229eadf58": {
+  "sig": "CORSO CASTELFIDARDO 30/A, 10129 TORINO TO|ok|Torino|Piemonte",
+  "lat": 45.06525,
+  "lng": 7.65779,
+  "precision": "address"
+ },
+ "irf_6f3dcea2a5515c": {
+  "sig": "PIAZZA UMBERTO I, 70121 BARI BA|ok|Bari|Puglia",
+  "lat": 41.1206,
+  "lng": 16.86907,
+  "precision": "address"
+ },
+ "irf_072521e95583fe": {
+  "sig": "||Firenze|Toscana",
+  "lat": 43.7698,
+  "lng": 11.25564,
+  "precision": "city"
+ },
+ "irf_3f833d58793d93": {
+  "sig": "||Padova|Veneto",
+  "lat": 45.39844,
+  "lng": 11.89568,
+  "precision": "city"
+ },
+ "irf_eb57b0f6754616": {
+  "sig": "VIA PO 16/B, 00198 ROMA|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_82067859f1b82c": {
+  "sig": "VIA BASTIA 4, 20139 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_0593c2a201186f": {
+  "sig": "||Ancona|Marche",
+  "lat": 43.61701,
+  "lng": 13.5171,
+  "precision": "city"
+ },
+ "irf_35b1249fec67d2": {
+  "sig": "RENNSTALLWEG 7, MERANO|unparsed|Merano|Trentino-Alto Adige",
+  "lat": 46.67135,
+  "lng": 11.16463,
+  "precision": "city"
+ },
+ "irf_962c0406f483e3": {
+  "sig": "VIA BRUINO 24, 10138 TORINO TO|ok|Torino|Piemonte",
+  "lat": 45.07408,
+  "lng": 7.65486,
+  "precision": "address"
+ },
+ "irf_9ad1abdd3f8610": {
+  "sig": "||Padova|Veneto",
+  "lat": 45.39844,
+  "lng": 11.89568,
+  "precision": "city"
+ },
+ "irf_b368f7dd9fbaf9": {
+  "sig": "PIAZZA CESARE BATTISTI 1, 70121 BARI|unparsed|Bari|Puglia",
+  "lat": 41.12578,
+  "lng": 16.86203,
+  "precision": "city"
+ },
+ "irf_5be417142e6e28": {
+  "sig": "CALLE DE LA TRAVESÍA, 15B, 46024 MOGLIA MN|ok|Moglia|Lombardia",
+  "lat": 44.93717,
+  "lng": 10.91339,
+  "precision": "city"
+ },
+ "irf_d40b588c2d4bce": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_186a9486baa0d2": {
+  "sig": "VIA POLIDORO DA CARAVAGGIO 30B, 20156 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_e9710807b05ec6": {
+  "sig": "VIA MARCO AURELIO, 26 A, 00184 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.88819,
+  "lng": 12.49564,
+  "precision": "address"
+ },
+ "irf_c86d1c39907ffc": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_19539f7433bbb4": {
+  "sig": "VIA MAESTRI DEL LAVORO 8/A, 05100 TERNI TR, ITALY|ok|Terni|Umbria",
+  "lat": 42.55014,
+  "lng": 12.606,
+  "precision": "address"
+ },
+ "irf_61cc26440f77d2": {
+  "sig": "||Padova|Veneto",
+  "lat": 45.39844,
+  "lng": 11.89568,
+  "precision": "city"
+ },
+ "irf_8db1ee2c7b00b8": {
+  "sig": "||Potenza|Basilicata",
+  "lat": 40.6384,
+  "lng": 15.80221,
+  "precision": "city"
+ },
+ "irf_f1177a0caba3d7": {
+  "sig": "VIA SANTA LUCIA 81, 80132 NAPOLI NA, ITALY|ok|Napoli|Campania",
+  "lat": 40.83202,
+  "lng": 14.24979,
+  "precision": "address"
+ },
+ "irf_5a34e526479208": {
+  "sig": "||Ancona|Marche",
+  "lat": 43.61701,
+  "lng": 13.5171,
+  "precision": "city"
+ },
+ "irf_893795a551dc31": {
+  "sig": "VIALE GIACOMO MATTEOTTI 60, 50132 FIRENZE|unparsed|Firenze|Toscana",
+  "lat": 43.7698,
+  "lng": 11.25564,
+  "precision": "city"
+ },
+ "irf_4461186f476273": {
+  "sig": "||Perugia|Umbria",
+  "lat": 43.11196,
+  "lng": 12.38901,
+  "precision": "city"
+ },
+ "irf_86114a2738dc97": {
+  "sig": "|||Umbria",
+  "lat": 42.96592,
+  "lng": 12.49024,
+  "precision": "region"
+ },
+ "irf_a4dda9f008bef0": {
+  "sig": "|||Marche",
+  "lat": 43.34584,
+  "lng": 13.14159,
+  "precision": "region"
+ },
+ "irf_4db58737a7a5fe": {
+  "sig": "PIAZZA DELLE ISTITUZIONI 34/A, 31100 TREVISO TV|ok|Treviso|Veneto",
+  "lat": 45.66752,
+  "lng": 12.22934,
+  "precision": "address"
+ },
+ "irf_4df7e5b049c653": {
+  "sig": "PIAZZA CITTÀ DI LOMBARDIA N. 1, 20124 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.48672,
+  "lng": 9.19606,
+  "precision": "address"
+ },
+ "irf_ed902eb988745a": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_ff45f62ea28708": {
+  "sig": "||Reggio Emilia|Emilia-Romagna",
+  "lat": 44.69784,
+  "lng": 10.6305,
+  "precision": "city"
+ },
+ "irf_7f54f0cec8037d": {
+  "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_c941af061b07fa": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_790ed2632673f3": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_21c342c6924517": {
+  "sig": "VIA PIETRO BUCCI, 87036 RENDE CS|ok|Rende|Calabria",
+  "lat": 39.35428,
+  "lng": 16.22347,
+  "precision": "address"
+ },
+ "irf_d5be3b55207d9b": {
+  "sig": "CORSO CASTELFIDARDO, 22, 10128 TORINO TO, ITALY|ok|Torino|Piemonte",
+  "lat": 45.06669,
+  "lng": 7.65965,
+  "precision": "address"
+ },
+ "irf_5db6f767a1097f": {
+  "sig": "VIA ARDITO DESIO 60, 00131 ROMA|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_826a4d64c77271": {
+  "sig": "VIA PRIMO MAGGIO, 156, 60131 ANCONA AN, ITALY|ok|Ancona|Marche",
+  "lat": 43.56172,
+  "lng": 13.5107,
+  "precision": "address"
+ },
+ "irf_0263b2869cccde": {
+  "sig": "CORSO MAGENTA, 52, 20123 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46578,
+  "lng": 9.17369,
+  "precision": "address"
+ },
+ "irf_9023e588fb764c": {
+  "sig": "VIA VALLE SCRIVIA 2, 00141 ROMA RM|ok|Roma|Lazio",
+  "lat": 41.94355,
+  "lng": 12.52682,
+  "precision": "address"
+ },
+ "irf_413ba218be8e83": {
+  "sig": "VIALE TIZIANO 80, 00196 ROMA|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_597a700c717a78": {
+  "sig": "VIA CARLO ALBERTO DALLA CHIESA 10, 90134 PALERMO|unparsed|Palermo|Sicilia",
+  "lat": 38.11123,
+  "lng": 13.35244,
+  "precision": "city"
+ },
+ "irf_760d5ee09ec860": {
+  "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_dec19bdf1478f2": {
+  "sig": "VIA PONTACCIO 10, 20121 MILANO (MI)|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_8fe21c7735a576": {
+  "sig": "PIAZZA FIERA, 1, 39100 BOLZANO BZ, ITALY|ok|Bolzano|Trentino-Alto Adige",
+  "lat": 46.47276,
+  "lng": 11.32552,
+  "precision": "address"
+ },
+ "irf_ebcde20e041c85": {
+  "sig": "VIA LAGRANGE, 7, 10121 TORINO TO|ok|Torino|Piemonte",
+  "lat": 45.06692,
+  "lng": 7.68356,
+  "precision": "address"
+ },
+ "irf_e781fccec090c5": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_73ed41c4d8d555": {
+  "sig": "||Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_2536384fb9f754": {
+  "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_561e04fc1b8800": {
+  "sig": "||Trento|Trentino-Alto Adige",
+  "lat": 46.06642,
+  "lng": 11.12576,
+  "precision": "city"
+ },
+ "irf_748bd283ef3832": {
+  "sig": "VIA DI GIÙ 8, 48022 LUGO (RA)|unparsed|Lugo|Emilia-Romagna",
+  "lat": 44.4766,
+  "lng": 11.89807,
+  "precision": "city"
+ },
+ "irf_953b48098aee02": {
+  "sig": "VIA CARLO DE CESARE 64, 80132 NAPOLI|unparsed|Napoli|Campania",
+  "lat": 40.83588,
+  "lng": 14.24877,
+  "precision": "city"
+ },
+ "irf_88751ca78108d9": {
+  "sig": "||Perugia|Umbria",
+  "lat": 43.11196,
+  "lng": 12.38901,
+  "precision": "city"
+ },
+ "irf_5bfc182624b445": {
+  "sig": "VIA PALERMO 80/A, PERUGIA PG, ITALY|unparsed|Perugia|Umbria",
+  "lat": 43.11196,
+  "lng": 12.38901,
+  "precision": "city"
+ },
+ "irf_3f9ec809038170": {
+  "sig": "VIA CARLO SPINOLA, 5, 00154 ROMA RM|ok|Roma|Lazio",
+  "lat": 41.8624,
+  "lng": 12.49428,
+  "precision": "address"
+ },
+ "irf_8c6ae88f7dd4b6": {
+  "sig": "||Udine|Friuli-Venezia Giulia",
+  "lat": 46.06346,
+  "lng": 13.23584,
+  "precision": "city"
+ },
+ "irf_fb136d26e90a72": {
+  "sig": "PIAZZA DELLA NUNZIATA 2, 16124 GENOVA GE|ok|Genova|Liguria",
+  "lat": 44.41362,
+  "lng": 8.92818,
+  "precision": "address"
+ },
+ "irf_b46a888db82308": {
+  "sig": "PIAZZA SALLUSTIO 21, 00187 ROMA|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_7b5402cf0aa9a9": {
+  "sig": "VIA STALINGRADO 45, 40128 BOLOGNA, ITALY|unparsed|Bologna|Emilia-Romagna",
+  "lat": 44.49382,
+  "lng": 11.34263,
+  "precision": "city"
+ },
+ "irf_62f8f26d25a74d": {
+  "sig": "PIAZZA GUERRAZZI, 82100 BENEVENTO|unparsed|Benevento|Campania",
+  "lat": 41.12956,
+  "lng": 14.78246,
+  "precision": "city"
+ },
+ "irf_46a138ca9e840b": {
+  "sig": "VIA FESTA DEL PERDONO, 7, 20122 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46068,
+  "lng": 9.19476,
+  "precision": "address"
+ },
+ "irf_2f84f896677512": {
+  "sig": "PIAZZA DELL'ATENEO NUOVO 1, 20126 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_b50c77783cae30": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_2dc9e99cef33b0": {
+  "sig": "VIA GIOVANNI PORZIO, 4 ISOLA B2, 80143 NAPOLI NA|ok|Napoli|Campania",
+  "lat": 40.83588,
+  "lng": 14.24877,
+  "precision": "city"
+ },
+ "irf_9133ce36c89442": {
+  "sig": "VIA MARIA VITTORIA 38, 10123 TORINO TO|ok|Torino|Piemonte",
+  "lat": 45.06521,
+  "lng": 7.69177,
+  "precision": "address"
+ },
+ "irf_08a3b1dc47c029": {
+  "sig": "VIA ORSEOLO 12, 20144 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.45621,
+  "lng": 9.16926,
+  "precision": "address"
+ },
+ "irf_a18cfa5848e766": {
+  "sig": "||Ferrara|Emilia-Romagna",
+  "lat": 44.83727,
+  "lng": 11.61865,
+  "precision": "city"
+ },
+ "irf_da2fe52f8b1598": {
+  "sig": "VIA EUROPA, 2, 25050 PROVAGLIO D'ISEO BS|ok|Provaglio D'Iseo|Lombardia",
+  "lat": 45.62259,
+  "lng": 10.06991,
+  "precision": "address"
+ },
+ "irf_bca6342b7b2d6d": {
+  "sig": "TRAVERSA NORD OVEST DI VIA ANSALDO, CIVITANOVA MARCHE|unparsed|Civitanova Marche|Marche",
+  "lat": 43.30552,
+  "lng": 13.72293,
+  "precision": "city"
+ },
+ "irf_ce5fb1b1f977c3": {
+  "sig": "VIA DELLE INDUSTRIE 13, 30175 VENEZIA MARGHERA|unparsed|Venezia|Veneto",
+  "lat": 45.43719,
+  "lng": 12.33459,
+  "precision": "city"
+ },
+ "irf_d1f0c1d70e69a6": {
+  "sig": "PST VEGA - EDIFICIO LYBRA, VIA DELLE INDUSTRIE 19/D, 30175 MARGHERA, VENEZIA|unparsed|Venezia|Veneto",
+  "lat": 45.43719,
+  "lng": 12.33459,
+  "precision": "city"
+ },
+ "irf_c0062fa2e27dc3": {
+  "sig": "||Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_4e24797ea7001d": {
+  "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_cacc18b1023814": {
+  "sig": "PIAZZALE DI PORTA PIA 116, 00198 ROMA RM|ok|Roma|Lazio",
+  "lat": 41.90989,
+  "lng": 12.50128,
+  "precision": "address"
+ },
+ "irf_de64b3b6ac0311": {
+  "sig": "VIALE LUNIGIANA 23, MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_1422c5d7cd6b10": {
+  "sig": "VIA ALESSANDRIA, 220, 00198 ROMA RM|ok|Roma|Lazio",
+  "lat": 41.91248,
+  "lng": 12.50348,
+  "precision": "address"
+ },
+ "irf_2f160bd501064b": {
+  "sig": "VIA PICALUGA, 11, 20141 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_f7afc7e387067a": {
+  "sig": "VIA VITRUVIO 3, 61032 FANO PU|ok|Fano|Marche",
+  "lat": 43.8452,
+  "lng": 13.01647,
+  "precision": "address"
+ },
+ "irf_a460e4aa2ab346": {
+  "sig": "VIA ZALLONE 19, 40066 PIEVE DI CENTO (BO)|unparsed|Pieve Di Cento|Emilia-Romagna",
+  "lat": 44.71321,
+  "lng": 11.3066,
+  "precision": "city"
+ },
+ "irf_33fbc30a429230": {
+  "sig": "VIALE CASSALA 30, 20143 MILANO|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_f6373cedde43f2": {
+  "sig": "||Torino|Piemonte",
+  "lat": 45.06776,
+  "lng": 7.68249,
+  "precision": "city"
+ },
+ "irf_584ef3dd4eb02f": {
+  "sig": "PIAZZA COSTITUZIONE, 3, 40128 BOLOGNA BO, ITALY|ok|Bologna|Emilia-Romagna",
+  "lat": 44.51214,
+  "lng": 11.36179,
+  "precision": "address"
+ },
+ "irf_6e7cb9c7b155bb": {
+  "sig": "VIA WASHINGTON, 15, 20146 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46431,
+  "lng": 9.15529,
+  "precision": "address"
+ },
+ "irf_85bf1ad259584b": {
+  "sig": "PARIS / MILANO, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_6513da064dc27c": {
+  "sig": "VIA FABIO FILZI 27, 20124 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.48492,
+  "lng": 9.20048,
+  "precision": "address"
+ },
+ "irf_05d8670740e1d1": {
+  "sig": "VIALE DELLE OLIMPIADI 27, 00135 ROMA|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_5b81d52d431080": {
+  "sig": "VIA SAN MARCO 21, 20121 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.47562,
+  "lng": 9.18824,
+  "precision": "address"
+ },
+ "irf_fda7e5a2ee7ca3": {
+  "sig": "LARGO DEI VEGERIO 6/6B, 17100 SAVONA|unparsed|Savona|Liguria",
+  "lat": 44.30803,
+  "lng": 8.48103,
+  "precision": "city"
+ },
+ "irf_c88af1b7930636": {
+  "sig": "MILANO MI, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_495c20ff516f17": {
+  "sig": "VIA UGO BASSI 7, 40121 BOLOGNA BO|ok|Bologna|Emilia-Romagna",
+  "lat": 44.49532,
+  "lng": 11.34043,
+  "precision": "address"
+ },
+ "irf_9366d1e7528d97": {
+  "sig": "FORLÌ, ITALY|unparsed|Forlì|Emilia-Romagna",
+  "lat": 44.22273,
+  "lng": 12.04127,
+  "precision": "city"
+ },
+ "irf_920d52d5e9ac45": {
+  "sig": "VIA CLERICI, 10, 20121 MILANO MI|ok|Milano|Lombardia",
+  "lat": 45.46724,
+  "lng": 9.18707,
+  "precision": "address"
+ },
+ "irf_0f7510d69f85f4": {
+  "sig": "VIA SALENTO, 63, 00162 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.91669,
+  "lng": 12.52345,
+  "precision": "address"
+ },
+ "irf_bbd79b30b79b68": {
+  "sig": "VIA LAVEZZARI 20, 20010 BAREGGIO MI, ITALY|ok|Bareggio|Lombardia",
+  "lat": 45.47773,
+  "lng": 8.99597,
+  "precision": "city"
+ },
+ "irf_36e328c3837473": {
+  "sig": "VIALE PORTA ADIGE 45/G, ROVIGO|unparsed|Rovigo|Veneto",
+  "lat": 45.06982,
+  "lng": 11.78881,
+  "precision": "city"
  }
 }

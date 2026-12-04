@@ -29,6 +29,7 @@ import { formatDate, isLocale, type Locale } from '@/lib/i18n/config';
 import { fmt, getDictionary } from '@/lib/i18n';
 import { downloadRequiresEmail } from '@/lib/leads';
 import { categoryList, familyList, homeMetadata, jsonLd } from '@/lib/seo';
+import { CATEGORY_FAMILIES } from '@/lib/data/taxonomy';
 import { SITE } from '@/lib/site';
 
 // Same period as the live dataset (DATA_REVALIDATE_SECONDS, 6 hours). Must be a literal.
@@ -57,6 +58,8 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
     active: stats.total,
     verified: stats.active,
     categories: stats.categories,
+    officialTypes: CATEGORY_FAMILIES.flatMap((f) => f.categories).length,
+    outside: stats.categoryCounts.filter((c) => c.key === 'unclassified' || c.key === 'abroad' || c.key === 'other').reduce((s, c) => s + c.count, 0),
     categoryList: categoryList(stats, locale),
     familyList: familyList(stats, locale, t.what.families),
     date: formatDate(stats.updatedAt),

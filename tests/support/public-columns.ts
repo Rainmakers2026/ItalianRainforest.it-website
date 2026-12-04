@@ -19,7 +19,7 @@ export const PUBLIC_FILE_COLUMNS = [
 ] as const;
 
 /** Columns that must never appear in a file (private by rule or by default). */
-export const PRIVATE_FILE_COLUMNS = [...RESERVED_EXPORT_COLUMNS, 'LOGO', 'Pasted field 1'] as const;
+export const PRIVATE_FILE_COLUMNS = [...RESERVED_EXPORT_COLUMNS, 'REFERENCE SURNAME', 'REFERENCE NAME', 'LOGO', 'Pasted field 1'] as const;
 
 const norm = (c: string) => c.replace(/\s+/g, ' ').trim().toUpperCase();
 /** The columns a file built from `schema` must have: the approved ones, in the schema order. */

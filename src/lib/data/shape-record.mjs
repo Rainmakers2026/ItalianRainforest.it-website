@@ -48,6 +48,13 @@ const JUNK_DESCRIPTION = [
   /unable to find the requested page/i,
   /requested page/i,
   /page (not found|has been moved)/i,
+  // Contact details in the description (EMAIL / PHONE are reserved fields: never published,
+  // not even inside another field) — the whole description is dropped, never partially kept.
+  /[\w.+-]+@[\w-]+\.[\w.-]+/,
+  /(?:\+|00)\d{2}[\s./-]?\d{2,4}[\s./-]?\d{3,4}/,
+  /\b(?:tel|telefono|phone|cell|cellulare|whatsapp)\b\.?\s*:?\s*\+?\d/i,
+  // Scraped number runs ("Actualités récentes 578 630 1089 …").
+  /(?:\b\d+\s+){12,}/,
 ];
 
 /**
