@@ -55,7 +55,9 @@ BREVO_WEBHOOK_SECRET, BREVO_SMTP_* (sender info@italianrainforest.org), INTERNAL
 AIRTABLE_TOKEN / AIRTABLE_BASE_ID / AIRTABLE_TABLE / AIRTABLE_VIEW (read-only), AIRTABLE_SYNC_PAT,
 AIRTABLE_SYNC_BASE_ID, AIRTABLE_USER_REQUESTS_TABLE_ID, AIRTABLE_NEWSLETTER_SUBSCRIBERS_TABLE_ID,
 AIRTABLE_NEWSLETTER_UNSUBSCRIBERS_TABLE_ID, DATA_REFRESH_SECRET, the guard variables of §1.6.
-Production secrets are NEW values (not the Preview ones).
+Production secrets are NEW values (not the Preview ones). `NEWSLETTER_PUBLIC_URL` is mandatory in every
+deployed environment (Preview: the stable alias, set 2026-12-04): without it the double opt-in redirect
+falls back outside the site and the confirmation never reaches `/api/newsletter/confirm`.
 
 ## 3. Backup
 

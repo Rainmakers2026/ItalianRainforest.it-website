@@ -94,6 +94,7 @@ const form = (extra: object = {}) => ({
 
 let newsletter: typeof import('@/app/api/newsletter/route');
 let confirmRoute: typeof import('@/app/api/newsletter/confirm/route');
+let service: typeof import('@/lib/newsletter/service');
 let webhook: typeof import('@/app/api/newsletter/brevo-webhook/route');
 let reconcileRoute: typeof import('@/app/api/newsletter/reconcile/route');
 let signup: typeof import('@/app/api/signup/route');
@@ -104,6 +105,14 @@ const events = () => db.tables.newsletter_consent_events.filter((e) => e.subscri
 const confirmUrl = (redirect: string) =>
   new Request(redirect.replace('http://localhost:3000', ORIGIN), { headers: { 'x-forwarded-for': `10.8.0.${++ip % 250}` } });
 const hook = (body: unknown, auth = `Bearer ${WEBHOOK}`) => post(webhook, '/api/newsletter/brevo-webhook', body, { authorization: auth });
+/** The confirm route always lands on the confirmation page; the page reads the verified state itself. */
+async function landing(res: Response) {
+  expect(res.status).toBe(303);
+  const loc = new URL(res.headers.get('location')!, ORIGIN);
+  expect(loc.pathname).toBe('/it/newsletter/confirmed');
+  expect([...loc.searchParams.keys()].filter((k) => k !== 'r')).toEqual(['t']);
+  return service.confirmationState(loc.searchParams.get('t') ?? '');
+}
 async function subscribeAndConfirm(extra: object = {}) {
   expect((await post(newsletter, '/api/newsletter', form(extra))).status).toBe(200);
   const redirect = ext.clickConfirmation(EMAIL);
@@ -125,6 +134,7 @@ beforeAll(async () => {
   vi.resetModules();
   newsletter = await import('@/app/api/newsletter/route');
   confirmRoute = await import('@/app/api/newsletter/confirm/route');
+  service = await import('@/lib/newsletter/service');
   webhook = await import('@/app/api/newsletter/brevo-webhook/route');
   reconcileRoute = await import('@/app/api/newsletter/reconcile/route');
   signup = await import('@/app/api/signup/route');
@@ -250,7 +260,7 @@ describe('confirmation → SUBSCRIBED → welcome (once) → Airtable ISCRITTI',
   it('confirms only after the click, sends the Italian welcome once, upserts the typed fields of NEWSLETTER IRF SUBSCRIBED USERS', async () => {
     const res = await subscribeAndConfirm();
     expect(res.status).toBe(303);
-    expect(res.headers.get('location')).toBe('/it?newsletter=confirmed#newsletter');
+    expect(await landing(res)).toBe('confirmed');
     expect(sub()).toMatchObject({
       subscription_status: 'SUBSCRIBED',
       double_opt_in_confirmed: true,
@@ -296,7 +306,7 @@ describe('confirmation → SUBSCRIBED → welcome (once) → Airtable ISCRITTI',
     expect(events()).toEqual(['CONSENT_GIVEN', 'DOI_REQUESTED', 'DOI_CLICKED', 'DOI_CONFIRMED', 'WELCOME_SENT']);
     // The link again: already confirmed, no second welcome, no duplicate Airtable record.
     const again = await confirmRoute.GET(confirmUrl(ext.brevo.doiRequests[0]!.redirectionUrl));
-    expect(again.headers.get('location')).toBe('/it?newsletter=already#newsletter');
+    expect(await landing(again)).toBe('confirmed');
     expect(ext.brevo.emails).toHaveLength(1);
     expect(ext.airtable.records[SUBS]).toHaveLength(1);
   });
@@ -305,7 +315,7 @@ describe('confirmation → SUBSCRIBED → welcome (once) → Airtable ISCRITTI',
     delete process.env.NEWSLETTER_WELCOME_ENABLED;
     try {
       const res = await subscribeAndConfirm();
-      expect(res.headers.get('location')).toBe('/it?newsletter=confirmed#newsletter');
+      expect(await landing(res)).toBe('confirmed');
       expect(sub()).toMatchObject({ subscription_status: 'SUBSCRIBED', welcome_claimed_at: null, welcome_sent_at: null });
       expect(ext.brevo.emails).toHaveLength(0);
       expect(ext.airtable.records[SUBS]).toHaveLength(1);
@@ -368,7 +378,7 @@ describe('confirmation → SUBSCRIBED → welcome (once) → Airtable ISCRITTI',
     await post(newsletter, '/api/newsletter', form());
     const redirect = ext.brevo.doiRequests[0]!.redirectionUrl;
     const res = await confirmRoute.GET(confirmUrl(redirect)); // not in the Brevo list yet
-    expect(res.headers.get('location')).toBe('/it?newsletter=pending#newsletter');
+    expect(await landing(res)).toBe('pending');
     expect(sub().subscription_status).toBe('PENDING');
     ext.clickConfirmation(EMAIL);
     const r = await reconcileRoute.GET(new Request(`${ORIGIN}/api/newsletter/reconcile`, { headers: { authorization: `Bearer ${CRON}` } }));
@@ -377,12 +387,33 @@ describe('confirmation → SUBSCRIBED → welcome (once) → Airtable ISCRITTI',
     expect(ext.brevo.emails).toHaveLength(1);
   });
 
+  it('confirmation page: the pending page retries the confirm route (r = attempt) until verified; reading the state writes and sends nothing', async () => {
+    await post(newsletter, '/api/newsletter', form());
+    const redirect = ext.brevo.doiRequests[0]!.redirectionUrl;
+    const first = await confirmRoute.GET(confirmUrl(redirect)); // Brevo has not listed the contact yet
+    const token = new URL(first.headers.get('location')!, ORIGIN).searchParams.get('t')!;
+    expect(await landing(first)).toBe('pending');
+    const before = { events: events().length, emails: ext.brevo.emails.length, row: JSON.stringify(sub()) };
+    expect(await service.confirmationState(token)).toBe('pending');
+    expect({ events: events().length, emails: ext.brevo.emails.length, row: JSON.stringify(sub()) }).toEqual(before);
+    ext.clickConfirmation(EMAIL); // Brevo lists the contact a moment later
+    const retry = await confirmRoute.GET(confirmUrl(`${redirect}&r=1`));
+    expect(new URL(retry.headers.get('location')!, ORIGIN).searchParams.get('r')).toBe('1');
+    expect(await landing(retry)).toBe('confirmed');
+    // More retries / reloads: one confirmation, one welcome, one DOI_CLICKED.
+    await confirmRoute.GET(confirmUrl(`${redirect}&r=2`));
+    expect(await service.confirmationState(token)).toBe('confirmed');
+    expect(ext.brevo.emails).toHaveLength(1);
+    expect(events().filter((e) => e === 'DOI_CLICKED')).toHaveLength(1);
+    expect(events().filter((e) => e === 'DOI_CONFIRMED')).toHaveLength(1);
+  });
+
   it('tampered, foreign or expired tokens are refused', async () => {
     await post(newsletter, '/api/newsletter', form());
     const good = ext.brevo.doiRequests[0]!.redirectionUrl;
     const bad = good.replace(/t=([\w-]+)\.([\w-]+)$/, (_m, p, s) => `t=${p}.${s.slice(0, -2)}xx`);
     for (const u of [bad, `${ORIGIN}/api/newsletter/confirm?t=abc`, `${ORIGIN}/api/newsletter/confirm`]) {
-      expect((await confirmRoute.GET(confirmUrl(u))).headers.get('location')).toBe('/it?newsletter=invalid#newsletter');
+      expect(await landing(await confirmRoute.GET(confirmUrl(u)))).toBe('invalid');
     }
     expect(sub().subscription_status).toBe('PENDING');
   });
@@ -563,13 +594,13 @@ describe('no reactivation; voluntary re-subscription needs a new consent and a n
     expect(sub().subscription_status).toBe('UNSUBSCRIBED');
     expect(events()).toContain('RESUBSCRIBE_REQUESTED');
     // The OLD confirmation link no longer works (new cycle).
-    expect((await confirmRoute.GET(confirmUrl(oldLink))).headers.get('location')).toBe('/it?newsletter=invalid#newsletter');
+    expect(await landing(await confirmRoute.GET(confirmUrl(oldLink)))).toBe('invalid');
     expect(sub().subscription_status).toBe('UNSUBSCRIBED');
     // The new double opt-in, confirmed: SUBSCRIBED again, out of DISISCRITTI, back in ISCRITTI, new welcome.
     expect(ext.brevo.doiRequests).toHaveLength(2);
     ext.clickConfirmation(EMAIL);
     const res = await confirmRoute.GET(confirmUrl(ext.brevo.doiRequests[1]!.redirectionUrl));
-    expect(res.headers.get('location')).toBe('/it?newsletter=confirmed#newsletter');
+    expect(await landing(res)).toBe('confirmed');
     expect(sub().subscription_status).toBe('SUBSCRIBED');
     expect(ext.airtable.records[UNSUBS]).toEqual([]);
     expect(ext.airtable.records[SUBS]).toHaveLength(1);

@@ -30,6 +30,9 @@ form ──► Supabase newsletter_subscribers: PENDING (+ CONSENT_GIVEN in the 
 click ──► Brevo adds the contact to the list and redirects to the signed link ── DOI_CLICKED
      ──► server checks GET /v3/contacts/{email}: in the RADAR list, not blocklisted
      ──► SUBSCRIBED, double_opt_in_confirmed ── DOI_CONFIRMED
+     ──► 303 → /<locale>/newsletter/confirmed?t=<token>: the page reads the state from Supabase
+          (success only for the verified confirmation of this cycle; "pending" re-runs the
+          confirm route every 5 s, 6 times; invalid link → sign-up again). noindex, no-referrer.
      ──► welcome email (POST /v3/smtp/email, IT / EN template) once per cycle ── WELCOME_SENT
      ──► Airtable ISCRITTI ALLA NEWSLETTER (upsert on SUPABASE ID)
 Brevo "unsubscribe" webhook (bearer token) ──► UNSUBSCRIBED (channel BREVO) ── UNSUBSCRIBED

@@ -339,6 +339,25 @@ export async function confirm(token: string): Promise<ConfirmOutcome> {
   return (await finalizeIfMember(sub, t.cycleId)) ? 'confirmed' : 'pending';
 }
 
+/**
+ * Read-only state of a confirmation link, for the confirmation page: "confirmed" only when
+ * Supabase holds the verified double opt-in of THIS cycle (never from a query parameter),
+ * "pending" for a valid link whose verification is not complete yet, "invalid" otherwise.
+ * No write, no Brevo call, no email.
+ */
+export type ConfirmationState = 'confirmed' | 'pending' | 'invalid';
+
+export async function confirmationState(token: string): Promise<ConfirmationState> {
+  const secret = tokenSecret();
+  if (!secret || !brevoConfig()) return 'invalid';
+  const t = verifyConfirmToken(secret, token);
+  if (!t) return 'invalid';
+  const sub = await load(t.subscriberId);
+  if (!sub || sub.subscription_status === 'BLOCKED' || sub.doi_cycle_id !== t.cycleId) return 'invalid';
+  if (sub.subscription_status === 'SUBSCRIBED' && sub.double_opt_in_confirmed) return 'confirmed';
+  return sub.subscription_status === 'PENDING' || sub.subscription_status === 'UNSUBSCRIBED' ? 'pending' : 'invalid';
+}
+
 /** SUBSCRIBED only when Brevo confirms the contact is an active member of the RADAR list. */
 async function finalizeIfMember(sub: Sub, cycleId: string): Promise<boolean> {
   const cfg = brevoConfig()!;

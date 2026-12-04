@@ -389,6 +389,8 @@ try {
     '/it/privacy',
     '/it/news',
     '/en/news',
+    '/it/newsletter/confirmed',
+    '/en/newsletter/confirmed',
   ];
   const scripts = new Set<string>();
   for (const p of pages) {
@@ -1208,10 +1210,32 @@ try {
   );
   ext.clickConfirmation(radarEmail);
   const conf = await fetch(doi!.redirectionUrl, { redirect: 'manual' });
+  const landing = conf.headers.get('location') ?? '';
   check(
-    conf.status === 303 && conf.headers.get('location') === '/it?newsletter=confirmed#newsletter',
-    `confirmation link → ${conf.status} ${conf.headers.get('location')}`,
+    conf.status === 303 && landing.startsWith('/it/newsletter/confirmed?t=') && !/confirmed&|status=|newsletter=/.test(landing.split('?')[1] ?? ''),
+    `confirmation link → ${conf.status} confirmation page (state not in the URL)`,
   );
+  const okPage = await fetch(BASE + landing);
+  const okHtml = await okPage.text();
+  const itC = it.newsletterConfirm;
+  check(
+    okPage.ok &&
+      okHtml.includes(itC.confirmed.title) &&
+      okHtml.includes(itC.confirmed.subtitle) &&
+      okHtml.includes(itC.confirmed.text.replace(/’/g, '’')) &&
+      okHtml.includes(itC.confirmed.cta) &&
+      okHtml.includes('href="/it#map"') &&
+      okHtml.includes('noindex') &&
+      okPage.headers.get('referrer-policy') === 'no-referrer' &&
+      okPage.headers.get('x-frame-options') === 'DENY',
+    'confirmation page (IT): verified success copy, CTA to the map, noindex, no-referrer, no framing',
+  );
+  const enPage = await (await fetch(BASE + landing.replace('/it/', '/en/'))).text();
+  check(enPage.includes(en.newsletterConfirm.confirmed.title) && enPage.includes('href="/en#map"'), 'confirmation page (EN): English copy');
+  for (const forged of ['/it/newsletter/confirmed', '/it/newsletter/confirmed?t=abc&status=confirmed', '/it/newsletter/confirmed?newsletter=confirmed']) {
+    const h = await (await fetch(BASE + forged)).text();
+    check(!h.includes(itC.confirmed.title) && h.includes(itC.invalid.title), `${forged}: no success without a verified confirmation`);
+  }
   const r1 = tbl('newsletter_subscribers')[0];
   check(
     r1?.subscription_status === 'SUBSCRIBED' && r1?.double_opt_in_confirmed === true && !!r1?.brevo_contact_id,

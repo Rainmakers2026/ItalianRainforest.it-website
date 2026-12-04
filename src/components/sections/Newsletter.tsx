@@ -4,7 +4,7 @@ import { NewsletterForm } from '../forms/NewsletterForm';
 import { Icon } from '../ui/Icon';
 
 /** Decorative radar: concentric rings, a slow sweep (static with reduced motion). No data. */
-function Radar() {
+export function Radar() {
   return (
     <svg aria-hidden="true" viewBox="0 0 200 200" className="pointer-events-none absolute -top-24 -right-24 size-[26rem] opacity-60 md:size-[34rem]">
       <defs>

@@ -24,6 +24,16 @@ const nextConfig: NextConfig = {
         headers: [...securityHeaders, { key: 'X-Frame-Options', value: 'SAMEORIGIN' }],
       },
       {
+        // Double opt-in landing: its URL carries the signed link → never framed, never sent as a referrer.
+        source: '/:locale(it|en)/newsletter/confirmed',
+        headers: [
+          ...securityHeaders.filter((h) => h.key !== 'Referrer-Policy'),
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Cache-Control', value: 'no-store' },
+        ],
+      },
+      {
         // The map worker is a module script: serve it with long-lived caching.
         source: '/vendor/:file*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],

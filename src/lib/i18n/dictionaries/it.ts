@@ -614,6 +614,28 @@ const it = {
     readMore: 'Leggi l’articolo',
     backToNews: 'Torna alle news',
   },
+  newsletterConfirm: {
+    metaTitle: 'Iscrizione a RAINFOREST RADAR — Italian Rainforest',
+    eyebrow: 'RAINFOREST RADAR',
+    confirmed: {
+      title: 'Iscrizione confermata!',
+      subtitle: 'Benvenuto in Rainforest Radar.',
+      text: 'Da oggi riceverai aggiornamenti, approfondimenti e opportunità dall’ecosistema italiano dell’innovazione e dell’imprenditoria.',
+      cta: 'Esplora la Rainforest italiana',
+    },
+    pending: {
+      title: 'Stiamo verificando la tua iscrizione',
+      text: 'La conferma richiede qualche secondo: questa pagina si aggiorna da sola.',
+      slow: 'La verifica sta richiedendo più tempo del previsto. Riprova tra qualche minuto da questa pagina o scrivici a {email}.',
+      retry: 'Verifica di nuovo',
+    },
+    invalid: {
+      title: 'Link non valido o scaduto',
+      text: 'Questo link di conferma non è più valido. Iscriviti di nuovo per riceverne uno nuovo.',
+      cta: 'Iscriviti a RAINFOREST RADAR',
+    },
+    home: 'Torna alla home',
+  },
   privacy: {
     title: 'Informativa privacy',
     draft: 'Bozza in attesa di validazione legale. Il testo definitivo sarà pubblicato prima del lancio.',

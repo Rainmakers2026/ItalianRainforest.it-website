@@ -614,6 +614,28 @@ const en: Dictionary = {
     readMore: 'Read the article',
     backToNews: 'Back to the news',
   },
+  newsletterConfirm: {
+    metaTitle: 'RAINFOREST RADAR subscription — Italian Rainforest',
+    eyebrow: 'RAINFOREST RADAR',
+    confirmed: {
+      title: 'Subscription confirmed!',
+      subtitle: 'Welcome to Rainforest Radar.',
+      text: 'From today you will receive updates, insights and opportunities from the Italian innovation and entrepreneurship ecosystem.',
+      cta: 'Explore the Italian Rainforest',
+    },
+    pending: {
+      title: 'We are checking your subscription',
+      text: 'The confirmation takes a few seconds: this page refreshes by itself.',
+      slow: 'The check is taking longer than expected. Try again from this page in a few minutes or write to {email}.',
+      retry: 'Check again',
+    },
+    invalid: {
+      title: 'Invalid or expired link',
+      text: 'This confirmation link is no longer valid. Subscribe again to get a new one.',
+      cta: 'Subscribe to RAINFOREST RADAR',
+    },
+    home: 'Back to home',
+  },
   privacy: {
     title: 'Privacy notice',
     draft: 'Draft awaiting legal review. The final text will be published before launch.',
