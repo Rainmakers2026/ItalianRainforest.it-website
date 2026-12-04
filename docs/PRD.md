@@ -411,10 +411,11 @@ Full specification and operations: `docs/newsletter.md`.
 - **No reactivation.** UNSUBSCRIBED / BLOCKED never return to SUBSCRIBED without a new
   explicit consent and a new double opt-in. Duplicate and out-of-order webhook events are
   ignored. Answers never reveal whether an address is known.
-- **Airtable (one-way).** ISCRITTI ALLA NEWSLETTER only for confirmed subscribers (17 fields,
-  upsert on SUPABASE ID, no typecast); DISISCRITTI DALLA NEWSLETTER on unsubscription, verified
-  before the removal from ISCRITTI. IRF - USERS REQUESTS is a separate flow (see the section below).
-  Sync credentials `AIRTABLE_SYNC_*`, never the read-only data base.
+- **Airtable (one-way).** NEWSLETTER IRF SUBSCRIBED USERS only for confirmed subscribers (upsert
+  on SUPABASE ID, no typecast); NEWSLETTER IRF UNSUBSCRIBED USERS on unsubscription, verified before
+  the removal from SUBSCRIBED. IRF - USERS REQUESTS is a separate flow (see the section below).
+  Sync credentials `AIRTABLE_SYNC_*` (never the read-only data token); CRM tables in base IRF, the
+  master table refused by the application before any request (`docs/newsletter.md` §5).
 - **Activation gate.** Off until migration 06, Brevo / Airtable ids and secrets are set and
   the Brevo list-level unsubscription (GOCCE isolation) is verified.
 - **Never retroactive welcomes (2026-12, approved).** Both welcome emails (RADAR, SIGNUP) need
@@ -433,7 +434,7 @@ Full specification and operations: `docs/newsletter.md`.
 
 Full text: `docs/newsletter.md` §5b. The initial registrations (map / database download, map /
 database embed) and every database update request are synced one-way to the Airtable table
-IRF - USERS REQUESTS (base `appUNDlLcUVMhC31V`), after the record is safe in Supabase; later
+IRF - USERS REQUESTS (base IRF `appvqTL4nbC6uzOQ6`, table `tblFGREkyT3gpoW6p`), after the record is safe in Supabase; later
 events stay in Supabase (SKIPPED). Key `<table>:<id>`; operative fields (REVIEW STATUS, STATUS,
 INTERNAL NOTES) are never written; nothing is invented. A row is SYNCED only when Airtable
 confirms the record; errors are retried with backoff by the reconciliation. Migration

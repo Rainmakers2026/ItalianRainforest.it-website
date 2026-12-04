@@ -1,7 +1,29 @@
 # Italian Rainforest — CRM implementation status (checkpoint)
 
 Persistent checkpoint: read this first to resume. Architecture and rules:
-`ITALIAN_RAINFOREST_CRM_INTEGRATIONS_AND_AUTOMATIONS.md`. Last update: 2026-12-02.
+`ITALIAN_RAINFOREST_CRM_INTEGRATIONS_AND_AUTOMATIONS.md`. Last update: 2026-12-04.
+
+## Update 2026-12-04 (supersedes the incompatible items below)
+
+- **Shared base decided (owner, permanent)**: the CRM tables stay in base IRF `appvqTL4nbC6uzOQ6`;
+  `appUNDlLcUVMhC31V` is obsolete. Configured in `.env.local` and Vercel Preview:
+  `AIRTABLE_SYNC_BASE_ID=appvqTL4nbC6uzOQ6`, USERS REQUESTS `tblFGREkyT3gpoW6p`, SUBSCRIBED
+  `tblMRZyQpeLFVW7ee`, UNSUBSCRIBED `tblvsJE7InoUjWiBg` (the wrong `tblEqAtJKrziauUJd` is gone).
+- **Master protection = application control** (`assertWritableTable` / `assertCrmTables`, 3-table
+  allowlist, master refused before any HTTP call, `tests/airtable-master-guard.test.ts`). It is NOT
+  a token restriction: the CRM token can technically write the base; narrowing it is an owner action.
+- **Field alignment**: code mapped onto the existing fields; 10 fields added (schema before:
+  `docs/airtable-crm-schema-2026-12-04-before.json`, list in `docs/newsletter.md` §5). Nothing
+  renamed, retyped or deleted. The "34 fields to fix" list of 2026-12-02 is superseded.
+- **Reconciliation lease lock**: migration `12_reconcile_lock.sql` + `src/lib/supabase/reconcile-lock.ts`.
+  **Migration 12 and 09 not applied**: the Supabase MCP is read-only (owner: SQL Editor).
+- **Backlog**: 18 QA form rows + 2 QA newsletter rows (always excluded) and one real-looking
+  sign-up of 2026-12-03 (unverifiable) → quarantined by `INTEGRATIONS_SYNC_NOT_BEFORE=2026-12-04T14:30:00Z`
+  (local + Preview). Nothing will ever be synced or emailed for them.
+- **Brevo (read-only check)**: only verified sender team@rainmakers.it; info@italianrainforest.org
+  missing; domain italianrainforest.org not in Brevo (italianrainforest.it present, not
+  authenticated); .org DNS: SPF only Seeweb, no DMARC, no Brevo DKIM. Templates 2 / 10 / 11 inactive,
+  sender team@rainmakers.it. Lists 7 and 14: 0 contacts.
 
 ## Verified facts (by API / CLI, not assumed)
 

@@ -6,7 +6,7 @@
  * mapping error in src/lib/supabase/store.ts fails the tests instead of production.
  *
  * Supported: POST (insert / upsert with ignore-duplicates on request_id), GET with
- * `eq.` filters and limit, PATCH with `eq.` / `in.(...)` filters.
+ * `eq.` filters and limit, PATCH with `eq.` / `in.(...)` / `lt.` (ISO timestamps) filters.
  */
 
 type Row = Record<string, unknown>;
@@ -219,6 +219,13 @@ export const SCHEMA = {
     claimed_at: { default: now },
     sent_at: {},
   },
+  /** 12_reconcile_lock.sql: lease lock of the reconciliation. */
+  integration_locks: {
+    name: { required: true, values: ['irf-reconcile'] },
+    locked_until: { default: now },
+    holder: {},
+    updated_at: { default: now },
+  },
 } satisfies Record<string, Table>;
 /** Unique constraints (besides the primary key). */
 const UNIQUE: Record<string, ((r: Row) => unknown)[]> = {
@@ -228,6 +235,7 @@ const UNIQUE: Record<string, ((r: Row) => unknown)[]> = {
   newsletter_subscribers: [(r) => String(r.email).trim().toLowerCase()],
   newsletter_consent_events: [(r) => r.request_id, (r) => r.external_event_id],
   signup_welcome_emails: [(r) => r.email],
+  integration_locks: [(r) => r.name],
 };
 export type TableName = keyof typeof SCHEMA;
 const COLUMNS: Record<string, Table> = SCHEMA;
@@ -276,6 +284,7 @@ export function createSupabaseMock(serviceKey: string) {
       .filter(([k]) => !['select', 'limit', 'on_conflict', 'columns', 'order'].includes(k))
       .map(([col, expr]) => {
         if (expr.startsWith('eq.')) return (r: Row) => r[col] !== null && r[col] !== undefined && String(r[col]) === expr.slice(3);
+        if (expr.startsWith('lt.')) return (r: Row) => r[col] !== null && r[col] !== undefined && String(r[col]) < expr.slice(3);
         if (expr === 'is.null') return (r: Row) => r[col] === null || r[col] === undefined;
         if (expr === 'not.is.null') return (r: Row) => r[col] !== null && r[col] !== undefined;
         if (expr.startsWith('in.(')) {

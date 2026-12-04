@@ -131,42 +131,55 @@ ignored).
 
 ## 5. Airtable
 
-Base "IRF push da Supabase" (verify the current name; use the `app…` id), separate from the
-read-only Rainmakers OS data base. Variables: `AIRTABLE_SYNC_PAT`, `AIRTABLE_SYNC_BASE_ID`,
-`AIRTABLE_NEWSLETTER_SUBSCRIBERS_TABLE_ID` → ISCRITTI ALLA NEWSLETTER,
-`AIRTABLE_NEWSLETTER_UNSUBSCRIBERS_TABLE_ID` → DISISCRITTI DALLA NEWSLETTER,
-`AIRTABLE_USER_REQUESTS_TABLE_ID` → IRF - USERS REQUESTS (§5b).
-The PRD's `AIRTABLE_PAT` / `AIRTABLE_BASE_ID` names are NOT used: `AIRTABLE_BASE_ID` is
-already the read-only master base.
+**Base IRF `appvqTL4nbC6uzOQ6`** (owner decision 2026-12-04, permanent): the three CRM tables live
+in the same base as the read-only RAINMAKERS OS master (`AIRTABLE_TABLE` = `tblrIdWOLLeGADUuP`).
+The former base `appUNDlLcUVMhC31V` ("IRF push da Supabase") is obsolete (no token reaches it).
+Variables: `AIRTABLE_SYNC_PAT` (CRM write token, refused when equal to the read-only
+`AIRTABLE_TOKEN`), `AIRTABLE_SYNC_BASE_ID` = `appvqTL4nbC6uzOQ6`,
+`AIRTABLE_USER_REQUESTS_TABLE_ID` = `tblFGREkyT3gpoW6p` (IRF - USERS REQUESTS, §5b),
+`AIRTABLE_NEWSLETTER_SUBSCRIBERS_TABLE_ID` = `tblMRZyQpeLFVW7ee` (NEWSLETTER IRF SUBSCRIBED USERS),
+`AIRTABLE_NEWSLETTER_UNSUBSCRIBERS_TABLE_ID` = `tblvsJE7InoUjWiBg` (NEWSLETTER IRF UNSUBSCRIBED USERS).
 
-Sync rules: ISCRITTI only when SUBSCRIBED + double opt-in + consent; upsert on
+**Master protection.** An Airtable token cannot be restricted to some tables of a base, so the
+protection of the master is an *application* control, not a token permission: every CRM request
+goes through `assertWritableTable()` (`src/lib/newsletter/airtable.ts`), which refuses — before any
+HTTP call — the master table (`forbidden_master_table`), any table not in the three-id allowlist,
+table names and any other base; `assertCrmTables()` (`config.ts`) refuses a configuration where a
+CRM id equals the master table, ids are not distinct, or the CRM token is the data token. Guarded
+by `tests/airtable-master-guard.test.ts` and `scripts/check-airtable-readonly.mjs`. Restricting the
+CRM token itself (scopes / bases) is done by the owner in the Airtable builder hub.
+
+Schema before the 2026-12-04 alignment: `docs/airtable-crm-schema-2026-12-04-before.json`. Fields
+added that day (rollback = delete them by hand; nothing was renamed, retyped or deleted):
+USERS REQUESTS → SUPABASE ID, REQUEST DATE, REQUEST SOURCE (single select: DATABASE DOWNLOAD - FULL,
+DATABASE DOWNLOAD - FILTERED, MAP DOWNLOAD, EMBED MAP, EMBED DATABASE, DATABASE UPDATE REQUEST);
+SUBSCRIBED → SUPABASE ID, EMAIL, REGISTRATION DATE, SOURCE; UNSUBSCRIBED → SUPABASE ID, EMAIL,
+REGISTRATION DATE.
+
+Sync rules: SUBSCRIBED only when SUBSCRIBED + double opt-in + consent; upsert on
 `SUPABASE ID`, `typecast: false` (a wrong type fails, never converted); booleans as booleans,
 dates as ISO 8601 UTC, `BREVO CONTACT ID` as a string, null → empty (never invented).
-DISISCRITTI: upsert, verify the returned record, then delete from ISCRITTI.
+UNSUBSCRIBED: upsert, verify the returned record, then delete from SUBSCRIBED. A sync never
+reverses an unsubscription (the Supabase status decides).
 
-| ISCRITTI ALLA NEWSLETTER | Supabase | Type |
-|---|---|---|
-| SUPABASE ID (primary) | id | Single line text |
-| FIRST NAME / LAST NAME | first_name / last_name | Single line text |
-| EMAIL | email | Email |
-| REGISTRATION DATE | created_at | Date + time |
-| SOURCE | source | Single line text |
-| SOURCE FORM | source_form | Single select (4 options) |
-| LANGUAGE | locale | Single select (it, en) |
-| NEWSLETTER CONSENT | newsletter_consent | Checkbox |
-| CONSENT DATE | newsletter_consent_at | Date + time |
-| CONSENT VERSION | newsletter_consent_version | Single line text |
-| PRIVACY VERSION | privacy_notice_version | Single line text |
-| DOUBLE OPT-IN | double_opt_in_confirmed | Checkbox |
-| DOUBLE OPT-IN CONFIRMATION DATE | double_opt_in_confirmed_at | Date + time |
-| STATUS | subscription_status | Single select (4 options) |
-| BREVO CONTACT ID | brevo_contact_id (string) | Single line text |
-| LAST BREVO SYNC | brevo_synced_at | Date + time |
+| NEWSLETTER IRF SUBSCRIBED USERS | Supabase |
+|---|---|
+| Name (primary) | first + last name, else the email |
+| SUPABASE ID / EMAIL / REGISTRATION DATE / SOURCE | id / email / created_at / source_form |
+| SOURCE FORM | `RAINFOREST RADAR` |
+| LANGUAGE | locale → IT / EN |
+| NEWSLETTER CONSENT / CONSENT DATE / CONSENT VERSION / PRIVACY VERSION | consent fields |
+| DOUBLE OPT-IN / DOUBLE OPT-IN CONFIRMATION DATE | double_opt_in_confirmed(_at) |
+| BREVO CONTACT ID / LAST BREVO SYNC | brevo_contact_id (string) / brevo_synced_at |
 
-DISISCRITTI DALLA NEWSLETTER: same identity fields + ORIGINAL CONSENT DATE (first
-CONSENT_GIVEN in the history), CONSENT VERSION, PRIVACY VERSION, UNSUBSCRIBE DATE
-(`unsubscribed_at`), UNSUBSCRIBE CHANNEL (BREVO / WEBSITE / MANUAL), UNSUBSCRIBE REASON
-(long text, empty when unknown), STATUS (UNSUBSCRIBED), BREVO CONTACT ID, LAST BREVO SYNC.
+STATUS 2 of SUBSCRIBED has no option yet and is not written (Airtable's API cannot add select
+options to an existing field without typecast).
+
+NEWSLETTER IRF UNSUBSCRIBED USERS: Name, SUPABASE ID, EMAIL, REGISTRATION DATE, SOURCE FORM
+(text), LANGUAGE, ORIGINAL CONSENT DATE (first CONSENT_GIVEN), CONSENT VERSION, PRIVACY VERSION,
+UNSUBSCRIBE DATE, UNSUBSCRIBE CHANNEL (`INTERNAL EMAIL LINK` for Brevo, else empty), STATUS 2
+(`UNSUBSCRIBED`), BREVO CONTACT ID, LAST BREVO SYNC (text field: ISO string). The reason is not
+written (the select has no matching options).
 
 ### Field types
 
@@ -194,13 +207,16 @@ creates a user request.
 Later EVENT rows (each download, map file, embed copy) are analytics: `airtable_sync_status =
 SKIPPED` at insert, never synced. The QA test records are marked SKIPPED by migration 07.
 
-Fields written: SUPABASE ID (`<table>:<id>`, unique across the three tables), REQUEST DATE,
-SOURCE, REQUEST TYPE (DATABASE UPDATE ONLY) — NEW / CORRECTION / OTHER, update requests only —,
-FIRST NAME, LAST NAME, EMAIL, ORGANIZATION CONCERNED, WEBSITE, UPDATE DETAILS (update requests
-only), PRIVACY ACKNOWLEDGMENT, NEWSLETTER CONSENT. **Never written**: REVIEW STATUS, STATUS,
-INTERNAL NOTES (operative, edited by the team: the PATCH upsert leaves them untouched; they are
-not initialised either, so no value is invented). Missing data (e.g. no name on an update
-request) stays empty.
+Fields written: Name (full name, else the email), SUPABASE ID (`<table>:<id>`, unique across the
+three tables), REQUEST DATE, REQUEST SOURCE (data files CSV / XLSX, from the database dialog or the map menu:
+DATABASE DOWNLOAD - FULL / - FILTERED from the CTA; map images PNG / PDF → MAP DOWNLOAD; embeds → EMBED MAP / EMBED DATABASE; update requests → DATABASE UPDATE REQUEST),
+Assignee (the team's coarse category: DATABASE DOWNLOAD, MAP DOWNLOAD, EMBED CODE, DATABASE UPDATE
+REQUEST), TYPE OF REQUEST (update requests only: NEW → NEW PLAYER, CORRECTION → DATA CORRECTION,
+OTHER → OTHER; never on downloads / embeds), REFERENCE NAME, REFERENCE SURNAME, EMAIL,
+ORGANIZATION CONCERNED, WEBSITE, UPDATE DETAILS (update requests only), PRIVACY ACKNOWLEDGMENT,
+NEWSLETTER CONSENT. **Never written**: REVIEW STATUS, Status, STATUS 2, INTERNAL NOTES (operative,
+edited by the team: the PATCH upsert leaves them untouched; they are not initialised either).
+Missing data stays empty.
 
 Mechanism: right after the record is stored in Supabase the route syncs it (best effort,
 never blocking the visitor); a row is SYNCED only when Airtable returned the record
@@ -225,12 +241,18 @@ worst the visitor receives a second confirmation email for the same cycle (same 
   attributes, webhooks; Airtable tables, their ids by exact name, field-type check of the three
   tables. `-- --apply` writes the MISSING Airtable table ids to `.env.local` (never overwrites).
 - `npm run airtable:schema-check` — the field table of the three tables (exit 1 if fixes needed).
-- Sync base: **`appUNDlLcUVMhC31V`** ("IRF push da Supabase"), already in `.env.local` and Vercel
+- CRM base: **`appvqTL4nbC6uzOQ6`** (base IRF, CRM tables only), in `.env.local` and Vercel
   Preview as `AIRTABLE_SYNC_BASE_ID`.
+- Backlog quarantine: `INTEGRATIONS_SYNC_NOT_BEFORE=2026-12-04T14:30:00Z` (local and Preview):
+  rows created before it (QA rows and one unverifiable sign-up of 2026-12-03) are never synced
+  or emailed.
 
 ## 6. Reconciliation and error handling
 
-`GET|POST /api/newsletter/reconcile` with `Authorization: Bearer <NEWSLETTER_CRON_SECRET>`:
+`GET|POST /api/newsletter/reconcile` with `Authorization: Bearer <NEWSLETTER_CRON_SECRET>`.
+After the kill-switch check the run takes a 5-minute lease (`integration_locks`, migration
+`12_reconcile_lock.sql`): an overlapping run answers `skipped: another run in progress` before
+any Brevo / Airtable call; a lock error → 503. Then:
 1. double opt-in not requested / failed and due → request it;
 2. clicked links whose Brevo membership appeared later → confirm;
 3. confirmed without welcome → send it (once);

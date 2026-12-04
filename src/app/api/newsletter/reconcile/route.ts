@@ -7,12 +7,14 @@ import { guardSummary, integrationsKilled } from '@/lib/integrations/guard';
 import { reconcileSignupContacts } from '@/lib/supabase/signup-contacts-sync';
 import { reconcileSignupWelcome } from '@/lib/supabase/signup-welcome';
 import { reconcileUserRequests } from '@/lib/supabase/user-requests-sync';
+import { acquireReconcileLock } from '@/lib/supabase/reconcile-lock';
 
 /**
  * RAINFOREST RADAR reconciliation: double opt-in retries, confirmations seen late, missing
  * welcome emails, unsubscriptions missed by the webhook, Airtable retries; IRF - USERS
  * REQUESTS (Airtable) and the SIGNUP list (Brevo). Each flow runs independently: one failing
- * never stops the others. Called every 10 minutes by Supabase Cron (supabase/sql/09).
+ * never stops the others. Called every 10 minutes by Supabase Cron (supabase/sql/09); one run
+ * at a time (lease lock, supabase/sql/12).
  * `Authorization: Bearer <NEWSLETTER_CRON_SECRET | CRON_SECRET>` (Vercel Cron sends GET).
  */
 async function run(req: Request) {
@@ -20,13 +22,22 @@ async function run(req: Request) {
   if (!storeConfigured()) return json({ error: 'unavailable' }, 503);
   // Kill switch: no flow runs (no Brevo / Airtable request, no row marked, no email).
   if (integrationsKilled()) return json({ ok: true, disabled: 'all', failed: [], report: {}, guard: guardSummary() });
+  // One run at a time (lease lock in Supabase): an overlapping run stops before any call.
+  let lease;
+  try {
+    lease = await acquireReconcileLock();
+  } catch (err) {
+    console.error('[reconcile:lock]', (err as Error).message);
+    return json({ error: 'unavailable' }, 503);
+  }
+  if (!lease) return json({ ok: true, skipped: 'another run in progress', failed: [], report: {}, guard: guardSummary() });
   const flows = {
     newsletter: reconcile,
     userRequests: reconcileUserRequests,
     signupContacts: reconcileSignupContacts,
     signupWelcome: reconcileSignupWelcome,
   };
-  const results = await Promise.allSettled(Object.values(flows).map((f) => f()));
+  const results = await Promise.allSettled(Object.values(flows).map((f) => f())).finally(() => lease.release().catch(() => {}));
   const report: Record<string, unknown> = {};
   const failed: string[] = [];
   Object.keys(flows).forEach((name, i) => {

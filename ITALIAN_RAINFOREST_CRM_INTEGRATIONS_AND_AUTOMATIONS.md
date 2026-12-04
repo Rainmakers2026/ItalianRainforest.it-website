@@ -8,7 +8,7 @@ No secret value appears here: variables are listed by name only.
 
 ```
 Website forms ──► Supabase (system of record, 4 tables)
-   │                 ├─► Airtable "IRF push da Supabase" (one-way)
+   │                 ├─► Airtable base IRF, CRM tables only (one-way)
    │                 │      IRF - USERS REQUESTS · NEWSLETTER SUBSCRIBED USERS · NEWSLETTER UNSUBSCRIBED USERS
    │                 └─► Brevo (one-way)
    │                        LISTA SIGNUP CONTACTS ITALIAN RAINFOREST · LISTA NUOVI ISCRITTI A RAINFOREST RADAR (double opt-in)
@@ -26,9 +26,9 @@ gate `src/lib/integrations/guard.ts`, except the internal SMTP notifications (ow
 | Service | Resource | Id |
 |---|---|---|
 | Supabase | project | `qwdajoztlpisrzieziup` |
-| Airtable | old CRM base "IRF push da Supabase" (configured, **not reachable** by any token: 403) | `appUNDlLcUVMhC31V` |
-| Airtable | IRF tables found (2026-12-02) in the **shared** base `appvqTL4nbC6uzOQ6` (= master) | IRF - USERS REQUESTS `tblFGREkyT3gpoW6p`, NEWSLETTER IRF SUBSCRIBED USERS `tblMRZyQpeLFVW7ee`, NEWSLETTER IRF UNSUBSCRIBED USERS `tblvsJE7InoUjWiBg` |
-| Airtable | ids still configured (wrong) | `tblEqAtJKrziauUJd` (= Rainmakers' INNOVATE YOUR COMPANY in the shared base), `tblXKnrJbGj76bC91`, `tbliqTuOPeHqo3g87` (not found) |
+| Airtable | old CRM base "IRF push da Supabase" — **obsolete** since 2026-12-04 (no token reaches it) | `appUNDlLcUVMhC31V` |
+| Airtable | CRM tables, **configured** 2026-12-04 in base IRF `appvqTL4nbC6uzOQ6` (shared with the master; master table refused by the app) | IRF - USERS REQUESTS `tblFGREkyT3gpoW6p`, NEWSLETTER IRF SUBSCRIBED USERS `tblMRZyQpeLFVW7ee`, NEWSLETTER IRF UNSUBSCRIBED USERS `tblvsJE7InoUjWiBg` |
+| Airtable | former wrong ids (replaced 2026-12-04, never written) | `tblEqAtJKrziauUJd` (= Rainmakers' INNOVATE YOUR COMPANY), `tblXKnrJbGj76bC91`, `tbliqTuOPeHqo3g87` |
 | Airtable | RAINMAKERS OS master (read-only) | base `appvqTL4nbC6uzOQ6`, table `tblrIdWOLLeGADUuP`, view "IRF Public" `viw2ITK9e32SL2MsO` |
 | Brevo | lists | RADAR "Lista nuovi iscritti a Rainforest Radar" `7`; SIGNUP "LISTA SIGNUP CONTACTS ITALIAN RAINFOREST" `14`; GOCCE `6` (never touched) |
 | Brevo | templates (all inactive) | DOI "DOUBLE OPT-IN - RAINFOREST RADAR" `11` (`{{ params.DOIurl }}` present); RADAR welcome `2`; SIGNUP welcome `10`; sender domain today rainmakers.it (definitive sender postponed) |

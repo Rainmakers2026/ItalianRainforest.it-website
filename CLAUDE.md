@@ -214,8 +214,10 @@ Before every push, all of these pass (fix the cause, never weaken a test):
 
 - Supabase `newsletter_subscribers` (+ append-only `newsletter_consent_events`) is the single
   source of truth; Brevo = double opt-in, welcome, campaigns, unsubscriptions; Airtable =
-  one-way copy (`AIRTABLE_SYNC_*` on the "IRF push da Supabase" base — never the read-only
-  master base / token). Never a second newsletter table or list; never touch GOCCE.
+  one-way copy (`AIRTABLE_SYNC_*`, own write token — never the read-only data token) into the three
+  CRM tables of base IRF, next to the master: every CRM request goes through `assertWritableTable()`
+  (3-table allowlist, master table refused before any HTTP call — an application control, not a token
+  permission). Never a second newsletter table or list; never touch GOCCE.
 - PENDING → SUBSCRIBED only through the verified double opt-in; UNSUBSCRIBED / BLOCKED never
   reactivated without a new explicit consent and a new double opt-in; the original consent is
   never overwritten; answers never reveal whether an email is known.
@@ -233,7 +235,10 @@ Before every push, all of these pass (fix the cause, never weaken a test):
   key `<table>:<id>`; REVIEW STATUS / STATUS / INTERNAL NOTES are never written.
 - **Brevo POSTs are at-most-once**: retried in-request only on 429; no answer / 5xx on the
   welcome = possibly sent → never resent automatically.
-- Sync base id `appUNDlLcUVMhC31V`; setup with `npm run integrations:discover` (read-only).
+- CRM base = base IRF `appvqTL4nbC6uzOQ6` (owner decision 2026-12-04; `appUNDlLcUVMhC31V` is obsolete);
+  setup with `npm run integrations:discover` (read-only). Schema before the alignment:
+  `docs/airtable-crm-schema-2026-12-04-before.json`. Reconciliation lease lock: migration 12.
+  Backlog quarantine: `INTEGRATIONS_SYNC_NOT_BEFORE=2026-12-04T14:30:00Z`.
   Production release: `docs/production-release.md` (approval required).
 
 ## CRM integrations, outbound gate and internal notifications (P0, full text: `ITALIAN_RAINFOREST_CRM_INTEGRATIONS_AND_AUTOMATIONS.md`)
@@ -258,7 +263,9 @@ Before every push, all of these pass (fix the cause, never weaken a test):
   opt-in). `[TEST PREVIEW]` subject prefix outside Production; kill switch
   `INTERNAL_NOTIFICATIONS_DISABLED`. Tests use a fake transport; e2e disables SMTP — never a real send
   from tests. Real test sends need explicit authorization each time.
-- Airtable sync base id is `appUNDlLcUVMhC31V` (lowercase l); tables NEWSLETTER SUBSCRIBED / UNSUBSCRIBED USERS.
+- Airtable CRM tables (base `appvqTL4nbC6uzOQ6`): IRF - USERS REQUESTS `tblFGREkyT3gpoW6p`, NEWSLETTER IRF
+  SUBSCRIBED USERS `tblMRZyQpeLFVW7ee`, NEWSLETTER IRF UNSUBSCRIBED USERS `tblvsJE7InoUjWiBg`. Never the
+  master `tblrIdWOLLeGADUuP`, never INNOVATE YOUR COMPANY or other Rainmakers tables.
 
 ## Live source: Airtable RAINMAKERS OS, view "IRF Public" (P0, full text: `docs/PRD.md` § "Live source")
 
