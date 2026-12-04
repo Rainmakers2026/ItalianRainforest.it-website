@@ -3,6 +3,27 @@
 Persistent checkpoint: read this first to resume. Architecture and rules:
 `ITALIAN_RAINFOREST_CRM_INTEGRATIONS_AND_AUTOMATIONS.md`. Last update: 2026-12-04.
 
+## Activation 2026-12-04 afternoon (Preview; supersedes the safety configuration below)
+
+- **Brevo**: domain italianrainforest.org authenticated (owner); sender id 2 "Italian Rainforest"
+  `info@italianrainforest.org` active. Templates 2 / 10 / 11 now use sender id 2 and are active; template 11
+  (double opt-in) got the tag `optin` required by Brevo DOI (`400 invalid_parameter` before). Reply-to
+  empty on all three (= sender). Copy unchanged; open copy points in `docs/production-release.md` §1.4.
+  Webhook 2718348 (IRF, `unsubscribed`) still points at the Preview `/it` without auth: the API key has
+  no webhooks permission (403) → owner fix in the Brevo UI.
+- **Preview guard**: `INTEGRATIONS_DISABLED=none`, `INTEGRATIONS_EMAIL_ALLOWLIST=info@italianrainforest.org`
+  (the only authorised test recipient), welcome flags `true` with `*_ACTIVE_FROM=2026-12-04T16:45:00Z`,
+  `INTERNAL_NOTIFICATIONS_DISABLED=false`, `INTEGRATIONS_SYNC_NOT_BEFORE=2026-12-04T14:30:00Z` unchanged.
+  Internal notifications on Preview only for allowlisted submitters (`notificationAllowed`, commit e056231).
+- **Real test run IRF-TR-20261204-1700** (only info@): downloads, map, embed, update requests → Supabase →
+  Airtable USERS REQUESTS → Brevo list 14 → SIGNUP welcome once → 8 internal notifications: passed. Test
+  rows, Airtable records and the list-14 membership removed afterwards. RADAR: DOI accepted by Brevo,
+  confirmation click by a person pending; then unsubscription test and cleanup of row `ce8dd291` /
+  Brevo contact 3 (created by the test). Evidence outside the repo
+  (ItalianRainforest-data/test-run-IRF-TR-20261204-1700).
+- **Cron**: job id verified = 1 (`irf-reconcile`, only job), Vault bearer = Preview secret (fingerprint),
+  **activated 2026-12-04 17:02 UTC**. The quarantined 2026-12-03 record stays held (no Brevo call).
+
 ## Update 2026-12-04 (supersedes the incompatible items below)
 
 - **Shared base decided (owner, permanent)**: the CRM tables stay in base IRF `appvqTL4nbC6uzOQ6`;

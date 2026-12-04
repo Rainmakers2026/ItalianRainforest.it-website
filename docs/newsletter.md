@@ -103,7 +103,8 @@ Setup (Brevo UI, by the owner):
 1. Use the existing Italian Rainforest list if it is the right one; otherwise create one
    RADAR list. Never reuse a GOCCE list, template, sender or automation.
 2. Double opt-in template: a "double opt-in" template whose confirmation button links to
-   `{{ params.DOIurl }}`.
+   `{{ params.DOIurl }}`. It must carry the tag `optin` (Brevo answers `400 invalid_parameter`
+   to `/contacts/doubleOptinConfirmation` otherwise — template 11, fixed 2026-12-04).
 3. Welcome templates IT / EN: adapt the existing Italian welcome (do not replace it
    without approval) with the PRD copy; `{{ contact.FIRSTNAME | default : "…" }}` as the
    first-name fallback; unsubscribe link, privacy reference and sender details required.
