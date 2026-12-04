@@ -145,7 +145,7 @@ export function Infographic({
                         height={p.h}
                         loading="lazy"
                         decoding="async"
-                        className={`${p.w / p.h < 1.5 ? 'max-h-14' : 'max-h-10'} w-auto max-w-full object-contain`}
+                        className={`${(p.w ?? 2) / (p.h ?? 1) < 1.5 ? 'max-h-14' : 'max-h-10'} w-auto max-w-full object-contain`}
                       />
                     </OutboundLink>
                   ) : (
@@ -156,7 +156,7 @@ export function Infographic({
                       height={p.h}
                       loading="lazy"
                       decoding="async"
-                      className={`${p.w / p.h < 1.5 ? 'max-h-14' : 'max-h-10'} w-auto max-w-full object-contain`}
+                      className={`${(p.w ?? 2) / (p.h ?? 1) < 1.5 ? 'max-h-14' : 'max-h-10'} w-auto max-w-full object-contain`}
                     />
                   )}
                 </li>

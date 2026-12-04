@@ -62,7 +62,8 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
     outside: stats.categoryCounts.filter((c) => c.key === 'unclassified' || c.key === 'abroad' || c.key === 'other').reduce((s, c) => s + c.count, 0),
     categoryList: categoryList(stats, locale),
     familyList: familyList(stats, locale, t.what.families),
-    date: formatDate(stats.updatedAt),
+    // Same date as next to the map and the database (last update of the dataset).
+    date: formatDate(datasetUpdatedAt),
     email: SITE.email,
   };
   const faq = t.faq.items.map((i) => ({ q: i.q, a: fmt(i.a, faqVars) }));

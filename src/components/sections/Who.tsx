@@ -37,7 +37,7 @@ export function Who({ t }: { t: Dictionary['who'] }) {
               <div>
                 <p className="text-2xl leading-tight font-black tracking-[-0.02em]">Rainmakers</p>
                 <p className="text-white/75">
-                  meaningful innovation · {SITE.rainmakers.city}, {SITE.rainmakers.foundingYear}
+                  meaningful innovation, since {SITE.rainmakers.foundingYear}
                 </p>
               </div>
             </div>

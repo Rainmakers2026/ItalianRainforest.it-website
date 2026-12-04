@@ -39,7 +39,7 @@ const en: Dictionary = {
     titleLead: 'Italian Rainforest: map, database and infographic',
     titleAccent: 'of Italy’s innovation ecosystem',
     tagline: 'Who’s there, where they are, how to reach them.',
-    lead: 'Here you will find, always updated, freely downloadable and embeddable, the **map and database** of the most relevant enablers in the Italian innovation ecosystem; created by Rainmakers and its partners for rainmakers of any nation, to help new innovative companies grow in Italy with the support of everyone.',
+    lead: 'Here you will find, always updated, freely downloadable and embeddable, the **map and database** of the most relevant enablers in the Italian innovation ecosystem; created by Rainmakers and its partners for decision makers, entrepreneurs and innovators of any nation, to help new innovative companies grow in Italy with the support of everyone.',
     ctaMap: 'Explore the map',
     ctaDatabase: 'Explore the database',
     ctaInfographic: 'Download the infographic',
@@ -57,31 +57,31 @@ const en: Dictionary = {
     title: 'WHY',
     accent: 'WE DO IT',
     definition:
-      '**Italian Rainforest** was created to make the Italian innovation ecosystem more transparent, open, interconnected and, overall, more aware and better than an ecosystem lacking these features.',
+      '**Italian Rainforest** was created to make the Italian innovation ecosystem more transparent, open, interconnected and, overall, more aware and better than an opaque, closed and fragmented ecosystem in which the trees do not know they belong to the same forest.',
     paragraphs: [
       'It began as a **giveback initiative from Rainmakers** to its national ecosystem and immediately became a **collective effort of all the enablers of the Italian Rainforest**, whom we warmly thank, because we all strongly believe in the **“ubuntu”** philosophy in the world of startups and innovation: **I am because we are.**',
     ],
-    pillarsTitle: 'All the awareness a founder or an enabler, Italian or international, needs, in one place',
+    pillarsTitle: 'All the awareness a startup founder or an innovation enabler, Italian or international, needs, in one place',
     pillars: [
       {
         icon: 'users',
         title: 'Personal enablers',
-        text: 'University courses, empowerment programmes and events to learn, meet, grow and find fellow travellers.',
-      },
-      {
-        icon: 'coins',
-        title: 'Financial enablers',
-        text: 'Venture capital, corporate VC, business angels, crowdfunding platforms, family offices, regional financial agencies: who invests, and where.',
+        text: 'University courses, empowerment programmes, mentor and founder groups: to learn, meet, grow and find fellow travellers.',
       },
       {
         icon: 'building',
         title: 'Business enablers',
-        text: 'Incubators, accelerators, venture builders, venture clients, coworking spaces and science parks where ideas grow.',
+        text: 'Public and private incubators and accelerators, venture builders, venture clients, coworking spaces and science parks: how to grow an idea.',
+      },
+      {
+        icon: 'coins',
+        title: 'Financial enablers',
+        text: 'Venture capital, corporate VC, business angel networks, crowdfunding platforms, family offices, regional financial institutions and startup-friendly banks: who invests.',
       },
       {
         icon: 'landmark',
         title: 'Environmental enablers',
-        text: 'Institutions, associations backing entrepreneurs and media to stay informed and build an entrepreneurial culture.',
+        text: 'Institutions, associations backing entrepreneurs, media to stay informed and build an entrepreneurial culture, science parks and coworking spaces hosting startups: where players speak to the ecosystem and are heard.',
       },
     ],
     visualAlt:
@@ -98,7 +98,6 @@ const en: Dictionary = {
     focusTitle: 'Lombardy',
     focusPlayers: '{n} players',
     focusText: 'Filter by region and the map zooms in on the area, showing only local players.',
-    cta: 'Download the infographic',
     visualAlt:
       'Infographic: map of Italy with Lombardy highlighted and enlarged, showing its provinces and the region’s players as small umbrellas; next to it, the Region and Province filters.',
   },
@@ -106,7 +105,7 @@ const en: Dictionary = {
     title: 'WHAT',
     accent: 'WE DO',
     lead: 'The Italian Rainforest comes in three tools: a **map**, a **database** and an **infographic**.',
-    text: 'It is an **open, always up-to-date** mapping that anyone can share: with **two lines of code** the map and the database can be added to any company or personal website.',
+    text: 'It is an **open, always up-to-date** mapping that anyone can share: with **two lines of code** the map and the database can be added to any company or personal website. The infographic can be shared freely.',
     categoriesTitle: 'The Rainforest categories',
     categoriesLead:
       'Every organisation has one player type, its main one. Player types are grouped into four kinds of enablers: personal, business, financial and environmental.',
@@ -144,7 +143,7 @@ const en: Dictionary = {
     share: '{p}% of players',
     explore: 'See on the map',
     wheelCenter: 'enablers',
-    wheelHint: 'Inner ring: the four kinds of enablers. Outer ring: the player types. Click to see them on the map.',
+    wheelHint: 'Inner ring: the four categories of enablers. Outer ring: the player types of each category. Click to see them on the map.',
     hoverHint: 'Hover over an enabler to read its definition and numbers.',
   },
   forWhom: {
@@ -177,7 +176,7 @@ const en: Dictionary = {
     title: 'ABOUT',
     accent: 'US',
     paragraphs: [
-      '**Italian Rainforest**, initially launched as a **CSR activity by Rainmakers**, quickly became an institutional initiative thanks to the sponsorship and support of our partners.',
+      '**Italian Rainforest**, initially launched as a **giveback activity by Rainmakers**, quickly became an ecosystem initiative thanks to the sponsorship and support of all the main players of the ecosystem, who are also our partners.',
       'If you want to embed our map and database on your website, or if your country wishes to implement a project similar to Italian Rainforest, contact us here.',
     ],
     abroad: 'If your country also wishes to implement a project similar to Italian Rainforest,',
@@ -188,13 +187,17 @@ const en: Dictionary = {
   partners: {
     title: 'OUR',
     accent: 'PARTNERS',
-    lead: 'This giveback would not have been possible without the help of our partners.',
+    lead: 'This giveback would not have been possible without the participation and help of our partners, whom we warmly thank (hoping there will be more and more of them).',
     placeholder: 'Partner coming soon',
     placeholderNote: 'Partner logos will be published here as soon as they are confirmed.',
     cta: 'Become a partner',
     subject: 'Italian Rainforest partnership',
     open: 'Partner profile: {name}',
     groups: { content: 'Content partners', media: 'Media partners' },
+    ecosystemTitle: 'Ecosystem Partner',
+    contributorsTitle: 'Personal contributor',
+    contributorRole: 'Personal contributor',
+    photoSoon: 'Photo of {name} coming soon',
     kindLabel: 'Type',
     sinceLabel: 'Active since',
     websiteLabel: 'Website',
@@ -452,7 +455,7 @@ const en: Dictionary = {
     eyebrow: 'Infographic',
     title: 'THE RAINFOREST',
     accent: 'INFOGRAPHIC',
-    lead: 'Every enabler of the Italian Rainforest in one visual map, grouped by player type.',
+    lead: 'Every enabler of the Italian Rainforest in one interactive visual map, grouped by player type.',
     download: 'Download the infographic',
     downloadPng: 'PNG',
     downloadHint: 'Printable PDF or high-resolution PNG · {n} players',
@@ -471,7 +474,7 @@ const en: Dictionary = {
     items: [
       {
         q: 'What is Italian Rainforest?',
-        a: 'Italian Rainforest is the open map, database and infographic of Italy’s innovation ecosystem. It lists {active} enablers (investors, incubators, accelerators, venture builders, science parks, institutions, associations and communities) across {categories} player types. It is a non-profit project born at Rainmakers.',
+        a: 'Italian Rainforest is the open map, database and infographic of Italy’s innovation ecosystem. It lists {active} enablers (investors, incubators, accelerators, venture builders, science parks, institutions, associations, events, media, communities and much more) across {categories} player types. It is a giveback project born at Rainmakers with the support of all the ecosystem partners and individual contributors of the initiative.',
       },
       {
         q: 'How can I contribute to the database?',
@@ -487,7 +490,7 @@ const en: Dictionary = {
       },
       {
         q: 'Who can be listed?',
-        a: 'Any organisation that enables innovation and entrepreneurship in or towards Italy. Startups themselves are not listed: the Rainforest maps the organisations that help them grow.',
+        a: 'Any organisation that enables innovation and entrepreneurship in or towards Italy. Startups themselves are not listed: the Italian Rainforest maps the organisations that help them grow.',
       },
       {
         q: 'How are organisations categorised?',
@@ -503,7 +506,7 @@ const en: Dictionary = {
       },
       {
         q: 'Why are some contact details hidden?',
-        a: 'To protect the organisations listed, direct contact details are not published or included in downloads. You can request them from an organisation’s profile and the team will reply or help with an introduction.',
+        a: 'To protect the organisations listed, direct contact details are not published or included in downloads. The Italian Rainforest team asks for them from whoever submits an update, to make verification and any follow-up questions easier.',
       },
       {
         q: 'How is my data handled?',
@@ -511,7 +514,7 @@ const en: Dictionary = {
       },
       {
         q: 'Is Italian Rainforest a Rainmakers service?',
-        a: 'It is run and maintained by Rainmakers with its partners, but it is not a commercial service: it is a free, open giveback project for the whole ecosystem. Rainmakers’ advisory and venture building work is described at rainmakers.it.',
+        a: 'It is promoted, run and maintained by Rainmakers together with the partners of the initiative, but it is not a commercial service: it is a free, open giveback project for the whole ecosystem. Rainmakers’ advisory and venture building work is described and promoted at rainmakers.it, not here. Here we only think about the giveback ;-)',
       },
     ],
   },

@@ -37,7 +37,7 @@ const it = {
     titleLead: 'Italian Rainforest: Mappa, Database e Infografica',
     titleAccent: 'dell’ecosistema italiano dell’innovazione',
     tagline: 'Chi c’è, dove lo trovi, come lo raggiungi.',
-    lead: 'Qui trovi a tua disposizione, sempre aggiornati e liberamente scaricabili e integrabili, la **mappa, il database e l’infografica** degli abilitatori più rilevanti dell’ecosistema dell’innovazione italiano; creati da Rainmakers e dai suoi partner per imprenditori e innovatori di qualsiasi nazione, per facilitare la crescita di nuove aziende innovative in Italia grazie al supporto di tutti.',
+    lead: 'Qui trovi a tua disposizione, sempre aggiornati e liberamente scaricabili e integrabili, la **mappa, il database e l’infografica** degli abilitatori più rilevanti dell’ecosistema dell’innovazione italiano; creati da Rainmakers e dai suoi partner per decision maker, imprenditori e innovatori di qualsiasi nazione, per facilitare la crescita di nuove aziende innovative in Italia grazie al supporto di tutti.',
     ctaMap: 'Naviga la mappa',
     ctaDatabase: 'Esplora il database',
     ctaInfographic: 'Scarica l’infografica',
@@ -55,31 +55,31 @@ const it = {
     title: 'PERCHÉ',
     accent: 'LO FACCIAMO',
     definition:
-      'Italian Rainforest **nasce per rendere l’ecosistema italiano dell’innovazione più trasparente, più aperto e interconnesso e in generale più autoconsapevole e migliore** rispetto ad un ecosistema senza queste caratteristiche.',
+      'Italian Rainforest **nasce per rendere l’ecosistema italiano dell’innovazione più trasparente, più aperto e interconnesso e in generale più autoconsapevole e migliore** rispetto ad un ecosistema opaco, chiuso e atomizzato in cui gli alberi non sanno di far parte della stessa foresta.',
     paragraphs: [
       'Nasce come **giveback di Rainmakers al proprio ecosistema nazionale ma diventa subito sforzo collettivo di tutti gli abilitatori della Rainforest italiana**, che ringraziamo di cuore, perché siamo tutti profondamente convinti che nel mondo delle startup e dell’innovazione per ciascuno valga la filosofia **“ubuntu”**: **I am because we are.**',
     ],
-    pillarsTitle: 'Tutta la consapevolezza che serve a un founder o un abilitatore, italiano o straniero, in un unico posto',
+    pillarsTitle: 'Tutta la consapevolezza che serve a un founder di startup o un abilitatore dell’innovazione, italiano o straniero, in un unico posto',
     pillars: [
       {
         icon: 'users',
         title: 'Abilitatori personali',
-        text: 'Corsi universitari, programmi di empowerment e eventi per formarsi, incontrarsi, crescere e trovare compagni di strada.',
-      },
-      {
-        icon: 'coins',
-        title: 'Abilitatori finanziari',
-        text: 'Venture capital, corporate VC, business angel, piattaforme di crowdfunding, family office, finanziarie regionali: chi investe e dove.',
+        text: 'Corsi universitari, programmi di empowerment, gruppi di mentor e founder: per formarsi, incontrarsi, crescere e trovare compagni di strada.',
       },
       {
         icon: 'building',
         title: 'Abilitatori di business',
-        text: 'Incubatori, acceleratori, venture builder, venture client, coworking e parchi scientifici dove far crescere un’idea.',
+        text: 'Incubatori e acceleratori pubblici e privati, venture builder, venture client, coworking e parchi scientifici: come far crescere un’idea.',
+      },
+      {
+        icon: 'coins',
+        title: 'Abilitatori finanziari',
+        text: 'Venture capital, corporate VC, business angel network, piattaforme di crowdfunding, family office, finanziarie regionali e banche a misura di startup: chi investe.',
       },
       {
         icon: 'landmark',
         title: 'Abilitatori ambientali',
-        text: 'Istituzioni, associazioni che sostengono chi fa impresa e media per informarsi e fare cultura d’impresa.',
+        text: 'Istituzioni, associazioni che sostengono chi fa impresa, media per informarsi e fare cultura d’impresa, PST e coworking dove le startup vengono ospitate: dove i player parlano all’ecosistema e vengono ascoltati.',
       },
     ],
     visualAlt:
@@ -96,7 +96,6 @@ const it = {
     focusTitle: 'Lombardia',
     focusPlayers: '{n} player',
     focusText: 'Filtrando per regione la mappa zooma sul territorio e mostra solo i player locali.',
-    cta: 'Scarica l’infografica',
     visualAlt:
       'Infografica: mappa dell’Italia con la Lombardia evidenziata e ingrandita, con le sue province e i player della regione rappresentati come piccoli ombrelli; accanto, i filtri Regione e Provincia.',
   },
@@ -104,7 +103,7 @@ const it = {
     title: 'COSA',
     accent: 'FACCIAMO',
     lead: 'L’Italian Rainforest è rappresentata tramite tre strumenti: una **mappa**, un **database** e un **documento infografico**.',
-    text: 'È una mappatura **aperta e sempre aggiornata**, che chiunque può diffondere: con **due righe di codice** si possono inserire mappa e database sul sito della propria azienda o sul proprio sito personale.',
+    text: 'È una mappatura **aperta e sempre aggiornata**, che chiunque può diffondere: con **due righe di codice** si possono inserire mappa e database sul sito della propria azienda o sul proprio sito personale. L’infografica si può diffondere liberamente.',
     categoriesTitle: 'Le categorie della Rainforest',
     categoriesLead:
       'Ogni organizzazione appartiene a una sola tipologia di player, quella principale. Le tipologie si raggruppano in quattro tipi di abilitatori: personali, di business, finanziari e ambientali.',
@@ -142,7 +141,7 @@ const it = {
     share: '{p}% dei player',
     explore: 'Vedi sulla mappa',
     wheelCenter: 'abilitatori',
-    wheelHint: 'Anello interno: i quattro tipi di abilitatori. Anello esterno: le tipologie di player. Clicca per vederle sulla mappa.',
+    wheelHint: 'Anello interno: le quattro categorie di abilitatori. Anello esterno: le tipologie di player per ciascuna categoria. Clicca per vederle sulla mappa.',
     hoverHint: 'Passa sopra un abilitatore per leggerne la definizione e i numeri.',
   },
   forWhom: {
@@ -175,7 +174,7 @@ const it = {
     title: 'CHI',
     accent: 'SIAMO',
     paragraphs: [
-      '**Italian Rainforest**, nato come **attività di CSR di Rainmakers**, è diventata subito iniziativa istituzionale grazie al patrocinio e sostegno dei nostri partner.',
+      '**Italian Rainforest**, nato come **attività di giveback di Rainmakers**, è diventata subito iniziativa di ecosistema grazie al patrocinio e sostegno di tutti i principali player dell’ecosistema nonché nostri partner.',
       'Se volete embeddare la nostra mappa e database sul vostro sito o se la vostra nazione vuole implementare un progetto analogo a Italian Rainforest, contattateci qui.',
     ],
     abroad: 'Se anche la vostra nazione vuole implementare un progetto analogo a Italian Rainforest,',
@@ -186,13 +185,17 @@ const it = {
   partners: {
     title: 'I NOSTRI',
     accent: 'PARTNER',
-    lead: 'Questo Giveback non sarebbe stato possibile senza l’aiuto dei nostri partner.',
+    lead: 'Questo giveback non sarebbe stato possibile senza la partecipazione e l’aiuto dei nostri partner che qui ringraziamo di cuore (sperando diventino sempre di più).',
     placeholder: 'Partner in arrivo',
     placeholderNote: 'I loghi dei partner saranno pubblicati qui appena confermati.',
     cta: 'Diventa partner',
     subject: 'Partnership Italian Rainforest',
     open: 'Scheda del partner {name}',
     groups: { content: 'Content partner', media: 'Media partner' },
+    ecosystemTitle: 'Ecosystem Partner',
+    contributorsTitle: 'Personal contributor',
+    contributorRole: 'Personal contributor',
+    photoSoon: 'Foto di {name} in arrivo',
     kindLabel: 'Tipologia',
     sinceLabel: 'Attivo dal',
     websiteLabel: 'Sito web',
@@ -422,7 +425,7 @@ const it = {
   update: {
     eyebrow: 'Contribuisci',
     title: 'Aggiorna il database',
-    lead: 'Richiedi l’aggiunta o la modifica dell’anagrafica di un player nella mappatura Italian Rainforest.',
+    lead: 'Richiedi l’aggiunta o la modifica dell’anagrafica di un player nella mappatura di Italian Rainforest.',
     cta: 'Segnala un aggiornamento',
     formTitle: 'Segnala un aggiornamento',
     type: 'Tipo di segnalazione',
@@ -450,7 +453,7 @@ const it = {
     eyebrow: 'Infografica',
     title: 'L’INFOGRAFICA',
     accent: 'DELLA RAINFOREST',
-    lead: 'Tutti gli abilitatori della Italian Rainforest in un’unica mappatura visiva, divisi per tipologia di player.',
+    lead: 'Tutti gli abilitatori della Italian Rainforest in un’unica mappatura visiva interattiva, divisi per tipologia di player.',
     download: 'Scarica l’infografica',
     downloadPng: 'PNG',
     downloadHint: 'PDF da stampare o PNG ad alta risoluzione · {n} player',
@@ -469,7 +472,7 @@ const it = {
     items: [
       {
         q: 'Cos’è Italian Rainforest?',
-        a: 'Italian Rainforest è la mappa, il database e l’infografica aperti dell’ecosistema italiano dell’innovazione. Raccoglie {active} abilitatori (investitori, incubatori, acceleratori, venture builder, parchi scientifici, istituzioni, associazioni e community) classificati in {categories} tipologie di player. È un progetto senza scopo di lucro nato da Rainmakers.',
+        a: 'Italian Rainforest è la mappa, il database e l’infografica aperti dell’ecosistema italiano dell’innovazione. Raccoglie {active} abilitatori (investitori, incubatori, acceleratori, venture builder, parchi scientifici, istituzioni, associazioni, eventi, media, community e molto altro ancora) classificati in {categories} tipologie di player. È un progetto di giveback nato da Rainmakers e con il supporto di tutti gli ecosystem partner e gli individual contributor dell’iniziativa.',
       },
       {
         q: 'Come posso contribuire al database?',
@@ -485,7 +488,7 @@ const it = {
       },
       {
         q: 'Chi può essere incluso?',
-        a: 'Qualsiasi organizzazione che abiliti l’innovazione e l’imprenditorialità in Italia o verso l’Italia. Le startup non sono mappate come player: la Rainforest riguarda chi le aiuta a crescere.',
+        a: 'Qualsiasi organizzazione che abiliti l’innovazione e l’imprenditorialità in Italia o verso l’Italia. Le startup non sono mappate come player: la Italian Rainforest riguarda chi le aiuta a crescere.',
       },
       {
         q: 'Come sono classificate le organizzazioni?',
@@ -501,7 +504,7 @@ const it = {
       },
       {
         q: 'Perché alcuni contatti non sono visibili?',
-        a: 'Per tutelare i player, i contatti diretti non sono pubblicati né inclusi nei file scaricabili. Puoi richiederli dalla scheda del player: il team ti risponderà o faciliterà il contatto.',
+        a: 'Per tutelare i player, i contatti diretti non sono pubblicati né inclusi nei file scaricabili. Il team di Italian Rainforest li richiede a chi invia una segnalazione per facilitare la verifica e la richiesta di eventuali chiarimenti.',
       },
       {
         q: 'Come vengono trattati i miei dati?',
@@ -509,7 +512,7 @@ const it = {
       },
       {
         q: 'Italian Rainforest è un servizio di Rainmakers?',
-        a: 'È promosso e mantenuto da Rainmakers con i suoi partner, ma non è un servizio commerciale: è un progetto di giveback, aperto e gratuito per tutto l’ecosistema. Le attività di advisory e venture building di Rainmakers sono descritte su rainmakers.it.',
+        a: 'È promosso, gestito e manutenuto da Rainmakers insieme ai partner dell’iniziativa, ma non è un servizio commerciale: è un progetto di giveback, aperto e gratuito per tutto l’ecosistema. Le attività di advisory e venture building di Rainmakers sono descritte e promosse su rainmakers.it, non qui. Qui pensiamo solo al giveback ;-)',
       },
     ],
   },

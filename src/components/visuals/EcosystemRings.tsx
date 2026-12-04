@@ -186,7 +186,7 @@ export function EcosystemRings({ locale, alt, centre }: { locale: Locale; alt: s
           </text>
         </g>
       </svg>
-      <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[0.8125rem] font-semibold text-muted">
+      <ul className="mt-4 flex flex-wrap justify-center gap-x-3 gap-y-2 text-[0.8125rem] font-semibold whitespace-nowrap text-muted sm:relative sm:left-1/2 sm:w-max sm:-translate-x-1/2 sm:flex-nowrap">
         {RINGS.map((r) => (
           <li key={r.key}>
             <button
@@ -195,7 +195,7 @@ export function EcosystemRings({ locale, alt, centre }: { locale: Locale; alt: s
               onMouseLeave={() => setHot(null)}
               onFocus={() => setHot(r.key)}
               onBlur={() => setHot(null)}
-              className={`inline-flex items-center gap-2 rounded-full px-2 py-1 transition-colors ${hot === r.key ? 'bg-white text-ink shadow-sm' : ''}`}
+              className={`inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-colors ${hot === r.key ? 'bg-white text-ink shadow-sm' : ''}`}
             >
               <span className="size-3 rounded-[4px]" style={{ background: r.color }} aria-hidden="true" />
               {r.label[locale]}

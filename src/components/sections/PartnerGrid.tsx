@@ -6,22 +6,26 @@ import { track } from '@/lib/analytics';
 import type { Dictionary } from '@/lib/i18n';
 import { fmt } from '@/lib/i18n';
 import type { Locale } from '@/lib/i18n/config';
-import { PARTNER_GROUPS, type Partner } from '@/lib/partners';
+import type { Contributor, Partner } from '@/lib/partners';
 import { OutboundLink } from '../OutboundLink';
 import { Dialog, useLingering } from '../ui/Dialog';
 import { Icon } from '../ui/Icon';
 
 /**
- * Partner logos in two groups (content partners left, media partners right): each tile opens a card with the partner's profile (type, active
- * since, description) and a link to its website.
+ * Two lists (site copy 2026-12-04): Ecosystem Partner — one card per organisation (logo, or
+ * its name when no logo is available, and its type always visible), each opening a card with
+ * the profile and the website when known; Personal contributor — one card per person with a
+ * round close-up (an empty circle until the photo is provided, see CONTRIBUTORS).
  */
 export function PartnerGrid({
   partners,
+  contributors,
   locale,
   t,
   closeLabel,
 }: {
   partners: Partner[];
+  contributors: Contributor[];
   locale: Locale;
   t: Dictionary['partners'];
   closeLabel: string;
@@ -32,54 +36,71 @@ export function PartnerGrid({
 
   return (
     <>
-      {/* Content partners on the left, media partners on the right (aligned to the right edge). */}
-      <div className="reveal mt-12 grid gap-10 lg:grid-cols-[3fr_4fr] lg:gap-8">
-        {PARTNER_GROUPS.map((g) => {
-          const list = partners.filter((p) => p.group === g);
-          const media = g === 'media';
-          return (
-            <div key={g} className={media ? 'lg:text-right' : undefined}>
-              <h3 className="text-sm font-extrabold tracking-[0.14em] text-savoia-700 uppercase">{t.groups[g]}</h3>
-              <ul className={`mt-4 grid grid-cols-2 gap-4 ${media ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}`}>
-                {list.map((p) => (
-                  <li key={p.key}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOpenKey(p.key);
-                        track('partner_open', { partner: p.key });
-                      }}
-                      aria-haspopup="dialog"
-                      aria-label={fmt(t.open, { name: p.name })}
-                      className="lift card group relative flex h-32 w-full flex-col items-center justify-center gap-2 p-5"
-                    >
-                      <img
-                        src={p.logo}
-                        alt=""
-                        width={p.w}
-                        height={p.h}
-                        loading="lazy"
-                        decoding="async"
-                        className={`${p.w / p.h < 1.5 ? 'max-h-[5.5rem]' : 'max-h-14'} w-auto max-w-[85%] object-contain`}
-                      />
-                      {p.kind && (
-                        <span className="text-[0.6875rem] font-bold tracking-[0.12em] text-subtle uppercase opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                          {p.kind[locale]}
-                        </span>
-                      )}
-                    </button>
-                  </li>
-                ))}
-                {media && (
-                  <li className="flex h-32 flex-col items-center justify-center rounded-[var(--radius-card)] border border-dashed border-line-strong bg-sky-50/60 p-5 text-center">
-                    <span className="text-sm font-extrabold text-savoia-700">{t.moreTitle}</span>
-                    <span className="mt-1 text-sm text-subtle">{t.moreText}</span>
-                  </li>
-                )}
-              </ul>
-            </div>
-          );
-        })}
+      <div className="reveal mt-12">
+        <h3 className="flex items-center gap-3 text-sm font-extrabold tracking-[0.14em] text-savoia-700 uppercase">
+          {t.ecosystemTitle}
+          <span className="rounded-full bg-savoia-50 px-2 py-0.5 text-xs tabular-nums">{partners.length}</span>
+        </h3>
+        <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          {partners.map((p) => (
+            <li key={p.key}>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpenKey(p.key);
+                  track('partner_open', { partner: p.key });
+                }}
+                aria-haspopup="dialog"
+                aria-label={fmt(t.open, { name: p.name })}
+                className="lift card group flex h-full w-full flex-col items-stretch overflow-hidden p-0 text-left"
+              >
+                <span className="flex h-28 items-center justify-center bg-white px-5">
+                  {p.logo ? (
+                    <img
+                      src={p.logo}
+                      alt=""
+                      width={p.w}
+                      height={p.h}
+                      loading="lazy"
+                      decoding="async"
+                      className={`${(p.w ?? 2) / (p.h ?? 1) < 1.5 ? 'max-h-20' : 'max-h-12'} w-auto max-w-[85%] object-contain`}
+                    />
+                  ) : (
+                    <span className="text-center text-lg leading-tight font-black tracking-[-0.01em] text-navy">{p.name}</span>
+                  )}
+                </span>
+                <span className="flex flex-1 flex-col gap-0.5 border-t border-line bg-mist/60 px-4 py-3">
+                  <span className="text-[0.9375rem] leading-snug font-bold text-ink">{p.name}</span>
+                  {p.kind && <span className="text-xs font-bold tracking-[0.1em] text-subtle uppercase">{p.kind[locale]}</span>}
+                </span>
+              </button>
+            </li>
+          ))}
+          <li className="flex min-h-40 flex-col items-center justify-center rounded-[var(--radius-card)] border border-dashed border-line-strong bg-sky-50/60 p-5 text-center">
+            <span className="text-sm font-extrabold text-savoia-700">{t.moreTitle}</span>
+            <span className="mt-1 text-sm text-subtle">{t.moreText}</span>
+          </li>
+        </ul>
+      </div>
+
+      <div className="reveal mt-14">
+        <h3 className="flex items-center gap-3 text-sm font-extrabold tracking-[0.14em] text-savoia-700 uppercase">
+          {t.contributorsTitle}
+          <span className="rounded-full bg-savoia-50 px-2 py-0.5 text-xs tabular-nums">{contributors.length}</span>
+        </h3>
+        <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          {contributors.map((c) => (
+            <li key={c.key} className="card flex flex-col items-center gap-3 px-4 py-6 text-center">
+              {c.photo ? (
+                <img src={c.photo} alt={c.name} width={96} height={96} loading="lazy" decoding="async" className="size-24 rounded-full object-cover ring-4 ring-sky-50" />
+              ) : (
+                <span className="size-24 rounded-full border-2 border-dashed border-line-strong bg-mist" role="img" aria-label={fmt(t.photoSoon, { name: c.name })} />
+              )}
+              <span className="text-[0.9375rem] leading-snug font-bold text-ink">{c.name}</span>
+              <span className="text-xs font-bold tracking-[0.1em] text-subtle uppercase">{t.contributorRole}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <Dialog open={!!openKey} onClose={close} closeLabel={closeLabel} labelledBy="partner-title" bare>
@@ -102,15 +123,17 @@ export function PartnerGrid({
                 <Icon name="x" />
               </button>
             </div>
-            <div className="flex h-28 items-center justify-center rounded-2xl bg-mist px-6">
-              <img
-                src={current.logo}
-                alt={current.name}
-                width={current.w}
-                height={current.h}
-                className={`${current.w / current.h < 1.5 ? 'max-h-24' : 'max-h-20'} w-auto max-w-full object-contain`}
-              />
-            </div>
+            {current.logo && (
+              <div className="flex h-28 items-center justify-center rounded-2xl bg-mist px-6">
+                <img
+                  src={current.logo}
+                  alt={current.name}
+                  width={current.w}
+                  height={current.h}
+                  className={`${(current.w ?? 2) / (current.h ?? 1) < 1.5 ? 'max-h-24' : 'max-h-20'} w-auto max-w-full object-contain`}
+                />
+              </div>
+            )}
             <div>
               <h3 id="partner-title" className="text-xl font-extrabold text-navy">
                 {current.name}

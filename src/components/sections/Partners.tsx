@@ -1,14 +1,14 @@
 import type { Dictionary } from '@/lib/i18n';
 import type { Locale } from '@/lib/i18n/config';
-import { PARTNERS } from '@/lib/partners';
+import { CONTRIBUTORS, PARTNERS } from '@/lib/partners';
 import { SITE } from '@/lib/site';
 import { Icon } from '../ui/Icon';
 import { PartnerGrid } from './PartnerGrid';
 import { SectionHeader } from './SectionHeader';
 
 /**
- * "Partner": the organisations that support the giveback (src/lib/partners.ts).
- * Each logo opens a card with the partner's profile and a link to its website.
+ * "Partner": the Ecosystem Partners and the Personal contributors of the giveback
+ * (src/lib/partners.ts). Each partner opens a card with its profile and website when known.
  */
 export function Partners({ t, locale, closeLabel }: { t: Dictionary['partners']; locale: Locale; closeLabel: string }) {
   return (
@@ -21,7 +21,7 @@ export function Partners({ t, locale, closeLabel }: { t: Dictionary['partners'];
             {t.cta}
           </a>
         </div>
-        <PartnerGrid partners={PARTNERS} locale={locale} t={t} closeLabel={closeLabel} />
+        <PartnerGrid partners={PARTNERS} contributors={CONTRIBUTORS} locale={locale} t={t} closeLabel={closeLabel} />
       </div>
     </section>
   );

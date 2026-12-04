@@ -200,13 +200,6 @@ export function How({ t, players, locale }: { t: Dictionary['how']; players: num
               </ul>
               <p className="mt-5 border-t border-line pt-4 text-[0.9375rem] leading-relaxed text-muted">{t.focusText}</p>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {/* Anchor, not a download: the files are downloaded only from the sections at the bottom. */}
-              <a href="#infographic" className="btn btn-primary w-fit">
-                <Icon name="grid" size={18} />
-                {t.cta}
-              </a>
-            </div>
           </div>
         </div>
       </div>
