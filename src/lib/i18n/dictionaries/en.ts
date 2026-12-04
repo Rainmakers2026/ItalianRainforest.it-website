@@ -639,6 +639,25 @@ const en: Dictionary = {
     },
     home: 'Back to home',
   },
+  newsletterUnsubscribe: {
+    metaTitle: 'Unsubscribe from RAINFOREST RADAR — Italian Rainforest',
+    eyebrow: 'RAINFOREST RADAR',
+    confirm: {
+      title: 'Do you want to unsubscribe from Rainforest Radar?',
+      text: 'If you confirm, you will no longer receive the Rainforest Radar newsletter. You can subscribe again at any time from our website.',
+      button: 'Confirm unsubscription',
+    },
+    done: {
+      title: 'You have been unsubscribed.',
+      text: 'You will no longer receive the Rainforest Radar newsletter. If you change your mind, you can subscribe again from our website.',
+    },
+    error: 'We could not complete the unsubscription. Please try again in a moment. If the problem persists, contact us at {email}.',
+    invalid: {
+      title: 'Invalid link.',
+      text: 'We could not verify the unsubscription request. For help, contact us at {email}.',
+    },
+    home: 'Back to home',
+  },
   privacy: {
     title: 'Privacy notice',
     draft: 'Draft awaiting legal review. The final text will be published before launch.',

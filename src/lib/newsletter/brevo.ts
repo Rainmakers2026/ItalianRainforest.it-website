@@ -8,6 +8,7 @@ import type { BrevoConfig } from './config';
  *   GET  /v3/contacts/{email}?identifierType=email_id — contact state (listIds, blacklist)
  *   POST /v3/smtp/email                        — the welcome email (saved template, 201)
  *   POST /v3/contacts (updateEnabled)          — SIGNUP list: create or update a contact
+ *   POST /v3/contacts/lists/{id}/contacts/remove — website unsubscription: RADAR list only
  * It never touches other lists (e.g. GOCCE): includeListIds is the RADAR list only.
  * Errors carry the HTTP status and Brevo's error code only — never a value.
  */
@@ -101,6 +102,21 @@ export async function getContact(cfg: Conn, email: string): Promise<BrevoContact
 /** The contact is an active member of the RADAR list (confirmed, not unsubscribed, not blocklisted). */
 export const isActiveMember = (cfg: BrevoConfig, c: BrevoContact | null) =>
   !!c && c.listIds.includes(cfg.listId) && !c.emailBlacklisted && !c.listUnsubscribed.includes(cfg.listId);
+
+/**
+ * Website unsubscription: removes the contact from ONE list (the RADAR list). Never the
+ * blocklist, never another list. A contact already out of the list is a success.
+ */
+export async function removeFromList(cfg: Conn, email: string, listId: number): Promise<void> {
+  try {
+    await call(cfg, 'POST', `/v3/contacts/lists/${listId}/contacts/remove`, { emails: [email] });
+  } catch (err) {
+    // Brevo answers 400 when the contact is not (or no longer) in the list: check, don't guess.
+    if (!(err instanceof BrevoError && err.status === 400)) throw err;
+    const c = await getContact(cfg, email);
+    if (c && c.listIds.includes(listId)) throw err;
+  }
+}
 
 /** Sends a saved template (welcome email). Returns Brevo's messageId. */
 export async function sendTemplate(

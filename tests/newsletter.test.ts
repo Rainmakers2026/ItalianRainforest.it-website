@@ -95,6 +95,7 @@ const form = (extra: object = {}) => ({
 let newsletter: typeof import('@/app/api/newsletter/route');
 let confirmRoute: typeof import('@/app/api/newsletter/confirm/route');
 let service: typeof import('@/lib/newsletter/service');
+let unsubRoute: typeof import('@/app/api/newsletter/unsubscribe/route');
 let webhook: typeof import('@/app/api/newsletter/brevo-webhook/route');
 let reconcileRoute: typeof import('@/app/api/newsletter/reconcile/route');
 let signup: typeof import('@/app/api/signup/route');
@@ -135,6 +136,7 @@ beforeAll(async () => {
   newsletter = await import('@/app/api/newsletter/route');
   confirmRoute = await import('@/app/api/newsletter/confirm/route');
   service = await import('@/lib/newsletter/service');
+  unsubRoute = await import('@/app/api/newsletter/unsubscribe/route');
   webhook = await import('@/app/api/newsletter/brevo-webhook/route');
   reconcileRoute = await import('@/app/api/newsletter/reconcile/route');
   signup = await import('@/app/api/signup/route');
@@ -269,7 +271,9 @@ describe('confirmation → SUBSCRIBED → welcome (once) → Airtable ISCRITTI',
       airtable_sync_status: 'SYNCED',
     });
     expect(sub().double_opt_in_confirmed_at).toBeTruthy();
-    expect(ext.brevo.emails).toEqual([{ templateId: 21, to: EMAIL, params: { FIRSTNAME: 'Ada' } }]);
+    expect(ext.brevo.emails).toEqual([
+      { templateId: 21, to: EMAIL, params: { FIRSTNAME: 'Ada', UNSUBSCRIBE_URL: expect.stringMatching(/\/it\/newsletter\/unsubscribe\?t=[\w-]+\.[\w-]+$/) } },
+    ]);
     const rec = ext.airtable.records[SUBS]![0]!;
     expect(sub().airtable_subscriber_record_id).toBe(rec.id);
     expect(Object.keys(rec.fields).sort()).toEqual(
@@ -567,6 +571,78 @@ describe('unsubscription (Brevo webhook) → UNSUBSCRIBED → DISISCRITTI, then 
     expect((await r.json()).report.unsubscribedFromBrevo).toBe(1);
     expect(sub().subscription_status).toBe('UNSUBSCRIBED');
     expect(ext.airtable.records[UNSUBS]).toHaveLength(1);
+  });
+});
+
+describe('website unsubscription (welcome email link → page → explicit POST)', () => {
+  const unsubPost = (token: string, locale = 'it') => {
+    const fd = new FormData();
+    fd.set('t', token);
+    fd.set('l', locale);
+    return unsubRoute.POST(new Request(`${ORIGIN}/api/newsletter/unsubscribe`, { method: 'POST', body: fd, headers: { 'x-forwarded-for': `10.9.0.${++ip % 250}` } }));
+  };
+  const welcomeToken = () => new URL(String(ext.brevo.emails[0]!.params.UNSUBSCRIBE_URL)).searchParams.get('t')!;
+
+  it('opening the link changes nothing; the confirmation unsubscribes everywhere (Supabase WEBSITE, RADAR list only, Airtable), once', async () => {
+    await subscribeAndConfirm();
+    const token = welcomeToken();
+    const before = JSON.stringify(sub());
+    expect(await service.unsubscribeState(token)).toBe('subscribed');
+    expect(JSON.stringify(sub())).toBe(before); // reading the page is not an action
+    expect(ext.brevo.listRemovals).toHaveLength(0);
+    const res = await unsubPost(token);
+    expect(res.status).toBe(303);
+    expect(res.headers.get('location')).toBe(`/it/newsletter/unsubscribe?t=${encodeURIComponent(token).replace(/%2E/g, '.')}`);
+    expect(sub()).toMatchObject({ subscription_status: 'UNSUBSCRIBED', unsubscribe_channel: 'WEBSITE', brevo_sync_status: 'SYNCED' });
+    expect(ext.brevo.listRemovals).toEqual([{ listId: LIST, emails: [EMAIL] }]);
+    expect(ext.brevo.contacts.get(EMAIL)).toMatchObject({ listIds: [], emailBlacklisted: false }); // never the blocklist
+    expect(ext.airtable.records[UNSUBS]).toHaveLength(1);
+    expect(ext.airtable.records[SUBS]).toHaveLength(0);
+    expect(await service.unsubscribeState(token)).toBe('unsubscribed');
+    // Second click / reload: no second event, no second Brevo call.
+    await unsubPost(token);
+    expect(events().filter((e) => e === 'UNSUBSCRIBED')).toHaveLength(1);
+    expect(ext.brevo.listRemovals).toHaveLength(1);
+    // The reconciliation does not undo it, the webhook arriving later changes nothing.
+    await reconcileRoute.GET(new Request(`${ORIGIN}/api/newsletter/reconcile`, { headers: { authorization: `Bearer ${CRON}` } }));
+    expect(sub().subscription_status).toBe('UNSUBSCRIBED');
+    expect(ext.brevo.emails).toHaveLength(1);
+  });
+
+  it('a Brevo failure never undoes the unsubscription; the reconciliation removes the contact later', async () => {
+    await subscribeAndConfirm();
+    ext.brevo.fail.listRemove = 1;
+    await unsubPost(welcomeToken());
+    expect(sub()).toMatchObject({ subscription_status: 'UNSUBSCRIBED', brevo_sync_status: 'ERROR' });
+    expect(ext.brevo.contacts.get(EMAIL)!.listIds).toEqual([LIST]);
+    db.tables.newsletter_subscribers[0]!.brevo_next_attempt_at = new Date(Date.now() - 1000).toISOString();
+    const r = await reconcileRoute.GET(new Request(`${ORIGIN}/api/newsletter/reconcile`, { headers: { authorization: `Bearer ${CRON}` } }));
+    expect((await r.json()).report.unsubscribeSynced).toBe(1);
+    expect(sub().brevo_sync_status).toBe('SYNCED');
+    expect(ext.brevo.contacts.get(EMAIL)!.listIds).toEqual([]);
+  });
+
+  it('forged, confirmation or unknown tokens change nothing', async () => {
+    await subscribeAndConfirm();
+    const confirmToken = new URL(ext.brevo.doiRequests[0]!.redirectionUrl).searchParams.get('t')!;
+    const good = welcomeToken();
+    for (const bad of ['', 'abc', confirmToken, `${good.slice(0, -2)}xx`]) {
+      expect(await service.unsubscribeState(bad)).toBe('invalid');
+      await unsubPost(bad);
+    }
+    expect(sub().subscription_status).toBe('SUBSCRIBED');
+    expect(ext.brevo.listRemovals).toHaveLength(0);
+  });
+
+  it('a re-subscription in progress is never removed from the list it is joining', async () => {
+    await subscribeAndConfirm();
+    await unsubPost(welcomeToken());
+    expect((await post(newsletter, '/api/newsletter', form({ requestId: crypto.randomUUID() }))).status).toBe(200);
+    ext.clickConfirmation(EMAIL); // in the list again, confirmation not processed yet
+    db.tables.newsletter_subscribers[0]!.brevo_sync_status = 'ERROR'; // even if flagged
+    await reconcileRoute.GET(new Request(`${ORIGIN}/api/newsletter/reconcile`, { headers: { authorization: `Bearer ${CRON}` } }));
+    expect(ext.brevo.listRemovals).toHaveLength(1);
+    expect(ext.brevo.contacts.get(EMAIL)!.listIds).toEqual([LIST]);
   });
 });
 

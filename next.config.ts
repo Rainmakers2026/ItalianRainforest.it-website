@@ -24,8 +24,8 @@ const nextConfig: NextConfig = {
         headers: [...securityHeaders, { key: 'X-Frame-Options', value: 'SAMEORIGIN' }],
       },
       {
-        // Double opt-in landing: its URL carries the signed link → never framed, never sent as a referrer.
-        source: '/:locale(it|en)/newsletter/confirmed',
+        // Double opt-in landing and unsubscribe page: their URL carries a signed link → never framed, never sent as a referrer.
+        source: '/:locale(it|en)/newsletter/:page(confirmed|unsubscribe)',
         headers: [
           ...securityHeaders.filter((h) => h.key !== 'Referrer-Policy'),
           { key: 'Referrer-Policy', value: 'no-referrer' },

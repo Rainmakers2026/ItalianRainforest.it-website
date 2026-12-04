@@ -12,9 +12,9 @@ import {
   type SubscriberRow,
 } from './airtable';
 import { assertOutboundOpen, outboundAllowed } from '../integrations/guard';
-import { BrevoError, getContact, isActiveMember, requestDoubleOptIn, sendTemplate } from './brevo';
+import { BrevoError, getContact, isActiveMember, removeFromList, requestDoubleOptIn, sendTemplate } from './brevo';
 import { airtableSyncConfig, brevoConfig, newsletterConsentVersion, privacyNoticeVersion, publicOrigin, tokenSecret } from './config';
-import { signConfirmToken, verifyConfirmToken } from './token';
+import { signConfirmToken, signUnsubscribeToken, verifyConfirmToken, verifyUnsubscribeToken } from './token';
 
 /**
  * RAINFOREST RADAR — lifecycle of a subscription. Supabase (newsletter_subscribers +
@@ -48,6 +48,7 @@ type Sub = SubscriberRow & {
   airtable_next_attempt_at: string | null;
   brevo_sync_status: string;
   brevo_sync_attempts: number;
+  unsubscribed_at: string | null;
   airtable_subscriber_record_id: string | null;
   airtable_unsubscriber_record_id: string | null;
   airtable_sync_attempts: number;
@@ -420,7 +421,9 @@ export async function sendWelcome(sub: Sub): Promise<'sent' | 'skipped'> {
       templateId,
       email: sub.email,
       name: [sub.first_name, sub.last_name].filter(Boolean).join(' '),
-      params: { FIRSTNAME: sub.first_name ?? '' },
+      // UNSUBSCRIBE_URL: the welcome is a transactional email — Brevo's own {{ unsubscribe }}
+      // link would only block transactional emails, not leave RAINFOREST RADAR.
+      params: { FIRSTNAME: sub.first_name ?? '', UNSUBSCRIBE_URL: unsubscribeUrl(sub) },
     });
     await patch(sub.id, { welcome_sent_at: now(), welcome_message_id: messageId || null });
     await event({ subscriber_id: sub.id, event_type: 'WELCOME_SENT', details: { cycle: sub.doi_cycle_id, template: templateId } });
@@ -436,6 +439,86 @@ export async function sendWelcome(sub: Sub): Promise<'sent' | 'skipped'> {
       details: { code: err instanceof BrevoError ? `${err.status} ${err.code}` : 'error', retry: definite, ambiguous: !definite },
     });
     throw err;
+  }
+}
+
+// ---------------------------------------------------------------------------------------
+// Website unsubscription (signed link of the welcome email → page → explicit POST)
+// ---------------------------------------------------------------------------------------
+/** Signed link of the unsubscribe page, in the subscriber's language. */
+export function unsubscribeUrl(sub: Pick<Sub, 'id' | 'locale'>): string {
+  const secret = tokenSecret();
+  if (!secret) return `${publicOrigin()}/${sub.locale === 'en' ? 'en' : 'it'}`;
+  return `${publicOrigin()}/${sub.locale === 'en' ? 'en' : 'it'}/newsletter/unsubscribe?t=${signUnsubscribeToken(secret, sub.id)}`;
+}
+
+export type UnsubscribeState = 'subscribed' | 'unsubscribed' | 'invalid';
+
+/** Read-only state for the unsubscribe page. No write, no Brevo call. */
+export async function unsubscribeState(token: string): Promise<UnsubscribeState> {
+  const secret = tokenSecret();
+  const t = secret ? verifyUnsubscribeToken(secret, token) : null;
+  if (!t) return 'invalid';
+  const sub = await load(t.subscriberId);
+  if (!sub) return 'invalid';
+  if (sub.subscription_status === 'SUBSCRIBED') return 'subscribed';
+  return sub.subscription_status === 'UNSUBSCRIBED' || sub.subscription_status === 'BLOCKED' ? 'unsubscribed' : 'invalid';
+}
+
+/**
+ * The visitor confirmed on the unsubscribe page: UNSUBSCRIBED (channel WEBSITE) in Supabase
+ * first, then Airtable (UNSUBSCRIBED USERS, removed from SUBSCRIBED USERS) and the removal
+ * from the RADAR list in Brevo. A Brevo failure never undoes the unsubscription: the row is
+ * flagged and the reconciliation retries. Idempotent (one UNSUBSCRIBED event per subscription).
+ */
+export async function unsubscribeFromWebsite(token: string): Promise<'unsubscribed' | 'already' | 'invalid'> {
+  const secret = tokenSecret();
+  const t = secret ? verifyUnsubscribeToken(secret, token) : null;
+  if (!t) return 'invalid';
+  const sub = await load(t.subscriberId);
+  if (!sub) return 'invalid';
+  if (sub.subscription_status === 'UNSUBSCRIBED' || sub.subscription_status === 'BLOCKED') return 'already';
+  if (sub.subscription_status !== 'SUBSCRIBED') return 'invalid';
+  const at = now();
+  const fresh = await event({
+    subscriber_id: sub.id,
+    event_type: 'UNSUBSCRIBED',
+    previous_status: 'SUBSCRIBED',
+    new_status: 'UNSUBSCRIBED',
+    channel: 'WEBSITE',
+    reason: null,
+    occurred_at: at,
+    external_event_id: `website:unsubscribe:${sub.id}:${sub.status_changed_at}`,
+    details: { via: 'unsubscribe_page' },
+  });
+  if (!fresh) return 'already';
+  await markUnsubscribed(sub, at, 'WEBSITE', null);
+  await removeFromRadar((await load(sub.id))!);
+  return 'unsubscribed';
+}
+
+/** Removes a website-unsubscribed contact from the RADAR list (behind the outbound gate). */
+async function removeFromRadar(sub: Sub): Promise<'synced' | 'held' | 'error'> {
+  const cfg = brevoConfig();
+  if (!cfg) return 'held';
+  if (!outboundAllowed('brevo_radar', sub.email, sub.created_at)) {
+    await patch(sub.id, { brevo_sync_status: 'PENDING' });
+    return 'held';
+  }
+  try {
+    await removeFromList(cfg, sub.email, cfg.listId);
+    await patch(sub.id, { brevo_sync_status: 'SYNCED', brevo_synced_at: now(), brevo_sync_error: null, brevo_next_attempt_at: null });
+    return 'synced';
+  } catch (err) {
+    const attempts = (sub.brevo_sync_attempts ?? 0) + 1;
+    await patch(sub.id, {
+      brevo_sync_status: 'ERROR',
+      brevo_sync_error: err instanceof BrevoError ? `${err.status} ${err.code}`.trim() : 'error',
+      brevo_sync_attempts: attempts,
+      brevo_next_attempt_at: backoff(attempts),
+    });
+    log('unsubscribe', err);
+    return 'error';
   }
 }
 
@@ -634,7 +717,7 @@ export async function syncAirtable(sub: Sub): Promise<'synced' | 'skipped' | 'er
 // Reconciliation (cron / manual): retries, missed webhooks, missing welcome, Airtable.
 // ---------------------------------------------------------------------------------------
 export type ReconcileReport = Record<
-  'doiSent' | 'doiFailed' | 'confirmed' | 'welcomeSent' | 'unsubscribedFromBrevo' | 'airtableSynced' | 'airtableErrors',
+  'doiSent' | 'doiFailed' | 'confirmed' | 'welcomeSent' | 'unsubscribedFromBrevo' | 'unsubscribeSynced' | 'airtableSynced' | 'airtableErrors',
   number
 >;
 
@@ -651,6 +734,7 @@ export async function reconcile(limit = 25): Promise<ReconcileReport> {
     confirmed: 0,
     welcomeSent: 0,
     unsubscribedFromBrevo: 0,
+    unsubscribeSynced: 0,
     airtableSynced: 0,
     airtableErrors: 0,
   };
@@ -699,6 +783,24 @@ export async function reconcile(limit = 25): Promise<ReconcileReport> {
       }
     }
   }
+  // 4b. Website unsubscriptions whose removal from the RADAR list has not reached Brevo yet.
+  //     Only rows unsubscribed AFTER their last double opt-in request (a re-subscription in
+  //     progress is never removed from the list it is joining).
+  if (cfg)
+    for (const s of (
+      await queue(
+        (q) => q.eq('subscription_status', 'UNSUBSCRIBED').eq('unsubscribe_channel', 'WEBSITE').in('brevo_sync_status', ['PENDING', 'ERROR']),
+        limit,
+      )
+    ).filter(
+      (s) =>
+        !!s.doi_requested_at &&
+        !!s.unsubscribed_at &&
+        s.doi_requested_at < s.unsubscribed_at &&
+        (!s.brevo_next_attempt_at || s.brevo_next_attempt_at <= at) &&
+        (s.brevo_sync_attempts ?? 0) < 8,
+    ))
+      if ((await removeFromRadar(s)) === 'synced') r.unsubscribeSynced++;
   // 5. Airtable sync pending / due for a retry.
   for (const s of (
     await queue(

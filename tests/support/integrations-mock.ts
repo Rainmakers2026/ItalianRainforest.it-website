@@ -9,6 +9,7 @@
  *   /brevo/v3/contacts/{email}                   GET
  *   /brevo/v3/contacts                           POST (create, or update with updateEnabled)
  *   /brevo/v3/smtp/email                         POST
+ *   /brevo/v3/contacts/lists/{id}/contacts/remove POST (website unsubscription)
  *   /airtable/v0/{base}/{table}                  PATCH (upsert) · GET (filterByFormula) · DELETE
  *   /airtable/v0/meta/bases/{base}/tables        GET
  */
@@ -72,7 +73,9 @@ export function createIntegrationsMock(o: { brevoKey: string; listId: number; at
     doiRequests: [] as { email: string; includeListIds: number[]; templateId: number; redirectionUrl: string; attributes: Record<string, unknown> }[],
     emails: [] as { templateId: number; to: string; params: Record<string, unknown> }[],
     /** smtp: refusals (status smtpStatus, default 429 = refused); smtpLost: sent, then the response is lost. */
-    fail: { doi: 0, smtp: 0, smtpStatus: 429, smtpLost: 0, contacts: 0 },
+    fail: { doi: 0, smtp: 0, smtpStatus: 429, smtpLost: 0, contacts: 0, listRemove: 0 },
+    /** POST /v3/contacts/lists/{id}/contacts/remove calls. */
+    listRemovals: [] as { listId: number; emails: string[] }[],
     /** POST /v3/contacts calls (SIGNUP list). */
     contactWrites: [] as { email: string; listIds: number[]; attributes: Record<string, unknown> }[],
   };
@@ -143,6 +146,19 @@ export function createIntegrationsMock(o: { brevoKey: string; listId: number; at
       Object.assign(c.attributes, b.attributes ?? {});
       brevo.contacts.set(b.email, c);
       return existing ? new Response(null, { status: 204 }) : Response.json({ id: c.id }, { status: 201 });
+    }
+    const lr = /^\/v3\/contacts\/lists\/(\d+)\/contacts\/remove$/.exec(path);
+    if (req.method === 'POST' && lr) {
+      if (brevo.fail.listRemove > 0) return brevo.fail.listRemove--, brevoErr(503, 'service_unavailable');
+      const b = (await req.json()) as { emails?: string[] };
+      if (!Array.isArray(b.emails) || !b.emails.length) return brevoErr(400, 'missing_parameter');
+      const listId = Number(lr[1]);
+      brevo.listRemovals.push({ listId, emails: b.emails });
+      const members = b.emails.map((em) => brevo.contacts.get(em)).filter((c) => c && c.listIds.includes(listId));
+      // Real Brevo: 400 when no given contact is in the list.
+      if (!members.length) return brevoErr(400, 'invalid_parameter');
+      for (const c of members) c!.listIds = c!.listIds.filter((l) => l !== listId);
+      return Response.json({ contacts: { success: b.emails, failure: [] } }, { status: 201 });
     }
     const m = /^\/v3\/contacts\/([^/]+)$/.exec(path);
     if (req.method === 'GET' && m) {
@@ -239,7 +255,8 @@ export function createIntegrationsMock(o: { brevoKey: string; listId: number; at
     brevo.contacts.clear();
     brevo.doiRequests.length = 0;
     brevo.emails.length = 0;
-    brevo.fail.doi = brevo.fail.smtp = brevo.fail.smtpLost = brevo.fail.contacts = 0;
+    brevo.fail.doi = brevo.fail.smtp = brevo.fail.smtpLost = brevo.fail.contacts = brevo.fail.listRemove = 0;
+    brevo.listRemovals.length = 0;
     brevo.contactWrites.length = 0;
     brevo.fail.smtpStatus = 429;
     for (const k of Object.keys(airtable.records)) airtable.records[k] = [];

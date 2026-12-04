@@ -639,6 +639,25 @@ const it = {
     },
     home: 'Torna alla home',
   },
+  newsletterUnsubscribe: {
+    metaTitle: 'Disiscrizione da RAINFOREST RADAR — Italian Rainforest',
+    eyebrow: 'RAINFOREST RADAR',
+    confirm: {
+      title: 'Vuoi disiscriverti da Rainforest Radar?',
+      text: 'Confermando non riceverai più la newsletter Rainforest Radar. Potrai iscriverti di nuovo in qualsiasi momento dal nostro sito.',
+      button: 'Conferma disiscrizione',
+    },
+    done: {
+      title: 'Disiscrizione completata.',
+      text: 'Non riceverai più la newsletter Rainforest Radar. Se cambi idea, puoi iscriverti di nuovo dal nostro sito.',
+    },
+    error: 'Non è stato possibile completare la disiscrizione. Riprova tra qualche istante. Se il problema persiste, contattaci a {email}.',
+    invalid: {
+      title: 'Link non valido.',
+      text: 'Non è stato possibile verificare la richiesta di disiscrizione. Per assistenza contattaci a {email}.',
+    },
+    home: 'Torna alla home',
+  },
   privacy: {
     title: 'Informativa privacy',
     draft: 'Bozza in attesa di validazione legale. Il testo definitivo sarà pubblicato prima del lancio.',

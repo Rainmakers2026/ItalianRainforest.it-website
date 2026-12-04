@@ -391,6 +391,8 @@ try {
     '/en/news',
     '/it/newsletter/confirmed',
     '/en/newsletter/confirmed',
+    '/it/newsletter/unsubscribe',
+    '/en/newsletter/unsubscribe',
   ];
   const scripts = new Set<string>();
   for (const p of pages) {
@@ -1268,6 +1270,27 @@ try {
   check(
     ext.brevo.emails.length === 1 && ext.airtable.records[RADAR.subs]!.length === 1,
     'link opened again: no second welcome, no duplicate record',
+  );
+  // Welcome link → unsubscribe page: a confirm button, nothing changes until the POST.
+  const unsubUrl = String(ext.brevo.emails[0]?.params.UNSUBSCRIBE_URL ?? '');
+  const unsubPath = unsubUrl.replace(/^https?:\/\/[^/]+/, '');
+  const unsubRes = await fetch(BASE + unsubPath);
+  const unsubHtml = await unsubRes.text();
+  check(
+    unsubPath.startsWith('/it/newsletter/unsubscribe?t=') &&
+      unsubRes.ok &&
+      unsubHtml.includes(it.newsletterUnsubscribe.confirm.title) &&
+      unsubHtml.includes('action="/api/newsletter/unsubscribe"') &&
+      unsubHtml.includes('method="post"') &&
+      unsubHtml.includes('noindex') &&
+      unsubRes.headers.get('referrer-policy') === 'no-referrer' &&
+      tbl('newsletter_subscribers')[0]?.subscription_status === 'SUBSCRIBED',
+    'welcome email unsubscribe link → page with a confirm button (POST), opening it changes nothing',
+  );
+  const forgedUnsub = await (await fetch(`${BASE}/it/newsletter/unsubscribe?t=abc`)).text();
+  check(
+    forgedUnsub.includes(it.newsletterUnsubscribe.invalid.title) && !forgedUnsub.includes('action="/api/newsletter/unsubscribe"'),
+    'unsubscribe page with a forged link: invalid, no form',
   );
   const hookPost = (body: unknown, auth: string) =>
     fetch(`${BASE}/api/newsletter/brevo-webhook`, {
