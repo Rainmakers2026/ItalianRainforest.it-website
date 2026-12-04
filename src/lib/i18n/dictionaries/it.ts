@@ -644,19 +644,17 @@ const it = {
     eyebrow: 'RAINFOREST RADAR',
     confirm: {
       title: 'Vuoi disiscriverti da Rainforest Radar?',
-      text: 'Confermando non riceverai più la newsletter Rainforest Radar. Potrai iscriverti di nuovo in qualsiasi momento dal nostro sito.',
       button: 'Conferma disiscrizione',
     },
     done: {
       title: 'Disiscrizione completata.',
-      text: 'Non riceverai più la newsletter Rainforest Radar. Se cambi idea, puoi iscriverti di nuovo dal nostro sito.',
+      text: 'Non riceverai più Rainforest Radar. Potrai iscriverti nuovamente in qualsiasi momento.',
     },
-    error: 'Non è stato possibile completare la disiscrizione. Riprova tra qualche istante. Se il problema persiste, contattaci a {email}.',
+    error: 'Non è stato possibile completare la disiscrizione. Riprova.',
     invalid: {
-      title: 'Link non valido.',
-      text: 'Non è stato possibile verificare la richiesta di disiscrizione. Per assistenza contattaci a {email}.',
+      title: 'Link non valido o scaduto.',
     },
-    home: 'Torna alla home',
+    home: 'Torna alla homepage',
   },
   privacy: {
     title: 'Informativa privacy',

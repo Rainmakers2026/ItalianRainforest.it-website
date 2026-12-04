@@ -1,6 +1,6 @@
 {
  "source": "airtable:IRF Public (RAINMAKERS OS)",
- "importedAt": "2026-12-04T15:55:53.331Z",
+ "importedAt": "2026-12-04T19:22:41.717Z",
  "exportDate": "2026-12-04",
  "records": [
   {
@@ -73,54 +73,6 @@
     "Latitude": 46.49848,
     "Longitude": 11.35474,
     "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_9683c02dde87c0",
-   "fields": {
-    "COMPANY NAME": "3ND",
-    "WEBSITE": "https://3nd.it/",
-    "SHORT DESCRIPTION": "Vino.com is the best wine shop for buying wine online. Shop Italian and international wines, champagne, and spirits at the best price. Thousands of offers.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
-    "REGION": "Toscana",
-    "PROVINCE": null,
-    "CITY": "Pisa",
-    "INDUSTRY": [
-     "Food",
-     "Beverage & Wine Ecommerce"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 43.71594,
-    "Longitude": 10.40186,
-    "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_b875d2eb2d93f0",
-   "fields": {
-    "COMPANY NAME": "5SOCIAL",
-    "WEBSITE": "https://www.5social.it/",
-    "SHORT DESCRIPTION": "5social is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with a recorded presence in Varese.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "PIAZZA MONTE GRAPPA, 4, 21200 VARESE VA, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "VA",
-    "CITY": "Varese",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.81713,
-    "Longitude": 8.82634,
-    "GEO PRECISION": "address"
    }
   },
   {
@@ -1246,8 +1198,8 @@
     "COMPANY NAME": "AliasNet",
     "WEBSITE": "https://www.aliasnet.it/",
     "SHORT DESCRIPTION": "AliasNet is a company with over 30 years of experience in the industry, specializing in innovation, research, and forecasting. Their portfolio includes investments in sectors where they have expertise and confidence, working with companies to create value and support long-term growth. They focus on technologies such as electronic signatures, blockchain, and cybersecurity solutions.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
+    "MAIN TYPE": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": "VIA TRIESTE, 46, 46100 MANTOVA MN, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Lombardia",
@@ -2165,30 +2117,6 @@
    }
   },
   {
-   "id": "irf_984c3be39ba7d2",
-   "fields": {
-    "COMPANY NAME": "ATS Innovation",
-    "WEBSITE": "https://www.atsinnovation.it/",
-    "SHORT DESCRIPTION": "Ats Innovation is an organization classified as startup in the Innovation ecosystem, active in healthcare; medical devices & equipment, with additional focus on industrial; repair & maintenance, with a recorded presence in Milan.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "VIA PONTACCIO, 14, 20121 MILANO MI, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "MI",
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Devices & Equipment"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.4725,
-    "Longitude": 9.18524,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_0f3c8b2c1e1ef6",
    "fields": {
     "COMPANY NAME": "Aurora-TT",
@@ -2333,30 +2261,6 @@
     "Latitude": 41.89332,
     "Longitude": 12.48293,
     "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_99a2ac41d64f86",
-   "fields": {
-    "COMPANY NAME": "Axon",
-    "WEBSITE": "https://www.axonmedicalsystems.com",
-    "SHORT DESCRIPTION": "Axon is an organization classified as startup in the innovation ecosystem, active in healthcare; medical devices & equipment, with additional focus on healthcare; biotechnology, with a recorded presence in Naples.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "VIA LEPANTO I TRAVERSA, 18, 80045 POMPEI NA",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Campania",
-    "PROVINCE": "NA",
-    "CITY": "Pompei",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Devices & Equipment"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 40.74903,
-    "Longitude": 14.50643,
-    "GEO PRECISION": "address"
    }
   },
   {
@@ -2664,7 +2568,7 @@
     "WEBSITE": "https://banor.it",
     "SHORT DESCRIPTION": "Independent firm specialised in asset management and advisory for large wealth, with a multi family office division.",
     "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": "VIA DANTE 15, 20123 MILANO MI, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Lombardia",
@@ -3265,30 +3169,6 @@
    }
   },
   {
-   "id": "irf_9b215727221236",
-   "fields": {
-    "COMPANY NAME": "Birsa",
-    "WEBSITE": "https://www.animalia.care",
-    "SHORT DESCRIPTION": "Birsa is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with additional focus on consumer products & services; pet products and services, with a recorded presence in Milan.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "VIA G. GUARESCHI 16, 20851 LISSONE MB",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "MB",
-    "CITY": "Lissone",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.61077,
-    "Longitude": 9.24084,
-    "GEO PRECISION": "city"
-   }
-  },
-  {
    "id": "irf_bd9a61f1ac6e8b",
    "fields": {
     "COMPANY NAME": "Bix Incubator",
@@ -3607,7 +3487,7 @@
     "WEBSITE": "https://www.btg.it/",
     "SHORT DESCRIPTION": "Family Office and private Investment structure managing capital allocation, direct investments, and long-term wealth strategies.",
     "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": null,
     "ADDRESS CHECK": null,
     "REGION": "Lombardia",
@@ -3706,7 +3586,7 @@
     "WEBSITE": "https://www.buonoventures.com/",
     "SHORT DESCRIPTION": "Buono Ventures is an investment and consulting company focused on the food service/restaurant sector and B2C services. They invest in emerging brands with at least 10 locations or 10 million euros in revenue, offering unique financial and strategic support. They are also involved in social projects to improve working conditions, immigrant integration, and environmental protection in local communities.",
     "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": "CORSO VENEZIA, 36, 20121 MILANO MI, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Lombardia",
@@ -3767,30 +3647,6 @@
     "Latitude": 43.76917,
     "Longitude": 11.2684,
     "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_c3c60f0266be85",
-   "fields": {
-    "COMPANY NAME": "CA Technologies",
-    "WEBSITE": "https://catechnologies.org/",
-    "SHORT DESCRIPTION": "Ca Technologies is an organization classified as startup in the innovation ecosystem, active in industrial; machinery & equipment, with additional focus on healthcare; medical devices & equipment, with a recorded presence in Bari.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "BARI, PUGLIA, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Puglia",
-    "PROVINCE": null,
-    "CITY": "Bari",
-    "INDUSTRY": [
-     "Industrial",
-     "Machinery & Equipment"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 41.12578,
-    "Longitude": 16.86203,
-    "GEO PRECISION": "city"
    }
   },
   {
@@ -3957,55 +3813,6 @@
    }
   },
   {
-   "id": "irf_29d11956a25513",
-   "fields": {
-    "COMPANY NAME": "Casa Dello Studente",
-    "WEBSITE": "https://www.casadellostudente.net",
-    "SHORT DESCRIPTION": "Casa Dello Studente is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with additional focus on consumer products & services; education & training, with a recorded presence in Milan.",
-    "MAIN TYPE": "INFORMAL EDUCATION",
-    "MAIN TYPE (EXPORT)": "INFORMAL EDUCATION",
-    "ADDRESS": "VIA ANDREA MARIA AMPÈRE, 61/A, 20131 MILANO MI, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "MI",
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.48393,
-    "Longitude": 9.22596,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_ea947078248380",
-   "fields": {
-    "COMPANY NAME": "Casella E Associati",
-    "WEBSITE": "https://casellaeassociati.com",
-    "SHORT DESCRIPTION": "Casellaeassociati.com is a leading company in the field of architectural design and construction. With a team of highly skilled architects and engineers, we provide a wide range of services including architectural design, interior design, project manag...",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "VIA DELLA GUASTALLA, 15, 20122 MILANO MI, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "MI",
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Consumer",
-     "Lifestyle",
-     "Retail & Hospitality"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46049,
-    "Longitude": 9.19865,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_b1aa7075a279b3",
    "fields": {
     "COMPANY NAME": "Catania Crea Impresa (open Innovation HUB Sicilia)",
@@ -4026,30 +3833,6 @@
     "Latitude": 37.50236,
     "Longitude": 15.08737,
     "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_7b1ca17347575d",
-   "fields": {
-    "COMPANY NAME": "Cavok",
-    "WEBSITE": "https://www.cavok.it",
-    "SHORT DESCRIPTION": "Cavok is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with additional focus on consumer products & services; health & wellness, with a recorded presence in Varese.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "VIA DEL GREGGE, 100, 21015 LONATE POZZOLO VA",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "VA",
-    "CITY": "Lonate Pozzolo",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.59648,
-    "Longitude": 8.71205,
-    "GEO PRECISION": "address"
    }
   },
   {
@@ -4133,8 +3916,8 @@
     "COMPANY NAME": "Cenciarini & Co. - CenCo Venture - CenCo Finance",
     "WEBSITE": "https://cencofinance.com/",
     "SHORT DESCRIPTION": "Cenciarini & Co. is an advisory and investment firm based in Milano that invests in pre-seed to Series A technology startups, with a focus on digitalisation, artificial intelligence, fintech, biotech, Industry 4.0 and sustainability, alongside advisory and valuation services.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
+    "MAIN TYPE": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": "VIA LORENZO MASCHERONI, 15, 20145 MILANO MI, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Lombardia",
@@ -4348,7 +4131,7 @@
     "WEBSITE": "https://www.cherrybaycapital.com",
     "SHORT DESCRIPTION": "Independent family boutique investment firm (Family merchant house) investing with entrepreneurial families via the cbc investment club.",
     "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": "VIA MERAVIGLI 3, 20123 MILANO MI, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Lombardia",
@@ -4371,8 +4154,8 @@
     "COMPANY NAME": "Chiesi Group",
     "WEBSITE": "https://chiesi.com",
     "SHORT DESCRIPTION": "Chiesi Farmaceutici is an international pharmaceutical company with over 85 years of experience, specializing in Respiratory, Neonatology, Rare Diseases, and Special Care therapeutic areas. With a turnover of nearly €2 billion, Chiesi is among the top ...",
-    "MAIN TYPE": "CORPORATE VENTURE CAPITAL",
-    "MAIN TYPE (EXPORT)": "CORPORATE VENTURE CAPITAL",
+    "MAIN TYPE": "VENTURE CLIENTS",
+    "MAIN TYPE (EXPORT)": "VENTURE CLIENTS",
     "ADDRESS": "LARGO FRANCESCO BELLOLI, 43122 PARMA PR, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Emilia-Romagna",
@@ -4535,7 +4318,7 @@
     "WEBSITE": "https://www.civmilano.com/",
     "SHORT DESCRIPTION": "Civ (Compagnia per l innovazione e per i valori) is a Multi-Family Office in Milan, founded in 2013, serving a restricted number of families and enterprises, with allocations including corporate finance, social finance and real estate.",
     "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": "VIA BORGONUOVO 5, 20121 MILANO",
     "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
@@ -4602,30 +4385,6 @@
     "Latitude": 45.46419,
     "Longitude": 9.18963,
     "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_ca9ad67a17a4bd",
-   "fields": {
-    "COMPANY NAME": "Clear S.B.",
-    "WEBSITE": "https://www.webclear.it",
-    "SHORT DESCRIPTION": "Clear s.b. Is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with additional focus on environmental services and equipment; environmental & energy consulting, with a recorded presence in Genoa.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "VIA PIERO GOBETTI, 101, 40129 BOLOGNA BO, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Emilia-Romagna",
-    "PROVINCE": "BO",
-    "CITY": "Bologna",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 44.52379,
-    "Longitude": 11.33879,
-    "GEO PRECISION": "address"
    }
   },
   {
@@ -6617,30 +6376,6 @@
    }
   },
   {
-   "id": "irf_14dfc06edaed00",
-   "fields": {
-    "COMPANY NAME": "Digital Service Leone",
-    "WEBSITE": "https://dsleone.it",
-    "SHORT DESCRIPTION": "Digital Service Leone is an organization classified as startup in the innovation ecosystem, active in healthcare; medical devices & equipment, with a recorded presence in Florence.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "VIA COPERNICO, 38, 20125 MILANO MI, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "MI",
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Devices & Equipment"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.48845,
-    "Longitude": 9.20191,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_78022b26fb8dcc",
    "fields": {
     "COMPANY NAME": "Digital360",
@@ -7262,51 +6997,6 @@
    }
   },
   {
-   "id": "irf_170ab9965f6a93",
-   "fields": {
-    "COMPANY NAME": "Eidos Engineering",
-    "WEBSITE": "http://www.eidosengineering.com",
-    "SHORT DESCRIPTION": "Eidos Engineering is an organization classified as startup in the innovation ecosystem, active in industrial; machinery & equipment, with additional focus on industrial; design & Engineering.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": null,
-    "INDUSTRY": [
-     "Industrial",
-     "Machinery & Equipment"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
-   }
-  },
-  {
-   "id": "irf_f5645b5b420b9e",
-   "fields": {
-    "COMPANY NAME": "Eima",
-    "WEBSITE": "https://www.eima.it/en/538/libera-universita-di-bolzano",
-    "SHORT DESCRIPTION": "Eima is an organization classified as startup in the innovation ecosystem, active in industrial; machinery & equipment, with additional focus on materials; metals, with a recorded presence in Bolzano.",
-    "MAIN TYPE": "CATEGORY ASSOCIATIONS",
-    "MAIN TYPE (EXPORT)": "CATEGORY ASSOCIATIONS",
-    "ADDRESS": "PIAZZA UNIVERSITÀ, 1, 39100 BOLZANO BZ, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Trentino-Alto Adige",
-    "PROVINCE": "BZ",
-    "CITY": "Bolzano",
-    "INDUSTRY": [
-     "Industrial",
-     "Machinery & Equipment"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 46.49829,
-    "Longitude": 11.35067,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_dfa70f42d869f9",
    "fields": {
     "COMPANY NAME": "Elevator Innovation HUB",
@@ -7455,30 +7145,6 @@
     "Latitude": 44.48365,
     "Longitude": 11.37399,
     "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_eee0ec80610507",
-   "fields": {
-    "COMPANY NAME": "Encis",
-    "WEBSITE": "https://academy.santarosaassistenza.com",
-    "SHORT DESCRIPTION": "Encis is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with additional focus on business products & services; education & training, with a recorded presence in Milan.",
-    "MAIN TYPE": "INFORMAL EDUCATION",
-    "MAIN TYPE (EXPORT)": "INFORMAL EDUCATION",
-    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Lombardia",
-    "PROVINCE": null,
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
-    "GEO PRECISION": "city"
    }
   },
   {
@@ -7835,7 +7501,7 @@
     "WEBSITE": "https://www.ersel.it/en/",
     "SHORT DESCRIPTION": "Ersel is an Italian private banking group with a long history of independence and personalized service. It offers private banking, asset management, and trust services, maintaining a connection with culture and social responsibility.",
     "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": "PIAZZA SOLFERINO 11, 10121 TURIN, ITALY",
     "ADDRESS CHECK": "unparsed",
     "REGION": "Piemonte",
@@ -8891,7 +8557,7 @@
     "WEBSITE": "https://fondacogroup.it/sgr/",
     "SHORT DESCRIPTION": "Fondaco SGR is an independent Italian asset management company dedicated to institutional investors, with over 18 billion in assets under management for 55 investors. It offers a wide range of investment funds and personalized services, with a focus on protecting and growing investments.",
     "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": "VIA SAN SALVATORE DA HORTA, 2, 09124 CAGLIARI CA, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Sardegna",
@@ -9973,30 +9639,6 @@
    }
   },
   {
-   "id": "irf_f586154fffca15",
-   "fields": {
-    "COMPANY NAME": "GARAGE94",
-    "WEBSITE": "https://www.garage94.com",
-    "SHORT DESCRIPTION": "Garage94 is an organization classified as startup in the innovation ecosystem, active in healthcare; medical devices & equipment, with additional focus on software; education & training software, with a recorded presence in Naples.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "NAPOLI, CAMPANIA, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Campania",
-    "PROVINCE": null,
-    "CITY": "Napoli",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Devices & Equipment"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 40.83588,
-    "Longitude": 14.24877,
-    "GEO PRECISION": "city"
-   }
-  },
-  {
    "id": "irf_f45e30c6351b6c",
    "fields": {
     "COMPANY NAME": "Garfagnana Innovazione",
@@ -10189,30 +9831,6 @@
    }
   },
   {
-   "id": "irf_65f563c87357a4",
-   "fields": {
-    "COMPANY NAME": "Genomia",
-    "WEBSITE": "https://www.clinica-digitale.it/",
-    "SHORT DESCRIPTION": "Genomia is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with a recorded presence in Bari.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "PIAZZA MASSARI 6, 70122 BARI BA",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Puglia",
-    "PROVINCE": "BA",
-    "CITY": "Bari",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 41.12611,
-    "Longitude": 16.86625,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_4c24a7f8ac0568",
    "fields": {
     "COMPANY NAME": "Genova High-Tech",
@@ -10361,30 +9979,6 @@
     ],
     "Latitude": 40.71811,
     "Longitude": 14.94235,
-    "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_5d46b82c738809",
-   "fields": {
-    "COMPANY NAME": "Gifted and Talented Education Cooperativa Sociale a R. L. G.A.T.E. Italy Coop. SOC. a R. L.",
-    "WEBSITE": "https://www.gateitaly.org",
-    "SHORT DESCRIPTION": "Gifted and Talented Education Cooperativa Sociale a r. L. G.a.t.e. Italy coop. Soc. A r. L. Is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with additional focus on consumer products & services; health & wellness, with a recorded presence in Padua.",
-    "MAIN TYPE": "INFORMAL EDUCATION",
-    "MAIN TYPE (EXPORT)": "INFORMAL EDUCATION",
-    "ADDRESS": "VIA DELLA CROCE ROSSA 112, 35129 – PADOVA, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Veneto",
-    "PROVINCE": null,
-    "CITY": "Padova",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.39844,
-    "Longitude": 11.89568,
     "GEO PRECISION": "city"
    }
   },
@@ -10894,7 +10488,7 @@
     "WEBSITE": "https://www.h14.it",
     "SHORT DESCRIPTION": "Family office co-owned by luigi berlusconi and his sisters; invests in hedge, private equity and venture funds (Lp in several European VC funds) and selected direct deals since 2011.",
     "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": null,
     "ADDRESS CHECK": null,
     "REGION": "Lombardia",
@@ -10959,59 +10553,6 @@
    }
   },
   {
-   "id": "irf_88f2d2123c1b78",
-   "fields": {
-    "COMPANY NAME": "Healthware",
-    "WEBSITE": "https://www.eversanaintouch.com/",
-    "SHORT DESCRIPTION": "Healthware Group is a Salerno-headquartered digital health consultancy (acquired by EVERSANA in 2023 and now operating as EVERSANA INTOUCH Healthware) that invested in digital health startups through its corporate investment arm Healthware Ventures, which also co-ran the VITA digital health accelerator of CDP Venture Capital's national network.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "LARGO ABATE CONFORTI, SNC, 84121 SALERNO SA, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Campania",
-    "PROVINCE": "SA",
-    "CITY": "Salerno",
-    "INDUSTRY": [
-     "Digital Health",
-     "Life Sciences",
-     "Healthcare Services",
-     "Software",
-     "AI"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [
-     "CORPORATE VENTURE CAPITAL"
-    ],
-    "Latitude": 40.68036,
-    "Longitude": 14.75945,
-    "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_522de30817d713",
-   "fields": {
-    "COMPANY NAME": "Healthy Aging Research Group in Sigla H.A.R.G. S.B.",
-    "WEBSITE": "https://www.harg.it",
-    "SHORT DESCRIPTION": "Healthy Aging Research Group in Sigla h.a.r.g. S.b. Is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with a recorded presence in Brescia.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "VIA CEFALONIA, 70, 25124 BRESCIA BS, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "BS",
-    "CITY": "Brescia",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.52498,
-    "Longitude": 10.21551,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_115dd04e872395",
    "fields": {
     "COMPANY NAME": "Healtion Ventures",
@@ -11073,30 +10614,6 @@
     ],
     "Latitude": 46.06578,
     "Longitude": 11.15512,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_81298734ce64b4",
-   "fields": {
-    "COMPANY NAME": "Hopen UP",
-    "WEBSITE": "https://www.hopenstartup.it",
-    "SHORT DESCRIPTION": "Hopen up is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with a recorded presence in Perugia.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "VIA DEL TOPPO, 12, 06128 PERUGIA PG, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Umbria",
-    "PROVINCE": "PG",
-    "CITY": "Perugia",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 43.10334,
-    "Longitude": 12.3698,
     "GEO PRECISION": "address"
    }
   },
@@ -11609,27 +11126,6 @@
     "Latitude": 43.31855,
     "Longitude": 11.33165,
     "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_b8d1e8a72e1843",
-   "fields": {
-    "COMPANY NAME": "Imatra",
-    "WEBSITE": "https://www.imatra.com/",
-    "SHORT DESCRIPTION": "Imatra shop: bike, clothing, food, beverage, store, workshop",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": null,
-    "INDUSTRY": [
-     "Agrifood",
-     "Foodtech & Agriculture"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
    }
   },
   {
@@ -12953,30 +12449,6 @@
    }
   },
   {
-   "id": "irf_8fbf80b985416b",
-   "fields": {
-    "COMPANY NAME": "Italcare",
-    "WEBSITE": "http://www.italcare.it",
-    "SHORT DESCRIPTION": "Italcare is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with additional focus on business products & services; education & training (Business), with a recorded presence in Brescia.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "STRADA DELLO STABILIMENTO, 05035 NARNI TR, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Umbria",
-    "PROVINCE": "TR",
-    "CITY": "Narni",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 42.50029,
-    "Longitude": 12.48212,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_3142c4353376d8",
    "fields": {
     "COMPANY NAME": "Italgas S.p.A.",
@@ -13484,7 +12956,7 @@
     "WEBSITE": "https://www.kairospartners.com/",
     "SHORT DESCRIPTION": "Kairos Partners SGR is an asset management company based in Milano that, alongside wealth management and private banking, invests in venture capital mainly indirectly through commitments to early-stage and growth venture funds.",
     "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": "VIA SAN PROSPERO, 2, 20121 MILANO MI, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Lombardia",
@@ -13805,30 +13277,6 @@
     "SECONDARY TYPE": [
      "FOUNDERS GROUPS"
     ]
-   }
-  },
-  {
-   "id": "irf_d9adb39e6880c9",
-   "fields": {
-    "COMPANY NAME": "La.to.psi - Laboratorio Torinese di Psicologia Clinica e Psicoterapia Siglabile La.to.psi",
-    "WEBSITE": "https://www.latopsi.it",
-    "SHORT DESCRIPTION": "La.to.psi - Laboratorio Torinese di Psicologia Clinica e Psicoterapia Siglabile la.to.psi is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with a recorded presence in Torino.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "VIA GOFFREDO CASALIS 35, 10143 TORINO TO",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Piemonte",
-    "PROVINCE": "TO",
-    "CITY": "Torino",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.07648,
-    "Longitude": 7.65868,
-    "GEO PRECISION": "address"
    }
   },
   {
@@ -14327,30 +13775,6 @@
     "Latitude": 45.54632,
     "Longitude": 9.82469,
     "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_95d5c565251dc9",
-   "fields": {
-    "COMPANY NAME": "Linari Medical",
-    "WEBSITE": "https://www.linarimedical.com",
-    "SHORT DESCRIPTION": "Linari Medical is an organization classified as startup in the innovation ecosystem, active in healthcare; Medical devices & equipment, with a recorded presence in Pisa.",
-    "MAIN TYPE": "VENTURE CLIENTS",
-    "MAIN TYPE (EXPORT)": "VENTURE CLIENTS",
-    "ADDRESS": "VIA GAETANO MALASOMA, 26, 56121 PISA PI, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Toscana",
-    "PROVINCE": "PI",
-    "CITY": "Pisa",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Devices & Equipment"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 43.68459,
-    "Longitude": 10.43992,
-    "GEO PRECISION": "address"
    }
   },
   {
@@ -15090,27 +14514,6 @@
    }
   },
   {
-   "id": "irf_060dd8baa55d19",
-   "fields": {
-    "COMPANY NAME": "Medichild",
-    "WEBSITE": "https://www.medichild.it/",
-    "SHORT DESCRIPTION": "Medichild is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with additional focus on consumer products & services; health & wellness.",
-    "MAIN TYPE": "MEDIA",
-    "MAIN TYPE (EXPORT)": "MEDIA",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": null,
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
-   }
-  },
-  {
    "id": "irf_39e20ec2758542",
    "fields": {
     "COMPANY NAME": "Mediterraneacrowd",
@@ -15137,7 +14540,7 @@
     "WEBSITE": "https://www.mediterraneanphoenix.com/",
     "SHORT DESCRIPTION": "Mediterranean Phoenix s.p.a. Operates in the innovation ecosystem under category: holding.",
     "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": "RAGUSA, SICILIA, ITALY",
     "ADDRESS CHECK": "unparsed",
     "REGION": "Sicilia",
@@ -15154,34 +14557,13 @@
    }
   },
   {
-   "id": "irf_61a953e9d510ba",
-   "fields": {
-    "COMPANY NAME": "Medmob",
-    "WEBSITE": "http://medmob.it/",
-    "SHORT DESCRIPTION": "Medmob is an organization classified as corporate in the innovation ecosystem, active in healthcare; medical facilities & services, with additional focus on internet; internet software & services.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": null,
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
-   }
-  },
-  {
    "id": "irf_8438a96c7a8191",
    "fields": {
     "COMPANY NAME": "Mega Holding srl",
     "WEBSITE": "https://www.megaholding.it/",
     "SHORT DESCRIPTION": "Eagle Capital Ventures is a company that deals with early stage investments and private equity, with a focus on sectors such as food retail, digital services, and media. They operate through separate vehicles for each area of intervention and also offer shared workspaces at MH HUB in Milan. The team is composed of professionals with experience in the financial and managerial sector. To propose an investment project, you can contact them through the website.",
-    "MAIN TYPE": "VC FUNDS",
-    "MAIN TYPE (EXPORT)": "VC FUNDS",
+    "MAIN TYPE": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": "VIA RIVA DI TRENTO, 11/A, 20139 MILANO MI, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Lombardia",
@@ -16105,30 +15487,6 @@
    }
   },
   {
-   "id": "irf_7cfcd6a0ff0a0c",
-   "fields": {
-    "COMPANY NAME": "Nesbad Italy",
-    "WEBSITE": "https://www.nesbad.it",
-    "SHORT DESCRIPTION": "Nesbad Italy is an organization classified as startup in the innovation ecosystem, active in industrial; machinery & equipment, with additional focus on industrial; design & engineering, with a recorded presence in Bologna.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "VIA DEL FONDITORE, 10, 40138 BOLOGNA BO",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Emilia-Romagna",
-    "PROVINCE": "BO",
-    "CITY": "Bologna",
-    "INDUSTRY": [
-     "Industrial",
-     "Machinery & Equipment"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 44.50245,
-    "Longitude": 11.40441,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_14cfda12408194",
    "fields": {
     "COMPANY NAME": "Netcoa",
@@ -16454,27 +15812,6 @@
     "Latitude": 45.46546,
     "Longitude": 9.19691,
     "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_0a3ac0831307f8",
-   "fields": {
-    "COMPANY NAME": "Nido Robotics",
-    "WEBSITE": "http://www.nidorobotics.com",
-    "SHORT DESCRIPTION": "Nido Robotics is an organization classified as startup in the innovation ecosystem, active in industrial; machinery & equipment, with additional focus on environmental services and equipment; remediation & environmental cleanup.",
-    "MAIN TYPE": "MEDIA",
-    "MAIN TYPE (EXPORT)": "MEDIA",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": null,
-    "INDUSTRY": [
-     "Industrial",
-     "Machinery & Equipment"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
    }
   },
   {
@@ -18237,8 +17574,8 @@
     "COMPANY NAME": "Polo Tecnologico Alto Adriatico Andrea Galvani Scpa",
     "WEBSITE": "https://polo.pn.it",
     "SHORT DESCRIPTION": "Polo Tecnologico Alto Adriatico is an engine for accelerating entrepreneurial ideas fueled by technology transfer and launching them toward growth.",
-    "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
-    "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
+    "MAIN TYPE": "SCIENCE & TECHNOLOGY PARKS",
+    "MAIN TYPE (EXPORT)": "SCIENCE & TECHNOLOGY PARKS",
     "ADDRESS": "VIA ROVEREDO 20/B, 33170 PORDENONE PN, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Friuli-Venezia Giulia",
@@ -18249,9 +17586,7 @@
      "AI & Enterprise Software"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [
-     "SCIENCE & TECHNOLOGY PARKS"
-    ],
+    "SECONDARY TYPE": [],
     "Latitude": 45.99184,
     "Longitude": 12.63535,
     "GEO PRECISION": "address"
@@ -18483,7 +17818,7 @@
     "WEBSITE": "https://www.premiaweb.it/",
     "SHORT DESCRIPTION": "Premiaweb is a holding company active since 2000 that invests in startups and innovative companies in the tourism, digital marketing, fintech, and science sectors. They provide support to startups through advisory services and are interested in entrepreneurial initiatives that offer digital services to improve people's lives. The founder and CEO, Veronica Mariani, is a pioneer of female digital entrepreneurship in Italy.",
     "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": null,
     "ADDRESS CHECK": null,
     "REGION": "Lombardia",
@@ -18752,30 +18087,6 @@
     "CITY": "Milano",
     "INDUSTRY": [
      "Executive & Entrepreneurship Education"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
-    "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_c5125a4239f856",
-   "fields": {
-    "COMPANY NAME": "Prosphera",
-    "WEBSITE": "https://www.farmaiuto.it",
-    "SHORT DESCRIPTION": "Prosphera is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with additional focus on software; healthcare software, with a recorded presence in Milan.",
-    "MAIN TYPE": "MEDIA",
-    "MAIN TYPE (EXPORT)": "MEDIA",
-    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Lombardia",
-    "PROVINCE": null,
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
     ],
     "STATUS": "ACTIVE",
     "SECONDARY TYPE": [],
@@ -19116,7 +18427,7 @@
     "WEBSITE": "https://www.redfishlongtermcapital.it/",
     "SHORT DESCRIPTION": "Redfish Capital Partners is a holding company involved in the industrial sector in the capital market, offering investment banking and financial advisory services to small and medium-sized Italian companies. The company makes investments and offers structured investment products to channel private investments into the country's real economy.",
     "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": "VIA FILIPPO TURATI, 7, 20121 MILANO MI, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Lombardia",
@@ -19782,7 +19093,7 @@
     "WEBSITE": "https://www.ribellasca.it/",
     "SHORT DESCRIPTION": "Italian family office specialised in angel and venture capital investments, with a diverse base of partners in Italy and abroad.",
     "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": null,
     "ADDRESS CHECK": null,
     "REGION": "Lombardia",
@@ -20142,7 +19453,7 @@
     "WEBSITE": "https://www.seomultifamilyoffice.it/",
     "SHORT DESCRIPTION": "Bologna-based Multi-Family Office focused on asset allocation, governance, investment strategy and multigenerational Family wealth.",
     "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": null,
     "ADDRESS CHECK": null,
     "REGION": "Emilia-Romagna",
@@ -20275,30 +19586,6 @@
     "Latitude": 37.58779,
     "Longitude": 14.15505,
     "GEO PRECISION": "region"
-   }
-  },
-  {
-   "id": "irf_e5610b3db1f35d",
-   "fields": {
-    "COMPANY NAME": "Sblam",
-    "WEBSITE": "https://www.sblam.life",
-    "SHORT DESCRIPTION": "Sblam is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with additional focus on mobility & transportation; mobile app, with a recorded presence in Bergamo.",
-    "MAIN TYPE": "INFORMAL EDUCATION",
-    "MAIN TYPE (EXPORT)": "INFORMAL EDUCATION",
-    "ADDRESS": "BERGAMO, LOMBARDIA, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Lombardia",
-    "PROVINCE": null,
-    "CITY": "Bergamo",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.69449,
-    "Longitude": 9.66987,
-    "GEO PRECISION": "city"
    }
   },
   {
@@ -20967,30 +20254,6 @@
    }
   },
   {
-   "id": "irf_2e813f526f452c",
-   "fields": {
-    "COMPANY NAME": "Sisspre - Italiana Sistemi e Servizi di Precisione S.R.L",
-    "WEBSITE": "https://www.etichettanarrante.it",
-    "SHORT DESCRIPTION": "Sisspre - Italiana Sistemi e Servizi di Precisione s.r.l is an organization classified as startup in the innovation ecosystem, active in healthcare; medical devices & equipment, with additional focus on retail; gdo & discount, with a recorded presence in Milan.",
-    "MAIN TYPE": "INSTITUTIONS",
-    "MAIN TYPE (EXPORT)": "INSTITUTIONS",
-    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Lombardia",
-    "PROVINCE": null,
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Devices & Equipment"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
-    "GEO PRECISION": "city"
-   }
-  },
-  {
    "id": "irf_bc5e18109d20fa",
    "fields": {
     "COMPANY NAME": "Sistema Inchubatori di Impresa",
@@ -21299,7 +20562,7 @@
     "WEBSITE": "https://www.spafid.it",
     "SHORT DESCRIPTION": "Mediobanca group fiduciary company offering trust administration and wealth planning services.",
     "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": "VIA FILODRAMMATICI, 10, 20121 MILANO MI",
     "ADDRESS CHECK": "ok",
     "REGION": "Lombardia",
@@ -22895,37 +22158,13 @@
    }
   },
   {
-   "id": "irf_19539f7433bbb4",
-   "fields": {
-    "COMPANY NAME": "Stim Plavim",
-    "WEBSITE": "https://www.stimplavim.com",
-    "SHORT DESCRIPTION": "Stim Plavim is an organization classified as startup in the innovation ecosystem, active in healthcare; medical devices & equipment, with additional focus on business products & services; consulting & outsourcing, with a recorded presence in Terni.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "VIA MAESTRI DEL LAVORO 8/A, 05100 TERNI TR, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Umbria",
-    "PROVINCE": "TR",
-    "CITY": "Terni",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Devices & Equipment"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 42.55014,
-    "Longitude": 12.606,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_61cc26440f77d2",
    "fields": {
     "COMPANY NAME": "Stival Multi Family Office",
     "WEBSITE": "https://www.stivalmfo.it/",
     "SHORT DESCRIPTION": "Multi-Family Office supporting entrepreneurial families on wealth management, governance, succession planning and long-term Family strategy.",
     "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": null,
     "ADDRESS CHECK": null,
     "REGION": "Veneto",
@@ -23364,30 +22603,6 @@
     "Latitude": 45.46419,
     "Longitude": 9.18963,
     "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_9799fc130b3ad9",
-   "fields": {
-    "COMPANY NAME": "Sylenyx",
-    "WEBSITE": "https://www.sylenyx.com",
-    "SHORT DESCRIPTION": "Sylenyx is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with additional focus on business products & services; education & training (Business), with a recorded presence in Padova.",
-    "MAIN TYPE": "INFORMAL EDUCATION",
-    "MAIN TYPE (EXPORT)": "INFORMAL EDUCATION",
-    "ADDRESS": "VIA NICCOLÒ TOMMASEO 74/B, 35131 PADOVA PD, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Veneto",
-    "PROVINCE": "PD",
-    "CITY": "Padova",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.41277,
-    "Longitude": 11.89107,
-    "GEO PRECISION": "address"
    }
   },
   {
@@ -24679,7 +23894,7 @@
     "WEBSITE": "https://www.tokos.it",
     "SHORT DESCRIPTION": "Multi Family Office: professionals with economic-financial background offering wealth advisory to entrepreneurial families.",
     "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": "VIA LAGRANGE, 7, 10121 TORINO TO",
     "ADDRESS CHECK": "ok",
     "REGION": "Piemonte",
@@ -24750,7 +23965,7 @@
     "WEBSITE": "https://www.tosettivalue.it",
     "SHORT DESCRIPTION": "Family office active since 1997.",
     "MAIN TYPE": "FAMILY OFFICES",
-    "MAIN TYPE (EXPORT)": "FAMILY OFFICES",
+    "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
     "ADDRESS": null,
     "ADDRESS CHECK": null,
     "REGION": "Lombardia",
@@ -25415,30 +24630,6 @@
    }
   },
   {
-   "id": "irf_c98a8122ed665f",
-   "fields": {
-    "COMPANY NAME": "Uno Quattro Studio Legale",
-    "WEBSITE": "https://www.unoquattro.it",
-    "SHORT DESCRIPTION": "Law firm assisting Italian startups and innovative SMEs in pre-seed, seed, and early stage across fundraising, equity incentive plans, commercial contracts, and ip protection.",
-    "MAIN TYPE": "INFORMAL EDUCATION",
-    "MAIN TYPE (EXPORT)": "INFORMAL EDUCATION",
-    "ADDRESS": "LOMBARDIA, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Lombardia",
-    "PROVINCE": null,
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Professional Advisory",
-     "Legal & HR Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
-    "GEO PRECISION": "city"
-   }
-  },
-  {
    "id": "irf_9133ce36c89442",
    "fields": {
     "COMPANY NAME": "UP to Youth - Associazione Microlab",
@@ -25484,30 +24675,6 @@
     "SECONDARY TYPE": [],
     "Latitude": 44.83727,
     "Longitude": 11.61865,
-    "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_52a69034eeb89d",
-   "fields": {
-    "COMPANY NAME": "Upsurgeon",
-    "WEBSITE": "https://upsurgeon.com",
-    "SHORT DESCRIPTION": "Upsurgeon is an organization classified as startup in the innovation ecosystem, active in healthcare; medical devices & equipment, with additional focus on software; education & training software, with a recorded presence in Milan.",
-    "MAIN TYPE": "INFORMAL EDUCATION",
-    "MAIN TYPE (EXPORT)": "INFORMAL EDUCATION",
-    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Lombardia",
-    "PROVINCE": null,
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Devices & Equipment"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
     "GEO PRECISION": "city"
    }
   },
@@ -25819,30 +24986,6 @@
     "SECONDARY TYPE": [],
     "Latitude": 41.90989,
     "Longitude": 12.50128,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_837d7405740b8c",
-   "fields": {
-    "COMPANY NAME": "Vision ON Motion",
-    "WEBSITE": "https://www.visiononmotion.com/m",
-    "SHORT DESCRIPTION": "Vision on Motion is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with additional focus on leisure; sports, with a recorded presence in Pesaro Urbino.",
-    "MAIN TYPE": "INFORMAL EDUCATION",
-    "MAIN TYPE (EXPORT)": "INFORMAL EDUCATION",
-    "ADDRESS": "VIA CESARE BATTISTI, 106A, 13836 COSSATO BI, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Piemonte",
-    "PROVINCE": "BI",
-    "CITY": "Cossato",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.55849,
-    "Longitude": 8.18831,
     "GEO PRECISION": "address"
    }
   },
@@ -26164,30 +25307,6 @@
    }
   },
   {
-   "id": "irf_6e7cb9c7b155bb",
-   "fields": {
-    "COMPANY NAME": "Wecare Technologies in Breve WCT",
-    "WEBSITE": "https://www.wecaretechnologies.it",
-    "SHORT DESCRIPTION": "Wecare Technologies in Breve Wct is an organization classified as startup in the innovation ecosystem, active in healthcare; medical devices & equipment, with a recorded presence in Milan.",
-    "MAIN TYPE": "INFORMAL EDUCATION",
-    "MAIN TYPE (EXPORT)": "INFORMAL EDUCATION",
-    "ADDRESS": "VIA WASHINGTON, 15, 20146 MILANO MI, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "MI",
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Devices & Equipment"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46431,
-    "Longitude": 9.15529,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_9cc2a6889f2d60",
    "fields": {
     "COMPANY NAME": "Well Smart Invest",
@@ -26210,29 +25329,6 @@
     ],
     "Latitude": 45.81156,
     "Longitude": 9.08304,
-    "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_85bf1ad259584b",
-   "fields": {
-    "COMPANY NAME": "Wemaintain",
-    "WEBSITE": "https://www.wemaintain.com",
-    "SHORT DESCRIPTION": "Maximisez la performance de vos immeubles avec Wemaintain : maintenance complète, objets connectés et pilotage des données pour l’immobilier.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "PARIS / MILANO, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Lombardia",
-    "PROVINCE": null,
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Digital & Innovative Technology"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
     "GEO PRECISION": "city"
    }
   },
@@ -26400,30 +25496,6 @@
     "Latitude": 44.49532,
     "Longitude": 11.34043,
     "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_9366d1e7528d97",
-   "fields": {
-    "COMPANY NAME": "WMS",
-    "WEBSITE": "https://www.wildernessmedicalservice.com",
-    "SHORT DESCRIPTION": "Wms is an organization classified as startup in the innovation ecosystem, active in healthcare; medical facilities & services, with additional focus on leisure; sports, with a recorded presence in Forlì-Cesena.",
-    "MAIN TYPE": "INFORMAL EDUCATION",
-    "MAIN TYPE (EXPORT)": "INFORMAL EDUCATION",
-    "ADDRESS": "FORLÌ, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Emilia-Romagna",
-    "PROVINCE": null,
-    "CITY": "Forlì",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 44.22273,
-    "Longitude": 12.04127,
-    "GEO PRECISION": "city"
    }
   },
   {

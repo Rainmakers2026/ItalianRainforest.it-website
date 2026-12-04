@@ -52,6 +52,8 @@ const IT_TO_EN: [string, string][] = [
   ['CORPORATE VENTURE CAPITAL', 'CORPORATE VENTURE CAPITAL'],
   ['PIATTAFORME EQUITY CROWDFUNDING', 'EQUITY CROWDFUNDING PLATFORMS'],
   ['FAMILY OFFICE', 'FAMILY OFFICES'],
+  // Master value renamed by the owner (live view 2026-12-04): same public type, label unchanged.
+  ['FAMILY OFFICES / HOLDINGS', 'FAMILY OFFICES'],
   ['BANCHE PER STARTUP', 'STARTUP BANKS'],
   ['ISTITUZIONI', 'INSTITUTIONS'],
   ['MEDIA', 'MEDIA'],

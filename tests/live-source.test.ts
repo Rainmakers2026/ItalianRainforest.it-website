@@ -154,7 +154,8 @@ describe('allowlist and shared rules', () => {
     const { records } = shapeRows(
       snapshot.records.map((r) => {
         const f = r.fields;
-        return { name: f['COMPANY NAME'], website: f.WEBSITE, description: f['SHORT DESCRIPTION'], type: f['MAIN TYPE'], address: f.ADDRESS, region: f.REGION, city: f.CITY, industry: f.INDUSTRY, status: f.STATUS, secondaryType: joined(f['SECONDARY TYPE']) };
+        // The view carries the master value (kept in MAIN TYPE (EXPORT)), e.g. "FAMILY OFFICES / HOLDINGS".
+        return { name: f['COMPANY NAME'], website: f.WEBSITE, description: f['SHORT DESCRIPTION'], type: f['MAIN TYPE (EXPORT)'] ?? f['MAIN TYPE'], address: f.ADDRESS, region: f.REGION, city: f.CITY, industry: f.INDUSTRY, status: f.STATUS, secondaryType: joined(f['SECONDARY TYPE']) };
       }),
     );
     const strip = (f: Record<string, unknown>) => {

@@ -8,52 +8,52 @@ allowlisted fields: COMPANY NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS
 
 | Step | Count |
 |---|---|
-| Records read from the view | 1301 |
+| Records read from the view | 1084 |
 | Empty / header / credential-like rows dropped | 0 / 0 / 0 |
 | Duplicate names collapsed | 0 |
 | MAIN TYPE STARTUP / STARTUPS excluded | 0 |
-| STATUS INATTIVO / INACTIVE excluded | 178 |
-| **Published players** | **1123** |
-| Sum of the per-type counts | 1123 (= total) |
-| Monthly statistics perimeter (2026-12) | 1123 ids frozen |
-| Airtable GET requests | 30 |
+| STATUS INATTIVO / INACTIVE excluded | 0 |
+| **Published players** | **1084** |
+| Sum of the per-type counts | 1084 (= total) |
+| Monthly statistics perimeter (2026-12) | 1084 ids frozen |
+| Airtable GET requests | 24 |
 
 ## By family and player type
 
-- **personal**: 191
+- **personal**: 181
   - UNIVERSITY COURSES: 18
-  - INFORMAL EDUCATION: 99
+  - INFORMAL EDUCATION: 89
   - MENTORS GROUPS: 7
   - FOUNDERS GROUPS: 11
   - EVENTS / PRIZES AND AWARDS: 56
-- **business**: 251
+- **business**: 250
   - PUBLIC INCUBATORS / ACCELERATORS: 23
-  - PRIVATE INCUBATORS / ACCELERATORS: 175
+  - PRIVATE INCUBATORS / ACCELERATORS: 174
   - VENTURE BUILDERS / STARTUP STUDIOS: 38
   - VENTURE CLIENTS: 15
 - **financial**: 340
-  - VC FUNDS: 162
+  - VC FUNDS: 160
   - BUSINESS ANGEL NETWORKS: 39
   - RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS): 28
-  - CORPORATE VENTURE CAPITAL: 44
+  - CORPORATE VENTURE CAPITAL: 43
   - EQUITY CROWDFUNDING PLATFORMS: 35
-  - FAMILY OFFICES: 18
+  - FAMILY OFFICES: 21
   - STARTUP BANKS: 14
-- **environmental**: 316
-  - INSTITUTIONS: 54
-  - MEDIA: 54
-  - CATEGORY ASSOCIATIONS: 74
-  - SCIENCE & TECHNOLOGY PARKS: 52
+- **environmental**: 312
+  - INSTITUTIONS: 53
+  - MEDIA: 51
+  - CATEGORY ASSOCIATIONS: 73
+  - SCIENCE & TECHNOLOGY PARKS: 53
   - COWORKING SPACES: 82
-- **outside the families**: TO VERIFY 24, ABROAD 1
+- **outside the families**: TO VERIFY 0, ABROAD 1
 
 ## Completeness
 
 | Missing | Players |
 |---|---|
-| Coordinates | 135 |
-| Region | 137 |
-| Logo | 107 |
+| Coordinates | 130 |
+| Region | 132 |
+| Logo | 100 |
 | Description | 10 |
 | Website | 0 |
 | Address / REGION mismatch (address not used for the map) | 0 |
@@ -87,7 +87,6 @@ allowlisted fields: COMPANY NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS
 - Dlventures
 - EBN
 - Edtech Italia
-- Eidos Engineering
 - Enter Academy
 - Eppela
 - Eseedra
@@ -113,7 +112,6 @@ allowlisted fields: COMPANY NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS
 - Hifounders
 - Hopp Italia
 - Idea-Re
-- Imatra
 - Indiegogo
 - InfinityHub
 - Innovalley
@@ -133,9 +131,7 @@ allowlisted fields: COMPANY NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS
 - Ladi - Libera Associazione Disabili Imprenditori APS
 - M63 (formerly C14)
 - Marshmallow Games
-- Medichild
 - Mediterraneacrowd
-- Medmob
 - MENTORS4U
 - Meta
 - Mindspace
@@ -143,7 +139,6 @@ allowlisted fields: COMPANY NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS
 - Mooney
 - Netcoa
 - Netseeds AI Tech LAB
-- Nido Robotics
 - NO TIE NO Frills
 - Nova Angels
 - Nubo
@@ -214,8 +209,6 @@ allowlisted fields: COMPANY NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS
 - Connecting Talents
 - Dihcube
 - Edtech Italia
-- Eidos Engineering
-- Encis
 - EU Startups Summit
 - Fgb Srl Sb
 - Finanziarie Regionali - Regional Development Institutions
@@ -223,7 +216,6 @@ allowlisted fields: COMPANY NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS
 - Food Tech Acceleration Program
 - Forward Factory
 - Futured
-- Genomia
 - Giano Ventures
 - Girls in Tech Italy
 - Govertical
@@ -243,12 +235,10 @@ allowlisted fields: COMPANY NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS
 - LB Ventures
 - Lvmh Luxury Ventures
 - Mecspe
-- Medichild
 - Mediterraneacrowd
 - Mediterranean Phoenix S.P.A.
 - Milan Fintech Summit
 - MIlano Investment
-- Nido Robotics
 - Nubo
 - Nuvolab
 - P&M Partners
@@ -259,7 +249,6 @@ allowlisted fields: COMPANY NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS
 - Paua Ventures
 - Plai - Gruppo Mondadori
 - Progetto Manifattura
-- Prosphera
 - Puglia Sviluppo S.P.A.
 - Puglia Women Lead
 - Red Bullet
@@ -270,7 +259,6 @@ allowlisted fields: COMPANY NAME, WEBSITE, SHORT DESCRIPTION, MAIN TYPE, ADDRESS
 - S&O Multi Family Office
 - Sei Ventures Innovativa S.B.
 - SIM - Startup & Innovation Management / Investment Sims
-- Sisspre - Italiana Sistemi e Servizi di Precisione S.R.L
 - Sistema Inchubatori di Impresa
 - Smart Working Hub
 - Software Italiani

@@ -6,9 +6,8 @@ import { Logo } from '@/components/Logo';
 import { Radar } from '@/components/sections/Newsletter';
 import { Icon } from '@/components/ui/Icon';
 import { isLocale } from '@/lib/i18n/config';
-import { fmt, getDictionary } from '@/lib/i18n';
+import { getDictionary } from '@/lib/i18n';
 import { unsubscribeState, type UnsubscribeState } from '@/lib/newsletter/service';
-import { SITE } from '@/lib/site';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/newsletter/unsubscribe'>): Promise<Metadata> {
   const { locale } = await params;
@@ -82,10 +81,9 @@ export default async function NewsletterUnsubscribePage({ params, searchParams }
                 <h1 id="unsub-title" className="h2 mt-4 text-white">
                   {c.confirm.title}
                 </h1>
-                <p className="lead mx-auto mt-6 max-w-2xl text-white/90">{c.confirm.text}</p>
                 {(failed || unavailable) && (
                   <p role="alert" className="mx-auto mt-5 max-w-2xl rounded-xl bg-white/10 px-4 py-3 text-white ring-1 ring-white/20">
-                    {fmt(c.error, { email: SITE.email })}
+                    {c.error}
                   </p>
                 )}
                 <form method="post" action="/api/newsletter/unsubscribe" className="mt-9 grid justify-center gap-3 sm:flex sm:flex-wrap">
@@ -119,7 +117,6 @@ export default async function NewsletterUnsubscribePage({ params, searchParams }
                 <h1 id="unsub-title" className="h2 mt-4 text-white">
                   {c.invalid.title}
                 </h1>
-                <p className="lead mx-auto mt-6 max-w-2xl text-white/90">{fmt(c.invalid.text, { email: SITE.email })}</p>
                 <div className="mt-9 grid justify-center gap-3 sm:flex sm:flex-wrap">
                   <a href={`/${locale}`} className="btn btn-light sm:px-5">
                     {c.home}

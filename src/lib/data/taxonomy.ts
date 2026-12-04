@@ -187,7 +187,7 @@ export const CATEGORIES = [
   {
     key: 'family-office',
     family: 'financial',
-    source: ["FAMILY OFFICES", "FAMILY OFFICE"],
+    source: ["FAMILY OFFICES", "FAMILY OFFICE", "FAMILY OFFICES / HOLDINGS"],
     color: '#3A9D5F',
     label: { it: 'FAMILY OFFICES', en: 'FAMILY OFFICES' },
     short: { it: 'FAMILY OFFICES', en: 'FAMILY OFFICES' },
