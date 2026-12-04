@@ -1208,6 +1208,19 @@ try {
     ext.airtable.records[RADAR.subs]!.length === 0 && ext.brevo.emails.length === 0,
     'not confirmed yet: no welcome, nothing in Airtable',
   );
+  // Link opened before Brevo lists the contact: "verifying" page (auto re-check), then the "slow" state.
+  const early = (await fetch(doi!.redirectionUrl, { redirect: 'manual' })).headers.get('location') ?? '';
+  const pendingHtml = await (await fetch(BASE + early)).text();
+  const slowHtml = await (await fetch(`${BASE}${early}&r=6`)).text();
+  check(
+    pendingHtml.includes(it.newsletterConfirm.pending.title) &&
+      !pendingHtml.includes(it.newsletterConfirm.confirmed.title) &&
+      slowHtml.includes(it.newsletterConfirm.slow.title) &&
+      !slowHtml.includes(it.newsletterConfirm.pending.title) &&
+      tbl('newsletter_subscribers')[0]?.subscription_status === 'PENDING' &&
+      ext.brevo.emails.length === 0,
+    'confirmation page before Brevo lists the contact: "verifying", then "taking longer" — never a success, nothing sent',
+  );
   ext.clickConfirmation(radarEmail);
   const conf = await fetch(doi!.redirectionUrl, { redirect: 'manual' });
   const landing = conf.headers.get('location') ?? '';

@@ -624,14 +624,17 @@ const it = {
       cta: 'Esplora la Rainforest italiana',
     },
     pending: {
-      title: 'Stiamo verificando la tua iscrizione',
-      text: 'La conferma richiede qualche secondo: questa pagina si aggiorna da sola.',
-      slow: 'La verifica sta richiedendo più tempo del previsto. Riprova tra qualche minuto da questa pagina o scrivici a {email}.',
+      title: 'Stiamo verificando la tua iscrizione.',
+      text: 'Attendi qualche istante mentre completiamo la conferma della tua iscrizione a Rainforest Radar.',
       retry: 'Verifica di nuovo',
     },
+    slow: {
+      title: 'La verifica richiede più tempo del previsto.',
+      text: 'Riprova tra qualche istante. Se il problema persiste, contattaci a {email}.',
+    },
     invalid: {
-      title: 'Link non valido o scaduto',
-      text: 'Questo link di conferma non è più valido. Iscriviti di nuovo per riceverne uno nuovo.',
+      title: 'Link non valido o scaduto.',
+      text: 'Non è stato possibile verificare la tua iscrizione. Puoi richiedere una nuova iscrizione a Rainforest Radar dal nostro sito.',
       cta: 'Iscriviti a RAINFOREST RADAR',
     },
     home: 'Torna alla home',

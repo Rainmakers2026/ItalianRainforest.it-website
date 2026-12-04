@@ -624,14 +624,17 @@ const en: Dictionary = {
       cta: 'Explore the Italian Rainforest',
     },
     pending: {
-      title: 'We are checking your subscription',
-      text: 'The confirmation takes a few seconds: this page refreshes by itself.',
-      slow: 'The check is taking longer than expected. Try again from this page in a few minutes or write to {email}.',
+      title: 'We are verifying your subscription.',
+      text: 'Please wait a moment while we complete the confirmation of your Rainforest Radar subscription.',
       retry: 'Check again',
     },
+    slow: {
+      title: 'The verification is taking longer than expected.',
+      text: 'Please try again in a moment. If the problem persists, contact us at {email}.',
+    },
     invalid: {
-      title: 'Invalid or expired link',
-      text: 'This confirmation link is no longer valid. Subscribe again to get a new one.',
+      title: 'Invalid or expired link.',
+      text: 'We could not verify your subscription. You can request a new Rainforest Radar subscription from our website.',
       cta: 'Subscribe to RAINFOREST RADAR',
     },
     home: 'Back to home',

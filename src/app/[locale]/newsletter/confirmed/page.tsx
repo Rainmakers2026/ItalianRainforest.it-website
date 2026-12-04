@@ -9,7 +9,11 @@ import { isLocale } from '@/lib/i18n/config';
 import { fmt, getDictionary } from '@/lib/i18n';
 import { confirmationState, type ConfirmationState } from '@/lib/newsletter/service';
 import { SITE } from '@/lib/site';
-import { MAX_ATTEMPTS, PendingRetry } from './PendingRetry';
+import { PendingRetry } from './PendingRetry';
+
+/** Automatic re-checks (about 5 s apart) before the "taking longer" state. Kept here: a constant
+ * exported by a 'use client' module is a client reference on the server, not a number. */
+const MAX_ATTEMPTS = 6;
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/newsletter/confirmed'>): Promise<Metadata> {
   const { locale } = await params;
@@ -95,10 +99,10 @@ export default async function NewsletterConfirmedPage({ params, searchParams }: 
             ) : state === 'pending' ? (
               <>
                 <h1 id="confirm-title" className="h2 mt-4 text-white">
-                  {c.pending.title}
+                  {slow ? c.slow.title : c.pending.title}
                 </h1>
                 <p role="status" className="lead mx-auto mt-6 max-w-2xl text-white/90">
-                  {slow ? fmt(c.pending.slow, { email: SITE.email }) : c.pending.text}
+                  {slow ? fmt(c.slow.text, { email: SITE.email }) : c.pending.text}
                 </p>
                 <div className="mt-9 grid justify-center gap-3 sm:flex sm:flex-wrap">
                   {slow && (
@@ -110,7 +114,7 @@ export default async function NewsletterConfirmedPage({ params, searchParams }: 
                     {c.home}
                   </a>
                 </div>
-                <PendingRetry href={retryHref} attempt={attempt} />
+                <PendingRetry href={retryHref} attempt={attempt} max={MAX_ATTEMPTS} />
               </>
             ) : (
               <>
