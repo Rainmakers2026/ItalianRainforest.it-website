@@ -35,6 +35,9 @@ click ──► Brevo adds the contact to the list and redirects to the signed l
           confirm route every 5 s, 6 times; invalid link → sign-up again). noindex, no-referrer.
      ──► welcome email (POST /v3/smtp/email, IT / EN template) once per cycle ── WELCOME_SENT
      ──► Airtable ISCRITTI ALLA NEWSLETTER (upsert on SUPABASE ID)
+welcome link {{ params.UNSUBSCRIBE_URL }} ──► /<locale>/newsletter/unsubscribe (opening changes nothing)
+     ──► "Confirm" (POST /api/newsletter/unsubscribe) ──► UNSUBSCRIBED (channel WEBSITE)
+     ──► Airtable DISISCRITTI ──► removed from the RADAR list only (never the blocklist; retried by the cron)
 Brevo "unsubscribe" webhook (bearer token) ──► UNSUBSCRIBED (channel BREVO) ── UNSUBSCRIBED
      ──► Airtable DISISCRITTI DALLA NEWSLETTER (upsert, verified) ──► removed from ISCRITTI
 ```

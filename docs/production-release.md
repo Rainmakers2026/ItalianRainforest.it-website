@@ -12,22 +12,29 @@ Production authorisation. Preview first, always.
 | Reconciliation cron | job 1 `irf-reconcile`, `*/10 * * * *`, **Preview alias only**, active since 2026-12-04 17:02 UTC |
 | Brevo | domain italianrainforest.org authenticated; sender "Italian Rainforest" `info@italianrainforest.org` (id 2) verified; templates 2 (RADAR welcome), 10 (SIGNUP welcome), 11 (RADAR double opt-in, tag `optin`) active with that sender; lists 7 (RADAR) and 14 (SIGNUP) |
 | Airtable | CRM tables in base IRF `appvqTL4nbC6uzOQ6` (USERS REQUESTS, SUBSCRIBED, UNSUBSCRIBED); master refused by the application before any request |
-| Real test (Preview, run IRF-TR-20261204-1700, only info@italianrainforest.org) | downloads full / filtered, map, embed, update NEW / CORRECTION / OTHER → Supabase → Airtable → Brevo SIGNUP → welcome (once) → internal notifications: passed; RADAR double opt-in requested — confirmation click and unsubscription pending |
+| Real test (Preview, run IRF-TR-20261204-1700, only info@italianrainforest.org) | downloads full / filtered, map, embed, update NEW / CORRECTION / OTHER → Supabase → Airtable → Brevo SIGNUP → welcome (once) → internal notifications: passed. RADAR: form → double opt-in email → click → `/it/newsletter/confirmed` → SUBSCRIBED → list 7 → welcome (once, opened) → Airtable SUBSCRIBED; welcome link → `/it/newsletter/unsubscribe` → confirm → UNSUBSCRIBED (WEBSITE) → removed from list 7 only → Airtable UNSUBSCRIBED: passed (2026-12-04 20:10). All test data removed afterwards |
 | Preview guard | `INTEGRATIONS_EMAIL_ALLOWLIST=info@italianrainforest.org`, `INTEGRATIONS_SYNC_NOT_BEFORE=2026-12-04T14:30:00Z`, welcome activation 2026-12-04T16:45Z, notifications only for allowlisted submitters |
 
 ## 1. Preconditions still open for 15 December
 
 1. **Privacy notice** legally approved; final `PRIVACY_POLICY_VERSION` and `NEWSLETTER_CONSENT_VERSION`
    (`draft-2026-11` is NOT allowed in Production). Owner / legal.
-2. **RADAR end-to-end on Preview**: click the double opt-in link received at info@ (consent confirmed
-   by a person, never simulated), then the unsubscription test.
-3. **Brevo webhook 2718348** (Italian Rainforest, event `unsubscribed`): URL still
-   `…/it` without authentication; must be `…/api/newsletter/brevo-webhook` with bearer
-   `BREVO_WEBHOOK_SECRET`. The API key has no permission on webhooks: Brevo → Settings → Webhooks.
-   A Production webhook (same event) to `https://italianrainforest.it/api/newsletter/brevo-webhook`
-   with the Production bearer.
-4. **Brevo templates copy**: template 10 has a hidden pre-header "Benvenuto su Rainforest Radar"; template 2
-   links to the Preview URL — set the Production links before the release (owner-approved copy).
+2. **RADAR end-to-end**: passed on Preview (see §0). Repeat once in Production with the authorised test
+   address only (smoke test, §4).
+3. **Brevo webhook 2718348** (marketing, event `unsubscribed`): fixed by the owner on 2026-12-04 — URL
+   `…/api/newsletter/brevo-webhook` of the Preview alias, bearer = Preview `BREVO_WEBHOOK_SECRET` (token
+   compared with the local value: identical; endpoint 200 with it, 401 without). It fires for
+   unsubscriptions from Rainforest Radar **campaigns** (marketing emails); not exercised for real yet (no
+   campaign sent). Production: a webhook with the same event to
+   `https://italianrainforest.it/api/newsletter/brevo-webhook` and the Production bearer (the API key has
+   no webhooks permission: Brevo UI).
+4. **Brevo templates**: template 2 (RADAR welcome) now links "Unsubscribe" to `{{ params.UNSUBSCRIBE_URL }}`
+   (signed link of the site) instead of Brevo's `{{ unsubscribe }}`, which only blocked transactional
+   emails and left the contact in list 7 (real test 2026-12-04). Never put `{{ unsubscribe }}` back in a
+   RADAR transactional template. Copy still open: template 10 hidden pre-header "Benvenuto su Rainforest
+   Radar"; template 2 links to the Preview URL — Production links before the release (owner-approved copy).
+   Backup of template 2 before the change: outside the repo (ItalianRainforest-data/test-run-IRF-TR-20261204-1700).
+4b. **Copy to approve**: unsubscribe page texts (IT / EN, `newsletterUnsubscribe` in the dictionaries).
 5. **Public data**: the IRF Public view must pass validation again (FAMILY OFFICES present), then
    `npm run data:sync -- --write` and review.
 6. **Production configuration** (new values, never the Preview ones): every variable of §2; Production
@@ -39,8 +46,11 @@ Production authorisation. Preview first, always.
 8. **Scheduler in Production**: Vercel Cron `0 3 1 * *` → `/api/data/refresh` (monthly public data, first
    ordinary run 2027-01-01); CRM reconciliation: Supabase Cron job pointing at the Production URL
    (a second job, or job 1 repointed at the release) with a Production bearer in Vault.
-9. **Test data**: Preview test rows of the real run deleted (done for forms; RADAR row after its test).
-   Supabase is shared by Preview and Production: run the release with `INTEGRATIONS_SYNC_NOT_BEFORE`.
+9. **Test data**: every row / record / contact of the real run deleted on 2026-12-04 (Supabase, Airtable,
+   Brevo contact created by the test; lists 7 and 14 back to 0). Still in Supabase and never synced: the QA
+   rows, the unverifiable sign-up of 2026-12-03 and a gmail.com RADAR sign-up made on the public Preview on
+   2026-12-04 17:32 UTC (held by the allowlist). Supabase is shared by Preview and Production: run the
+   release with `INTEGRATIONS_SYNC_NOT_BEFORE` = go-live time so none of them is ever sent.
 10. **Airtable token scope**: the CRM token can technically write the whole base IRF (Airtable cannot
     restrict a token to tables); the application blocks the master. Residual risk accepted or token
     narrowed by the owner.
@@ -55,6 +65,8 @@ BREVO_WEBHOOK_SECRET, BREVO_SMTP_* (sender info@italianrainforest.org), INTERNAL
 AIRTABLE_TOKEN / AIRTABLE_BASE_ID / AIRTABLE_TABLE / AIRTABLE_VIEW (read-only), AIRTABLE_SYNC_PAT,
 AIRTABLE_SYNC_BASE_ID, AIRTABLE_USER_REQUESTS_TABLE_ID, AIRTABLE_NEWSLETTER_SUBSCRIBERS_TABLE_ID,
 AIRTABLE_NEWSLETTER_UNSUBSCRIBERS_TABLE_ID, DATA_REFRESH_SECRET, the guard variables of §1.6.
+**`NEWSLETTER_PUBLIC_URL=https://italianrainforest.it`** (Production) — it builds the double opt-in redirect
+and the unsubscribe links of the welcome emails.
 Production secrets are NEW values (not the Preview ones). `NEWSLETTER_PUBLIC_URL` is mandatory in every
 deployed environment (Preview: the stable alias, set 2026-12-04): without it the double opt-in redirect
 falls back outside the site and the confirmation never reaches `/api/newsletter/confirm`.
