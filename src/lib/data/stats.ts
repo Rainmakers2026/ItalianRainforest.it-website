@@ -5,7 +5,7 @@ export type DatasetStats = {
   /** Every enabler in the database (status active or still being verified). */
   total: number;
   active: number;
-  /** Player types present in the data (excluding "unclassified"). */
+  /** Player types present in the data (excluding TO VERIFY and ABROAD). */
   categories: number;
   /** Regions with at least one player. */
   regions: number;
@@ -28,7 +28,7 @@ export function computeStats(ds: Dataset): DatasetStats {
   return {
     total: listed.length,
     active: listed.filter((p) => p.status === 'active').length,
-    categories: [...counts.keys()].filter((k) => k !== 'unclassified').length,
+    categories: [...counts.keys()].filter((k) => k !== 'unclassified' && k !== 'abroad').length,
     regions: new Set(real.map((p) => p.location?.region).filter(Boolean)).size,
     regionCounts: real.reduce<Record<string, number>>((acc, p) => {
       const r = p.location?.region;

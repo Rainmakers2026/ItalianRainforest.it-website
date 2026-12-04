@@ -123,13 +123,13 @@ const en: Dictionary = {
       environmental: 'Environmental',
     },
     familiesDefinition: {
-      personal: 'They grow people: UNIVERSITY COURSES, INFORMAL EDUCATION, MENTORS GROUPS and FOUNDERS GROUPS.',
+      personal: 'They grow people: UNIVERSITY COURSES, INFORMAL EDUCATION, MENTORS GROUPS, FOUNDERS GROUPS and EVENTS / PRIZES AND AWARDS.',
       business:
-        'They start and grow companies: INCUBATORS / ACCELERATORS, PRIVATE INCUBATORS / ACCELERATORS, VENTURE BUILDER / STARTUP STUDIO and EVENTS / PRIZES AND AWARDS.',
+        'They start and grow companies: PUBLIC INCUBATORS / ACCELERATORS, PRIVATE INCUBATORS / ACCELERATORS, VENTURE BUILDERS / STARTUP STUDIOS and VENTURE CLIENTS.',
       financial:
-        'They bring capital to startups: VC, BUSINESS ANGEL NETWORK, RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS), CORPORATE VENTURE CAPITAL, EQUITY CROWDFUNDING PLATFORMS, FAMILY OFFICE and STARTUP BANKS.',
+        'They bring capital to startups: VC FUNDS, BUSINESS ANGEL NETWORKS, RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS), CORPORATE VENTURE CAPITAL, EQUITY CROWDFUNDING PLATFORMS, FAMILY OFFICES and STARTUP BANKS.',
       environmental:
-        'They shape the context: INSTITUTIONS, MEDIA, CATEGORY ASSOCIATIONS, SCIENCE & TECHNOLOGY PARKS and COWORKING that hold the ecosystem together.',
+        'They shape the context: INSTITUTIONS, MEDIA, CATEGORY ASSOCIATIONS, SCIENCE & TECHNOLOGY PARKS and COWORKING SPACES that hold the ecosystem together.',
     },
     upcoming: {
       personal: [] as string[],
@@ -247,6 +247,7 @@ const en: Dictionary = {
     requestContacts: 'Request contact details',
     requestContactsHint: 'To protect the players, direct contacts are not public. Request them and we’ll reply.',
     industries: 'Industry',
+    secondaryType: 'Secondary type',
     location: 'Location',
     address: 'Address',
     categoriesLabel: 'Player type',
@@ -369,7 +370,7 @@ const en: Dictionary = {
     company: 'Organisation',
     companyOptional: 'Organisation (optional)',
     gateTitle: 'Sign up to download the data',
-    gateTitleEmbed: 'Sign up to embed the map and database',
+    gateTitleEmbed: 'PAY PER DATA',
     gateTitleContacts: 'Sign up to see contact details',
     gateLead: 'One free sign-up, once: then download the data and embed the map and database whenever you like.',
     gatePerks: ['Filtered CSV, JSON and PDF', 'Map as PNG and PDF', 'Embed code'],
@@ -542,6 +543,7 @@ const en: Dictionary = {
     communityTitle: 'Community',
     communityText: 'Stay in touch with rainmakers and innovation enablers on the community channels.',
     telegram: 'Telegram channel',
+    whatsapp: 'WhatsApp channel',
     copyright: '© Italian Rainforest. All rights reserved.',
     privacy: 'Privacy',
     contacts: 'Contact',

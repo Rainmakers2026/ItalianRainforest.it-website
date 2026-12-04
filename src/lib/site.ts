@@ -7,9 +7,12 @@ export const SITE = {
   // TODO(owner): confirm the production domain.
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.italianrainforest.it').replace(/\/$/, ''),
   email: 'info@italianrainforest.org',
-  // TODO(owner): community channels. Telegram is a placeholder until the channel exists
-  // (set NEXT_PUBLIC_TELEGRAM_URL). No WhatsApp references any more.
+  // TODO(owner): community channels. Footer: WhatsApp channel (owner request 2026-12-04), a
+  // placeholder until NEXT_PUBLIC_WHATSAPP_URL is set. Contact section: Telegram, a placeholder
+  // until NEXT_PUBLIC_TELEGRAM_URL is set.
   community: {
+    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_URL || 'https://whatsapp.com/channel/',
+    whatsappIsPlaceholder: !process.env.NEXT_PUBLIC_WHATSAPP_URL,
     telegram: process.env.NEXT_PUBLIC_TELEGRAM_URL || 'https://t.me/',
     telegramIsPlaceholder: !process.env.NEXT_PUBLIC_TELEGRAM_URL,
   },

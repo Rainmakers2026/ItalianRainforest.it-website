@@ -119,7 +119,7 @@ describe('private by default: new master columns', () => {
   });
 
   it('AIRTABLE_FIELD_MAP cannot point a public field at a reserved column', () => {
-    const m = fieldMap(JSON.stringify({ description: 'PHONE', website: ' email ', city: 'Secondary Type', name: 'Company' }));
+    const m = fieldMap(JSON.stringify({ description: 'PHONE', website: ' email ', city: 'Information Source', name: 'Company' }));
     expect(m.description).toBe('SHORT DESCRIPTION');
     expect(m.website).toBe('WEBSITE');
     expect(m.city).toBe('CITY');

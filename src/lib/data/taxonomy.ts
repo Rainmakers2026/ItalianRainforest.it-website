@@ -1,7 +1,9 @@
 import type { Locale } from '@/lib/i18n/config';
 
 /**
- * Official Italian Rainforest taxonomy: 4 kinds of enablers (macro) and 20 PLAYER TYPEs. The
+ * Official Italian Rainforest taxonomy (owner update 2026-12-04): 4 kinds of enablers (macro) and
+ * 21 public PLAYER TYPEs, plus TO VERIFY and ABROAD outside the families. STARTUPS belongs to the
+ * owner's taxonomy but is never public (CLAUDE.md "Public data rules"): it has no entry here. The
  * public name of a type is its official ENGLISH name on both the Italian and the English site
  * (label it = label en, never abbreviated); the definitions follow the page language.
  * `source` lists the raw PLAYER TYPE values used in the database export and in the
@@ -60,17 +62,29 @@ export const CATEGORIES = [
       en: "Communities and groups of founders sharing experience and helping each other.",
     },
   },
+  {
+    key: 'events',
+    family: 'personal',
+    source: ["EVENTS / PRIZES AND AWARDS", "EVENTI / PREMI", "EVENTI", "PREMI", "EVENTS"],
+    color: '#FFDA66',
+    label: { it: 'EVENTS / PRIZES AND AWARDS', en: 'EVENTS / PRIZES AND AWARDS' },
+    short: { it: 'EVENTS / PRIZES AND AWARDS', en: 'EVENTS / PRIZES AND AWARDS' },
+    definition: {
+      it: "Eventi, competizioni, premi e riconoscimenti per startup e innovatori.",
+      en: "Events, competitions, prizes and awards for startups and innovators.",
+    },
+  },
   // ── Business enablers
   {
     key: 'incubator',
     family: 'business',
-    source: ["INCUBATORS / ACCELERATORS", "INCUBATORI / ACCELERATORI PUBBLICI", "INCUBATOR / ACCELERATOR", "Incubator / Accelerator"],
+    source: ["PUBLIC INCUBATORS / ACCELERATORS", "INCUBATORS / ACCELERATORS", "INCUBATORI / ACCELERATORI PUBBLICI", "INCUBATOR / ACCELERATOR", "Incubator / Accelerator"],
     color: '#0FA3C4',
-    label: { it: 'INCUBATORS / ACCELERATORS', en: 'INCUBATORS / ACCELERATORS' },
-    short: { it: 'INCUBATORS / ACCELERATORS', en: 'INCUBATORS / ACCELERATORS' },
+    label: { it: 'PUBLIC INCUBATORS / ACCELERATORS', en: 'PUBLIC INCUBATORS / ACCELERATORS' },
+    short: { it: 'PUBLIC INCUBATORS / ACCELERATORS', en: 'PUBLIC INCUBATORS / ACCELERATORS' },
     definition: {
-      it: "Incubatori e acceleratori che sostengono le startup con programmi, spazi e servizi.",
-      en: "Incubators and accelerators supporting startups with programmes, space and services.",
+      it: "Incubatori e acceleratori pubblici che sostengono le startup con programmi, spazi e servizi.",
+      en: "Public incubators and accelerators supporting startups with programmes, space and services.",
     },
   },
   {
@@ -88,35 +102,35 @@ export const CATEGORIES = [
   {
     key: 'venture-builder',
     family: 'business',
-    source: ["VENTURE BUILDER / STARTUP STUDIO", "VENTURE BUILDER", "STARTUP STUDIO", "Startup Studio / Venture Builder"],
+    source: ["VENTURE BUILDERS / STARTUP STUDIOS", "VENTURE BUILDER / STARTUP STUDIO", "VENTURE BUILDER", "STARTUP STUDIO", "Startup Studio / Venture Builder"],
     color: '#4CC3DE',
-    label: { it: 'VENTURE BUILDER / STARTUP STUDIO', en: 'VENTURE BUILDER / STARTUP STUDIO' },
-    short: { it: 'VENTURE BUILDER / STARTUP STUDIO', en: 'VENTURE BUILDER / STARTUP STUDIO' },
+    label: { it: 'VENTURE BUILDERS / STARTUP STUDIOS', en: 'VENTURE BUILDERS / STARTUP STUDIOS' },
+    short: { it: 'VENTURE BUILDERS / STARTUP STUDIOS', en: 'VENTURE BUILDERS / STARTUP STUDIOS' },
     definition: {
       it: "Organizzazioni che creano startup dall’interno, con team, capitali e metodo propri.",
       en: "Organisations building startups from within, with their own teams, capital and method.",
     },
   },
   {
-    key: 'events',
+    key: 'venture-clients',
     family: 'business',
-    source: ["EVENTS / PRIZES AND AWARDS", "EVENTI / PREMI", "EVENTI", "PREMI", "EVENTS"],
-    color: '#075F73',
-    label: { it: 'EVENTS / PRIZES AND AWARDS', en: 'EVENTS / PRIZES AND AWARDS' },
-    short: { it: 'EVENTS / PRIZES AND AWARDS', en: 'EVENTS / PRIZES AND AWARDS' },
+    source: ["VENTURE CLIENTS", "VENTURE CLIENT"],
+    color: '#86DCEE',
+    label: { it: 'VENTURE CLIENTS', en: 'VENTURE CLIENTS' },
+    short: { it: 'VENTURE CLIENTS', en: 'VENTURE CLIENTS' },
     definition: {
-      it: "Eventi, competizioni, premi e riconoscimenti per startup e innovatori.",
-      en: "Events, competitions, prizes and awards for startups and innovators.",
+      it: "Aziende che acquistano e adottano le soluzioni delle startup diventandone clienti.",
+      en: "Companies that buy and adopt startups’ solutions, becoming their customers.",
     },
   },
   // ── Financial enablers
   {
     key: 'vc',
     family: 'financial',
-    source: ["VC", "INVESTOR", "Investor"],
+    source: ["VC FUNDS", "VC", "INVESTOR", "Investor"],
     color: '#2E8B57',
-    label: { it: 'VC', en: 'VC' },
-    short: { it: 'VC', en: 'VC' },
+    label: { it: 'VC FUNDS', en: 'VC FUNDS' },
+    short: { it: 'VC FUNDS', en: 'VC FUNDS' },
     definition: {
       it: "Fondi che investono in equity in startup e scaleup.",
       en: "Funds investing equity in startups and scale-ups.",
@@ -125,10 +139,10 @@ export const CATEGORIES = [
   {
     key: 'angels',
     family: 'financial',
-    source: ["BUSINESS ANGEL NETWORK", "BAN", "BAN/CLUB DEAL", "BAN / Club Deal"],
+    source: ["BUSINESS ANGEL NETWORKS", "BUSINESS ANGEL NETWORK", "BAN", "BAN/CLUB DEAL", "BAN / Club Deal"],
     color: '#4CAF7A',
-    label: { it: 'BUSINESS ANGEL NETWORK', en: 'BUSINESS ANGEL NETWORK' },
-    short: { it: 'BUSINESS ANGEL NETWORK', en: 'BUSINESS ANGEL NETWORK' },
+    label: { it: 'BUSINESS ANGEL NETWORKS', en: 'BUSINESS ANGEL NETWORKS' },
+    short: { it: 'BUSINESS ANGEL NETWORKS', en: 'BUSINESS ANGEL NETWORKS' },
     definition: {
       it: "Network e club di business angel che investono capitali propri, spesso insieme, nelle prime fasi delle startup.",
       en: "Networks and clubs of business angels investing their own money, often together, in early-stage startups.",
@@ -173,10 +187,10 @@ export const CATEGORIES = [
   {
     key: 'family-office',
     family: 'financial',
-    source: ["FAMILY OFFICE"],
+    source: ["FAMILY OFFICES", "FAMILY OFFICE"],
     color: '#3A9D5F',
-    label: { it: 'FAMILY OFFICE', en: 'FAMILY OFFICE' },
-    short: { it: 'FAMILY OFFICE', en: 'FAMILY OFFICE' },
+    label: { it: 'FAMILY OFFICES', en: 'FAMILY OFFICES' },
+    short: { it: 'FAMILY OFFICES', en: 'FAMILY OFFICES' },
     definition: {
       it: "Strutture che gestiscono il patrimonio di famiglie e investono anche in startup.",
       en: "Firms managing family wealth that also invest in startups.",
@@ -246,10 +260,10 @@ export const CATEGORIES = [
   {
     key: 'coworking',
     family: 'environmental',
-    source: ["COWORKING", "CoWorking"],
+    source: ["COWORKING SPACES", "COWORKING", "CoWorking"],
     color: '#F7B27D',
-    label: { it: 'COWORKING', en: 'COWORKING' },
-    short: { it: 'COWORKING', en: 'COWORKING' },
+    label: { it: 'COWORKING SPACES', en: 'COWORKING SPACES' },
+    short: { it: 'COWORKING SPACES', en: 'COWORKING SPACES' },
     definition: {
       it: "Spazi di lavoro condiviso per startup, freelance e team.",
       en: "Shared workspaces for startups, freelancers and teams.",
@@ -269,15 +283,28 @@ export const CATEGORIES = [
     },
   },
   {
+    // MAIN TYPE "TO VERIFY" in the master, and any value not (yet) in the taxonomy.
     key: 'unclassified',
     family: null,
-    source: [],
+    source: ['TO VERIFY'],
     color: '#A3ACBF',
-    label: { it: 'Da classificare', en: 'Not yet classified' },
-    short: { it: 'Da classificare', en: 'Unclassified' },
+    label: { it: 'TO VERIFY', en: 'TO VERIFY' },
+    short: { it: 'TO VERIFY', en: 'TO VERIFY' },
     definition: {
       it: 'Player la cui tipologia è in corso di verifica.',
       en: 'Players whose type is being verified.',
+    },
+  },
+  {
+    key: 'abroad',
+    family: null,
+    source: ['ABROAD'],
+    color: '#C3C9D6',
+    label: { it: 'ABROAD', en: 'ABROAD' },
+    short: { it: 'ABROAD', en: 'ABROAD' },
+    definition: {
+      it: 'Player con sede all’estero.',
+      en: 'Players based outside Italy.',
     },
   },
 ] as const;
@@ -293,7 +320,7 @@ const SOURCE_TO_KEY = new Map<string, CategoryKey>(
   CATEGORIES.flatMap((c) => c.source.map((s) => [sourceKey(s), c.key] as const)),
 );
 
-/** MAIN TYPE value → category (spaces and case normalised). STARTUP and unknown values return null. */
+/** MAIN TYPE value → category (spaces and case normalised). STARTUP(S) and unknown values return null. */
 export function categoryFromSource(raw: string): CategoryKey | null {
   return SOURCE_TO_KEY.get(sourceKey(raw)) ?? null;
 }
@@ -301,13 +328,13 @@ export function categoryFromSource(raw: string): CategoryKey | null {
 export const categoryLabel = (key: CategoryKey, locale: Locale) => CATEGORY_BY_KEY[key].label[locale];
 
 /**
- * The four kinds of enablers (same model as the ecosystem infographic). "other" and
- * "unclassified" stay outside them. Labels live in the dictionaries (what.families).
+ * The four kinds of enablers (same model as the ecosystem infographic). "other",
+ * "unclassified" (TO VERIFY) and "abroad" stay outside them. Labels live in the dictionaries (what.families).
  */
 // Order: personal, business, financial, environmental — the order in which a founder meets them.
 export const CATEGORY_FAMILIES = [
-  { key: 'personal', icon: 'book', color: '#E5B000', categories: ['university', 'training', 'mentors', 'founders'] },
-  { key: 'business', icon: 'rocket', color: '#0FA3C4', categories: ['incubator', 'private-incubator', 'venture-builder', 'events'] },
+  { key: 'personal', icon: 'book', color: '#E5B000', categories: ['university', 'training', 'mentors', 'founders', 'events'] },
+  { key: 'business', icon: 'rocket', color: '#0FA3C4', categories: ['incubator', 'private-incubator', 'venture-builder', 'venture-clients'] },
   { key: 'financial', icon: 'coins', color: '#2E8B57', categories: ['vc', 'angels', 'regional-finance', 'cvc', 'crowdfunding', 'family-office', 'banks'] },
   { key: 'environmental', icon: 'landmark', color: '#E0782F', categories: ['institution', 'media', 'associations', 'science-parks', 'coworking'] },
 ] as const satisfies readonly { key: string; icon: string; color: string; categories: readonly CategoryKey[] }[];

@@ -5,8 +5,8 @@
 //
 // Pure module: no file system, no network. Territories, spelling references and the type map
 // are passed in by the caller. Input rows carry only allowlisted public columns; reserved
-// columns (REFERENCE, INFORMATION SOURCE, SECONDARY TYPE, EMAIL, PHONE, LOGO, …) are never
-// handed to it.
+// columns (REFERENCE, INFORMATION SOURCE, EMAIL, PHONE, LOGO, …) are never handed to it.
+// SECONDARY TYPE is allowlisted for the player profile only (owner decision 2026-12-04).
 //
 // What it does (deterministic, nothing invented):
 //   - drops empty rows, template rows ("Nome", "Nome azienda") and header rows pasted as
@@ -14,8 +14,12 @@
 //   - drops any row where a public field looks like a credential (API token, key, JWT…):
 //     such a value must never be published, even if someone pastes it into the master;
 //   - dedupes by normalised company name (first occurrence wins);
-//   - excludes MAIN TYPE exactly STARTUP (spaces and case normalised; "VENTURE BUILDER /
-//     STARTUP STUDIO" and every other type containing the word stay) and STATUS INACTIVE;
+//   - excludes MAIN TYPE exactly STARTUP or STARTUPS (spaces and case normalised; "VENTURE
+//     BUILDERS / STARTUP STUDIOS" and every other type containing the word stay) and STATUS
+//     INACTIVE / INATTIVO / NON ATTIVO;
+//   - SECONDARY TYPE (owner-approved 2026-12-04, player profile only): mapped through the same
+//     taxonomy as MAIN TYPE; kept only when it is an official public type, never STARTUP(S),
+//     never the player's own MAIN TYPE. Never a classification, filter, count or export column;
 //   - removes internal CRM notes ("| CHELONIA ITALIA — …") and scraper boilerplate from the
 //     description;
 //   - re-cases the upper-case export (display-text.json reference first, then a conservative
@@ -94,6 +98,11 @@ for (const [k, v] of Object.entries({ saas: 'SaaS', iot: 'IoT', smes: 'SMEs', eu
 const cap = (w) => w.replace(/(^|['’-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 const sameText = (a, b) => !!a && !!b && a.toUpperCase() === b.toUpperCase();
 const typeKey = (s) => s.replace(/\s+/g, ' ').trim().toUpperCase().replace(/\s*\/\s*/g, '/');
+/** Exact match only (normalised): "STARTUP" or the taxonomy's plural "STARTUPS". "VENTURE BUILDERS / STARTUP STUDIOS" is not a startup. */
+export const isStartupType = (t) => t === 'STARTUP' || t === 'STARTUPS';
+/** STATUS of the master: English (older exports) or Italian (ATTIVO / INATTIVO, current master). */
+export const ACTIVE_STATUS = /^(ACTIVE|ATTIVO)\b/i;
+export const INACTIVE_STATUS = /^(INACTIVE|INATTIVO|NON ATTIVO)\b/i;
 
 /**
  * @param {{
@@ -159,12 +168,31 @@ export function createShaper({ regions, provinces, displayText, typeMap }) {
   }
 
   const rename = new Map(Object.entries(typeMap.rename).map(([k, v]) => [typeKey(k), v]));
-  const official = new Set([...rename.values()].map(typeKey));
+  const official = new Set([...rename.values(), ...(typeMap.officialAliases ?? [])].map(typeKey));
   const byName = new Map(Object.entries(typeMap.byName).map(([k, v]) => [normName(k), Array.isArray(v) ? v[0] : v]));
+  /**
+   * SECONDARY TYPE → official public types. Allowlist: only values of the site taxonomy (the
+   * values of typeMap.rename); STARTUP(S), unknown values, TO VERIFY / ABROAD and the player's own
+   * MAIN TYPE are dropped. Display only (player profile).
+   */
+  const NOT_SECONDARY = new Set(['TO VERIFY', 'ABROAD']);
+  function secondaryTypes(raw, siteType) {
+    const vals = (Array.isArray(raw) ? raw : typeof raw === 'string' ? raw.split(';') : []).map((v) => clean(typeof v === 'string' ? v : v?.name));
+    const out = [];
+    for (const v of vals) {
+      if (!v) continue;
+      const k = typeKey(v);
+      if (isStartupType(k)) continue;
+      const mapped = rename.get(k);
+      if (!mapped || NOT_SECONDARY.has(typeKey(mapped)) || (siteType && typeKey(mapped) === typeKey(siteType))) continue;
+      if (!out.includes(mapped)) out.push(mapped);
+    }
+    return out;
+  }
 
   /**
    * @param {{ name?: unknown, website?: unknown, description?: unknown, type?: unknown, address?: unknown,
-   *   region?: unknown, city?: unknown, industry?: unknown, status?: unknown, logoFlag?: unknown, sourceId?: string }[]} rows
+   *   region?: unknown, city?: unknown, industry?: unknown, status?: unknown, logoFlag?: unknown, secondaryType?: unknown, sourceId?: string }[]} rows
    *   Allowlisted public columns only. `industry` is a string ("A; B") or a list.
    */
   function shapeRows(rows) {
@@ -195,9 +223,9 @@ export function createShaper({ regions, provinces, displayText, typeMap }) {
       const mainTypeExport = clean(typeof typeRaw === 'string' ? typeRaw.split(';')[0] : typeRaw)?.toUpperCase() ?? null;
       const mainType = mainTypeExport?.replace(/\s*\/\s*/g, '/') ?? null;
       // Exact match only. "VENTURE BUILDER/STARTUP STUDIO" is not a startup.
-      if (mainType === 'STARTUP') { report.startups.push(rawName); continue; }
-      // Other publishability rule: organisations marked INACTIVE are not public.
-      if (/^INACTIVE\b/i.test(clean(r.status) ?? '')) { report.inactive.push(rawName); continue; }
+      if (isStartupType(mainType)) { report.startups.push(rawName); continue; }
+      // Other publishability rule: organisations marked INACTIVE (master: INATTIVO) are not public.
+      if (INACTIVE_STATUS.test(clean(r.status) ?? '')) { report.inactive.push(rawName); continue; }
 
       // Internal CRM notes ("| CHELONIA ITALIA — STATUS CONTATTO: …") are never published.
       let description = clean(typeof r.description === 'string' ? r.description.replace(/\s*\|?\s*CHELONIA ITALIA\b[\s\S]*$/i, '') : r.description);
@@ -243,7 +271,9 @@ export function createShaper({ regions, provinces, displayText, typeMap }) {
           CITY: city,
           INDUSTRY: [...new Set(text.industry)],
           // "ACTIVE (SITO RAGGIUNGIBILE)" → ACTIVE; "PARTNER INNOVUP (SITO DA VERIFICARE)" → DA VERIFICARE.
-          STATUS: /^ACTIVE\b/.test(statusRaw ?? '') ? 'ACTIVE' : 'DA VERIFICARE',
+          STATUS: ACTIVE_STATUS.test(statusRaw ?? '') ? 'ACTIVE' : 'DA VERIFICARE',
+          // Owner-approved (2026-12-04): shown only in the player profile, never a filter/count/export.
+          'SECONDARY TYPE': secondaryTypes(r.secondaryType, siteType),
         },
         _key: key,
         _logoFlag: clean(r.logoFlag)?.toUpperCase() ?? null,

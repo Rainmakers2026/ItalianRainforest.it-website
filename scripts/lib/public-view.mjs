@@ -7,8 +7,9 @@
 //   are never read.
 // - The master keeps the structure (its 16 columns stay the download schema) and the columns
 //   the view does not have: INDUSTRY, STATUS, LOGO, matched by normalised company name.
-//   Reserved columns (REFERENCE, INFORMATION SOURCE, SECONDARY TYPE, EMAIL, PHONE) are never
-//   read: the rows built here leave them empty.
+//   SECONDARY TYPE (player profile only, owner decision 2026-12-04) is carried over too.
+//   Reserved columns (REFERENCE, INFORMATION SOURCE, EMAIL, PHONE) are never read: the rows
+//   built here leave them empty.
 // - Startups: the view writes them in the layout of the startup sheet (NAME, WEBSITE, STARTUP,
 //   REGION, …), so their MAIN TYPE sits one column early, in SHORT DESCRIPTION. Recognised by
 //   that structure (the cell is exactly "STARTUP" and the last column is empty). The same
@@ -45,6 +46,7 @@ export function overlayPublicView(masterHeader, masterRows, view, normName) {
   const [viewHeader, ...viewRows] = view.filter((r) => r.length > 1);
   const V = indexes(viewHeader, VIEW_COLUMNS, VIEW_FILE);
   const M = indexes(masterHeader, MASTER_COLUMNS, 'the master export');
+  const secondaryCol = masterHeader.map((x) => up(x)).indexOf('SECONDARY TYPE');
   const last = viewHeader.length - 1;
   const shifted = (r) => isStartupType(r[V.description]) && !(r[last] ?? '').trim();
 
@@ -90,7 +92,10 @@ export function overlayPublicView(masterHeader, masterRows, view, normName) {
     }
     for (const k of Object.keys(VIEW_COLUMNS)) row[M[k]] = r[V[k]] ?? '';
     const m = master.get(key);
-    if (m) for (const k of ['industry', 'status', 'logo']) row[M[k]] = m[M[k]] ?? '';
+    if (m) {
+      for (const k of ['industry', 'status', 'logo']) row[M[k]] = m[M[k]] ?? '';
+      if (secondaryCol >= 0) row[secondaryCol] = m[secondaryCol] ?? '';
+    }
     else report.newPlayers.push(name);
     rows.push(row);
   }

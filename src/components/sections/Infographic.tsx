@@ -105,7 +105,7 @@ export function Infographic({
       label: CATEGORY_BY_KEY.other.label[locale],
       color: CATEGORY_BY_KEY.other.color,
       icon: 'grid' as IconName,
-      types: ['other', 'unclassified'] as CategoryKey[],
+      types: ['other', 'unclassified', 'abroad'] as CategoryKey[],
     },
   ]
     .map((g) => ({ ...g, panels: g.types.map((k) => ({ key: k, items: byType.get(k) ?? [] })).filter((x) => x.items.length) }))

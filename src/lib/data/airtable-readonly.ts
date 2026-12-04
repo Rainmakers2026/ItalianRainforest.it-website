@@ -93,7 +93,7 @@ export async function readTableColumns(cfg: AirtableConfig): Promise<string[] | 
 /**
  * Reads every record of the configured table/view, following pagination. `fields` is the
  * public allowlist: only those columns are requested, so reserved values (REFERENCE,
- * INFORMATION SOURCE, SECONDARY TYPE, PHONE, EMAIL) are never even fetched.
+ * REFERENCE SURNAME / NAME, INFORMATION SOURCE, PHONE, EMAIL) are never even fetched.
  */
 export async function readAllRecords(cfg: AirtableConfig, fields: readonly string[]) {
   const out: ListResponse['records'] = [];

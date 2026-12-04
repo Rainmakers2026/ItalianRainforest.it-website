@@ -139,7 +139,7 @@ async function build(locale: 'it' | 'en') {
     allPanels.push({ family: f, panels, top: top - 70 });
     y += 30;
   }
-  const rest = players.filter((p) => p.type === 'other' || p.type === 'unclassified');
+  const rest = players.filter((p) => p.type === 'other' || p.type === 'unclassified' || p.type === 'abroad');
   if (rest.length) {
     const panels: Panel[] = [
       { key: 'other', items: rest, cols: 1, x: 0, y: 0, w: 0, h: 0, title: `${CATEGORY_BY_KEY.other.label[locale]} · ${rest.length}` },

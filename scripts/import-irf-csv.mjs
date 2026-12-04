@@ -10,9 +10,10 @@
 // Public data pipeline (P0 rules, see CLAUDE.md "Public data rules"):
 //   1. import → 2. validate/normalise → 3. dedupe (first occurrence of each company name,
 //   the export repeats a block) → 4. exclude MAIN TYPE = STARTUP (exact match after
-//   normalising spaces and case; "VENTURE BUILDER/STARTUP STUDIO" is kept) → 5. other
-//   publishability rules → 6. reserved fields are never read (column allowlist below, so
-//   REFERENCE, INFORMATION SOURCE, SECONDARY TYPE, EMAIL, PHONE never reach the snapshot)
+//   normalising spaces and case, also STARTUPS; "VENTURE BUILDERS/STARTUP STUDIOS" is kept) → 5. other
+//   publishability rules (INACTIVE / INATTIVO) → 6. reserved fields are never read (column allowlist
+//   below, so REFERENCE*, INFORMATION SOURCE, EMAIL, PHONE never reach the snapshot; SECONDARY
+//   TYPE is read for the player profile only, owner decision 2026-12-04)
 //   → 7. the snapshot is the public dataset every component reads.
 //   Startups stay untouched in the master database: they are only left out here.
 //
@@ -87,8 +88,8 @@ const col = (name) => {
   return i;
 };
 const hasCol = (name) => header.some((h) => h.toUpperCase().startsWith(name));
-// Explicit allowlist of the columns read from the export. Anything else (REFERENCE,
-// INFORMATION SOURCE, SECONDARY TYPE, EMAIL, PHONE, GOOGLE MAPS LINK…) is never read.
+// Explicit allowlist of the columns read from the export. Anything else (REFERENCE*,
+// INFORMATION SOURCE, EMAIL, PHONE, GOOGLE MAPS LINK…) is never read.
 const C = {
   name: header[0] === 'Map' ? 0 : col('COMPANY NAME'),
   website: col('WEBSITE'),
@@ -101,6 +102,8 @@ const C = {
   industry: col('INDUSTRY'),
   status: col('STATUS'),
   logo: col('LOGO'),
+  // Player profile only (mapped to the public taxonomy by the shaper).
+  secondary: hasCol('SECONDARY TYPE') ? col('SECONDARY TYPE') : -1,
 };
 
 // ---------- shaping: the rules shared with the live Airtable source ----------
@@ -122,13 +125,14 @@ const shaped = shapeRows(
     industry: r[C.industry],
     status: r[C.status],
     logoFlag: r[C.logo],
+    secondaryType: C.secondary >= 0 ? r[C.secondary] : null,
   })),
 );
 const records = shaped.records;
 const report = { ...shaped.report, logoMissing: [], logoNoFlag: [], sharedLogos: [], unmatchedLogos: [] };
 
 // Step 6, final gate: only these keys may be written to the public snapshot.
-const PUBLIC_FIELDS = new Set(['COMPANY NAME', 'WEBSITE', 'SHORT DESCRIPTION', 'MAIN TYPE', 'MAIN TYPE (EXPORT)', 'ADDRESS', 'ADDRESS CHECK', 'REGION', 'PROVINCE', 'CITY', 'INDUSTRY', 'STATUS', 'LOGO', 'Latitude', 'Longitude', 'GEO PRECISION']);
+const PUBLIC_FIELDS = new Set(['COMPANY NAME', 'WEBSITE', 'SHORT DESCRIPTION', 'MAIN TYPE', 'MAIN TYPE (EXPORT)', 'ADDRESS', 'ADDRESS CHECK', 'REGION', 'PROVINCE', 'CITY', 'INDUSTRY', 'STATUS', 'SECONDARY TYPE', 'LOGO', 'Latitude', 'Longitude', 'GEO PRECISION']);
 
 // ---------- logos ----------
 const manifestPath = path.join(root, 'data/snapshot/logos.json');

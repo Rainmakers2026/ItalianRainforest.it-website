@@ -260,8 +260,8 @@ function useFilterOptions() {
     const statusCounts = facetCounts(players, filters, 'status');
     const byCount = (m: Map<string, number>) =>
       [...m.entries()].sort((a, b) => a[0].localeCompare(b[0], locale)).map(([v, c]) => ({ value: v, label: `${v} (${n(c)})` }));
-    // Player types in the order of the four enablers, then "other".
-    const order: CategoryKey[] = [...CATEGORY_FAMILIES.flatMap((f) => f.categories), 'other', 'unclassified'];
+    // Player types in the order of the four enablers, then TO VERIFY / ABROAD.
+    const order: CategoryKey[] = [...CATEGORY_FAMILIES.flatMap((f) => f.categories), 'other', 'unclassified', 'abroad'];
     const categories = order
       .filter((k) => categoryCounts.get(k) || filters.categories.includes(k))
       .map((k) => ({ value: k, label: `${CATEGORY_BY_KEY[k].label[locale]} (${n(categoryCounts.get(k))})` }));

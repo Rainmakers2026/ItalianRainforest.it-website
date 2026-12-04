@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { buildPublicDataset, normalizeRecord, type Lookups, type RawRecord } from '@/lib/data/normalize';
 import { buildExport, MASTER_COLUMNS, RESERVED_EXPORT_COLUMNS, validateExportSchema } from '@/lib/export';
-import { applyFilters, DEFAULT_FILTERS } from '@/lib/filters';
+import { applyFilters, DEFAULT_FILTERS, parseFilters } from '@/lib/filters';
 import { PRIVATE_FILE_COLUMNS, PUBLIC_FILE_COLUMNS } from './support/public-columns';
 
 const snapshot = JSON.parse(readFileSync('data/snapshot/irf-records.json', 'utf8')) as { records: RawRecord[] };
@@ -31,10 +31,17 @@ describe('steps 2–6: one public dataset', () => {
     expect(players.some((p) => /STARTUP STUDIO/.test(p.mainType ?? ''))).toBe(true);
   });
 
-  it('SECONDARY TYPE influences neither classification, filters nor exports', () => {
+  it('SECONDARY TYPE influences neither classification, filters nor exports (profile tags only)', () => {
     const base: RawRecord = { id: 's1', fields: { 'COMPANY NAME': 'Acme', 'MAIN TYPE': 'VC' } };
-    const withSecondary: RawRecord = { id: 's1', fields: { ...base.fields, 'SECONDARY TYPE': 'STARTUP; CVC; MEDIA' } };
-    expect(normalizeRecord(withSecondary)).toEqual(normalizeRecord(base));
+    const withSecondary: RawRecord = { id: 's1', fields: { ...base.fields, 'SECONDARY TYPE': 'STARTUP; CVC; MEDIA; VC FUNDS; Free text' } };
+    const { secondaryCategories, ...rest } = normalizeRecord(withSecondary)!;
+    // Owner decision 2026-12-04: the profile shows it, mapped to the taxonomy; STARTUP, free text
+    // and the player's own type are dropped. Everything else is identical.
+    expect(secondaryCategories).toEqual(['cvc', 'media']);
+    expect({ ...rest, secondaryCategories: [] }).toEqual(normalizeRecord(base));
+    for (const q of ['category=cvc', 'category=media', 'q=media', 'q=corporate']) {
+      expect(applyFilters([normalizeRecord(withSecondary)!], parseFilters(sp(q)))).toEqual([]);
+    }
     const a = buildExport([normalizeRecord(base)!], schema, sp('scope=all')).rows;
     const b = buildExport([normalizeRecord(withSecondary)!], schema, sp('scope=all')).rows;
     expect(b).toEqual(a);

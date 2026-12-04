@@ -17,7 +17,7 @@ import { describe, expect, it } from 'vitest';
 import { dedupe, isStartup, normalizeRecord, RESERVED_FIELDS, type Lookups, type RawRecord } from '@/lib/data/normalize';
 import { PublicPlayerSchema, type PublicPlayer } from '@/lib/data/schema';
 import { computeStats } from '@/lib/data/stats';
-import { CATEGORY_FAMILIES } from '@/lib/data/taxonomy';
+import { CATEGORY_FAMILIES, categoryFromSource } from '@/lib/data/taxonomy';
 import { exportTable, RESERVED_EXPORT_COLUMNS, toCsv } from '@/lib/export';
 import { toXlsx } from '@/lib/xlsx';
 import { inflateRawSync } from 'node:zlib';
@@ -168,8 +168,15 @@ describe('reserved fields never reach the browser', () => {
   for (const k of enablerKeys) secondaryOnly.add((original.get(k)?.[col('SECONDARY TYPE')] ?? '').trim().toUpperCase());
 
   it('the snapshot only holds allowlisted fields', () => {
-    const allowed = new Set(['COMPANY NAME', 'WEBSITE', 'SHORT DESCRIPTION', 'MAIN TYPE', 'MAIN TYPE (EXPORT)', 'ADDRESS', 'ADDRESS CHECK', 'REGION', 'PROVINCE', 'CITY', 'INDUSTRY', 'STATUS', 'LOGO FLAG', 'LOGO', 'Latitude', 'Longitude', 'GEO PRECISION']);
+    const allowed = new Set(['COMPANY NAME', 'WEBSITE', 'SHORT DESCRIPTION', 'MAIN TYPE', 'MAIN TYPE (EXPORT)', 'ADDRESS', 'ADDRESS CHECK', 'REGION', 'PROVINCE', 'CITY', 'INDUSTRY', 'STATUS', 'SECONDARY TYPE', 'LOGO FLAG', 'LOGO', 'Latitude', 'Longitude', 'GEO PRECISION']);
     for (const r of snapshot.records) for (const k of Object.keys(r.fields)) expect(allowed.has(k), k).toBe(true);
+    // SECONDARY TYPE (profile only, owner decision 2026-12-04): official public types only, never STARTUP(S).
+    for (const r of snapshot.records) {
+      for (const v of (r.fields['SECONDARY TYPE'] as string[] | undefined) ?? []) {
+        expect(categoryFromSource(v), v).not.toBeNull();
+        expect(v).not.toMatch(/^STARTUPS?$/i);
+      }
+    }
   });
 
   it('public players carry only schema fields', () => {
@@ -186,7 +193,9 @@ describe('reserved fields never reach the browser', () => {
     const leaks = [...reservedValues].filter((v) => !secondaryOnly.has(v) && (payload.includes(v) || download.includes(v)));
     expect(leaks).toEqual([]);
     for (const k of RESERVED_FIELDS) expect(payload).not.toContain(`"${k}"`);
-    expect(payload).not.toMatch(/SECONDARY/);
+    // SECONDARY TYPE reaches the browser only as taxonomy keys (`secondaryCategories`), never by name.
+    expect(payload).not.toContain('SECONDARY TYPE');
+    for (const p of players) for (const k of p.secondaryCategories) expect(['unclassified', 'abroad', 'other', p.categories[0]]).not.toContain(k);
     // Reserved columns are in the files as headers only: every cell is empty.
     for (const c of RESERVED_EXPORT_COLUMNS) {
       const i = header.findIndex((h) => h.trim().toUpperCase() === c);
@@ -201,7 +210,8 @@ describe('reserved fields never reach the browser', () => {
       fields: { 'COMPANY NAME': 'Acme', 'MAIN TYPE': 'VC', REFERENCE: 'Mario Rossi', PHONE: '+39 333 1234567', EMAIL: 'mario@acme.it', 'INFORMATION SOURCE': 'Chelonia note', 'SECONDARY TYPE': 'CVC' },
     })!;
     const json = JSON.stringify(p);
-    for (const v of ['Mario Rossi', '1234567', 'mario@acme.it', 'Chelonia', 'cvc', 'recX']) expect(json).not.toContain(v);
+    for (const v of ['Mario Rossi', '1234567', 'mario@acme.it', 'Chelonia', 'recX', 'SECONDARY']) expect(json).not.toContain(v);
+    expect(p.secondaryCategories).toEqual(['cvc']); // profile tag only (owner decision 2026-12-04)
   });
 
   it('no public static file (public/) contains reserved columns', () => {

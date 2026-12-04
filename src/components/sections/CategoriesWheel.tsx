@@ -78,6 +78,8 @@ export function CategoriesWheel({
     const order: { key: CategoryKey; family: FamilyId }[] = [
       ...CATEGORY_FAMILIES.flatMap((f) => f.categories.map((key) => ({ key: key as CategoryKey, family: f.key as FamilyId }))),
       { key: 'other', family: 'other' },
+      { key: 'unclassified', family: 'other' },
+      { key: 'abroad', family: 'other' },
     ];
     const items = order.map((o) => ({ ...o, count: byKey.get(o.key) ?? 0 })).filter((o) => o.count > 0);
     const sum = items.reduce((s, o) => s + o.count, 0) || 1;
@@ -108,7 +110,8 @@ export function CategoriesWheel({
         };
       })
       .filter((f): f is NonNullable<typeof f> => !!f);
-    const totalPlayers = Object.values(familyCounts).reduce((s, n) => s + n, 0);
+    // Every player counted once (four families + TO VERIFY / ABROAD): equals the KPI total.
+    const totalPlayers = items.reduce((s, o) => s + o.count, 0);
     return { segs, families, total: totalPlayers || sum };
   }, [counts, familyCounts]);
   const four = families.filter((f) => f.key !== 'other');

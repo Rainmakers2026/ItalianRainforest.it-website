@@ -44,14 +44,14 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary['footer'] 
           <p className="mt-3 max-w-xs">{t.communityText}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <a
-              href={SITE.community.telegram}
+              href={SITE.community.whatsapp}
               target="_blank"
               rel="noopener"
               className="btn btn-primary btn-sm"
-              data-placeholder={SITE.community.telegramIsPlaceholder ? 'true' : undefined}
+              data-placeholder={SITE.community.whatsappIsPlaceholder ? 'true' : undefined}
             >
-              <Icon name="telegram" size={16} />
-              {t.telegram}
+              <Icon name="whatsapp" size={16} />
+              {t.whatsapp}
             </a>
           </div>
         </div>

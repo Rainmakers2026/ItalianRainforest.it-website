@@ -113,6 +113,16 @@ export function PlayerProfile({
         )}
       </dl>
 
+      {/* Secondary types: profile only (owner decision 2026-12-04), static tags — never a filter. */}
+      {p.secondaryCategories.length > 0 && (
+        <dl className="text-sm">
+          <dt className="font-bold text-ink">{t.explorer.secondaryType}</dt>
+          <dd className="mt-2">
+            <CategoryTags p={p} locale={locale} secondary />
+          </dd>
+        </dl>
+      )}
+
       {p.industries.length > 0 && (
         <dl className="text-sm">
           <dt className="font-bold text-ink">{t.explorer.industries}</dt>

@@ -46,6 +46,8 @@ const PATHS = {
     'M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8.6 13.5l6.8 4M15.4 6.5l-6.8 4',
   // Paper plane (Telegram-style), drawn as an outline like the other icons.
   telegram: 'M21 4 3 11l6 2.5M21 4l-3.5 16-8.5-6.5M21 4 9 13.5V19l3-3.5',
+  // Speech bubble with a handset (WhatsApp-style), outline like the other icons.
+  whatsapp: 'M3.5 20.5l1.2-4.1A8.6 8.6 0 1 1 8 19.5l-4.5 1ZM9 8.2c-.3 3.6 3.2 7.1 6.8 6.8l.9-1.5-2-1.1-1 .8a4.6 4.6 0 0 1-2.1-2.1l.8-1-1.1-2L9 8.2Z',
   grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   handshake: 'm11 17 2 2a1.4 1.4 0 0 0 2-2m-2-2 2.5 2.5a1.4 1.4 0 0 0 2-2L14 12l-2.5 1.5a1.8 1.8 0 0 1-2.4-2.6L12.5 8 9 5 3 9v5l4 4m14-9-6-4-2.5 3M21 9v5l-2.5 2',
 } as const;

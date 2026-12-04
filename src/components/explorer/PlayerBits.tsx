@@ -7,10 +7,13 @@ import { Icon } from '../ui/Icon';
 import type { ExplorerStrings } from './ExplorerProvider';
 import { categoryColor, categoryName, locationLabel } from './labels';
 
-export function CategoryTags({ p, locale }: { p: PublicPlayer; locale: Locale }) {
+export function CategoryTags({ p, locale, secondary = false }: { p: PublicPlayer; locale: Locale; secondary?: boolean }) {
+  // `secondary`: the player's secondary types (profile only) — plain labels, never filters.
+  const keys = secondary ? p.secondaryCategories : p.categories;
+  if (!keys.length) return null;
   return (
     <ul className="flex flex-wrap gap-1.5">
-      {p.categories.map((c) => (
+      {keys.map((c) => (
         <li
           key={c}
           className="inline-flex items-center gap-1.5 rounded-full bg-mist px-2.5 py-1 text-xs font-bold text-navy ring-1 ring-line"

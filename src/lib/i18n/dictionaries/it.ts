@@ -121,13 +121,13 @@ const it = {
       environmental: 'Ambientali',
     },
     familiesDefinition: {
-      personal: 'Fanno crescere le persone: UNIVERSITY COURSES, INFORMAL EDUCATION, MENTORS GROUPS e FOUNDERS GROUPS.',
+      personal: 'Fanno crescere le persone: UNIVERSITY COURSES, INFORMAL EDUCATION, MENTORS GROUPS, FOUNDERS GROUPS ed EVENTS / PRIZES AND AWARDS.',
       business:
-        'Fanno nascere e crescere le imprese: INCUBATORS / ACCELERATORS, PRIVATE INCUBATORS / ACCELERATORS, VENTURE BUILDER / STARTUP STUDIO ed EVENTS / PRIZES AND AWARDS.',
+        'Fanno nascere e crescere le imprese: PUBLIC INCUBATORS / ACCELERATORS, PRIVATE INCUBATORS / ACCELERATORS, VENTURE BUILDERS / STARTUP STUDIOS e VENTURE CLIENTS.',
       financial:
-        'Portano capitale alle startup: VC, BUSINESS ANGEL NETWORK, RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS), CORPORATE VENTURE CAPITAL, EQUITY CROWDFUNDING PLATFORMS, FAMILY OFFICE e STARTUP BANKS.',
+        'Portano capitale alle startup: VC FUNDS, BUSINESS ANGEL NETWORKS, RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS), CORPORATE VENTURE CAPITAL, EQUITY CROWDFUNDING PLATFORMS, FAMILY OFFICES e STARTUP BANKS.',
       environmental:
-        'Creano il contesto: INSTITUTIONS, MEDIA, CATEGORY ASSOCIATIONS, SCIENCE & TECHNOLOGY PARKS e COWORKING che tengono insieme l’ecosistema.',
+        'Creano il contesto: INSTITUTIONS, MEDIA, CATEGORY ASSOCIATIONS, SCIENCE & TECHNOLOGY PARKS e COWORKING SPACES che tengono insieme l’ecosistema.',
     },
     upcoming: {
       personal: [] as string[],
@@ -245,6 +245,7 @@ const it = {
     requestContacts: 'Richiedi i contatti',
     requestContactsHint: 'Per tutelare i player i contatti diretti non sono pubblici. Richiedili: ti rispondiamo noi.',
     industries: 'Industry',
+    secondaryType: 'Secondary type',
     location: 'Località',
     address: 'Indirizzo',
     categoriesLabel: 'Tipologia di player',
@@ -367,7 +368,7 @@ const it = {
     company: 'Organizzazione',
     companyOptional: 'Organizzazione (facoltativo)',
     gateTitle: 'Registrati per scaricare i dati',
-    gateTitleEmbed: 'Registrati per incorporare mappa e database',
+    gateTitleEmbed: 'PAY PER DATA',
     gateTitleContacts: 'Registrati per vedere i contatti',
     gateLead: 'Una sola registrazione, gratuita: poi scarichi i dati e incorpori mappa e database quando vuoi.',
     gatePerks: ['CSV, JSON e PDF filtrati', 'Mappa in PNG e PDF', 'Codice di embed'],
@@ -541,6 +542,7 @@ const it = {
     communityTitle: 'Community',
     communityText: 'Resta in contatto con rainmaker e abilitatori dell’innovazione sui canali della community.',
     telegram: 'Canale Telegram',
+    whatsapp: 'Canale WhatsApp',
     copyright: '© Italian Rainforest. Tutti i diritti riservati.',
     privacy: 'Privacy',
     contacts: 'Contatti',

@@ -4,8 +4,9 @@ import { CATEGORY_KEYS, STATUSES, type CategoryKey } from './taxonomy';
 /**
  * Canonical public schema. Everything in `PublicPlayer` may reach the browser.
  * The direct email lives only in `GatedContacts`, never part of the public payload or
- * the exports. Reserved columns (REFERENCE, INFORMATION SOURCE, SECONDARY TYPE, PHONE)
- * are not even read. See CLAUDE.md "Public data rules".
+ * the exports. Reserved columns (REFERENCE, INFORMATION SOURCE, PHONE, EMAIL) are not even
+ * read. SECONDARY TYPE reaches the browser only as `secondaryCategories`, shown in the player
+ * profile (owner decision 2026-12-04). See CLAUDE.md "Public data rules".
  */
 
 const categoryKey = z.enum(CATEGORY_KEYS as [CategoryKey, ...CategoryKey[]]);
@@ -43,6 +44,11 @@ export const PublicPlayerSchema = z.object({
   name: z.string().min(1),
   /** Exactly one: the player's MAIN TYPE. Kept as an array for the filter helpers. */
   categories: z.array(categoryKey).length(1),
+  /**
+   * SECONDARY TYPE mapped to the same taxonomy: player profile ONLY. Never used by filters,
+   * search, counts, statistics, the ring chart, the infographic or the downloadable files.
+   */
+  secondaryCategories: z.array(categoryKey).max(8),
   /** MAIN TYPE as written in the Rainmakers OS master (downloads keep the master values). */
   mainType: z.string().nullable(),
   status: z.enum(STATUSES),

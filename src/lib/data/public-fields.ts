@@ -10,8 +10,12 @@
  *
  * EMAIL and PHONE are visible in the Airtable view but stay private on the site: they are
  * reserved fields (CLAUDE.md "Public data rules"), never requested, never published; the
- * downloadable files keep only their empty headers. GOOGLE MAPS LINK is not requested either:
- * the site builds its own public link from the public location.
+ * downloadable files do not carry them. GOOGLE MAPS LINK is not requested either: the site
+ * builds its own public link from the public location.
+ *
+ * SECONDARY TYPE is requested since the owner's decision of 2026-12-04: it is shown only in the
+ * player profile (map / database), mapped to the public taxonomy — never a filter, count,
+ * search term or column of the downloadable files.
  *
  * Changing this list publishes a field: explicit, approved code change only (frozen by
  * tests/live-source.test.ts).
@@ -26,14 +30,16 @@ export const LIVE_PUBLIC_FIELDS = Object.freeze([
   'CITY',
   'INDUSTRY',
   'STATUS',
+  'SECONDARY TYPE',
 ] as const);
 export type LivePublicField = (typeof LIVE_PUBLIC_FIELDS)[number];
 
 /** Columns of the master known to be private (documentation and tests; everything not allowlisted is private). */
 export const KNOWN_PRIVATE_FIELDS = Object.freeze([
   'REFERENCE',
+  'REFERENCE SURNAME',
+  'REFERENCE NAME',
   'INFORMATION SOURCE',
-  'SECONDARY TYPE',
   'EMAIL',
   'PHONE',
   'LOGO',

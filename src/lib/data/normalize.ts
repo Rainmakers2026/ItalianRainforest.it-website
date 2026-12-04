@@ -15,8 +15,11 @@ const DEFAULT_FIELDS = {
   website: 'WEBSITE',
   description: 'SHORT DESCRIPTION',
   // MAIN TYPE is the only public classification (see CLAUDE.md "Public data rules").
-  // SECONDARY TYPE is never read. Older exports and snapshots call it PLAYER TYPE.
+  // Older exports and snapshots call it PLAYER TYPE.
   types: 'MAIN TYPE',
+  // SECONDARY TYPE: shown in the player profile only (owner decision 2026-12-04) — never a
+  // classification, filter, count, search term or export column.
+  secondary: 'SECONDARY TYPE',
   legacyTypes: 'PLAYER TYPE',
   exportType: 'MAIN TYPE (EXPORT)', // MAIN TYPE as written in the master (set by the CSV importer)
   address: 'ADDRESS',
@@ -31,13 +34,13 @@ const DEFAULT_FIELDS = {
   lat: 'Latitude',
   lng: 'Longitude',
   geoPrecision: 'GEO PRECISION',
-  // REFERENCE, INFORMATION SOURCE, SECONDARY TYPE, PHONE and EMAIL are reserved: never
-  // read at all (private by default — CLAUDE.md "Public data rules").
+  // REFERENCE, INFORMATION SOURCE, PHONE and EMAIL are reserved: never read at all
+  // (private by default — CLAUDE.md "Public data rules").
 } as const;
 type FieldKey = keyof typeof DEFAULT_FIELDS;
 
-/** Reserved columns of the master database: never read, never published. */
-export const RESERVED_FIELDS = ['REFERENCE', 'INFORMATION SOURCE', 'SECONDARY TYPE', 'PHONE', 'EMAIL'] as const;
+/** Reserved columns of the master database: never read, never published (REFERENCE SURNAME / NAME included). */
+export const RESERVED_FIELDS = ['REFERENCE', 'REFERENCE SURNAME', 'REFERENCE NAME', 'INFORMATION SOURCE', 'PHONE', 'EMAIL'] as const;
 const isReserved = (name: string) => (RESERVED_FIELDS as readonly string[]).includes(name.replace(/\s+/g, ' ').trim().toUpperCase());
 
 /**
@@ -75,8 +78,11 @@ export function readFields(columns: readonly string[] | null): string[] {
 /** MAIN TYPE normalised for comparisons: spaces collapsed, upper case, "A / B" → "A/B". */
 export const normalizeMainType = (v: string | null): string | null =>
   v ? v.replace(/\s+/g, ' ').trim().toUpperCase().replace(/\s*\/\s*/g, '/') || null : null;
-/** Exact match only: "VENTURE BUILDER/STARTUP STUDIO" is not a startup. */
-export const isStartup = (mainType: string | null) => normalizeMainType(mainType) === 'STARTUP';
+/** Exact match only, STARTUP or the taxonomy's plural STARTUPS: "VENTURE BUILDERS/STARTUP STUDIOS" is not a startup. */
+export const isStartup = (mainType: string | null) => {
+  const t = normalizeMainType(mainType);
+  return t === 'STARTUP' || t === 'STARTUPS';
+};
 
 export type RawRecord = { id: string; createdTime?: string; fields: Record<string, unknown> };
 
@@ -217,8 +223,23 @@ function normalizeLogo(v: unknown): PlayerLogo | null {
 function normalizeStatus(v: unknown): StatusKey {
   const s = str(v)?.toLowerCase();
   if (s === 'active' || s === 'attivo') return 'active';
-  if (s === 'inactive' || s === 'non attivo' || s === 'closed') return 'inactive';
+  if (s === 'inactive' || s === 'inattivo' || s === 'non attivo' || s === 'closed') return 'inactive';
   return 'unverified';
+}
+
+/**
+ * SECONDARY TYPE → public categories, for the player profile only. Same taxonomy as MAIN TYPE;
+ * STARTUP(S), unknown values, TO VERIFY / ABROAD / other and the player's own type are dropped.
+ */
+const NOT_SECONDARY = new Set<CategoryKey>(['unclassified', 'abroad', 'other']);
+function secondaryCategories(v: unknown, main: CategoryKey): CategoryKey[] {
+  const out: CategoryKey[] = [];
+  for (const t of list(v)) {
+    if (isStartup(t)) continue;
+    const k = categoryFromSource(t);
+    if (k && k !== main && !NOT_SECONDARY.has(k) && !out.includes(k)) out.push(k);
+  }
+  return out;
 }
 
 /** The single MAIN TYPE of a record (first value if a legacy list slips through). */
@@ -252,6 +273,7 @@ export function normalizeRecord(rec: RawRecord, lookups: Lookups = { logos: {}, 
     slug: slugify(name),
     name,
     categories: [category],
+    secondaryCategories: secondaryCategories(f[FIELDS.secondary], category),
     mainType: str(f[FIELDS.exportType]) ?? mainType,
     status,
     website: url,

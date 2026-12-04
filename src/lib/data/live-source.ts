@@ -79,6 +79,7 @@ export async function readLiveRecords(cfg: AirtableConfig): Promise<{ records: R
         city: f.CITY,
         industry: f.INDUSTRY,
         status: f.STATUS,
+        secondaryType: f['SECONDARY TYPE'],
       };
     }),
   );

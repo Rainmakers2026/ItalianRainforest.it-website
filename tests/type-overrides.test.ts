@@ -21,8 +21,8 @@ describe('live source: type overrides', () => {
     ];
     const out = applyTypeOverrides(recs);
     expect(out[0]!.fields['MAIN TYPE']).toBe('STARTUP');
-    expect(out[1]!.fields).toMatchObject({ 'MAIN TYPE': 'COWORKING', 'MAIN TYPE (EXPORT)': 'COWORKING' });
-    expect(out[2]!.fields['MAIN TYPE']).toBe('VENTURE BUILDER / STARTUP STUDIO');
+    expect(out[1]!.fields).toMatchObject({ 'MAIN TYPE': 'COWORKING SPACES', 'MAIN TYPE (EXPORT)': 'COWORKING' });
+    expect(out[2]!.fields['MAIN TYPE']).toBe('VENTURE BUILDERS / STARTUP STUDIOS');
     expect(buildPublicDataset(out, lookups).players.map((p) => p.name)).not.toContain('Startup Weekend Bari');
   });
 });

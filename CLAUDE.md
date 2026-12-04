@@ -8,11 +8,29 @@ choice, JSON / PDF database files, contact details returned after a request, SEC
 TYPE in public aggregations). **Any exposure of a startup or of reserved information is a
 blocking error for deploy.**
 
+**Owner decisions of 2026-12-04** (prevail over the incompatible text below and in `docs/PRD.md`):
+- **SECONDARY TYPE is shown in the player profile only** (map popup / database profile), as plain
+  tags of the public taxonomy (`PublicPlayer.secondaryCategories`): never a filter, button,
+  dropdown, search term, count, ring / KPI / infographic input, legend or column of the
+  CSV / XLSX files; never STARTUP(S), free text, TO VERIFY / ABROAD or the player's own type
+  (allowlist in `shape-record.mjs` / `normalize.ts`). It is in `LIVE_PUBLIC_FIELDS`; the other
+  reserved fields (REFERENCE, REFERENCE SURNAME / NAME, INFORMATION SOURCE, PHONE, EMAIL) stay
+  never read.
+- **Taxonomy = the master's** (`src/lib/data/taxonomy.ts`): personal (UNIVERSITY COURSES,
+  INFORMAL EDUCATION, MENTORS GROUPS, FOUNDERS GROUPS, EVENTS / PRIZES AND AWARDS), business
+  (PUBLIC / PRIVATE INCUBATORS / ACCELERATORS, VENTURE BUILDERS / STARTUP STUDIOS, VENTURE
+  CLIENTS), financial (VC FUNDS, BUSINESS ANGEL NETWORKS, RDFIS, CORPORATE VENTURE CAPITAL,
+  EQUITY CROWDFUNDING PLATFORMS, FAMILY OFFICES, STARTUP BANKS), environmental (INSTITUTIONS,
+  MEDIA, CATEGORY ASSOCIATIONS, SCIENCE & TECHNOLOGY PARKS, COWORKING SPACES), plus TO VERIFY
+  and ABROAD outside the families. STARTUPS belongs to the owner's taxonomy but is never public.
+- **Startup exclusion: MAIN TYPE exactly `STARTUP` or `STARTUPS`** (normalised). **STATUS** of the
+  master is Italian: `INATTIVO` (like INACTIVE / NON ATTIVO) is never public, `ATTIVO` = active.
+
 ## Consolidated rules (P0 — update 5/6, prevail over every earlier incompatible instruction)
 
 Full text: `docs/PRD.md` § "Consolidated public data rules".
 
-| Surface | Startups | Reserved fields (REFERENCE, INFORMATION SOURCE, SECONDARY TYPE, PHONE, EMAIL) |
+| Surface | Startups | Reserved fields (REFERENCE, INFORMATION SOURCE, PHONE, EMAIL; SECONDARY TYPE: profile tags only, see above) |
 |---|---|---|
 | Rainmakers OS master | preserved | every field, value and record preserved (never modified or deleted) |
 | Public dataset | excluded | fields and values absent |
@@ -44,20 +62,21 @@ Full text: `docs/PRD.md` § "Consolidated public data rules".
 Full text: `docs/PRD.md` § "Public data visibility & player type classification".
 
 1. **Startups are never public.** Every record whose MAIN TYPE (called PLAYER TYPE in older
-   exports) is exactly `STARTUP`, after normalising spaces and case, is left out of every
+   exports) is exactly `STARTUP` (or `STARTUPS`), after normalising spaces and case, is left out of every
    public output: database, map, markers, popups, search, filters, ring chart, KPIs and
    counters, infographic (page, PNG, PDF), scrolling banner, legends, directory, APIs,
    downloads. Startups stay untouched in the master database (Rainmakers OS).
-2. **Exact match only.** `VENTURE BUILDER/STARTUP STUDIO`, `BANCHE PER STARTUP`, and every
+2. **Exact match only.** `VENTURE BUILDERS/STARTUP STUDIOS`, `STARTUP BANKS`, and every
    other type containing the word are enablers. SECONDARY TYPE and the description never
    cause an exclusion.
 3. **MAIN TYPE is the only public classification.** One type per player, one tag, one
-   colour, counted once. Never combine MAIN and SECONDARY TYPE, never hybrid categories.
+   colour, counted once. Never combine MAIN and SECONDARY TYPE, never hybrid categories
+   (SECONDARY TYPE = profile tags only, owner decision 2026-12-04).
    `data/source/player-type-overrides.json` only maps/refines MAIN TYPE into the site
    taxonomy (one value, never for startups).
 4. **Reserved fields never reach the browser** (API, JSON, page payload, metadata, static
-   assets): REFERENCE, INFORMATION SOURCE, SECONDARY TYPE, PHONE, EMAIL — never read at
-   all, not even server-side. Use allowlists, never blocklists. No exception: the CSV / XLSX
+   assets): REFERENCE (SURNAME / NAME), INFORMATION SOURCE, PHONE, EMAIL — never read at
+   all, not even server-side. SECONDARY TYPE: profile tags only (owner decision 2026-12-04). Use allowlists, never blocklists. No exception: the CSV / XLSX
    files do not carry their names either (`EXPORT_COLUMNS=public`, definitive).
 5. **One pipeline, one public dataset.** See "Export pipeline" below. The rules live only in
    `scripts/import-irf-csv.mjs` (snapshot) and `src/lib/data/normalize.ts`

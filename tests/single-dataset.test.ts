@@ -65,7 +65,9 @@ describe('the same public dataset everywhere', () => {
     expect(comps.length).toBeGreaterThan(5);
     for (const { f, t } of comps) {
       const c = code(t);
-      expect(c, f).not.toMatch(/['"]STARTUP['"]|isStartup|secondaryType|SECONDARY/);
+      expect(c, f).not.toMatch(/['"]STARTUP['"]|isStartup|SECONDARY/);
+      // Secondary types (owner decision 2026-12-04): displayed in the player profile only.
+      if (!/explorer[\\/](PlayerBits|PlayerDetail)\.tsx$/.test(f)) expect(c, f).not.toMatch(/secondaryCategories/);
       expect(c, f).not.toMatch(/status\s*!==?\s*['"]inactive['"]/);
     }
     expect(readFileSync('src/components/explorer/ExplorerProvider.tsx', 'utf8')).toMatch(/fetch\('\/api\/players'\)/);

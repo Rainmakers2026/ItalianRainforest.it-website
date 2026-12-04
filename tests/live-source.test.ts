@@ -90,6 +90,7 @@ function airtableRecords(): AirRec[] {
       PHONE: `+39 0${i} ${PRIVATE_MARK}`,
       REFERENCE: `REF ${PRIVATE_MARK} ${i}`,
       'INFORMATION SOURCE': `SRC ${PRIVATE_MARK}`,
+      // Free text outside the taxonomy: dropped by the SECONDARY TYPE allowlist, never published.
       'SECONDARY TYPE': `SEC ${PRIVATE_MARK}`,
       LOGO: 'SI',
       'Pasted field 1': `PASTED ${PRIVATE_MARK}`,
@@ -138,7 +139,8 @@ async function freshProvider() {
 describe('allowlist and shared rules', () => {
   it('the live allowlist is frozen: exact Airtable names, no private field', async () => {
     const { LIVE_PUBLIC_FIELDS, KNOWN_PRIVATE_FIELDS, keepAllowlisted, liveRequestFields } = await import('@/lib/data/public-fields');
-    expect([...LIVE_PUBLIC_FIELDS]).toEqual(['COMPANY NAME', 'WEBSITE', 'SHORT DESCRIPTION', 'MAIN TYPE', 'ADDRESS', 'REGION', 'CITY', 'INDUSTRY', 'STATUS']);
+    // SECONDARY TYPE: owner decision 2026-12-04, player profile only (mapped to the taxonomy).
+    expect([...LIVE_PUBLIC_FIELDS]).toEqual(['COMPANY NAME', 'WEBSITE', 'SHORT DESCRIPTION', 'MAIN TYPE', 'ADDRESS', 'REGION', 'CITY', 'INDUSTRY', 'STATUS', 'SECONDARY TYPE']);
     for (const f of KNOWN_PRIVATE_FIELDS) expect(LIVE_PUBLIC_FIELDS).not.toContain(f);
     for (const f of ['EMAIL', 'PHONE', 'LOGO', 'GOOGLE MAPS LINK', 'REFERENCE']) expect(LIVE_PUBLIC_FIELDS as readonly string[]).not.toContain(f);
     // Second filter: unknown and private keys dropped, case-sensitive.
@@ -154,7 +156,7 @@ describe('allowlist and shared rules', () => {
     const typeMap = JSON.parse(readFileSync('data/source/player-type-overrides.json', 'utf8'));
     const { shapeRows } = createShaper({ regions: REGIONS, provinces: PROVINCES, displayText, typeMap });
     const { records } = shapeRows(
-      source.map((r) => ({ name: r[C('COMPANY NAME')], website: r[C('WEBSITE')], description: r[C('SHORT DESCRIPTION')], type: r[C('MAIN TYPE')], address: r[C('ADDRESS')], region: r[C('REGION')], city: r[C('CITY')], industry: r[C('INDUSTRY')], status: r[C('STATUS')] })),
+      source.map((r) => ({ name: r[C('COMPANY NAME')], website: r[C('WEBSITE')], description: r[C('SHORT DESCRIPTION')], type: r[C('MAIN TYPE')], address: r[C('ADDRESS')], region: r[C('REGION')], city: r[C('CITY')], industry: r[C('INDUSTRY')], status: r[C('STATUS')], secondaryType: r[C('SECONDARY TYPE')] })),
     );
     const strip = (f: Record<string, unknown>) => {
       const { LOGO: _l, Latitude: _a, Longitude: _b, 'GEO PRECISION': _g, ...rest } = f;
@@ -215,7 +217,7 @@ describe('live source end to end (stubbed Airtable)', () => {
     for (const u of lists) {
       const sp = new URL(u).searchParams;
       expect(sp.get('view')).toBe('viwTEST');
-      expect(sp.getAll('fields[]')).toEqual(['COMPANY NAME', 'WEBSITE', 'SHORT DESCRIPTION', 'MAIN TYPE', 'ADDRESS', 'REGION', 'CITY', 'INDUSTRY', 'STATUS']);
+      expect(sp.getAll('fields[]')).toEqual(['COMPANY NAME', 'WEBSITE', 'SHORT DESCRIPTION', 'MAIN TYPE', 'ADDRESS', 'REGION', 'CITY', 'INDUSTRY', 'STATUS', 'SECONDARY TYPE']);
     }
     expect(dataset.source).toBe('airtable');
     expect(live).toMatchObject({ read: fixture.length, empty: 5, header: 1, secretLike: ['recSECRET'] });

@@ -79,11 +79,13 @@ Only the exact value `STARTUP` (after normalising spaces and case) is excluded.
 are included. A player whose MAIN TYPE is not STARTUP is never excluded because of its
 SECONDARY TYPE or description.
 
-### 3. SECONDARY TYPE is hidden
-Not shown in tables, cards, popups, tooltips, tags, filters, legends, infographic, ring
-chart, search or public APIs; never used for classification, filters, counts or exports.
-It is not in the CSV / XLSX files either (no header). It stays in the master database for
-internal use.
+### 3. SECONDARY TYPE: player profile only (owner decision 2026-12-04, replaces "hidden")
+Shown only in the player profile (map popup and database profile) as plain tags of the public
+taxonomy (`secondaryCategories`, same names and colours as MAIN TYPE). Never shown in tables,
+cards, tooltips, filters, buttons, dropdowns, legends, infographic, ring chart or search; never
+used for classification, filters, counts or exports, and not in the CSV / XLSX files (no
+header). Only official public types pass (allowlist): STARTUP(S), free text, TO VERIFY / ABROAD
+and the player's own MAIN TYPE are dropped.
 
 ### 4. MAIN TYPE is the only public classification
 The UI label may read "Player type", but the value comes only from MAIN TYPE. Each player
@@ -92,7 +94,7 @@ by it. No MAIN + SECONDARY combinations, no hybrid categories, no duplicates. Th
 overrides any earlier use of SECONDARY TYPE in public aggregations.
 
 ### 5. Reserved fields
-REFERENCE, INFORMATION SOURCE, SECONDARY TYPE, PHONE and every field already hidden
+REFERENCE (REFERENCE SURNAME / NAME in the current master), INFORMATION SOURCE, PHONE and every field already hidden
 (EMAIL) are never read and never sent to the browser (API, JSON, payloads, metadata,
 assets). Implemented with an explicit allowlist of publishable fields. The CSV / XLSX files
 do not carry them either (no header, no cell — `EXPORT_COLUMNS=public`, definitive).

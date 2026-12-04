@@ -293,6 +293,8 @@ describe('rules persist after a Rainmakers OS update (live Airtable source, stub
     rec('recG', '=HYPERLINK("http://evil.example","x")', 'VC'),
     rec('recH', 'Eta Incubator', 'INCUBATOR/ACCELERATOR', { CITY: 'Roma', REGION: 'Lazio' }),
     rec('recI', 'Theta Closed', 'VC', { STATUS: 'INACTIVE' }),
+    rec('recJ', 'Iota Chiusa', 'VC FUNDS', { STATUS: 'INATTIVO' }), // current master: Italian STATUS
+    rec('recK', 'Kappa Startups', 'STARTUPS'), // plural of the owner's taxonomy: still a startup
   ];
   const requested: string[] = [];
   let download: typeof import('@/app/api/download/route');
@@ -325,7 +327,18 @@ describe('rules persist after a Rainmakers OS update (live Airtable source, stub
     expect(list.length).toBeGreaterThan(0);
     const fields = new URL(list[0]!).searchParams.getAll('fields[]').map((f) => f.toUpperCase());
     expect(fields).toContain('COMPANY NAME');
-    for (const f of [...RESERVED, 'BOARD NOTES', 'REVENUE 2026']) expect(fields).not.toContain(f);
+    // SECONDARY TYPE is requested since the owner's decision of 2026-12-04 (player profile only);
+    // the other reserved columns and every new column never are.
+    for (const f of [...RESERVED.filter((r) => r !== 'SECONDARY TYPE'), 'BOARD NOTES', 'REVENUE 2026']) expect(fields).not.toContain(f);
+  });
+
+  it('SECONDARY TYPE: only public taxonomy keys in the profile field, never STARTUP, never a filter or file column', async () => {
+    const res = await playersApi.GET();
+    const { players } = (await res.json()) as { players: PublicPlayer[] };
+    // SECRET sets SECONDARY TYPE = STARTUP on every record: dropped by the allowlist.
+    for (const p of players) expect(p.secondaryCategories).toEqual([]);
+    const csv = await (await download.GET(get('scope=all&format=csv'))).text();
+    expect(csv).not.toContain('SECONDARY');
   });
 
   it('public dataset: startups (exact, any case/spaces) and inactive dropped, enablers kept, no duplicate, no secret', async () => {

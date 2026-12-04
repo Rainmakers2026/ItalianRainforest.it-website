@@ -7,8 +7,8 @@ import { FIELDS, isStartup, mainTypeOf, type RawRecord } from './normalize';
  * the snapshot, so switching source changes no category or number.
  *   "rename"  MAIN TYPE value of the master → value of the site taxonomy
  *   "byName"  single organisations refined into a sub-type (e.g. the Startup Weekend → EVENTI)
- * Never applied to MAIN TYPE = STARTUP (excluded anyway), never more than one type, never
- * SECONDARY TYPE. Only this JSON is bundled (static import) — never the master export.
+ * Never applied to MAIN TYPE = STARTUP(S) (excluded anyway), never more than one type. SECONDARY
+ * TYPE never classifies (it is only mapped for the player profile, in shape-record.mjs). Only this JSON is bundled (static import) — never the master export.
  * The master value is kept in "MAIN TYPE (EXPORT)" (it is what the downloadable files show).
  */
 
@@ -24,7 +24,7 @@ const typeKey = (s: string) => s.replace(/\s+/g, ' ').trim().toUpperCase().repla
 
 const rename = new Map(Object.entries((overrides as { rename: Record<string, string> }).rename).map(([k, v]) => [typeKey(k), v]));
 /** Official PLAYER TYPEs: an exported value already in this set is never overridden by name. */
-const official = new Set([...rename.values()].map(typeKey));
+const official = new Set([...rename.values(), ...((overrides as { officialAliases?: string[] }).officialAliases ?? [])].map(typeKey));
 const byName = new Map(
   Object.entries((overrides as { byName: Record<string, string | string[]> }).byName).map(([k, v]) => [normName(k), Array.isArray(v) ? v[0]! : v]),
 );

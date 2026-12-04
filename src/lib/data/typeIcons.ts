@@ -45,6 +45,10 @@ export const TYPE_ICON: Record<CategoryKey, string> = {
   'science-parks': 'M9.5 3h5M10.5 3v6.2L5 18.5A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.5l-5.5-9.3V3M7.5 15h9',
   // desk with laptop (coworking)
   coworking: 'M2.5 19h19M5 19v-8h14v8M8 11V6.5h8V11',
+  // handshake (venture clients)
+  'venture-clients': 'M2.5 11.5 6 8l3 1.5 3-2 3.5 1 3-1.5 3 3.5M5 15l3.5 3.5a1.5 1.5 0 0 0 2.1 0l.4-.4m-3.5-1.6 2.6 2.6a1.5 1.5 0 0 0 2.1 0l.3-.3m-2.5-1.8 2.2 2.2a1.5 1.5 0 0 0 2.1 0L19 15M12 7.5 8.5 11a1.4 1.4 0 0 0 2 2l2-1.8',
+  // globe (abroad)
+  abroad: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z',
   // dots
   other: 'M6 12h.01M12 12h.01M18 12h.01',
   // question mark
