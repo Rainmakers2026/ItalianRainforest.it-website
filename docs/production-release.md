@@ -18,6 +18,21 @@ The short version is the checklist in §15.
 | Webhook (real test 2026-12-04, §11) | Brevo campaign unsubscribe → blocklist → webhook 2718348 delivered and authenticated, recorded once, Airtable reconciled; status change by the webhook alone: simulated only |
 | Held, never sent | QA rows, the unverifiable sign-up of 2026-12-03, a real gmail.com sign-up from the public Preview (§12) |
 
+### 0.1 Verification status (single reference)
+
+| Status | Item |
+|---|---|
+| **REAL TEST PASSED** (info@ only, Preview) | form registrations → Supabase → Airtable USERS REQUESTS → Brevo SIGNUP list → SIGNUP welcome → internal notification · RADAR double opt-in → `/newsletter/confirmed` → SUBSCRIBED (Supabase, Airtable, Brevo list 7) → one welcome · welcome-email site link → `/newsletter/unsubscribe` → UNSUBSCRIBED WEBSITE, list 7 only, no blocklist, Airtable UNSUBSCRIBED (T07 + 3 times on 2026-12-04) · re-subscription opens a new double opt-in · `IRF_UNSUBSCRIBE_URL` stored on the Brevo contact · test campaign to the test contact only (list re-checked) · Brevo standard campaign link → account-wide marketing blocklist, out of list 7, transactional blocklist untouched · Brevo → webhook 2718348 delivery + bearer authentication, event recorded once · Rainmakers lists / templates / webhook unchanged · cleanup back to baseline |
+| **SIMULATED TEST ONLY** (mocks, every test run) | webhook alone turning SUBSCRIBED into UNSUBSCRIBED (channel BREVO) · click on the campaign's list-only link (`IRF_UNSUBSCRIBE_URL`; same page as the real T07 path) · webhook batched / duplicate / stale / other-list / no-list events · Brevo / Airtable failures and retries · reconciliation lease · consent-based cut-off (`latestConsentAt`) |
+| **STILL TO VERIFY** | (on request) last webhook cycle (§11; check first why campaign 16 was suspended) · everything on Production: domain + certificate, template links after `brevo:launch-links`, webhook and cron on the official URL, final real test (§6) · Airtable table permissions with a technical user (`docs/airtable-technical-user.md`, not executed) · privacy notice and consents approved by counsel (`docs/privacy-legal-dossier.md`, not approved) |
+
+**Preview frozen on 2026-12-04** (owner instruction): no code, configuration or infrastructure change, no Brevo test
+campaign, no merge to `main`, no Production activation and no external operation without explicit authorisation.
+The Preview protections stay as they are (outbound gate open only for the allowlisted test address; QA addresses
+never leave); real Preview sign-ups stay quarantined (§12). Resumed only on the owner's request: last webhook test,
+Airtable technical user, coordinated rotation of the Rainmakers webhook secret, approved privacy texts, Production
+secrets, official launch procedure.
+
 ## 1. Go / no-go preconditions (owner)
 
 1. **Privacy notice** approved by legal counsel; final `PRIVACY_POLICY_VERSION` / `NEWSLETTER_CONSENT_VERSION`
