@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/news'>):
   return { title: t.metaTitle, description: t.description, alternates: alternates(locale, '/news') };
 }
 
-/** News page: RAINFOREST RADAR news (none published yet) and the newsletter sign-up form. */
+/** News page: published RAINFOREST RADAR editions of this language (cover, date, title, summary) and the newsletter form. */
 export default async function NewsPage({ params }: PageProps<'/[locale]/news'>) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -53,17 +53,41 @@ export default async function NewsPage({ params }: PageProps<'/[locale]/news'>) 
             {articles.length ? (
               <ul className="mt-10 grid gap-4">
                 {articles.map((a) => (
-                  <li key={a.id} className="card p-6">
-                    <p className="text-sm font-semibold text-subtle">{formatDate(a.date)}</p>
-                    <h2 className="mt-1 text-xl font-extrabold text-navy">
-                      <a href={`/${locale}/news/${a.id}`} className="hover:text-savoia-700">
-                        {a.title}
+                  <li key={a.id} className="card overflow-hidden" data-edition={a.id} data-news-test={a.test ? 'true' : undefined}>
+                    {a.cover && (
+                      <a href={`/${locale}/news/${a.id}`} tabIndex={-1} aria-hidden="true" className="block">
+                        {/* Cover slot (16:9). Content-hashed WebP from `news cover`; plain img: no runtime optimisation. */}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={a.cover.webpSmall}
+                          srcSet={`${a.cover.webpSmall} 800w, ${a.cover.webp} 1600w`}
+                          sizes="(min-width: 768px) 720px, 100vw"
+                          width={800}
+                          height={450}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          className="aspect-video w-full object-cover"
+                        />
                       </a>
-                    </h2>
-                    {a.summary && <p className="mt-2 leading-relaxed text-muted">{a.summary}</p>}
-                    <a href={`/${locale}/news/${a.id}`} className="btn btn-outline btn-sm mt-4">
-                      {t.news.readMore}
-                    </a>
+                    )}
+                    <div className="p-6">
+                      {a.test && (
+                        <p className="mb-2 inline-block rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-ink">
+                          TEST — non editoriale
+                        </p>
+                      )}
+                      <p className="text-sm font-semibold text-subtle">{formatDate(a.date)}</p>
+                      <h2 className="mt-1 text-xl font-extrabold text-navy">
+                        <a href={`/${locale}/news/${a.id}`} className="hover:text-savoia-700">
+                          {a.title}
+                        </a>
+                      </h2>
+                      {a.summary && <p className="mt-2 leading-relaxed text-muted">{a.summary}</p>}
+                      <a href={`/${locale}/news/${a.id}`} className="btn btn-outline btn-sm mt-4">
+                        {t.news.readMore}
+                      </a>
+                    </div>
                   </li>
                 ))}
               </ul>

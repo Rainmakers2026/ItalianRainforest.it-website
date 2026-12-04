@@ -241,6 +241,27 @@ Before every push, all of these pass (fix the cause, never weaken a test):
   Backlog quarantine: `INTEGRATIONS_SYNC_NOT_BEFORE=2026-12-04T14:30:00Z`.
   Production release: `docs/production-release.md` (approval required).
 
+## RAINFOREST RADAR editorial module (full text: `docs/editorial-workflow.md`)
+
+- Edition = `content/news/<id>.json` (IT and / or EN text from Google Docs, read-only) + approved cover
+  in `public/news/<id>/` (WebP 1600 / 800 for the site, JPEG 1200 for Brevo; official logo file composited,
+  never redrawn; Roboto). CLI `npm run news`, skills `/irf-newsletter` and `/irf-shortlink`.
+- Explicit authorisation each time for deploy, Brevo writes (campaign / test / send) and changes of a
+  distributed short link. `verify` (live pages + exact cover bytes + short links) before the campaign and
+  again right before the send; campaigns de-duplicated by name; send at-most-once.
+- Never invent editorial content or covers: TEST editions (`test-fixture`) are synthetic, never
+  publishable / sendable, and must be removed (`clean-test`) before committing — `npm test` fails otherwise.
+
+## Native short links /r/<slug> (full text: `docs/native-url-shortener.md`)
+
+- No external shortener (no Short.io / Bitly), no database, no key, no DNS: registry `content/shortlinks.json`
+  (versioned, bundled at build) served by `src/app/r/[slug]/route.ts`; the locale proxy skips `/r/`.
+- Destinations: internal public pages only (allowlist in `src/lib/shortlinks.ts`), relative 307, utm_* only;
+  never `/api`, `/r/`, newsletter confirmation / unsubscribe, embeds; unknown slug → 404. Nothing recorded on a
+  click (no cookie, IP, analytics; `onShortLinkHit` is an empty extension point — counting needs authorisation).
+- Editions: `/r/<AAMM>` (+ `-it` / `-en`, `-<channel>` with UTM). A link is usable only after `verify` on
+  `https://italianrainforest.it`; then it is distributed and locked (change: explicit authorisation, `history`).
+
 ## CRM integrations, outbound gate and internal notifications (P0, full text: `ITALIAN_RAINFOREST_CRM_INTEGRATIONS_AND_AUTOMATIONS.md`)
 
 - **Outbound gate** (`src/lib/integrations/guard.ts`) in front of Airtable, Brevo SIGNUP, Brevo

@@ -21,7 +21,22 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/news/[sl
   const { locale, slug } = await params;
   const a = find(locale, slug);
   if (!a) return {};
-  return { title: `${a.title} — Italian Rainforest`, description: a.summary, alternates: alternates(locale as Locale, `/news/${a.id}`) };
+  return {
+    title: `${a.title} — Italian Rainforest`,
+    description: a.summary,
+    alternates: alternates(locale as Locale, `/news/${a.id}`),
+    ...(a.test ? { robots: { index: false, follow: false } } : {}),
+    ...(a.cover
+      ? {
+          openGraph: {
+            type: 'article',
+            title: a.title,
+            description: a.summary,
+            images: [{ url: a.cover.jpg, width: 1200, height: 675, alt: a.cover.alt[a.locale] }],
+          },
+        }
+      : {}),
+  };
 }
 
 /** Plain text with https links made clickable (React escapes everything else). */
@@ -77,6 +92,9 @@ export default async function NewsArticlePage({ params }: PageProps<'/[locale]/n
   const a = find(locale, slug);
   if (!a || !isLocale(locale)) notFound();
   const t = getDictionary(locale);
+  // Language switch: same edition in the other language when it exists, else the news list.
+  const other = locale === 'it' ? 'en' : 'it';
+  const switchPath = publishedNews(other).some((x) => x.id === a.id) ? `/news/${a.id}` : '/news';
   return (
     <>
       <header className="on-dark sticky top-0 z-40 h-[var(--header-h)] border-b border-white/10 bg-base/95 text-white backdrop-blur-md supports-[backdrop-filter]:bg-base/90">
@@ -84,14 +102,34 @@ export default async function NewsArticlePage({ params }: PageProps<'/[locale]/n
           <a href={`/${locale}`} className="shrink-0 rounded-lg" aria-label="Italian Rainforest — home">
             <Logo size={46} tone="white" />
           </a>
-          <LanguageSwitch locale={locale} basePath="/news" />
+          <LanguageSwitch locale={locale} basePath={switchPath} />
         </div>
       </header>
       <main id="main" className="section bg-white">
-        <article className="container-irf max-w-3xl">
+        <article className="container-irf max-w-3xl" data-edition={a.id} data-news-test={a.test ? 'true' : undefined}>
+          {a.test && (
+            <p className="mb-4 inline-block rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-ink">TEST — non editoriale</p>
+          )}
           <p className="eyebrow">{t.news.eyebrow}</p>
           <h1 className="h2 mt-4 text-navy">{a.title}</h1>
           <p className="mt-3 text-sm font-semibold text-subtle">{formatDate(a.date)}</p>
+          {a.cover && (
+            <figure className="mt-8">
+              {/* Cover slot (16:9, WebP 1600/800 from `news cover`); the alt text is the approved one of this language. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={a.cover.webp}
+                srcSet={`${a.cover.webpSmall} 800w, ${a.cover.webp} 1600w`}
+                sizes="(min-width: 768px) 720px, 100vw"
+                width={a.cover.width}
+                height={a.cover.height}
+                alt={a.cover.alt[a.locale]}
+                fetchPriority="high"
+                decoding="async"
+                className="aspect-video w-full rounded-2xl object-cover ring-1 ring-sky-200"
+              />
+            </figure>
+          )}
           <Blocks blocks={a.blocks} />
           <a href={`/${locale}/news`} className="btn btn-outline btn-sm mt-10">
             {t.news.backToNews}

@@ -16,3 +16,8 @@ public/vendor/
 
 # Local MCP client configuration (never committed)
 .mcp.json
+
+# Editorial module: per-edition lock files (scripts/news.mts)
+content/news/.*.lock
+content/.shortlinks.lock
+__pycache__/

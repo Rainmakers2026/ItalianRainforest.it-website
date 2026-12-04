@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "links": [
+    { "slug": "map", "destination": "/#map", "kind": "fixed", "parent": null, "channel": null, "edition": null, "note": "Interactive map (home, section #map)", "createdAt": "2026-12-04T22:00:00.000Z" },
+    { "slug": "db", "destination": "/#database", "kind": "fixed", "parent": null, "channel": null, "edition": null, "note": "Public database (home, section #database)", "createdAt": "2026-12-04T22:00:00.000Z" },
+    { "slug": "news", "destination": "/news", "kind": "fixed", "parent": null, "channel": null, "edition": null, "note": "News section", "createdAt": "2026-12-04T22:00:00.000Z" },
+    { "slug": "radar", "destination": "/#newsletter", "kind": "fixed", "parent": null, "channel": null, "edition": null, "note": "RAINFOREST RADAR sign-up (home, section #newsletter)", "createdAt": "2026-12-04T22:00:00.000Z" }
+  ]
+}

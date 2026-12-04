@@ -29,6 +29,7 @@
     "brand:prepare": "node scripts/prepare-brand.mjs",
     "logos:scrape": "node scripts/scrape-logos.mjs",
     "news": "node --conditions=react-server --import ./scripts/register-ts.mjs scripts/news.mts",
+    "shortlink": "node --import ./scripts/register-ts.mjs scripts/shortlink.mts",
     "data:sync": "node --conditions=react-server --import ./scripts/register-ts.mjs scripts/data-sync.mts",
     "brevo:launch-links": "node --import ./scripts/register-ts.mjs scripts/brevo-templates-launch.mts",
     "brevo:webhook-test": "node --import ./scripts/register-ts.mjs scripts/brevo-webhook-test.mts"
@@ -56,6 +57,7 @@
     "eslint-config-next": "16.4.6",
     "mapshaper": "0.7.95",
     "prettier": "^3.9.10",
+    "sharp": "0.35.5",
     "tailwindcss": "4.3.3",
     "typescript": "6.0.3",
     "vitest": "5.0.5"

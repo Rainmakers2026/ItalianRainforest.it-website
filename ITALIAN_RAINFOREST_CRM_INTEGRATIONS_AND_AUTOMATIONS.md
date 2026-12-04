@@ -122,26 +122,25 @@ public data, GET only) and it never uses `AIRTABLE_SYNC_PAT` (the site refuses t
 are equal). Scheduled refresh: `/api/data/refresh` (bearer `DATA_REFRESH_SECRET`), separate from the
 reconciliation Cron (migration 09), which stays unscheduled.
 
-## 6d. Editorial workflow — Google Docs → NEWS + Brevo (manual, from Claude Code)
+## 6d. Editorial workflow — Google Docs / Drive → NEWS (IT / EN) + Brevo (manual, from Claude Code)
 
-One approved content for the NEWS page and the RAINFOREST RADAR campaign. File-based (no CMS):
-`content/news/<editorial id>.json`, code `src/lib/news.ts`, CLI `scripts/news.mts`.
+One approved edition per month for the NEWS pages and the RAINFOREST RADAR campaign. File-based (no
+CMS): `content/news/<id>.json` + cover files in `public/news/<id>/`; code `src/lib/news.ts`,
+`src/lib/news-cover.ts`, `src/lib/news-workflow.ts`, `src/lib/shortlinks.ts` (native `/r/` links,
+`docs/native-url-shortener.md`); CLI `scripts/news.mts`, `scripts/shortlink.mts`; skills `/irf-newsletter`, `/irf-shortlink`. **Full procedure:
+`docs/editorial-workflow.md`.**
 
 ```
-npm run news -- import <Google Doc url> --id radar-2026-12 [--date 2026-12-01] [--locale it]   → READY_FOR_REVIEW
-npm run news -- approve radar-2026-12        explicit approval (validation)              → APPROVED
-npm run news -- publish radar-2026-12        then commit + Preview deploy                → PUBLISHED
-npm run news -- campaign radar-2026-12       Brevo campaign DRAFT on the RADAR list (once)
-npm run news -- test radar-2026-12 --to <allowlisted address>   Brevo test send
-npm run news -- send radar-2026-12 --confirm "SEND radar-2026-12"  real send (explicit)  → SENT
+import (IT, EN) → cover (Drive / file → WebP site + JPEG Brevo, logo + Roboto) → approve → publish
+→ shortlinks --write (/r/AAMM in content/shortlinks.json) → commit + deploy (authorised) → verify (live,
+pages + /r/ + UTM) → links (report) → campaign (draft,
+authorised) → test (allowlist) → send --confirm (authorised, re-verified, at-most-once)
 ```
 
-Google access: the read-only Docs reader (account Tools Nuvolab, `documents.readonly` + `drive.readonly`);
-it reads one document by link (folder listing is not supported). No duplicates: a Doc is imported
-under one id only; an approved / published / sent article is never overwritten; the campaign id is
-stored once; `send` refuses an article already SENT. Images are not imported. Nothing is scheduled.
-Site: `/[locale]/news` lists PUBLISHED / SENT articles, `/[locale]/news/<id>` shows one (static,
-published with the Preview deploy).
+No duplicates: one Doc / tab per language of one edition; content-hashed cover files; Brevo
+campaign looked up by name before any creation; lock file per edition; send recorded before Brevo
+is called and refused for SENT editions or non-draft / modified campaigns. TEST editions are
+synthetic and can never be published or sent. Nothing is scheduled or deployed by the scripts.
 
 ## 7. Environment variables (names only)
 

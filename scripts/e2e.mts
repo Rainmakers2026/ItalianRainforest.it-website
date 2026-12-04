@@ -362,11 +362,10 @@ try {
   check(leakedStartups.length === 0, 'no startup of the master appears among the public players', leakedStartups.slice(0, 5).join(', '));
   // Master spelling "VENTURE BUILDER/STARTUP STUDIO", view spelling with spaces around the slash.
   // Master label: VENTURE BUILDER/STARTUP STUDIO (2026-12-02 export), VENTURE BUILDERS / STARTUP STUDIOS since.
-  const vbCount = players.filter((p) => /^VENTURE BUILDERS?\/STARTUP STUDIOS?$/.test((p.mainType ?? '').replace(/\s*\/\s*/g, '/').toUpperCase())).length;
-  check(
-    vbCount > 10,
-    `VENTURE BUILDER/STARTUP STUDIO included (${vbCount})`,
-  );
+  const vbCount = players.filter((p) =>
+    /^VENTURE BUILDERS?\/STARTUP STUDIOS?$/.test((p.mainType ?? '').replace(/\s*\/\s*/g, '/').toUpperCase()),
+  ).length;
+  check(vbCount > 10, `VENTURE BUILDER/STARTUP STUDIO included (${vbCount})`);
   check(new Set(players.map((p) => p.name.toLowerCase().replace(/\s+/g, ' ').trim())).size === players.length, 'no duplicate player');
   check(
     players.every((p) => p.categories.length === 1),
@@ -408,6 +407,32 @@ try {
     check(leaked.length === 0, `${p}: no startup in the page payload`, leaked.slice(0, 3).join(', '));
     check(secretLeaks(html).length === 0, `${p}: no Supabase key, URL or key name in the page`, secretLeaks(html).join(', '));
     for (const [, src] of html.matchAll(/<script[^>]+src="([^"]+\.js[^"]*)"/g)) scripts.add(src!);
+    if (p.includes('/news')) check(!html.includes('data-news-test'), `${p}: no TEST edition of RAINFOREST RADAR in the production build`);
+  }
+  // Native short links /r/<slug> (content/shortlinks.json): real route on the production server.
+  for (const [slug, lang, loc, section] of [
+    ['map', 'it-IT,it;q=0.9', '/it#map', 'map'],
+    ['db', 'en-GB,en', '/en#database', 'database'],
+    ['news', 'en', '/en/news', ''],
+    ['radar', 'it', '/it#newsletter', 'newsletter'],
+  ] as const) {
+    const r = await fetch(`${BASE}/r/${slug}`, { redirect: 'manual', headers: { 'accept-language': lang } });
+    check(
+      r.status === 307 && r.headers.get('location') === loc,
+      `/r/${slug} [${lang.slice(0, 2)}] → 307 ${loc}`,
+      `${r.status} ${r.headers.get('location')}`,
+    );
+    check(!r.headers.get('set-cookie') && (r.headers.get('x-robots-tag') ?? '').includes('noindex'), `/r/${slug}: no cookie, noindex`);
+    const page = await fetch(new URL(loc, BASE), { redirect: 'manual', headers: { 'accept-language': lang } });
+    const html = await page.text();
+    check(
+      page.status === 200 && (!section || html.includes(`id="${section}"`)),
+      `/r/${slug} destination ${loc} answers 200${section ? ` with #${section}` : ''}`,
+    );
+  }
+  for (const bad of ['does-not-exist', '%2F%2Fevil.example', 'map%3Fx']) {
+    const r = await fetch(`${BASE}/r/${bad}`, { redirect: 'manual' });
+    check(r.status === 404 && !r.headers.get('location'), `/r/${bad} → 404, no redirect`, `${r.status} ${r.headers.get('location')}`);
   }
   const og = await fetch(`${BASE}/it/opengraph-image`);
   check(og.ok && (og.headers.get('content-type') ?? '').startsWith('image/'), '/it/opengraph-image renders');
@@ -452,7 +477,18 @@ try {
   check((await fetch(`${BASE}/api/download?scope=all`)).status === 405, 'GET without sign-up is refused (405)');
   const master = (JSON.parse(readFileSync('data/snapshot/export-schema.json', 'utf8')) as { columns: string[] }).columns;
   // Definitive layout (EXPORT_COLUMNS=public): the approved public columns only, master order.
-  const PUBLIC_COLS = ['COMPANY NAME', 'WEBSITE', 'SHORT DESCRIPTION', 'MAIN TYPE', 'ADDRESS', 'REGION', 'CITY', 'INDUSTRY', 'STATUS', 'GOOGLE MAPS LINK'];
+  const PUBLIC_COLS = [
+    'COMPANY NAME',
+    'WEBSITE',
+    'SHORT DESCRIPTION',
+    'MAIN TYPE',
+    'ADDRESS',
+    'REGION',
+    'CITY',
+    'INDUSTRY',
+    'STATUS',
+    'GOOGLE MAPS LINK',
+  ];
   const schema = master.filter((c) => PUBLIC_COLS.includes(c));
   const PRIVATE_COLS = [...RESERVED, 'LOGO', 'Pasted field 1'];
   const combos = [
@@ -503,7 +539,8 @@ try {
       ),
       `[${label}] CSV and XLSX identical`,
     );
-    const noPrivate = PRIVATE_COLS.every((c) => !csv[0]!.includes(c) && !xlsx[0]!.includes(c)) && csv.every((r) => r.length === schema.length);
+    const noPrivate =
+      PRIVATE_COLS.every((c) => !csv[0]!.includes(c) && !xlsx[0]!.includes(c)) && csv.every((r) => r.length === schema.length);
     check(noPrivate, `[${label}] no private column in the file structure (CSV and XLSX)`);
     check(!csv.slice(1).some((r) => r[schema.indexOf('MAIN TYPE')]!.trim().toUpperCase() === 'STARTUP'), `[${label}] no STARTUP row`);
     check(leaks(csvBuf.toString('utf8')).length === 0, `[${label}] no reserved value in the file`);
@@ -1227,7 +1264,9 @@ try {
   const conf = await fetch(doi!.redirectionUrl, { redirect: 'manual' });
   const landing = conf.headers.get('location') ?? '';
   check(
-    conf.status === 303 && landing.startsWith('/it/newsletter/confirmed?t=') && !/confirmed&|status=|newsletter=/.test(landing.split('?')[1] ?? ''),
+    conf.status === 303 &&
+      landing.startsWith('/it/newsletter/confirmed?t=') &&
+      !/confirmed&|status=|newsletter=/.test(landing.split('?')[1] ?? ''),
     `confirmation link → ${conf.status} confirmation page (state not in the URL)`,
   );
   const okPage = await fetch(BASE + landing);
@@ -1247,7 +1286,11 @@ try {
   );
   const enPage = await (await fetch(BASE + landing.replace('/it/', '/en/'))).text();
   check(enPage.includes(en.newsletterConfirm.confirmed.title) && enPage.includes('href="/en#map"'), 'confirmation page (EN): English copy');
-  for (const forged of ['/it/newsletter/confirmed', '/it/newsletter/confirmed?t=abc&status=confirmed', '/it/newsletter/confirmed?newsletter=confirmed']) {
+  for (const forged of [
+    '/it/newsletter/confirmed',
+    '/it/newsletter/confirmed?t=abc&status=confirmed',
+    '/it/newsletter/confirmed?newsletter=confirmed',
+  ]) {
     const h = await (await fetch(BASE + forged)).text();
     check(!h.includes(itC.confirmed.title) && h.includes(itC.invalid.title), `${forged}: no success without a verified confirmation`);
   }
