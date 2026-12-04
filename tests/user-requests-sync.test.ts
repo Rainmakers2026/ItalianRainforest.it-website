@@ -129,7 +129,7 @@ beforeEach(() => {
 });
 
 describe('initial registrations and update requests → IRF - USERS REQUESTS', () => {
-  it('database download sign-up → one record, DATABASE DOWNLOAD, typed fields, key with the source table', async () => {
+  it('database download sign-up → one record, DATABASE DOWNLOAD - FULL, typed fields, key with the source table', async () => {
     expect((await post(signup, '/api/signup', reg())).status).toBe(200);
     const row = db.tables.download_registrations[0]!;
     expect(row).toMatchObject({ airtable_sync_status: 'SYNCED', airtable_record_id: records()[0]!.id });
@@ -137,9 +137,11 @@ describe('initial registrations and update requests → IRF - USERS REQUESTS', (
     expect(records()[0]!.fields).toEqual({
       'SUPABASE ID': `download_registrations:${row.id}`,
       'REQUEST DATE': new Date(String(row.created_at)).toISOString(),
-      SOURCE: 'DATABASE DOWNLOAD',
-      'FIRST NAME': 'Ada',
-      'LAST NAME': 'Rossi',
+      Name: 'Ada Rossi',
+      'REQUEST SOURCE': 'DATABASE DOWNLOAD - FULL',
+      Assignee: 'DATABASE DOWNLOAD',
+      'REFERENCE NAME': 'Ada',
+      'REFERENCE SURNAME': 'Rossi',
       EMAIL: 'ada.requests@example.com',
       'PRIVACY ACKNOWLEDGMENT': true,
       'NEWSLETTER CONSENT': false,
@@ -158,9 +160,27 @@ describe('initial registrations and update requests → IRF - USERS REQUESTS', (
       '/api/signup',
       reg({ reason: 'embed', embedKind: 'database', origin: { page: '/it', section: 'share_database', cta: 'unlock_button' } }),
     );
-    expect(records().map((r) => r.fields.SOURCE)).toEqual(['MAP DOWNLOAD', 'EMBED MAP', 'EMBED DATABASE']);
+    expect(records().map((r) => r.fields['REQUEST SOURCE'])).toEqual(['MAP DOWNLOAD', 'EMBED MAP', 'EMBED DATABASE']);
+    expect(records().map((r) => r.fields.Assignee)).toEqual(['MAP DOWNLOAD', 'EMBED CODE', 'EMBED CODE']);
     expect(records()[1]!.fields['SUPABASE ID']).toMatch(/^sharing_is_caring_registrations:/);
-    expect(records().every((r) => !('REQUEST TYPE (DATABASE UPDATE ONLY)' in r.fields))).toBe(true);
+    // Downloads and embeds never get an update type (NEW PLAYER / DATA CORRECTION).
+    expect(records().every((r) => !('TYPE OF REQUEST' in r.fields))).toBe(true);
+  });
+
+  it('filtered vs full database download: from the button that opened the sign-up', async () => {
+    await post(signup, '/api/signup', reg({ origin: { page: '/it', section: 'database', cta: 'dialog_filtered_xlsx' } }));
+    await post(signup, '/api/signup', reg({ email: 'bea.requests@example.com', origin: { page: '/en', section: 'database', cta: 'dialog_all_csv' } }));
+    await post(signup, '/api/signup', reg({ email: 'cleo.requests@example.com', origin: { page: '/it', section: 'map', cta: 'panel_full_csv' } }));
+    expect(records().map((r) => r.fields['REQUEST SOURCE'])).toEqual(['DATABASE DOWNLOAD - FILTERED', 'DATABASE DOWNLOAD - FULL', 'DATABASE DOWNLOAD - FULL']);
+    expect(new Set(records().map((r) => r.fields['SUPABASE ID'])).size).toBe(3);
+  });
+
+  it('data files from the map menu (CSV = map_csv, Excel) are database downloads; only map images are MAP DOWNLOAD', async () => {
+    await post(signup, '/api/signup', reg({ reason: 'map_csv', origin: { page: '/it', section: 'map', cta: 'panel_filtered_csv' } }));
+    await post(signup, '/api/signup', reg({ email: 'bea.requests@example.com', origin: { page: '/it', section: 'map', cta: 'toolbar_filtered_xlsx' } }));
+    await post(signup, '/api/signup', reg({ email: 'cleo.requests@example.com', reason: 'map_pdf', origin: { page: '/it', section: 'map', cta: 'panel_filtered_map_pdf' } }));
+    expect(records().map((r) => r.fields['REQUEST SOURCE'])).toEqual(['DATABASE DOWNLOAD - FILTERED', 'DATABASE DOWNLOAD - FILTERED', 'MAP DOWNLOAD']);
+    expect(records().map((r) => r.fields.Assignee)).toEqual(['DATABASE DOWNLOAD', 'DATABASE DOWNLOAD', 'MAP DOWNLOAD']);
   });
 
   it('database update request → DATABASE UPDATE REQUEST with request type, organization, website, details', async () => {
@@ -168,16 +188,18 @@ describe('initial registrations and update requests → IRF - USERS REQUESTS', (
     const row = db.tables.database_update_requests[0]!;
     expect(records()[0]!.fields).toMatchObject({
       'SUPABASE ID': `database_update_requests:${row.id}`,
-      SOURCE: 'DATABASE UPDATE REQUEST',
-      'REQUEST TYPE (DATABASE UPDATE ONLY)': 'CORRECTION',
+      'REQUEST SOURCE': 'DATABASE UPDATE REQUEST',
+      Assignee: 'DATABASE UPDATE REQUEST',
+      'TYPE OF REQUEST': 'DATA CORRECTION',
       'ORGANIZATION CONCERNED': 'Acme Ventures',
       WEBSITE: 'https://acme.example',
       'UPDATE DETAILS': 'The address of the office has changed.',
       'PRIVACY ACKNOWLEDGMENT': true,
       'NEWSLETTER CONSENT': true,
     });
-    // The referent's name is synced; the phone stays in Supabase (no PHONE field in Airtable).
-    expect(records()[0]!.fields).toMatchObject({ 'FIRST NAME': 'Ada', 'LAST NAME': 'Rossi' });
+    // The referent's name is synced; the phone stays in Supabase (PHONE NUMBER is a team field).
+    expect(records()[0]!.fields).toMatchObject({ Name: 'Ada Rossi', 'REFERENCE NAME': 'Ada', 'REFERENCE SURNAME': 'Rossi' });
+    expect(records()[0]!.fields).not.toHaveProperty('PHONE NUMBER');
     expect(JSON.stringify(records()[0]!.fields)).not.toContain('1234567');
     expect(row).toMatchObject({ airtable_sync_status: 'SYNCED' });
   });
@@ -211,16 +233,17 @@ describe('initial registrations and update requests → IRF - USERS REQUESTS', (
 
   it('manual operative fields (REVIEW STATUS, STATUS, INTERNAL NOTES) are never overwritten', async () => {
     await post(suggest, '/api/suggest', upd());
-    Object.assign(records()[0]!.fields, { 'REVIEW STATUS': 'APPROVED', STATUS: 'DONE', 'INTERNAL NOTES': 'Checked by the team' });
+    Object.assign(records()[0]!.fields, { 'REVIEW STATUS': ' APPROVED', Status: 'Done', 'STATUS 2': 'COMPLETED', 'INTERNAL NOTES': 'Checked by the team' });
     // A re-sync (e.g. the row back to PENDING) upserts the same key without touching them.
     db.tables.database_update_requests[0]!.airtable_sync_status = 'PENDING';
     await reconcile.GET(reconcileReq());
     expect(records()).toHaveLength(1);
     expect(records()[0]!.fields).toMatchObject({
-      'REVIEW STATUS': 'APPROVED',
-      STATUS: 'DONE',
+      'REVIEW STATUS': ' APPROVED',
+      Status: 'Done',
+      'STATUS 2': 'COMPLETED',
       'INTERNAL NOTES': 'Checked by the team',
-      SOURCE: 'DATABASE UPDATE REQUEST',
+      'REQUEST SOURCE': 'DATABASE UPDATE REQUEST',
     });
   });
 
@@ -242,7 +265,7 @@ describe('initial registrations and update requests → IRF - USERS REQUESTS', (
   });
 
   it('a wrong select option fails loudly (no typecast) and is not marked synced', async () => {
-    ext.airtable.schema[UR]!.SOURCE = { type: 'singleSelect', options: ['MAP DOWNLOAD'] };
+    ext.airtable.schema[UR]!['REQUEST SOURCE'] = { type: 'singleSelect', options: ['MAP DOWNLOAD'] };
     await post(signup, '/api/signup', reg());
     expect(db.tables.download_registrations[0]).toMatchObject({ airtable_sync_status: 'ERROR' });
     expect(String(db.tables.download_registrations[0]!.airtable_sync_error)).toMatch(/INVALID_MULTIPLE_CHOICE_OPTIONS/);
@@ -265,10 +288,38 @@ describe('initial registrations and update requests → IRF - USERS REQUESTS', (
     expect(records().map((x) => x.fields.EMAIL)).toEqual(['ada.requests@example.com']);
   });
 
-  it('never the read-only Rainmakers OS base', async () => {
+  it('same base as the master is allowed, but a CRM table id equal to the master table is refused (no request)', async () => {
     process.env.AIRTABLE_BASE_ID = BASE;
+    process.env.AIRTABLE_TABLE = UR;
     await post(signup, '/api/signup', reg());
     expect(ext.airtable.requests).toEqual([]);
+    // Refused configuration: nothing sent, the row stays PENDING (never marked as synced).
+    expect(db.tables.download_registrations[0]).toMatchObject({ airtable_sync_status: 'PENDING' });
+    delete process.env.AIRTABLE_TABLE;
+    // Shared base, distinct master table: the CRM write goes through.
+    await reconcile.GET(reconcileReq());
+    expect(records()).toHaveLength(1);
     delete process.env.AIRTABLE_BASE_ID;
+  });
+});
+
+describe('reconciliation lock (supabase/sql/12): one run at a time', () => {
+  it('a run while another holds the lease stops before any Airtable call; the lease is released after a run', async () => {
+    delete process.env.AIRTABLE_USER_REQUESTS_TABLE_ID; // the submission stays PENDING
+    await post(signup, '/api/signup', reg());
+    process.env.AIRTABLE_USER_REQUESTS_TABLE_ID = UR;
+    // Another run holds the lease.
+    db.tables.integration_locks.push({ name: 'irf-reconcile', locked_until: new Date(Date.now() + 60_000).toISOString(), holder: 'other', updated_at: new Date().toISOString() });
+    const busy = await (await reconcile.GET(reconcileReq())).json();
+    expect(busy).toMatchObject({ ok: true, skipped: 'another run in progress' });
+    expect(records()).toHaveLength(0);
+    // Lease expired: the next run takes it, syncs, and releases it.
+    db.tables.integration_locks[0]!.locked_until = new Date(Date.now() - 1000).toISOString();
+    const r = await (await reconcile.GET(reconcileReq())).json();
+    expect(r.report.userRequestsSynced).toBe(1);
+    expect(db.tables.integration_locks[0]!.holder).toBeNull();
+    // Idempotent: a further run creates no duplicate.
+    await reconcile.GET(reconcileReq());
+    expect(records()).toHaveLength(1);
   });
 });

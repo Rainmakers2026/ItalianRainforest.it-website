@@ -14,7 +14,7 @@ const SRC_DIRS = ['src', 'scripts'];
 const CLIENT = path.join('src', 'lib', 'data', 'airtable-readonly.ts');
 const SELF = path.join('scripts', 'check-airtable-readonly.mjs');
 const LEADS = path.join('src', 'lib', 'leads-airtable.ts');
-// RAINFOREST RADAR one-way sync (Supabase → the dedicated base "IRF push da Supabase").
+// CRM one-way sync (Supabase → the three CRM tables of base IRF, never the master table).
 const SYNC_CLIENT = path.join('src', 'lib', 'newsletter', 'airtable.ts');
 const SYNC_CONFIG = path.join('src', 'lib', 'newsletter', 'config.ts');
 
@@ -54,12 +54,19 @@ export async function findViolations() {
         if (/process\.env\.AIRTABLE_(TOKEN|TABLE|VIEW)\b/.test(body)) violations.push(`${rel}: uses the data-base credentials`);
         if (!/baseId === process\.env\.AIRTABLE_BASE_ID/.test(body)) violations.push(`${rel}: missing the data-base guard`);
       } else if (rel === SYNC_CLIENT || rel === SYNC_CONFIG) {
-        // Sync base only: its own credentials, never the data-base token / table / view,
-        // and an explicit guard against the read-only data base id.
+        // CRM tables in base IRF, next to the read-only master (owner decision 2026-12-04):
+        // own token (never the data token), never the public view, and an explicit guard that
+        // refuses the master table. AIRTABLE_TABLE may be read only to refuse it.
         const body = code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
-        if (/process\.env\.AIRTABLE_(TABLE|VIEW)\b/.test(body)) violations.push(`${rel}: uses the data-base table / view`);
+        if (/process\.env\.AIRTABLE_VIEW\b/.test(body)) violations.push(`${rel}: uses the data-base view`);
         if (/process\.env\.AIRTABLE_TOKEN\b/.test(body) && !/pat === process\.env\.AIRTABLE_TOKEN/.test(body)) violations.push(`${rel}: uses the data-base token`);
-        if (!/baseId === process\.env\.AIRTABLE_BASE_ID/.test(body)) violations.push(`${rel}: missing the data-base guard`);
+        const masterGuard = rel === SYNC_CLIENT
+          ? /'forbidden_master_table'/.test(body) && /function writableTableIds\b/.test(body) && /assertWritableTable\(cfg, path\)/.test(body)
+          : /function assertCrmTables\b/.test(body) && /master table/.test(body);
+        if (!masterGuard) violations.push(`${rel}: missing the master-table guard`);
+        for (const m of body.matchAll(/process\.env\.AIRTABLE_TABLE\b[^\n]*/g)) {
+          if (!/^process\.env\.AIRTABLE_TABLE\?\.trim\(\)(;|\)\s*throw)/.test(m[0])) violations.push(`${rel}: reads the master table outside the guard`);
+        }
         if (rel === SYNC_CONFIG && !/AIRTABLE_SYNC_PAT/.test(body)) violations.push(`${rel}: must read AIRTABLE_SYNC_PAT`);
         if (/\bPUT\b/.test(body)) violations.push(`${rel}: PUT (destructive replace) is not allowed`);
       } else if (API_HOST.test(code)) {

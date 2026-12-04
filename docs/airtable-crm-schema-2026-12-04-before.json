@@ -1,0 +1,78 @@
+{
+ "_about": "Schema of the three Italian Rainforest CRM tables in base IRF (appvqTL4nbC6uzOQ6) BEFORE the 2026-12-04 alignment, read through the Airtable metadata API. Field names, ids, types and select options only: no records. Rollback: the fields added on 2026-12-04 (listed in docs/newsletter.md) can be deleted by hand in Airtable; no existing field was renamed, retyped or deleted.",
+ "base": "appvqTL4nbC6uzOQ6",
+ "tables": {
+  "tblFGREkyT3gpoW6p": {
+   "name": "IRF - USERS REQUESTS",
+   "fields": [
+    ["fldhpdB9292wkzHQX", "Name", "singleLineText (primary)"],
+    ["fldBegfzlJeFK3M3I", "REFERENCE NAME", "singleLineText"],
+    ["fldeJjr3RugE6GfVv", "REFERENCE SURNAME", "singleLineText"],
+    ["fldHtauXh1fID5ntA", "TYPE OF REQUEST", "singleSelect [NEW PLAYER, DATA CORRECTION, OTHER]"],
+    ["fldkRhaNGOJdaNhY5", "Notes", "dateTime (local, 12hour, client)"],
+    ["fldgkrsPWtVpzXgOz", "EMAIL", "email"],
+    ["fldMguwO22E9WY9jQ", "PHONE NUMBER", "phoneNumber"],
+    ["fldUPmHwg1jwljsPz", "Assignee", "singleSelect [MAP DOWNLOAD, DATABASE DOWNLOAD, EMBED CODE, DATABASE UPDATE REQUEST]"],
+    ["flduVP0lZCkWjE440", "Status", "singleSelect [Todo, In progress, Done]"],
+    ["fldXyqGaWOPz6VUSp", "Attachments", "singleLineText"],
+    ["fldTtdVkFwA30wXbA", "Attachment Summary", "singleLineText"],
+    ["fldf8JDtMp8Dueh0t", "ORGANIZATION CONCERNED", "singleLineText"],
+    ["fldRFoSHNDKSjZriY", "WEBSITE", "url"],
+    ["fldkcsnHMmLe8AdUr", "REVIEW STATUS", "singleSelect [PENDING, IN_REVIEW,  APPROVED, REJECTED, PUBLISHED]"],
+    ["fldFcUIUXnAhiznnJ", "UPDATE DETAILS", "multilineText"],
+    ["fld39oFkd28MlpNgW", "PRIVACY ACKNOWLEDGMENT", "checkbox"],
+    ["fld9QrKEzjIRQhKPH", "NEWSLETTER CONSENT", "checkbox"],
+    ["fldntJB5Hy03bUyu1", "STATUS 2", "singleSelect [NEW, IN_PROGRESS, COMPLETED, ARCHIVED]"],
+    ["fldhSngg8zzyvot6z", "INTERNAL NOTES", "singleLineText"],
+    ["fldVHKBER7NzK9vws", "SUMMARY (WEBSITE)", "multilineText"],
+    ["fldzyICY31hPAukHw", "TITLE (WEBSITE)", "multilineText"],
+    ["fldd3OHhhbSykorYE", "SUMMARY (UPDATE DETAILS)", "multilineText"],
+    ["flde9NouJUJXsQRdp", "HEADLINE (UPDATE DETAILS)", "multilineText"]
+   ]
+  },
+  "tblMRZyQpeLFVW7ee": {
+   "name": "NEWSLETTER IRF SUBSCRIBED USERS",
+   "fields": [
+    ["fldALbZg6OjMnRg9n", "Name", "singleLineText (primary)"],
+    ["fldisW8ke7CCw4KkW", "Notes", "singleLineText"],
+    ["fldZu9g0LTcmCXTxE", "Assignee", "singleLineText"],
+    ["fldf1VkS9aSWXFXsF", "Status", "singleSelect [Todo, In progress, Done]"],
+    ["fldv93WDVyDBQm3j6", "Attachments", "dateTime"],
+    ["fldqfE2wTpCJBsIqY", "Attachment Summary", "singleLineText"],
+    ["fldQWQZKTkoCAUwBg", "SOURCE FORM", "singleSelect [RAINFOREST RADAR]"],
+    ["fldKcxzPzGnHdyjsw", "LANGUAGE", "singleSelect [IT, EN]"],
+    ["fldeP67422gApohwt", "NEWSLETTER CONSENT", "checkbox"],
+    ["fldz65iR2nUp4TQrP", "CONSENT DATE", "dateTime"],
+    ["fld0YVaGf3uC4TlHQ", "CONSENT VERSION", "singleLineText"],
+    ["fldesLeZhsiDpmGMt", "PRIVACY VERSION", "singleLineText"],
+    ["fld0VnPWjHGyIvHuI", "DOUBLE OPT-IN", "checkbox"],
+    ["fldODPezXatroqJtq", "DOUBLE OPT-IN CONFIRMATION DATE", "dateTime"],
+    ["fldkqyWPmdYzpMJi6", "STATUS 2", "singleSelect []"],
+    ["fldtSz3rnVeEtBEfA", "BREVO CONTACT ID", "singleLineText"],
+    ["fldPJvxsVi9U4P811", "LAST BREVO SYNC", "dateTime"]
+   ]
+  },
+  "tblvsJE7InoUjWiBg": {
+   "name": "NEWSLETTER IRF UNSUBSCRIBED USERS",
+   "fields": [
+    ["fldBjD78Qz950IYzN", "Name", "singleLineText (primary)"],
+    ["fldsi6lAWdayPF0Qq", "Notes", "singleLineText"],
+    ["fldzIkxTQW51aNbHc", "Assignee", "singleLineText"],
+    ["fldN4EjEwfteNNUnC", "Status", "singleSelect [Todo, In progress, Done]"],
+    ["fld51hFmCVBvcNoIT", "Attachments", "dateTime"],
+    ["fldvA9lXoMINQ2eeU", "Attachment Summary", "singleSelect [INTERNAL EMAIL LINK]"],
+    ["fldTZtX1QBOefOs8T", "SOURCE FORM", "singleLineText"],
+    ["fldxG1Vzuj3yjsHFL", "LANGUAGE", "singleSelect [IT, EN]"],
+    ["fldtKlG4hxEDQuFEZ", "ORIGINAL CONSENT DATE", "dateTime"],
+    ["fldWXfwgeyKf7QvIm", "CONSENT VERSION", "singleLineText"],
+    ["fldjmYDSHY9cxD70R", "PRIVACY VERSION", "singleLineText"],
+    ["fldVyvhcDcU3RYYf1", "UNSUBSCRIBE DATE", "dateTime"],
+    ["fld30O7aVKAZqXVt0", "UNSUBSCRIBE CHANNEL", "singleSelect [INTERNAL EMAIL LINK]"],
+    ["fldE2h4fyIP7Ikcr9", "UNSUBSCRIBE REASON", "singleSelect [UNSUBSCRIBED]"],
+    ["fld5ZIsV31pPIlLqn", "STATUS 2", "singleSelect [UNSUBSCRIBED]"],
+    ["fldSUjF9C7nRWxyAU", "BREVO CONTACT ID", "singleLineText"],
+    ["fldWkAG6N0rThTtML", "LAST BREVO SYNC", "singleLineText"]
+   ]
+  }
+ }
+}

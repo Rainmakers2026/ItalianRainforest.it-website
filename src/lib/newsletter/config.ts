@@ -99,9 +99,17 @@ const TABLE_ID = /^tbl[A-Za-z0-9]{14}$/;
 export const airtableApiBase = () => apiBase('AIRTABLE_API_BASE', 'https://api.airtable.com');
 
 /**
- * Sync base ("IRF push da Supabase"), identified by id — never the read-only Rainmakers OS
- * data base (AIRTABLE_BASE_ID) nor its credentials.
+ * CRM sync base, by id: base IRF, which also holds the Rainmakers OS master (owner decision
+ * 2026-12-04). Its own write token (never the read-only data token) and an explicit table
+ * allowlist: a CRM table id may never be the master table (AIRTABLE_TABLE), and the three CRM
+ * tables must be distinct. Writes are further limited in the client (assertWritableTable).
  */
+function assertCrmTables(pat: string, ids: string[]) {
+  if (pat === process.env.AIRTABLE_TOKEN) throw new Error('AIRTABLE_SYNC_PAT must not be the read-only data token');
+  const master = process.env.AIRTABLE_TABLE?.trim();
+  if (master && ids.includes(master)) throw new Error('A CRM table id must never be the Rainmakers OS master table');
+  if (new Set(ids).size !== ids.length) throw new Error('The CRM table ids must be distinct');
+}
 export function airtableSyncConfig(): AirtableSyncConfig | null {
   const pat = env('AIRTABLE_SYNC_PAT');
   const baseId = env('AIRTABLE_SYNC_BASE_ID');
@@ -110,9 +118,8 @@ export function airtableSyncConfig(): AirtableSyncConfig | null {
   if (!pat || !baseId || !subscribersTableId || !unsubscribersTableId) return null;
   if (!BASE_ID.test(baseId) || !TABLE_ID.test(subscribersTableId) || !TABLE_ID.test(unsubscribersTableId))
     throw new Error('Airtable sync ids are not valid ids (app… / tbl…)');
-  if (baseId === process.env.AIRTABLE_BASE_ID) throw new Error('AIRTABLE_SYNC_BASE_ID must not be the read-only Rainmakers OS data base');
-  if (pat === process.env.AIRTABLE_TOKEN) throw new Error('AIRTABLE_SYNC_PAT must not be the read-only data token');
   const userRequests = env('AIRTABLE_USER_REQUESTS_TABLE_ID');
+  assertCrmTables(pat, [subscribersTableId, unsubscribersTableId, ...(TABLE_ID.test(userRequests) ? [userRequests] : [])]);
   return {
     pat,
     baseUrl: airtableApiBase(),
@@ -127,7 +134,7 @@ export type AirtableUserRequestsConfig = { pat: string; baseUrl: string; baseId:
 
 /**
  * IRF - USERS REQUESTS on the same sync base (AIRTABLE_SYNC_*), independent of the
- * newsletter tables. Never the read-only data base.
+ * newsletter tables. Never the master table, never the read-only data token.
  */
 export function airtableUserRequestsConfig(): AirtableUserRequestsConfig | null {
   const pat = env('AIRTABLE_SYNC_PAT');
@@ -135,8 +142,7 @@ export function airtableUserRequestsConfig(): AirtableUserRequestsConfig | null 
   const tableId = env('AIRTABLE_USER_REQUESTS_TABLE_ID');
   if (!pat || !baseId || !tableId) return null;
   if (!BASE_ID.test(baseId) || !TABLE_ID.test(tableId)) throw new Error('Airtable sync ids are not valid ids (app… / tbl…)');
-  if (baseId === process.env.AIRTABLE_BASE_ID) throw new Error('AIRTABLE_SYNC_BASE_ID must not be the read-only Rainmakers OS data base');
-  if (pat === process.env.AIRTABLE_TOKEN) throw new Error('AIRTABLE_SYNC_PAT must not be the read-only data token');
+  assertCrmTables(pat, [tableId]);
   return { pat, baseUrl: airtableApiBase(), baseId, tableId };
 }
 

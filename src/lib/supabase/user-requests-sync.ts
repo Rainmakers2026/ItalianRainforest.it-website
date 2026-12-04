@@ -7,9 +7,9 @@ import { getSupabase } from './server';
 /**
  * Supabase → Airtable "IRF - USERS REQUESTS" (one-way; Supabase stays the source).
  *
- *   download_registrations           REGISTRATION rows → MAP DOWNLOAD / DATABASE DOWNLOAD
+ *   download_registrations           REGISTRATION rows → MAP DOWNLOAD / DATABASE DOWNLOAD - FULL / - FILTERED
  *   sharing_is_caring_registrations  REGISTRATION rows → EMBED MAP / EMBED DATABASE
- *   database_update_requests         every request     → DATABASE UPDATE REQUEST (+ REQUEST TYPE)
+ *   database_update_requests         every request     → DATABASE UPDATE REQUEST (+ TYPE OF REQUEST)
  *
  * Later EVENT rows (each download / copy) are analytics: SKIPPED, never synced.
  * Key: "SUPABASE ID" = "<table>:<id>" (unique across the three tables). Idempotent upsert;
@@ -20,7 +20,7 @@ import { getSupabase } from './server';
 
 const COLUMNS: Record<UserRequestTable, string> = {
   download_registrations:
-    'id, created_at, email, first_name, last_name, page_section, privacy_consent, newsletter_consent, entry_type, airtable_sync_status, airtable_sync_attempts',
+    'id, created_at, email, first_name, last_name, page_section, cta, request_type, download_scope, privacy_consent, newsletter_consent, entry_type, airtable_sync_status, airtable_sync_attempts',
   sharing_is_caring_registrations:
     'id, created_at, email, first_name, last_name, embed_kind, privacy_consent, newsletter_consent, entry_type, airtable_sync_status, airtable_sync_attempts',
   database_update_requests:

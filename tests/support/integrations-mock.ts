@@ -2,7 +2,7 @@
  * In-memory stand-ins for Brevo (API v3) and Airtable (Web API) — tests and e2e only, so no
  * email is sent and no Airtable record is written. They enforce what the real services
  * enforce for RAINFOREST RADAR: the API key, the documented request shapes, the Brevo
- * contact attributes that exist, and the Airtable field TYPES of the 17 + 17 fields
+ * contact attributes that exist, and the Airtable field TYPES of the CRM tables of base IRF
  * (typecast off), so a wrong mapping fails the tests.
  *
  *   /brevo/v3/contacts/doubleOptinConfirmation   POST
@@ -18,7 +18,6 @@ type Rec = { id: string; createdTime: string; fields: Record<string, unknown> };
 type FieldType = 'singleLineText' | 'email' | 'dateTime' | 'singleSelect' | 'checkbox' | 'multilineText' | 'url';
 type FieldDef = { type: FieldType; options?: string[] };
 
-const SOURCE_FORMS = ['NEWSLETTER_SIGNUP', 'DOWNLOAD_REGISTRATION', 'EMBED_REQUEST', 'DATABASE_UPDATE_REQUEST'];
 const T: Record<string, FieldDef> = {
   text: { type: 'singleLineText' },
   email: { type: 'email' },
@@ -26,26 +25,39 @@ const T: Record<string, FieldDef> = {
   check: { type: 'checkbox' },
   long: { type: 'multilineText' },
 };
+/**
+ * The owner's CRM tables in base IRF (2026-12-04): existing fields + the technical ones added
+ * on 2026-12-04 (SUPABASE ID, REQUEST DATE, REQUEST SOURCE, EMAIL, REGISTRATION DATE, SOURCE).
+ * Team fields the sync never writes are included so a write to them would still type-check.
+ */
 export const AIRTABLE_TABLES = {
   userRequests: {
+    Name: T.text!, 'REFERENCE NAME': T.text!, 'REFERENCE SURNAME': T.text!,
+    'TYPE OF REQUEST': { type: 'singleSelect', options: ['NEW PLAYER', 'DATA CORRECTION', 'OTHER'] },
+    Notes: T.date!, EMAIL: T.email!,
+    Assignee: { type: 'singleSelect', options: ['MAP DOWNLOAD', 'DATABASE DOWNLOAD', 'EMBED CODE', 'DATABASE UPDATE REQUEST'] },
+    Status: { type: 'singleSelect', options: ['Todo', 'In progress', 'Done'] },
+    'ORGANIZATION CONCERNED': T.text!, WEBSITE: { type: 'url' },
+    'REVIEW STATUS': { type: 'singleSelect', options: ['PENDING', 'IN_REVIEW', ' APPROVED', 'REJECTED', 'PUBLISHED'] },
+    'UPDATE DETAILS': T.long!, 'PRIVACY ACKNOWLEDGMENT': T.check!, 'NEWSLETTER CONSENT': T.check!,
+    'STATUS 2': { type: 'singleSelect', options: ['NEW', 'IN_PROGRESS', 'COMPLETED', 'ARCHIVED'] }, 'INTERNAL NOTES': T.text!,
     'SUPABASE ID': T.text!, 'REQUEST DATE': T.date!,
-    SOURCE: { type: 'singleSelect', options: ['MAP DOWNLOAD', 'DATABASE DOWNLOAD', 'EMBED MAP', 'EMBED DATABASE', 'DATABASE UPDATE REQUEST'] },
-    'REQUEST TYPE (DATABASE UPDATE ONLY)': { type: 'singleSelect', options: ['NEW', 'CORRECTION', 'OTHER'] },
-    'FIRST NAME': T.text!, 'LAST NAME': T.text!, EMAIL: T.email!, 'ORGANIZATION CONCERNED': T.text!, WEBSITE: { type: 'url' },
-    'REVIEW STATUS': { type: 'singleSelect', options: ['TO REVIEW', 'APPROVED', 'REJECTED'] }, 'UPDATE DETAILS': T.long!,
-    'PRIVACY ACKNOWLEDGMENT': T.check!, 'NEWSLETTER CONSENT': T.check!, STATUS: { type: 'singleSelect', options: ['OPEN', 'DONE'] }, 'INTERNAL NOTES': T.long!,
+    'REQUEST SOURCE': { type: 'singleSelect', options: ['DATABASE DOWNLOAD - FULL', 'DATABASE DOWNLOAD - FILTERED', 'MAP DOWNLOAD', 'EMBED MAP', 'EMBED DATABASE', 'DATABASE UPDATE REQUEST'] },
   } as Record<string, FieldDef>,
   subscribers: {
-    'SUPABASE ID': T.text!, 'FIRST NAME': T.text!, 'LAST NAME': T.text!, EMAIL: T.email!, 'REGISTRATION DATE': T.date!, SOURCE: T.text!,
-    'SOURCE FORM': { type: 'singleSelect', options: SOURCE_FORMS }, LANGUAGE: { type: 'singleSelect', options: ['it', 'en'] }, 'NEWSLETTER CONSENT': T.check!,
-    'CONSENT DATE': T.date!, 'CONSENT VERSION': T.text!, 'PRIVACY VERSION': T.text!, 'DOUBLE OPT-IN': T.check!, 'DOUBLE OPT-IN CONFIRMATION DATE': T.date!,
-    STATUS: { type: 'singleSelect', options: ['PENDING', 'SUBSCRIBED', 'UNSUBSCRIBED', 'BLOCKED'] }, 'BREVO CONTACT ID': T.text!, 'LAST BREVO SYNC': T.date!,
+    Name: T.text!, Notes: T.text!, Assignee: T.text!, Status: { type: 'singleSelect', options: ['Todo', 'In progress', 'Done'] },
+    'SOURCE FORM': { type: 'singleSelect', options: ['RAINFOREST RADAR'] }, LANGUAGE: { type: 'singleSelect', options: ['IT', 'EN'] },
+    'NEWSLETTER CONSENT': T.check!, 'CONSENT DATE': T.date!, 'CONSENT VERSION': T.text!, 'PRIVACY VERSION': T.text!, 'DOUBLE OPT-IN': T.check!,
+    'DOUBLE OPT-IN CONFIRMATION DATE': T.date!, 'STATUS 2': { type: 'singleSelect', options: [] }, 'BREVO CONTACT ID': T.text!, 'LAST BREVO SYNC': T.date!,
+    'SUPABASE ID': T.text!, EMAIL: T.email!, 'REGISTRATION DATE': T.date!, SOURCE: T.text!,
   } as Record<string, FieldDef>,
   unsubscribers: {
-    'SUPABASE ID': T.text!, 'FIRST NAME': T.text!, 'LAST NAME': T.text!, EMAIL: T.email!, 'REGISTRATION DATE': T.date!, SOURCE: T.text!,
-    'SOURCE FORM': { type: 'singleSelect', options: SOURCE_FORMS }, LANGUAGE: { type: 'singleSelect', options: ['it', 'en'] }, 'ORIGINAL CONSENT DATE': T.date!,
-    'CONSENT VERSION': T.text!, 'PRIVACY VERSION': T.text!, 'UNSUBSCRIBE DATE': T.date!, 'UNSUBSCRIBE CHANNEL': { type: 'singleSelect', options: ['BREVO', 'WEBSITE', 'MANUAL'] },
-    'UNSUBSCRIBE REASON': T.long!, STATUS: { type: 'singleSelect', options: ['UNSUBSCRIBED'] }, 'BREVO CONTACT ID': T.text!, 'LAST BREVO SYNC': T.date!,
+    Name: T.text!, Notes: T.text!, Assignee: T.text!, Status: { type: 'singleSelect', options: ['Todo', 'In progress', 'Done'] },
+    'SOURCE FORM': T.text!, LANGUAGE: { type: 'singleSelect', options: ['IT', 'EN'] }, 'ORIGINAL CONSENT DATE': T.date!,
+    'CONSENT VERSION': T.text!, 'PRIVACY VERSION': T.text!, 'UNSUBSCRIBE DATE': T.date!,
+    'UNSUBSCRIBE CHANNEL': { type: 'singleSelect', options: ['INTERNAL EMAIL LINK'] }, 'UNSUBSCRIBE REASON': { type: 'singleSelect', options: ['UNSUBSCRIBED'] },
+    'STATUS 2': { type: 'singleSelect', options: ['UNSUBSCRIBED'] }, 'BREVO CONTACT ID': T.text!, 'LAST BREVO SYNC': T.text!,
+    'SUPABASE ID': T.text!, EMAIL: T.email!, 'REGISTRATION DATE': T.date!,
   } as Record<string, FieldDef>,
 };
 
@@ -159,8 +171,8 @@ export function createIntegrationsMock(o: { brevoKey: string; listId: number; at
       return Response.json({
         tables: Object.entries(airtable.schema).map(([id, fields]) => ({
           id,
-          name: id === o.subscribersTable ? 'ISCRITTI ALLA NEWSLETTER' : id === ur ? 'IRF - USERS REQUESTS' : 'DISISCRITTI DALLA NEWSLETTER',
-          primaryFieldId: 'fld0',
+          name: id === o.subscribersTable ? 'NEWSLETTER IRF SUBSCRIBED USERS' : id === ur ? 'IRF - USERS REQUESTS' : 'NEWSLETTER IRF UNSUBSCRIBED USERS',
+          primaryFieldId: `fld${Object.keys(fields).indexOf('Name')}`,
           fields: Object.entries(fields).map(([name, d], i) => ({
             id: `fld${i}`,
             name,

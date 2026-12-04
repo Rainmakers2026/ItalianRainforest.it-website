@@ -3,13 +3,15 @@ import { assertOutboundOpen } from '../integrations/guard';
 import type { AirtableSyncConfig } from './config';
 
 /**
- * Airtable sync for RAINFOREST RADAR — the base "IRF push da Supabase", by id
- * (AIRTABLE_SYNC_*), never the read-only Rainmakers OS data base. One-way:
- * Supabase → Airtable. Nothing is ever read back from Airtable into Supabase, so a
- * manual edit in Airtable can never reactivate a contact.
+ * Airtable CRM sync — base IRF (AIRTABLE_SYNC_BASE_ID), the base that also holds the
+ * Rainmakers OS master (owner decision 2026-12-04). Writes only to the three allowlisted CRM
+ * tables, never to the master (assertWritableTable). One-way: Supabase → Airtable. Nothing is
+ * ever read back from Airtable into Supabase, so a manual edit in Airtable can never
+ * reactivate a contact.
  *
- *   ISCRITTI ALLA NEWSLETTER     ← SUBSCRIBED + double opt-in + consent (upsert on SUPABASE ID)
- *   DISISCRITTI DALLA NEWSLETTER ← UNSUBSCRIBED (upsert, verified, then removal from ISCRITTI)
+ *   NEWSLETTER IRF SUBSCRIBED USERS   ← SUBSCRIBED + double opt-in + consent (upsert on SUPABASE ID)
+ *   NEWSLETTER IRF UNSUBSCRIBED USERS ← UNSUBSCRIBED (upsert, verified, then removal from SUBSCRIBED)
+ *   IRF - USERS REQUESTS              ← registrations and update requests (user-requests-sync)
  *
  * typecast is off: a field with the wrong type or a missing select option fails loudly
  * (see `checkSchema`), it is never silently converted.
@@ -30,11 +32,37 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** A connection to the sync base (token + base): shared by the newsletter and the user-request syncs. */
 export type AirtableConn = Pick<AirtableSyncConfig, 'pat' | 'baseUrl' | 'baseId'>;
 
+/**
+ * The CRM tables share base IRF with the Rainmakers OS master. A token cannot be limited to
+ * some tables of a base, so the application enforces it: every write (PATCH / DELETE) must
+ * target `/v0/<sync base>/<table id>` with a table id in the explicit allowlist
+ * (AIRTABLE_USER_REQUESTS_TABLE_ID, AIRTABLE_NEWSLETTER_SUBSCRIBERS_TABLE_ID,
+ * AIRTABLE_NEWSLETTER_UNSUBSCRIBERS_TABLE_ID), and never the master table (AIRTABLE_TABLE)
+ * or the master's base when it is a different one. Table names in paths are refused.
+ * This is an application control, not an Airtable permission.
+ */
+export function writableTableIds(): string[] {
+  const master = process.env.AIRTABLE_TABLE?.trim();
+  return ['AIRTABLE_USER_REQUESTS_TABLE_ID', 'AIRTABLE_NEWSLETTER_SUBSCRIBERS_TABLE_ID', 'AIRTABLE_NEWSLETTER_UNSUBSCRIBERS_TABLE_ID']
+    .map((k) => process.env[k]?.trim() ?? '')
+    .filter((id) => /^tbl[A-Za-z0-9]{14}$/.test(id) && id !== master);
+}
+
+export function assertWritableTable(cfg: AirtableConn, path: string): void {
+  const m = /^\/v0\/(app[A-Za-z0-9]{14})\/(tbl[A-Za-z0-9]{14})(?:[/?]|$)/.exec(path);
+  // The base must be the configured CRM base (not just the one the caller passed).
+  if (!m || m[1] !== cfg.baseId || m[1] !== process.env.AIRTABLE_SYNC_BASE_ID?.trim()) throw new AirtableError(0, 'forbidden_table');
+  const table = m[2]!;
+  if (table === process.env.AIRTABLE_TABLE?.trim()) throw new AirtableError(0, 'forbidden_master_table');
+  if (!writableTableIds().includes(table)) throw new AirtableError(0, 'forbidden_table');
+}
+
 async function call<T>(cfg: AirtableConn, method: 'GET' | 'PATCH' | 'DELETE', path: string, body?: unknown): Promise<T> {
   // Kill switch backstop: INTEGRATIONS_DISABLED=all → no Airtable request at all (reads included).
   assertOutboundOpen('airtable');
-  // Guard: never the read-only data base.
-  if (cfg.baseId === process.env.AIRTABLE_BASE_ID) throw new AirtableError(0, 'forbidden_base');
+  // Guard: only the allowlisted CRM tables (reads and writes), never the Rainmakers OS
+  // master — checked before any request. The schema read (GET /v0/meta/…) is the only exception.
+  if (!(method === 'GET' && path === `/v0/meta/bases/${process.env.AIRTABLE_SYNC_BASE_ID?.trim()}/tables`)) assertWritableTable(cfg, path);
   for (let attempt = 0; ; attempt++) {
     let res: Response;
     try {
@@ -94,11 +122,14 @@ export type SubscriberRow = {
 const iso = (v: string | null | undefined) => (v ? new Date(v).toISOString() : null);
 const text = (v: string | null | undefined) => (v === undefined || v === null || v === '' ? null : String(v));
 
-/** The 17 fields of ISCRITTI ALLA NEWSLETTER, in table order. */
+/**
+ * Fields written to NEWSLETTER IRF SUBSCRIBED USERS (base IRF). Exact Airtable names: the
+ * table is the owner's, the sync adapts to it. Fields not listed (Notes, Assignee, Status,
+ * Attachments, STATUS 2…) belong to the team and are never written.
+ */
 export const SUBSCRIBER_FIELDS = [
   'SUPABASE ID',
-  'FIRST NAME',
-  'LAST NAME',
+  'Name',
   'EMAIL',
   'REGISTRATION DATE',
   'SOURCE',
@@ -110,19 +141,16 @@ export const SUBSCRIBER_FIELDS = [
   'PRIVACY VERSION',
   'DOUBLE OPT-IN',
   'DOUBLE OPT-IN CONFIRMATION DATE',
-  'STATUS',
   'BREVO CONTACT ID',
   'LAST BREVO SYNC',
 ] as const;
 
-/** The 17 fields of DISISCRITTI DALLA NEWSLETTER, in table order. */
+/** Fields written to NEWSLETTER IRF UNSUBSCRIBED USERS (base IRF). */
 export const UNSUBSCRIBER_FIELDS = [
   'SUPABASE ID',
-  'FIRST NAME',
-  'LAST NAME',
+  'Name',
   'EMAIL',
   'REGISTRATION DATE',
-  'SOURCE',
   'SOURCE FORM',
   'LANGUAGE',
   'ORIGINAL CONSENT DATE',
@@ -130,29 +158,34 @@ export const UNSUBSCRIBER_FIELDS = [
   'PRIVACY VERSION',
   'UNSUBSCRIBE DATE',
   'UNSUBSCRIBE CHANNEL',
-  'UNSUBSCRIBE REASON',
-  'STATUS',
+  'STATUS 2',
   'BREVO CONTACT ID',
   'LAST BREVO SYNC',
 ] as const;
 
+/** Record label (primary field "Name"): the person, else the email. */
+const label = (first: string | null | undefined, last: string | null | undefined, email: string) =>
+  [first, last].map((x) => (x ?? '').trim()).filter(Boolean).join(' ') || email;
+/** LANGUAGE select of the newsletter tables: IT / EN. */
+const lang = (l: string | null | undefined) => (l === 'it' ? 'IT' : l === 'en' ? 'EN' : null);
+/** UNSUBSCRIBE CHANNEL select: the only option is the unsubscribe link of the Brevo emails. */
+const channel = (c: string | null | undefined) => (c === 'BREVO' ? 'INTERNAL EMAIL LINK' : null);
+
 export function subscriberFields(s: SubscriberRow): Record<(typeof SUBSCRIBER_FIELDS)[number], string | boolean | null> {
   return {
     'SUPABASE ID': s.id,
-    'FIRST NAME': text(s.first_name),
-    'LAST NAME': text(s.last_name),
+    Name: label(s.first_name, s.last_name, s.email),
     EMAIL: s.email,
     'REGISTRATION DATE': iso(s.created_at),
-    SOURCE: text(s.source),
-    'SOURCE FORM': text(s.source_form),
-    LANGUAGE: text(s.locale),
+    SOURCE: text(s.source_form),
+    'SOURCE FORM': 'RAINFOREST RADAR',
+    LANGUAGE: lang(s.locale),
     'NEWSLETTER CONSENT': !!s.newsletter_consent,
     'CONSENT DATE': iso(s.newsletter_consent_at),
     'CONSENT VERSION': text(s.newsletter_consent_version),
     'PRIVACY VERSION': text(s.privacy_notice_version),
     'DOUBLE OPT-IN': !!s.double_opt_in_confirmed,
     'DOUBLE OPT-IN CONFIRMATION DATE': iso(s.double_opt_in_confirmed_at),
-    STATUS: s.subscription_status,
     'BREVO CONTACT ID': s.brevo_contact_id === null || s.brevo_contact_id === undefined ? null : String(s.brevo_contact_id),
     'LAST BREVO SYNC': iso(s.brevo_synced_at),
   };
@@ -165,21 +198,19 @@ export function unsubscriberFields(
 ): Record<(typeof UNSUBSCRIBER_FIELDS)[number], string | null> {
   return {
     'SUPABASE ID': s.id,
-    'FIRST NAME': text(s.first_name),
-    'LAST NAME': text(s.last_name),
+    Name: label(s.first_name, s.last_name, s.email),
     EMAIL: s.email,
     'REGISTRATION DATE': iso(s.created_at),
-    SOURCE: text(s.source),
     'SOURCE FORM': text(s.source_form),
-    LANGUAGE: text(s.locale),
+    LANGUAGE: lang(s.locale),
     'ORIGINAL CONSENT DATE': iso(originalConsentAt ?? s.newsletter_consent_at),
     'CONSENT VERSION': text(s.newsletter_consent_version),
     'PRIVACY VERSION': text(s.privacy_notice_version),
     'UNSUBSCRIBE DATE': iso(s.unsubscribed_at),
-    'UNSUBSCRIBE CHANNEL': text(s.unsubscribe_channel),
-    'UNSUBSCRIBE REASON': text(s.unsubscribe_reason),
-    STATUS: 'UNSUBSCRIBED',
+    'UNSUBSCRIBE CHANNEL': channel(s.unsubscribe_channel),
+    'STATUS 2': 'UNSUBSCRIBED',
     'BREVO CONTACT ID': s.brevo_contact_id === null || s.brevo_contact_id === undefined ? null : String(s.brevo_contact_id),
+    // Text field in this table (not a date).
     'LAST BREVO SYNC': iso(s.brevo_synced_at),
   };
 }
@@ -197,6 +228,9 @@ export type UserRequestRow = {
   first_name?: string | null;
   last_name?: string | null;
   page_section?: string | null;
+  request_type?: string | null;
+  download_scope?: 'ALL' | 'FILTERED' | null;
+  cta?: string | null;
   embed_kind?: 'MAP' | 'DATABASE' | null;
   change_type?: 'NEW' | 'CORRECTION' | 'OTHER' | null;
   organization_name?: string | null;
@@ -206,14 +240,21 @@ export type UserRequestRow = {
   newsletter_consent: boolean;
 };
 
-/** The fields the sync writes (the operative ones are left to the team). */
+/**
+ * Fields written to IRF - USERS REQUESTS (base IRF). Exact Airtable names: the table is the
+ * owner's, the sync adapts to it. REFERENCE NAME / SURNAME = the person who filled the form.
+ * Never written (team fields): Status, STATUS 2, REVIEW STATUS, INTERNAL NOTES, Notes,
+ * PHONE NUMBER, Attachments and the AI summary fields.
+ */
 export const USER_REQUEST_FIELDS = [
   'SUPABASE ID',
+  'Name',
   'REQUEST DATE',
-  'SOURCE',
-  'REQUEST TYPE (DATABASE UPDATE ONLY)',
-  'FIRST NAME',
-  'LAST NAME',
+  'REQUEST SOURCE',
+  'Assignee',
+  'TYPE OF REQUEST',
+  'REFERENCE NAME',
+  'REFERENCE SURNAME',
   'EMAIL',
   'ORGANIZATION CONCERNED',
   'WEBSITE',
@@ -221,30 +262,56 @@ export const USER_REQUEST_FIELDS = [
   'PRIVACY ACKNOWLEDGMENT',
   'NEWSLETTER CONSENT',
 ] as const;
-export const USER_REQUEST_OPERATIVE_FIELDS = ['REVIEW STATUS', 'STATUS', 'INTERNAL NOTES'] as const;
+export const USER_REQUEST_OPERATIVE_FIELDS = ['REVIEW STATUS', 'Status', 'STATUS 2', 'INTERNAL NOTES'] as const;
 
 /** Unique key across the three source tables, e.g. "database_update_requests:12". */
 export const userRequestKey = (table: UserRequestTable, id: string | number) => `${table}:${id}`;
 
+/**
+ * REQUEST SOURCE: what the visitor receives. A map image (MAP_PNG / MAP_PDF) is a map download;
+ * every data file (CSV / XLSX, from the database dialog or the map menu, MAP_CSV included) is a
+ * database download, FULL or FILTERED according to the button that opened the sign-up (cta
+ * dialog_all_* / *full_* → FULL, dialog_filtered_* / *filtered_* → FILTERED).
+ */
 export function userRequestSource(table: UserRequestTable, r: UserRequestRow): string {
   if (table === 'database_update_requests') return 'DATABASE UPDATE REQUEST';
   if (table === 'sharing_is_caring_registrations') return r.embed_kind === 'DATABASE' ? 'EMBED DATABASE' : 'EMBED MAP';
-  // Downloads: started from the map section (map files, map menus) or from the database section.
-  return r.page_section === 'map' ? 'MAP DOWNLOAD' : 'DATABASE DOWNLOAD';
+  if (r.request_type === 'MAP_PNG' || r.request_type === 'MAP_PDF') return 'MAP DOWNLOAD';
+  if (!r.request_type && /map_(png|pdf)$/i.test(r.cta ?? '')) return 'MAP DOWNLOAD';
+  // The sign-up is opened by the button the visitor chose: "…filtered…" or "…all…" / "…full…".
+  const cta = (r.cta ?? '').toLowerCase();
+  const filtered = /filtered/.test(cta) || (!/(^|_)(all|full)(_|$)/.test(cta) && r.download_scope === 'FILTERED');
+  return filtered ? 'DATABASE DOWNLOAD - FILTERED' : 'DATABASE DOWNLOAD - FULL';
 }
+
+/** Assignee (the owner's select of the four request kinds): coarse form of REQUEST SOURCE. */
+const ASSIGNEE: Record<string, string> = {
+  'DATABASE DOWNLOAD - FULL': 'DATABASE DOWNLOAD',
+  'DATABASE DOWNLOAD - FILTERED': 'DATABASE DOWNLOAD',
+  'MAP DOWNLOAD': 'MAP DOWNLOAD',
+  'EMBED MAP': 'EMBED CODE',
+  'EMBED DATABASE': 'EMBED CODE',
+  'DATABASE UPDATE REQUEST': 'DATABASE UPDATE REQUEST',
+};
+
+/** TYPE OF REQUEST (database update requests only): site value → Airtable option. */
+export const REQUEST_TYPE: Record<'NEW' | 'CORRECTION' | 'OTHER', string> = { NEW: 'NEW PLAYER', CORRECTION: 'DATA CORRECTION', OTHER: 'OTHER' };
 
 export function userRequestFields(
   table: UserRequestTable,
   r: UserRequestRow,
 ): Record<(typeof USER_REQUEST_FIELDS)[number], string | boolean | null> {
   const update = table === 'database_update_requests';
+  const source = userRequestSource(table, r);
   return {
     'SUPABASE ID': userRequestKey(table, r.id),
+    Name: label(r.first_name, r.last_name, r.email),
     'REQUEST DATE': iso(r.created_at),
-    SOURCE: userRequestSource(table, r),
-    'REQUEST TYPE (DATABASE UPDATE ONLY)': update ? (r.change_type ?? null) : null,
-    'FIRST NAME': text(r.first_name),
-    'LAST NAME': text(r.last_name),
+    'REQUEST SOURCE': source,
+    Assignee: ASSIGNEE[source] ?? null,
+    'TYPE OF REQUEST': update && r.change_type ? (REQUEST_TYPE[r.change_type] ?? null) : null,
+    'REFERENCE NAME': text(r.first_name),
+    'REFERENCE SURNAME': text(r.last_name),
     EMAIL: r.email,
     'ORGANIZATION CONCERNED': update ? text(r.organization_name) : null,
     WEBSITE: update ? text(r.website) : null,
@@ -302,63 +369,61 @@ export async function deleteRecord(cfg: AirtableConn, tableId: string, recordId:
 type Expected = { type: string | string[]; options?: string[]; primary?: boolean; operative?: boolean };
 const DATE_TIME: Expected = { type: 'dateTime' };
 const SELECT = (options: string[]): Expected => ({ type: 'singleSelect', options });
-const SOURCE_FORMS = ['NEWSLETTER_SIGNUP', 'DOWNLOAD_REGISTRATION', 'EMBED_REQUEST', 'DATABASE_UPDATE_REQUEST'];
+const TEXT: Expected = { type: 'singleLineText' };
 
+/** The owner's tables in base IRF (2026-12-04), as the sync writes them. */
 export const EXPECTED_SCHEMA: Record<'subscribers' | 'unsubscribers' | 'userRequests', Record<string, Expected>> = {
   userRequests: {
-    'SUPABASE ID': { type: 'singleLineText', primary: true },
+    Name: { type: 'singleLineText', primary: true },
+    'SUPABASE ID': TEXT,
     'REQUEST DATE': DATE_TIME,
-    SOURCE: SELECT(['MAP DOWNLOAD', 'DATABASE DOWNLOAD', 'EMBED MAP', 'EMBED DATABASE', 'DATABASE UPDATE REQUEST']),
-    'REQUEST TYPE (DATABASE UPDATE ONLY)': SELECT(['NEW', 'CORRECTION', 'OTHER']),
-    'FIRST NAME': { type: 'singleLineText' },
-    'LAST NAME': { type: 'singleLineText' },
+    'REQUEST SOURCE': SELECT(['DATABASE DOWNLOAD - FULL', 'DATABASE DOWNLOAD - FILTERED', 'MAP DOWNLOAD', 'EMBED MAP', 'EMBED DATABASE', 'DATABASE UPDATE REQUEST']),
+    Assignee: SELECT(['MAP DOWNLOAD', 'DATABASE DOWNLOAD', 'EMBED CODE', 'DATABASE UPDATE REQUEST']),
+    'TYPE OF REQUEST': SELECT(['NEW PLAYER', 'DATA CORRECTION', 'OTHER']),
+    'REFERENCE NAME': TEXT,
+    'REFERENCE SURNAME': TEXT,
     EMAIL: { type: 'email' },
-    'ORGANIZATION CONCERNED': { type: 'singleLineText' },
+    'ORGANIZATION CONCERNED': TEXT,
     WEBSITE: { type: ['url', 'singleLineText'] },
-    'REVIEW STATUS': { type: 'singleSelect', operative: true },
     'UPDATE DETAILS': { type: 'multilineText' },
     'PRIVACY ACKNOWLEDGMENT': { type: 'checkbox' },
     'NEWSLETTER CONSENT': { type: 'checkbox' },
-    STATUS: { type: 'singleSelect', operative: true },
-    'INTERNAL NOTES': { type: ['multilineText', 'richText'], operative: true },
+    'REVIEW STATUS': { type: 'singleSelect', operative: true },
+    Status: { type: 'singleSelect', operative: true },
+    'INTERNAL NOTES': { type: ['singleLineText', 'multilineText', 'richText'], operative: true },
   },
   subscribers: {
-    'SUPABASE ID': { type: 'singleLineText', primary: true },
-    'FIRST NAME': { type: 'singleLineText' },
-    'LAST NAME': { type: 'singleLineText' },
+    Name: { type: 'singleLineText', primary: true },
+    'SUPABASE ID': TEXT,
     EMAIL: { type: 'email' },
     'REGISTRATION DATE': DATE_TIME,
-    SOURCE: { type: 'singleLineText' },
-    'SOURCE FORM': SELECT(SOURCE_FORMS),
-    LANGUAGE: SELECT(['it', 'en']),
+    SOURCE: TEXT,
+    'SOURCE FORM': SELECT(['RAINFOREST RADAR']),
+    LANGUAGE: SELECT(['IT', 'EN']),
     'NEWSLETTER CONSENT': { type: 'checkbox' },
     'CONSENT DATE': DATE_TIME,
-    'CONSENT VERSION': { type: 'singleLineText' },
-    'PRIVACY VERSION': { type: 'singleLineText' },
+    'CONSENT VERSION': TEXT,
+    'PRIVACY VERSION': TEXT,
     'DOUBLE OPT-IN': { type: 'checkbox' },
     'DOUBLE OPT-IN CONFIRMATION DATE': DATE_TIME,
-    STATUS: SELECT(['PENDING', 'SUBSCRIBED', 'UNSUBSCRIBED', 'BLOCKED']),
-    'BREVO CONTACT ID': { type: 'singleLineText' },
+    'BREVO CONTACT ID': TEXT,
     'LAST BREVO SYNC': DATE_TIME,
   },
   unsubscribers: {
-    'SUPABASE ID': { type: 'singleLineText', primary: true },
-    'FIRST NAME': { type: 'singleLineText' },
-    'LAST NAME': { type: 'singleLineText' },
+    Name: { type: 'singleLineText', primary: true },
+    'SUPABASE ID': TEXT,
     EMAIL: { type: 'email' },
     'REGISTRATION DATE': DATE_TIME,
-    SOURCE: { type: 'singleLineText' },
-    'SOURCE FORM': SELECT(SOURCE_FORMS),
-    LANGUAGE: SELECT(['it', 'en']),
+    'SOURCE FORM': TEXT,
+    LANGUAGE: SELECT(['IT', 'EN']),
     'ORIGINAL CONSENT DATE': DATE_TIME,
-    'CONSENT VERSION': { type: 'singleLineText' },
-    'PRIVACY VERSION': { type: 'singleLineText' },
+    'CONSENT VERSION': TEXT,
+    'PRIVACY VERSION': TEXT,
     'UNSUBSCRIBE DATE': DATE_TIME,
-    'UNSUBSCRIBE CHANNEL': SELECT(['BREVO', 'WEBSITE', 'MANUAL']),
-    'UNSUBSCRIBE REASON': { type: 'multilineText' },
-    STATUS: SELECT(['UNSUBSCRIBED']),
-    'BREVO CONTACT ID': { type: 'singleLineText' },
-    'LAST BREVO SYNC': DATE_TIME,
+    'UNSUBSCRIBE CHANNEL': SELECT(['INTERNAL EMAIL LINK']),
+    'STATUS 2': SELECT(['UNSUBSCRIBED']),
+    'BREVO CONTACT ID': TEXT,
+    'LAST BREVO SYNC': TEXT,
   },
 };
 
@@ -375,8 +440,8 @@ export type SchemaRow = { table: string; field: string; fieldId: string | null; 
 /** The exact table names in the sync base (they are never renamed). */
 export const TABLE_NAMES = {
   userRequests: 'IRF - USERS REQUESTS',
-  subscribers: 'NEWSLETTER SUBSCRIBED USERS',
-  unsubscribers: 'NEWSLETTER UNSUBSCRIBED USERS',
+  subscribers: 'NEWSLETTER IRF SUBSCRIBED USERS',
+  unsubscribers: 'NEWSLETTER IRF UNSUBSCRIBED USERS',
 } as const;
 
 export async function listTables(cfg: AirtableConn): Promise<MetaTable[]> {

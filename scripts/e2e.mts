@@ -652,14 +652,15 @@ try {
   check(
     urRecs.length === 3 &&
       urRecs
-        .map((r) => r.fields.SOURCE)
+        .map((r) => r.fields['REQUEST SOURCE'])
         .sort()
-        .join() === ['DATABASE UPDATE REQUEST', 'EMBED MAP', 'MAP DOWNLOAD'].sort().join(),
-    `IRF - USERS REQUESTS: download + embed registrations and the update request synced, the copy event not (${urRecs.map((r) => r.fields.SOURCE).join(', ')})`,
+        .join() === ['DATABASE UPDATE REQUEST', 'EMBED MAP', 'DATABASE DOWNLOAD - FILTERED'].sort().join(),
+    `IRF - USERS REQUESTS: download + embed registrations and the update request synced, the copy event not (${urRecs.map((r) => r.fields['REQUEST SOURCE']).join(', ')})`,
   );
   check(
-    urRecs.every((r) => !('REVIEW STATUS' in r.fields) && !('STATUS' in r.fields) && !('INTERNAL NOTES' in r.fields)) &&
-      urRecs.find((r) => r.fields.SOURCE === 'DATABASE UPDATE REQUEST')?.fields['REQUEST TYPE (DATABASE UPDATE ONLY)'] === 'NEW',
+    urRecs.every((r) => ['REVIEW STATUS', 'Status', 'STATUS 2', 'INTERNAL NOTES'].every((f) => !(f in r.fields))) &&
+      urRecs.find((r) => r.fields['REQUEST SOURCE'] === 'DATABASE UPDATE REQUEST')?.fields['TYPE OF REQUEST'] === 'NEW PLAYER' &&
+      urRecs.filter((r) => r.fields['REQUEST SOURCE'] !== 'DATABASE UPDATE REQUEST').every((r) => !r.fields['TYPE OF REQUEST']),
     'IRF - USERS REQUESTS: operative fields never written; request type only on update requests',
   );
   check(
@@ -1220,10 +1221,11 @@ try {
   const ar = ext.airtable.records[RADAR.subs]![0];
   check(
     !!ar &&
-      Object.keys(ar.fields).length === 17 &&
+      Object.keys(ar.fields).length === 15 &&
+      !('STATUS 2' in ar.fields) &&
       ar.fields['DOUBLE OPT-IN'] === true &&
       ar.fields['BREVO CONTACT ID'] === String(r1?.brevo_contact_id),
-    `Airtable ISCRITTI: 17 typed fields (${ar ? Object.keys(ar.fields).length : 0})`,
+    `Airtable NEWSLETTER IRF SUBSCRIBED USERS: 15 typed fields (${ar ? Object.keys(ar.fields).length : 0})`,
   );
   await fetch(doi!.redirectionUrl, { redirect: 'manual' });
   check(
@@ -1243,7 +1245,7 @@ try {
   check(r2?.subscription_status === 'UNSUBSCRIBED' && r2?.unsubscribe_channel === 'BREVO', 'Supabase: UNSUBSCRIBED, channel BREVO');
   check(
     ext.airtable.records[RADAR.unsubs]!.length === 1 && ext.airtable.records[RADAR.subs]!.length === 0,
-    'Airtable: in DISISCRITTI, removed from ISCRITTI after verification',
+    'Airtable: in UNSUBSCRIBED USERS, removed from SUBSCRIBED USERS after verification',
   );
   await hookPost(ev, `Bearer ${RADAR.webhook}`);
   check(

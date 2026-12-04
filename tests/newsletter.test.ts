@@ -247,7 +247,7 @@ describe('dedicated form → Supabase PENDING → Brevo double opt-in', () => {
 });
 
 describe('confirmation → SUBSCRIBED → welcome (once) → Airtable ISCRITTI', () => {
-  it('confirms only after the click, sends the Italian welcome once, upserts the 17 typed fields', async () => {
+  it('confirms only after the click, sends the Italian welcome once, upserts the typed fields of NEWSLETTER IRF SUBSCRIBED USERS', async () => {
     const res = await subscribeAndConfirm();
     expect(res.status).toBe(303);
     expect(res.headers.get('location')).toBe('/it?newsletter=confirmed#newsletter');
@@ -265,8 +265,7 @@ describe('confirmation → SUBSCRIBED → welcome (once) → Airtable ISCRITTI',
     expect(Object.keys(rec.fields).sort()).toEqual(
       [
         'SUPABASE ID',
-        'FIRST NAME',
-        'LAST NAME',
+        'Name',
         'EMAIL',
         'REGISTRATION DATE',
         'SOURCE',
@@ -278,7 +277,6 @@ describe('confirmation → SUBSCRIBED → welcome (once) → Airtable ISCRITTI',
         'PRIVACY VERSION',
         'DOUBLE OPT-IN',
         'DOUBLE OPT-IN CONFIRMATION DATE',
-        'STATUS',
         'BREVO CONTACT ID',
         'LAST BREVO SYNC',
       ].sort(),
@@ -287,10 +285,12 @@ describe('confirmation → SUBSCRIBED → welcome (once) → Airtable ISCRITTI',
       'SUPABASE ID': sub().id,
       'NEWSLETTER CONSENT': true,
       'DOUBLE OPT-IN': true,
-      STATUS: 'SUBSCRIBED',
       'BREVO CONTACT ID': '1000',
-      LANGUAGE: 'it',
-      'SOURCE FORM': 'NEWSLETTER_SIGNUP',
+      LANGUAGE: 'IT',
+      'SOURCE FORM': 'RAINFOREST RADAR',
+      SOURCE: 'NEWSLETTER_SIGNUP',
+      EMAIL,
+      Name: 'Ada Radar',
     });
     expect(rec.fields['REGISTRATION DATE']).toMatch(/Z$/);
     expect(events()).toEqual(['CONSENT_GIVEN', 'DOI_REQUESTED', 'DOI_CLICKED', 'DOI_CONFIRMED', 'WELCOME_SENT']);
@@ -465,8 +465,9 @@ describe('unsubscription (Brevo webhook) → UNSUBSCRIBED → DISISCRITTI, then 
     const rec = ext.airtable.records[UNSUBS]![0]!;
     expect(rec.fields).toMatchObject({
       'SUPABASE ID': sub().id,
-      STATUS: 'UNSUBSCRIBED',
-      'UNSUBSCRIBE CHANNEL': 'BREVO',
+      'STATUS 2': 'UNSUBSCRIBED',
+      'UNSUBSCRIBE CHANNEL': 'INTERNAL EMAIL LINK',
+      EMAIL,
       'BREVO CONTACT ID': '1000',
       'UNSUBSCRIBE DATE': new Date(ts * 1000).toISOString(),
     });
@@ -664,10 +665,17 @@ describe('other forms, Airtable errors and retries, configuration, secrets', () 
     expect(ext.airtable.records[SUBS]).toEqual([]);
   });
 
-  it('the sync refuses the read-only Rainmakers OS base and its token', async () => {
-    process.env.AIRTABLE_BASE_ID = BASE;
+  it('the sync refuses the master table as a CRM table and the read-only data token', async () => {
+    process.env.AIRTABLE_BASE_ID = BASE; // shared base IRF: allowed
+    process.env.AIRTABLE_TABLE = SUBS; // …but never the master table
     await subscribeAndConfirm();
     expect(ext.airtable.requests).toEqual([]);
+    process.env.AIRTABLE_TABLE = 'tblMASTERTABLE001';
+    process.env.AIRTABLE_TOKEN = PAT; // the data token reused as write token: refused
+    await reconcileRoute.GET(new Request(`${ORIGIN}/api/newsletter/reconcile`, { headers: { authorization: `Bearer ${CRON}` } }));
+    expect(ext.airtable.requests).toEqual([]);
+    delete process.env.AIRTABLE_TOKEN;
+    delete process.env.AIRTABLE_TABLE;
     delete process.env.AIRTABLE_BASE_ID;
   });
 
