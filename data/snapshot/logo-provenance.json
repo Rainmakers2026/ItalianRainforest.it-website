@@ -1,0 +1,2201 @@
+{
+ "_about": "Origin of the curated player logos approved by the owner (names of the supplied files only). Not served.",
+ "batches": [
+  {
+   "source": "Loghi_RAINMAKERS_OS-ALL_senza_STARTUPS_webp.zip",
+   "approvedOn": "2026-12-04",
+   "logos": {
+    "irf_16888d94da2ada": {
+     "name": "2100 Ventures",
+     "file": "2100-VENTURES.webp",
+     "sha256": "80ca30caae296cfb18b6265b93554cc3d1859c800a88a859755c7a5bd08686e4",
+     "replaced": "/logos/players/cf82a2cd22e989e5.webp"
+    },
+    "irf_f21bbc84a80335": {
+     "name": "24Pr & Events",
+     "file": "24PR-EVENTS.webp",
+     "sha256": "f0828dd8b877015242710ae35cca8c36833ad587f1420bab748ecca18b444ad6",
+     "replaced": "/logos/players/143620828355009c.webp"
+    },
+    "irf_92f52f049f28a1": {
+     "name": "2i3T",
+     "file": "2I3T.webp",
+     "sha256": "74734ff7b3d8b4b61ea601b50ab09426dfb3907c3ba5d6283b799939ce657d34",
+     "replaced": "/logos/players/a57a3b926187c71c.webp"
+    },
+    "irf_8f1454df40901c": {
+     "name": "360 Capital",
+     "file": "360-CAPITAL.webp",
+     "sha256": "ba60aa1e16c64066363da3f38e389abc766f6e593883ed861c3f18ac17c3ea81",
+     "replaced": "/logos/players/80b8ec6c0e3e0469.webp"
+    },
+    "irf_76296ad511ee5c": {
+     "name": "3APTA",
+     "file": "3APTA.webp",
+     "sha256": "108834b955ed7d0b78822adfd12493dfa5adeef9879ac8ab28951437d6901464",
+     "replaced": "/logos/players/2dbd627aa940d26d.webp"
+    },
+    "irf_b875d2eb2d93f0": {
+     "name": "5SOCIAL",
+     "file": "5SOCIAL.webp",
+     "sha256": "07942d6ed30b95e9a276f97a17deb296fff02bed941427bd4e8d134491266ac6",
+     "replaced": "/logos/players/2ca0519799ae1063.webp"
+    },
+    "irf_654bf2c47fcacc": {
+     "name": "A-Road",
+     "file": "A-ROAD.webp",
+     "sha256": "a5adc4acba4cc96d2aa0e5a578dd2af41916bf3c5aeee94c9ffdbde3eafb8c1b",
+     "replaced": null
+    },
+    "irf_7a74816e7515a6": {
+     "name": "Accelera Hub",
+     "file": "ACCELERA-HUB.webp",
+     "sha256": "40298f2615e679d641821fc539eeb0b445ee2c2b6a76935c6b7fd49202f5c7f0",
+     "replaced": "/logos/players/89e3934eeddeaf14.webp"
+    },
+    "irf_efcfabcc4b84fb": {
+     "name": "Acme Lab",
+     "file": "ACME-LAB.webp",
+     "sha256": "eedad2d524dcd6ffbefcff9b3ad14e6bb124c12e34511065737a89e72e76d6c6",
+     "replaced": "/logos/players/7997ac92a2cab531.webp"
+    },
+    "irf_e3d08ee7dddc3a": {
+     "name": "Activant",
+     "file": "ACTIVANT.webp",
+     "sha256": "14c91fbf3b058590ab69937e6aa2810331602a1e004bc49158d8cb95e4be6638",
+     "replaced": "/logos/players/c08216898550251b.webp"
+    },
+    "irf_16a31280134035": {
+     "name": "ADR Ventures",
+     "file": "ADR-VENTURES.webp",
+     "sha256": "89bc8cd8d82dcca4889e7962574d5ef530764001854fbb2dd04403fdddeec84b",
+     "replaced": "/logos/players/8533b158d4d7d7b2.webp"
+    },
+    "irf_01324f5cde3499": {
+     "name": "AHK",
+     "file": "AHK.webp",
+     "sha256": "fe5cede9be1385a745f44a75a7e100101f72a07c6feaae65c5cf274ea8ac2fc5",
+     "replaced": "/logos/players/49f926623223710d.webp"
+    },
+    "irf_7d4016c69511dc": {
+     "name": "Aifti - Associazione Imprenditori e Fondatori Tecnologici Italiani",
+     "file": "AIFTI-ASSOCIAZIONE-IMPRENDITORI-E-FONDATORI-TECNOLOGICI-ITALIANI.webp",
+     "sha256": "2ae72da69ffdfed467dff130028c37cdee6404f49fa137bdd96de832e2fc63fb",
+     "replaced": "/logos/players/ade63bc629361076.webp"
+    },
+    "irf_8c8e79770bc442": {
+     "name": "Ala 34",
+     "file": "ALA-34.webp",
+     "sha256": "08428179f661d1b59a2e8eaf7e1795e5e5920138602eafae3478bb5d1a0c19c2",
+     "replaced": "/logos/players/e2a8e4e159a6af0b.webp"
+    },
+    "irf_e7eea553afc61e": {
+     "name": "Alkemia SGR S.p.A.",
+     "file": "ALKEMIA-SGR-S-P-A.webp",
+     "sha256": "012f654a9acef24a17c85354f6d4a3fb73292e3dbd803e828e7a60bed9f948f6",
+     "replaced": "/logos/players/baa90b72e8e761c6.webp"
+    },
+    "irf_a869213b165823": {
+     "name": "AlmaCube",
+     "file": "ALMACUBE.webp",
+     "sha256": "0b0c8042d1a59182683f14fe34546e81dfa48a49c04ac3217935a1b5f8eade32",
+     "replaced": "/logos/players/88bb7121ecffcf16.webp"
+    },
+    "irf_41107166981a00": {
+     "name": "Alter Equity 3P III - CO - Invest Italy",
+     "file": "ALTER-EQUITY-3P-III-CO-INVEST-ITALY.webp",
+     "sha256": "32dd9253a448ad54bca4f33b0ca5faea578b3182eb43f2ae9515526a6b355c14",
+     "replaced": "/logos/players/c1c71325eb870ed4.webp"
+    },
+    "irf_c4c2efa3d08612": {
+     "name": "Alto Adige Innovazione",
+     "file": "ALTO-ADIGE-INNOVAZIONE.webp",
+     "sha256": "c3861e1e7141af79bc17f7822005570545520068acc21406dda35d38e7d3e60c",
+     "replaced": "/logos/players/8c6d2d7a94c2caa1.webp"
+    },
+    "irf_238af8c4051e00": {
+     "name": "Angel Capital Management",
+     "file": "ANGEL-CAPITAL-MANAGEMENT.webp",
+     "sha256": "93690ad3ae4b2357624b26e6e2191ebf0e7b4939a124cb7f5aadb0630af257c2",
+     "replaced": "/logos/players/4b043c8d67c9f2b3.webp"
+    },
+    "irf_00c8fc21f60694": {
+     "name": "Angelini Ventures",
+     "file": "ANGELINI-VENTURES.webp",
+     "sha256": "3c6cd73175e5ec6047de66d7647572a1593d7ce197fefaf5549baca63cc04c2c",
+     "replaced": "/logos/players/c028fa0967f6928c.webp"
+    },
+    "irf_03e2f471a0525c": {
+     "name": "Angels 4 Impact",
+     "file": "ANGELS-4-IMPACT.webp",
+     "sha256": "564a403e6001af9b571059b2118f0e9ebd4983be4c15eeb0290fbd7520ebcb8f",
+     "replaced": "/logos/players/ce58cf6593b0aff7.webp"
+    },
+    "irf_3550e82d69571c": {
+     "name": "Angels for Women (A4W)",
+     "file": "ANGELS-FOR-WOMEN-A4W.webp",
+     "sha256": "da61b5890aee09ccfb2036629d74481a2adacc545b35df085300f3faa1ee0eec",
+     "replaced": "/logos/players/84d518bf9e4e639b.webp"
+    },
+    "irf_79baebc94320af": {
+     "name": "Annapurna Ventures",
+     "file": "ANNAPURNA-VENTURES.webp",
+     "sha256": "3809da4b720e5ea871b9d87b3ac3984f6b52ae4e7755e8639f675dd496972828",
+     "replaced": "/logos/players/336ef43430c95591.webp"
+    },
+    "irf_4049ed9e03c4cd": {
+     "name": "Antifragile",
+     "file": "ANTIFRAGILE.webp",
+     "sha256": "0c39415c48fa628205bda6e9b8a5a11697874d82ba11a8aff153d6b777308192",
+     "replaced": "/logos/players/5183d2ae8f5f7faf.webp"
+    },
+    "irf_77c358ebf7afdd": {
+     "name": "AQ TAX",
+     "file": "AQ-TAX.webp",
+     "sha256": "d9cc289ffe0368a4309330530d015b62675d065e591b093cfe54247ab7c291b7",
+     "replaced": "/logos/players/f5399f73ac3d62fb.webp"
+    },
+    "irf_775e9f944188a7": {
+     "name": "Arduino",
+     "file": "ARDUINO.webp",
+     "sha256": "c11551bb6b8c48286c45badd0f06b276ce6842f26602ec62708f5fae9a7f2d5b",
+     "replaced": null
+    },
+    "irf_ccf339d98b16fe": {
+     "name": "Assintel",
+     "file": "ASSINTEL.webp",
+     "sha256": "82601c2c648f7c241495bdb5dd008b346a52f5126370b214114b9d7449e2279c",
+     "replaced": "/logos/players/f2c36c3256c7473b.webp"
+    },
+    "irf_964cef337ed177": {
+     "name": "Assolombarda",
+     "file": "ASSOLOMBARDA.webp",
+     "sha256": "315c036ad80525d3829c43646edfee6f4641e340c0f49e5939b57e2eb71acb09",
+     "replaced": "/logos/players/50bbd3bd96c97d20.webp"
+    },
+    "irf_45b1e55564a820": {
+     "name": "Assosoftware",
+     "file": "ASSOSOFTWARE.webp",
+     "sha256": "b995549cef8ebef36e58d50b069ee7ce9dbcb0d0feb116b12d97fa015b0617de",
+     "replaced": "/logos/players/6db7f0cde300242e.webp"
+    },
+    "irf_df7d4a2d9e717a": {
+     "name": "Atempo Growth II",
+     "file": "ATEMPO-GROWTH-II.webp",
+     "sha256": "dc6fc9abb25ebe4d43d1b55638fb561e0f8f71283d755254a6b95b0cb5ff4a7c",
+     "replaced": null
+    },
+    "irf_99a2ac41d64f86": {
+     "name": "Axon",
+     "file": "AXON.webp",
+     "sha256": "29e71dc54a2982e39c960c1b3aa255c3d70b6975038983041e005e63bb4e6c9c",
+     "replaced": "/logos/players/53274fd3f9d4ff45.webp"
+    },
+    "irf_dcf36169ef457c": {
+     "name": "Azimut Libera Impresa",
+     "file": "AZIMUT-LIBERA-IMPRESA.webp",
+     "sha256": "0617eb0dff08611947c2abd4c322ab7cae45dafab9590c2bf75d9b182b798db5",
+     "replaced": "/logos/players/14a8cf6770be8026.webp"
+    },
+    "irf_4a06f0f8014cfe": {
+     "name": "B Heroes",
+     "file": "B-HEROES.webp",
+     "sha256": "d5c25346cd51879386d44ad763df38a1791ac277d203bf7ae17bf3ab0e965146",
+     "replaced": "/logos/players/15dbeb32c41f2973.webp"
+    },
+    "irf_7385ab6e8ad24e": {
+     "name": "Baby VC",
+     "file": "BABY-VC.webp",
+     "sha256": "42c35ae1aeb31c2daad156f6f0253ecd8d52c4a04928a4bb05a5adc7a6a8b6e6",
+     "replaced": null
+    },
+    "irf_d66872563f4f4f": {
+     "name": "Basilicata Creativa",
+     "file": "BASILICATA-CREATIVA.webp",
+     "sha256": "244f99417467a9cecc5edf16b4c5521a425125b75e26292845d016d56cd263c1",
+     "replaced": "/logos/players/c4415951a1d79e4b.webp"
+    },
+    "irf_9875e01d42985c": {
+     "name": "Bergamo Sviluppo - Azienda Speciale della Camera di Commercio di Bergamo",
+     "file": "BERGAMO-SVILUPPO-AZIENDA-SPECIALE-DELLA-CAMERA-DI-COMMERCIO-DI-BERGAMO.webp",
+     "sha256": "c814ddb28b59454051e579782efbfbd7fca580249ab3ace007126e9ba35eebc8",
+     "replaced": "/logos/players/7d01d963c505674b.webp"
+    },
+    "irf_536c425c1ed223": {
+     "name": "Bi-Rex Competence Center",
+     "file": "BI-REX-COMPETENCE-CENTER.webp",
+     "sha256": "7d669598570d2721f990259130b5724363e0e2e837df8c5e0bf44088a6338f6a",
+     "replaced": "/logos/players/b3f32b906a8b418f.webp"
+    },
+    "irf_9db14a2cca6af1": {
+     "name": "BIC Città della Scienza",
+     "file": "BIC-CITT-DELLA-SCIENZA.webp",
+     "sha256": "7430ea65bd65f62de0df43c5b45317814b0e78dff19aac2c221b5e66c5d6b847",
+     "replaced": "/logos/players/17cb5c8e4b7639a4.webp"
+    },
+    "irf_510e18f938af7e": {
+     "name": "BIC Sicilia",
+     "file": "BIC-SICILIA.webp",
+     "sha256": "a9c3a4d4aadb50caf0504285f511160b0d94ed6c8034f2655b5ca7065b87b17f",
+     "replaced": null
+    },
+    "irf_a6184497e300c6": {
+     "name": "Blum",
+     "file": "BLUM.webp",
+     "sha256": "658cfe0ef04b8862910d662c434a62e700ace8c62551fc3e95bc26e9bb9f9ac9",
+     "replaced": "/logos/players/2345270c36515370.webp"
+    },
+    "irf_bc9c15bdb7f9ed": {
+     "name": "Bocconi - MSC Innovation, Technology and Entrepreneurship (intent)",
+     "file": "BOCCONI-MSC-INNOVATION-TECHNOLOGY-AND-ENTREPRENEURSHIP-INTENT.webp",
+     "sha256": "71c32880e8a3d6b672f7b6b6ecb3b57cd4898a6ff77582df462052b611edf112",
+     "replaced": "/logos/players/c30c3b7101035d52.webp"
+    },
+    "irf_1eaeacbe58d9eb": {
+     "name": "Bper Banca - Startup e Open Innovation",
+     "file": "BPER-BANCA-STARTUP-E-OPEN-INNOVATION.webp",
+     "sha256": "818dbd7b917b96453c8f3dc0174b475c7e3665b7235ddd3c0f563eb6d6b817e7",
+     "replaced": "/logos/players/08a11d3a888b50fa.webp"
+    },
+    "irf_ee4552d95c0b69": {
+     "name": "Business Angels Europe",
+     "file": "BUSINESS-ANGELS-EUROPE.webp",
+     "sha256": "40a78307d14594fedf37d860e58474acf6467a2e35eae0ed76f1cb08aa5ca053",
+     "replaced": "/logos/players/0deff4996997b154.webp"
+    },
+    "irf_c3c60f0266be85": {
+     "name": "CA Technologies",
+     "file": "CA-TECHNOLOGIES.webp",
+     "sha256": "3ea36ef137ed1c8cf039eee91af1487e52611c90ca0b95ae07eb03c95403dcc9",
+     "replaced": "/logos/players/912203cece8b76bb.webp"
+    },
+    "irf_c31c1d8226dc03": {
+     "name": "CALPARK",
+     "file": "CALPARK.webp",
+     "sha256": "1e350c1d19529b092656c6ffdb50f9772cd7299c9d479034f8f9b12e746a932a",
+     "replaced": "/logos/players/85af22d5236615c0.webp"
+    },
+    "irf_1bc6122d994bb6": {
+     "name": "Campus Coworking Milano",
+     "file": "CAMPUS-COWORKING-MILANO.webp",
+     "sha256": "aeef954484d5394b3d3ab25e4b36ab4f1820cc1381b4eeeebf61c95ad12ccd23",
+     "replaced": "/logos/players/99bc74f999ef4a14.webp"
+    },
+    "irf_ee7112e01bdf6c": {
+     "name": "Cariplo Factory",
+     "file": "CARIPLO-FACTORY.webp",
+     "sha256": "b9d0f3b77e6c26e2a2af253833059170099c45569faa146eca152488101cd26c",
+     "replaced": "/logos/players/8fc0b7513136d41f.webp"
+    },
+    "irf_b1aa7075a279b3": {
+     "name": "Catania Crea Impresa (open Innovation HUB Sicilia)",
+     "file": "CATANIA-CREA-IMPRESA-OPEN-INNOVATION-HUB-SICILIA.webp",
+     "sha256": "8848f007464c5bdb7ac3866ad85fb6e6a38a00a55d32038fb30d9fd6db475154",
+     "replaced": "/logos/players/bef965661dea2d88.webp"
+    },
+    "irf_7b1ca17347575d": {
+     "name": "Cavok",
+     "file": "CAVOK.webp",
+     "sha256": "08ac297d03ea900d0c87d0980f155044c286a8bcbb754a08ad3724529269834a",
+     "replaced": "/logos/players/cd5f16287a8e19e0.webp"
+    },
+    "irf_bcf07f8470ce3e": {
+     "name": "Cdi Labs",
+     "file": "CDI-LABS.webp",
+     "sha256": "359a12799bc71f8f12c9f148140771a6d1847390ef06362ab409b8884eba6eb7",
+     "replaced": null
+    },
+    "irf_be67d29baa7587": {
+     "name": "Cenciarini & Co. - CenCo Venture - CenCo Finance",
+     "file": "CENCIARINI-CO-CENCO-VENTURE-CENCO-FINANCE.webp",
+     "sha256": "623d8d41833ea5d9344cbe59c31750a6ea07f16decc8f4438f7f89e375a5e4a5",
+     "replaced": "/logos/players/d7e4fe3675e358f9.webp"
+    },
+    "irf_73fcc46cf36b34": {
+     "name": "Cesena Lab",
+     "file": "CESENA-LAB.webp",
+     "sha256": "be7499e362e123c0fbc6950c9a2c084041c841c60d70f9854643ee8e48af25e8",
+     "replaced": "/logos/players/1179e402a8165307.webp"
+    },
+    "irf_0491fb5856633c": {
+     "name": "Cetma - Centro di Ricerca e Trasferimento Tecnologico (edih Dihsme)",
+     "file": "CETMA-CENTRO-DI-RICERCA-E-TRASFERIMENTO-TECNOLOGICO-EDIH-DIHSME.webp",
+     "sha256": "78e7801f5bac754a34c1913d43932be092b6c20cad7438d9215725ffb19b2372",
+     "replaced": "/logos/players/542cd2da5385323d.webp"
+    },
+    "irf_1788fe5256e9b4": {
+     "name": "Changes Coworking",
+     "file": "CHANGES-COWORKING.webp",
+     "sha256": "5571e40e288a4550b9c6097cf19a171bba3e78c58478f923ffbf0eb879ae4816",
+     "replaced": null
+    },
+    "irf_2080f8ce81629c": {
+     "name": "Chausson Partners",
+     "file": "CHAUSSON-PARTNERS.webp",
+     "sha256": "c236986ddf13dcd8e6909aa42da228e1ca02c4ec5e65b450a80b08de6f1321b3",
+     "replaced": null
+    },
+    "irf_68779406cd8fba": {
+     "name": "Cherry BAY Capital",
+     "file": "CHERRY-BAY-CAPITAL.webp",
+     "sha256": "e6043b0c6b6ecd73b5297e704b728c0916fbe56cfee2d3570c4aa27f2ceefe7d",
+     "replaced": "/logos/players/b338e5a3efb8ed10.webp"
+    },
+    "irf_e144dcd639c474": {
+     "name": "Chiesi venture",
+     "file": "CHIESI-VENTURE.webp",
+     "sha256": "e2095a650d066dfbb8f57ef4a1ab4fb7590c4b72af2f27cd158ce77ab2e54d7a",
+     "replaced": "/logos/players/1dd1ffffd53396b4.webp"
+    },
+    "irf_bc8977b3ab459d": {
+     "name": "Ciceroom",
+     "file": "CICEROOM.webp",
+     "sha256": "8c72836539994889099bc953c20c17d92a29d58e7dee424f7d9059880d8eca3b",
+     "replaced": "/logos/players/0ccaee43fd1cd735.webp"
+    },
+    "irf_3b1670c45b2471": {
+     "name": "Cira - Centro Italiano Ricerche Aerospaziali",
+     "file": "CIRA-CENTRO-ITALIANO-RICERCHE-AEROSPAZIALI.webp",
+     "sha256": "1008e4ed88d38ead592b8a85532e4455f49bc22f3820040198694a9f18f45d8f",
+     "replaced": "/logos/players/0fec89e0e6160637.webp"
+    },
+    "irf_9753936be5dfc0": {
+     "name": "Cleantech for Italy",
+     "file": "CLEANTECH-FOR-ITALY.webp",
+     "sha256": "643806e378b037668dbcb9c011c580dc5ebb98e00194fa970be652d40196f797",
+     "replaced": "/logos/players/b63357ee3762c108.webp"
+    },
+    "irf_6db9eed9779207": {
+     "name": "Climate-KIC",
+     "file": "CLIMATE-KIC.webp",
+     "sha256": "c1914427e5bdb42ec19ce7f17990dafcac54a452388937891aed139049e75607",
+     "replaced": "/logos/players/34aa32d4144be927.webp"
+    },
+    "irf_c603e30452246a": {
+     "name": "CLN Group",
+     "file": "CLN-GROUP.webp",
+     "sha256": "2c22f9427570ad53358180ae5e98cafadf41bc49c71707341c47bebe4e1a3b9e",
+     "replaced": "/logos/players/f495f341927c0376.webp"
+    },
+    "irf_78f2eabd481076": {
+     "name": "Club Acceleratori",
+     "file": "CLUB-ACCELERATORI.webp",
+     "sha256": "96bf7a4077df5bc67398bd62f4ce8bdc657b32ce2634dce0fb37720faa760d66",
+     "replaced": "/logos/players/ac943c9f69240d47.webp"
+    },
+    "irf_89c7d3c12d886a": {
+     "name": "ClubDealOnline",
+     "file": "CLUBDEALONLINE.webp",
+     "sha256": "8e84829ff98dbf0af5512aa96ce4fa2c62cbb813018c62b28815bd788245a5b5",
+     "replaced": "/logos/players/474002453579b513.webp"
+    },
+    "irf_8677c6d8cddebb": {
+     "name": "CNA - Confederazione Nazionale Dell'Artigianato e della Piccola e Media Impresa",
+     "file": "CNA-CONFEDERAZIONE-NAZIONALE-DELL-ARTIGIANATO-E-DELLA-PICCOLA-E-MEDIA-IMPRESA.webp",
+     "sha256": "6dd1fd4353195084328abe98d5065ead67cf79405cb03870f5fdcbea6882eac7",
+     "replaced": "/logos/players/7fa1371be8ab1e2c.webp"
+    },
+    "irf_98f2f59855fabb": {
+     "name": "CNA Giovani Imprenditori Pavia",
+     "file": "CNA-GIOVANI-IMPRENDITORI-PAVIA.webp",
+     "sha256": "c61175c05e95c784ebc2f8b5eb6290db77966ee856c1147d1b99207a7f523b9d",
+     "replaced": null
+    },
+    "irf_2046d824313691": {
+     "name": "Coastercowo",
+     "file": "COASTERCOWO.webp",
+     "sha256": "e754f1cad42c0f4b022b829b74e658f7fe150ca6e78d9e8c794d5169a12e3f79",
+     "replaced": "/logos/players/f342c744f10dbe66.webp"
+    },
+    "irf_91fc8f12d8621e": {
+     "name": "Cobox",
+     "file": "COBOX.webp",
+     "sha256": "d92d07db6c4e68cc1c434c94223aa5904cc1c30a5ccf05c5be7724d6b74883b9",
+     "replaced": "/logos/players/d410110363cb266b.webp"
+    },
+    "irf_1e8626dc07c75d": {
+     "name": "Codemotion",
+     "file": "CODEMOTION.webp",
+     "sha256": "447171368f4d428b33e6858b32e75b771ab75cbf39ff9896d9ee87dba336a9e2",
+     "replaced": "/logos/players/b6d210d5bec87540.webp"
+    },
+    "irf_4dbf1b0aa8267c": {
+     "name": "Colabora Ravenna",
+     "file": "COLABORA-RAVENNA.webp",
+     "sha256": "cf1c746b2f30a95854dd9843279ebbb4468226a0d4be14fd3be1bac91c5d7d6f",
+     "replaced": null
+    },
+    "irf_9ee1d5becae5fb": {
+     "name": "Consulting/34",
+     "file": "CONSULTING-34.webp",
+     "sha256": "d62931d1249d50ac681d1b0a9d7682d4a005f1b49add374a5e64c3e9db7de3f0",
+     "replaced": "/logos/players/f78f855e736bdbbc.webp"
+    },
+    "irf_8cbe53b188c3c1": {
+     "name": "Contamination LAB Catania (c-Lab Unict)",
+     "file": "CONTAMINATION-LAB-CATANIA-C-LAB-UNICT.webp",
+     "sha256": "6c20188763ae1c6e843f6c451ead2462030a57a2b8c5a1711fe6331a54a42f32",
+     "replaced": "/logos/players/f6dfdd1b3b759f94.webp"
+    },
+    "irf_ee0a7f8bbf2ba2": {
+     "name": "Contamination LAB Padova (c_lab Padova)",
+     "file": "CONTAMINATION-LAB-PADOVA-C-LAB-PADOVA.webp",
+     "sha256": "5039121c8cb5fee2469d5282b2e9a1877b43b163062fff2c84334e43ab8a7b07",
+     "replaced": "/logos/players/91c661978d7013bd.webp"
+    },
+    "irf_5bc7b5779d770c": {
+     "name": "Corcom",
+     "file": "CORCOM.webp",
+     "sha256": "84f8c33343ad09c2022aaa5602780adc69c0fc2c5f3c72bc4ec208c5b45f323b",
+     "replaced": null
+    },
+    "irf_0f3a9d3198e577": {
+     "name": "Coreangels Climate",
+     "file": "COREANGELS-CLIMATE.webp",
+     "sha256": "a981bdbe9d33ddf05d8a27e305d323716efd616a295007becb370a0f2b10324a",
+     "replaced": null
+    },
+    "irf_96799b3f2dcc08": {
+     "name": "Coworking Ancona",
+     "file": "COWORKING-ANCONA.webp",
+     "sha256": "dd7bf1103ac150e3f8e5da14264d43fb558caa547f1ff81ad960abdebc5d47eb",
+     "replaced": "/logos/players/3af9946debfe0d1c.webp"
+    },
+    "irf_0226897c0b1039": {
+     "name": "Coworking LAB",
+     "file": "COWORKING-LAB.webp",
+     "sha256": "05c8649f9ca1eb196ed7e9447ba503bf7d9affe86e224dd1ea7e1ce019f26a43",
+     "replaced": "/logos/players/74fe96ae47ad4424.webp"
+    },
+    "irf_c193d79965e128": {
+     "name": "Coworking Login",
+     "file": "COWORKING-LOGIN.webp",
+     "sha256": "76dc5eb37564107e41b0f2ba1b682c0a17aced8f52b83107c5a4a487f6d18f8f",
+     "replaced": "/logos/players/556f491513beea4e.webp"
+    },
+    "irf_df90e9363b80b2": {
+     "name": "Criet - Centro di Ricerca Interuniversitario in Economia del Territorio",
+     "file": "CRIET-CENTRO-DI-RICERCA-INTERUNIVERSITARIO-IN-ECONOMIA-DEL-TERRITORIO.webp",
+     "sha256": "196447acfe9b1e2fb6fccf2db3cf5ce0f4a4b2676ae423b35cae65456bb7f507",
+     "replaced": "/logos/players/5ba434bdf7c6202f.webp"
+    },
+    "irf_74a724f65a42c3": {
+     "name": "Crowdcube",
+     "file": "CROWDCUBE.webp",
+     "sha256": "ca7309cc89c4d3c14c4abd650d1e5ac9fa0fcea409d1d11e15db227dc62f9e0a",
+     "replaced": null
+    },
+    "irf_f01bbed0cb0e49": {
+     "name": "Crowdfundme",
+     "file": "CROWDFUNDME.webp",
+     "sha256": "262850eb63bc723387d954189b5eeda30d5f681f0fe31414ffeb3c2b9448fb19",
+     "replaced": "/logos/players/73458f8d49dbb1f6.webp"
+    },
+    "irf_234d3d0b8973c5": {
+     "name": "Crowdinvest",
+     "file": "CROWDINVEST.webp",
+     "sha256": "f27f7bcc64d04b7a0f17aec386b30a202328003f848ff2db6f84808916556398",
+     "replaced": null
+    },
+    "irf_14b9d68a19346f": {
+     "name": "Cubact - Incubatore Universitario D'Impresa di Sassari",
+     "file": "CUBACT-INCUBATORE-UNIVERSITARIO-D-IMPRESA-DI-SASSARI.webp",
+     "sha256": "bcaf2b1098fa62f10d20abc29545f2904641c5c5fd584e9654bbb5c0d3946e2f",
+     "replaced": null
+    },
+    "irf_32555fff101011": {
+     "name": "Cube Labs",
+     "file": "CUBE-LABS.webp",
+     "sha256": "4b86ed61c6c3b5a054040f1b77dc8930eae8a06c69cb7c74bff0463493d1e8d1",
+     "replaced": "/logos/players/e4a69a52d45f74ea.webp"
+    },
+    "irf_14e51a4c8ec0b3": {
+     "name": "CVC",
+     "file": "CVC.webp",
+     "sha256": "4e198958bf4773789dd02de8b6b0e6ccadf0f342d43b06c01e5eab3074081f71",
+     "replaced": "/logos/players/ae299fa9b6fc7ae6.webp"
+    },
+    "irf_cb7eb316eccbdd": {
+     "name": "Cyber Security Italy Foundation",
+     "file": "CYBER-SECURITY-ITALY-FOUNDATION.webp",
+     "sha256": "b159e855cbc3d058d61e03b92be7fb4842f79ace86b86e5ba0d2bc5df99cd72d",
+     "replaced": null
+    },
+    "irf_d5c55476bcf6f2": {
+     "name": "Cybersicurezza Summit (angi)",
+     "file": "CYBERSICUREZZA-SUMMIT-ANGI.webp",
+     "sha256": "f2d168061e4a35477fb0d22eb2af32804f5a7d65d1c65f93bc7001c7a94eeaca",
+     "replaced": null
+    },
+    "irf_3b41fe5bca7115": {
+     "name": "Deep Ocean Capital SGR (deep Blue Ventures)",
+     "file": "DEEP-OCEAN-CAPITAL-SGR-DEEP-BLUE-VENTURES.webp",
+     "sha256": "e0dbdf7652b0c85abd5070352ddde235741a928f7f72f053acb655bdd9f36781",
+     "replaced": "/logos/players/18e32d28ed4a694b.webp"
+    },
+    "irf_d3c130e16962eb": {
+     "name": "Deutsche Bank Italia - Plafond Startup Incubatori",
+     "file": "DEUTSCHE-BANK-ITALIA-PLAFOND-STARTUP-INCUBATORI.webp",
+     "sha256": "d0ec3647dea327939b67f425a09403972a9f5e4c9ada8d6c1d8e44c8e11ea8e9",
+     "replaced": "/logos/players/a2f18126394d78c7.webp"
+    },
+    "irf_1a3e74e0b4b78d": {
+     "name": "Digital Hub",
+     "file": "DIGITAL-HUB.webp",
+     "sha256": "8c5418f1c90bfb941754d1bb963d515a5d5cfb2657cb82a300b08eb72997e837",
+     "replaced": "/logos/players/b563c312cf70d85f.webp"
+    },
+    "irf_78022b26fb8dcc": {
+     "name": "Digital360",
+     "file": "DIGITAL360.webp",
+     "sha256": "5d341cf5a9fbe30d3af9304905d6d47245a508c894ffca0f61686855348b1571",
+     "replaced": "/logos/players/07acd135ab599b36.webp"
+    },
+    "irf_d32c40e77db7a3": {
+     "name": "Dominospace",
+     "file": "DOMINOSPACE.webp",
+     "sha256": "e3f46d4f70f6063b7360abd08ee8a900a5a6d7900395fb9365f6625b12ed0e73",
+     "replaced": "/logos/players/15f281fa263d0eca.webp"
+    },
+    "irf_31032110b94441": {
+     "name": "Dottori.it",
+     "file": "DOTTORI-IT.webp",
+     "sha256": "7ab1164f203ce0efb4e91bfcdb13db6ddc8a0889aaa7a1d10a081bc87ad85e60",
+     "replaced": "/logos/players/be317aa2336ce3d5.webp"
+    },
+    "irf_4f07c2ca9faf02": {
+     "name": "Earlybird Venture Capital",
+     "file": "EARLYBIRD-VENTURE-CAPITAL.webp",
+     "sha256": "75a25963782d780f1bf2efbfd93e8371da455af83d633daacbda4d6e49cf5979",
+     "replaced": null
+    },
+    "irf_10fed945e9de84": {
+     "name": "EBN",
+     "file": "EBN.webp",
+     "sha256": "0fad2a89b71c01794203c90c2dacfea845dad49c4804b6337fc9bafdf4b6fbbb",
+     "replaced": "/logos/players/6c78ad5c0fc332cd.webp"
+    },
+    "irf_42921ea5c6d9c8": {
+     "name": "Ecosistema Samothrace",
+     "file": "ECOSISTEMA-SAMOTHRACE.webp",
+     "sha256": "036e21c8e65e55a0330fbd91ed84fb793aa76b46650862d06da1a99199f069c9",
+     "replaced": null
+    },
+    "irf_e2ab93a63b5af0": {
+     "name": "Eden Ventures",
+     "file": "EDEN-VENTURES.webp",
+     "sha256": "fd70068905a8064de922f78a16d41b5dce71f8b8147a33c02d25ffb6cee516da",
+     "replaced": "/logos/players/f77c90baaee4d962.webp"
+    },
+    "irf_61a744de50998d": {
+     "name": "Edizioni ESTE",
+     "file": "EDIZIONI-ESTE.webp",
+     "sha256": "0f0c3198d77419f4b3f697566ed7dc3f4b4fb3ce239dbe8154120e7f3f68e998",
+     "replaced": "/logos/players/cd2b7707d150c18b.webp"
+    },
+    "irf_3e988b035114fe": {
+     "name": "Efficiens Venture Studio",
+     "file": "EFFICIENS-VENTURE-STUDIO.webp",
+     "sha256": "375d94b4ff51a8c1289ade168fefd7e71dae9f60694d73e9c9feb2c50986219c",
+     "replaced": "/logos/players/b5bad4d24806f3eb.webp"
+    },
+    "irf_dfa70f42d869f9": {
+     "name": "Elevator Innovation HUB",
+     "file": "ELEVATOR-INNOVATION-HUB.webp",
+     "sha256": "e9a755ee0865a364844da9a2e9494e446443567ac47a680ccb4e204deb773914",
+     "replaced": "/logos/players/37bffdd35573876d.webp"
+    },
+    "irf_0909527484f86a": {
+     "name": "Emil Banca / MUG",
+     "file": "EMIL-BANCA-MUG.webp",
+     "sha256": "d4bda4fd5bb2d7d0db3f365d35c1900ae6b88f864089a55c389f0b4a65a3f57d",
+     "replaced": "/logos/players/d2db70eea9be58ba.webp"
+    },
+    "irf_9a938e51fb5fec": {
+     "name": "Enerfip",
+     "file": "ENERFIP.webp",
+     "sha256": "d61bda32ca41e0ee6262d6d961ceaff3d931b7d0e3daec2a62fc1e1ab6b3097a",
+     "replaced": "/logos/players/ab97b143c3c8c0f3.webp"
+    },
+    "irf_3c570030d51c0a": {
+     "name": "Enter Academy",
+     "file": "ENTER-ACADEMY.webp",
+     "sha256": "97998378eeb2be0e15b2161c6f3b0d84815b9e9277d93615ce07f6321f7c7687",
+     "replaced": "/logos/players/6f4163bfa3eeacf0.webp"
+    },
+    "irf_6bdedbaff3d9a9": {
+     "name": "Entopan Innovation",
+     "file": "ENTOPAN-INNOVATION.webp",
+     "sha256": "0408b70b76daf804753fb44b94d92f93a1aaee80bb62c590e54d2abacec99e9d",
+     "replaced": "/logos/players/fa573d4f23e890b1.webp"
+    },
+    "irf_7bdc3b0e277241": {
+     "name": "Eppela",
+     "file": "EPPELA.webp",
+     "sha256": "9a3a4b2f5760f16a430edec359046f81582654a0b8dbea6335bfbc3fbc02ed51",
+     "replaced": null
+    },
+    "irf_cf83bd7376a606": {
+     "name": "ER2DIGIT",
+     "file": "ER2DIGIT.webp",
+     "sha256": "23be441832ab2f3a3a786271cf479d19613e5191504ea1a9d418b5842b46a048",
+     "replaced": null
+    },
+    "irf_a0ea69cc96961a": {
+     "name": "Ethmilan",
+     "file": "ETHMILAN.webp",
+     "sha256": "6eadefc8c23005015f2ceb7ff70df9291a06106200ceeaf8e0463985523f0b61",
+     "replaced": "/logos/players/4c80f6062bc6b35d.webp"
+    },
+    "irf_f4afeb698ce0a1": {
+     "name": "Eurazeo",
+     "file": "EURAZEO.webp",
+     "sha256": "c438afee47286c9283752ad50302ce3cf48ec6bf2959ea52c99dd04186fcbbb3",
+     "replaced": "/logos/players/085dadef49dd0c5a.webp"
+    },
+    "irf_f65a43cc4d9870": {
+     "name": "Exegesis",
+     "file": "EXEGESIS.webp",
+     "sha256": "3373fae6e1567914aac34bd58727516c01989ed9218be089fe7e93a225c2950c",
+     "replaced": null
+    },
+    "irf_17ac0b985dd0c7": {
+     "name": "Extend Biotech TT Hub",
+     "file": "EXTEND-BIOTECH-TT-HUB.webp",
+     "sha256": "e580269b50c8ddc405900feb1d80bc5d63eeb948d1f86ed43ccea337ba2a1591",
+     "replaced": "/logos/players/c3aac4929f9061fd.webp"
+    },
+    "irf_67a34a603cb992": {
+     "name": "Faros Accelerator",
+     "file": "FAROS-ACCELERATOR.webp",
+     "sha256": "cc5c5042e1411c90980661055fedeeafe518c576c85e7dd908291b647b4f1427",
+     "replaced": "/logos/players/2195029dde7aae85.webp"
+    },
+    "irf_6566827f0b2722": {
+     "name": "Fashion Technology Accelerator FTA",
+     "file": "FASHION-TECHNOLOGY-ACCELERATOR-FTA.webp",
+     "sha256": "16d4e38ffca9f068011ae58d25815161392d8f933a9c87c9ea2394fa168718d7",
+     "replaced": "/logos/players/21454e12b559be48.webp"
+    },
+    "irf_d530e674d548f1": {
+     "name": "Fastweb",
+     "file": "FASTWEB.webp",
+     "sha256": "4b169ef1e75bbd543072ea45d60a376ff171782cfee2d8b7f7d47fefcf4f1e10",
+     "replaced": "/logos/players/45df69dc8794c87b.webp"
+    },
+    "irf_a353860ffde21c": {
+     "name": "FeatVentures",
+     "file": "FEATVENTURES.webp",
+     "sha256": "a1045c154b4d1706f78d7f291be803ee0cd7a4d5a11507d7918b8fc95ed4b1c8",
+     "replaced": "/logos/players/a516d22add2e15c1.webp"
+    },
+    "irf_e461233869982a": {
+     "name": "Fin Posillipo",
+     "file": "FIN-POSILLIPO.webp",
+     "sha256": "2ac70f25117fd0b962e6fa77b3dbb57e680b3331f735470c86723a2547d46b5d",
+     "replaced": "/logos/players/5c1dc0960593b883.webp"
+    },
+    "irf_67182f981bbdb4": {
+     "name": "Finanziaria Senese di Sviluppo",
+     "file": "FINANZIARIA-SENESE-DI-SVILUPPO.webp",
+     "sha256": "a10f6d70ea1bd89cf2da6371f0d9e0409c8b0d6c4398ced5d18122f04de4fdcc",
+     "replaced": "/logos/players/91053d76d5dee1e4.webp"
+    },
+    "irf_ee8c8a82f1b6da": {
+     "name": "Fincalabra S.P.A.",
+     "file": "FINCALABRA-S-P-A.webp",
+     "sha256": "b8d7f8766a5dac4fa5c5ffba1dbb7c5ebcec310556a781699ca9fc9a45903cbc",
+     "replaced": "/logos/players/ce74eeab546a7622.webp"
+    },
+    "irf_0bdf5088be117e": {
+     "name": "Finmolise S.P.A. (finanziaria Regionale per LO Sviluppo del Molise)",
+     "file": "FINMOLISE-S-P-A-FINANZIARIA-REGIONALE-PER-LO-SVILUPPO-DEL-MOLISE.webp",
+     "sha256": "01c474d6707902517c2472a35592196d606fa9a4165d4c46aad976dea9de5838",
+     "replaced": "/logos/players/99375e290682c4bc.webp"
+    },
+    "irf_40aa1328104b58": {
+     "name": "Fitt",
+     "file": "FITT.webp",
+     "sha256": "6e7c570313f0bb56dd74ffdc6e0f99bd0ce346d4040988e6401ca0648bd4f4ea",
+     "replaced": null
+    },
+    "irf_44ec3110e87fa8": {
+     "name": "Five Seasons Ventures",
+     "file": "FIVE-SEASONS-VENTURES.webp",
+     "sha256": "81d948ae1eb6f84f52e99407e77dc482d0dac8ecc0e8a8c0706040d4f0c3c39c",
+     "replaced": "/logos/players/a0cc19ddf9d144e8.webp"
+    },
+    "irf_b6334687859410": {
+     "name": "Flyer Tech SRL - Transactionale",
+     "file": "FLYER-TECH-SRL-TRANSACTIONALE.webp",
+     "sha256": "83015f014a9268b93b4abed8df373f225be62c426f9c5ef07aacc303f3f846d2",
+     "replaced": "/logos/players/edd753af19e0af4d.webp"
+    },
+    "irf_1849437cb0144b": {
+     "name": "Fondazione ItaliaCamp",
+     "file": "FONDAZIONE-ITALIACAMP.webp",
+     "sha256": "26dd89e1fa1e666981feaec39fe5653f12e29ac55480dc90c72b9c618ac2d430",
+     "replaced": "/logos/players/0ee325e462a5867a.webp"
+    },
+    "irf_859b504752e293": {
+     "name": "Fondazione SVP",
+     "file": "FONDAZIONE-SVP.webp",
+     "sha256": "42fe9d721278a1360f2d0bc66c5feda26bdc86c79e8d270855e5153987661694",
+     "replaced": "/logos/players/14dd9e2798f3d831.webp"
+    },
+    "irf_0144823f079304": {
+     "name": "Food Partners",
+     "file": "FOOD-PARTNERS.webp",
+     "sha256": "75d19c6f621dc8ce36e15fa65487706f0707c64a60fc0bf729aee5bed5cc2f55",
+     "replaced": "/logos/players/b8703b20aac1622a.webp"
+    },
+    "irf_9d0cec79f7a4c7": {
+     "name": "Foodseed",
+     "file": "FOODSEED.webp",
+     "sha256": "cbc3d64a048f41cccafab1f1e7c0d70234f35a75571c0736a1e426e6f3839492",
+     "replaced": null
+    },
+    "irf_568add4102ac5c": {
+     "name": "FoolFarm",
+     "file": "FOOLFARM.webp",
+     "sha256": "eecd06a4a25457e33475c69726b5376d07f285d019e71bcae8db8f144c4d503c",
+     "replaced": null
+    },
+    "irf_965b2485da227a": {
+     "name": "Fucina Cyber LAB",
+     "file": "FUCINA-CYBER-LAB.webp",
+     "sha256": "488194903d1c7052f2fd4fde6b33cb92d458e8a19eb8488c3444231347cbca64",
+     "replaced": "/logos/players/6b5326510e69e20d.webp"
+    },
+    "irf_b6cb215d600982": {
+     "name": "Futura SGR",
+     "file": "FUTURA-SGR.webp",
+     "sha256": "298254e0e2ba59270a6718699452f6b3f33019cc8e8f30f0e3298639361543a2",
+     "replaced": null
+    },
+    "irf_1cd797f3157409": {
+     "name": "GEMINEA",
+     "file": "GEMINEA.webp",
+     "sha256": "072598dd2928cba222ce42d5eb56588072677fd4ff400b866a5876e3fdfce4b1",
+     "replaced": "/logos/players/efb0c061339cb3e2.webp"
+    },
+    "irf_86a02dcf8a160f": {
+     "name": "Genenta Science",
+     "file": "GENENTA-SCIENCE.webp",
+     "sha256": "f92841eb3f1e454fccfe6297750a39cc7b619b978761659b8558f19e9717bcbd",
+     "replaced": null
+    },
+    "irf_ea9279551a6ab1": {
+     "name": "Genera Imprese",
+     "file": "GENERA-IMPRESE.webp",
+     "sha256": "255539a0e15a94c407b30d22d1c61589ecf4c94e6632056c7479146831d284d4",
+     "replaced": "/logos/players/bf0d82db1000e6ed.webp"
+    },
+    "irf_b1d3234715e8a0": {
+     "name": "Genextra",
+     "file": "GENEXTRA.webp",
+     "sha256": "0128b7ac4c8674f5852a4e6427a4d51ba427f1a408eee62eb2b1355034cb3753",
+     "replaced": "/logos/players/dc4816b5ece140aa.webp"
+    },
+    "irf_4c24a7f8ac0568": {
+     "name": "Genova High-Tech",
+     "file": "GENOVA-HIGH-TECH.webp",
+     "sha256": "172e7fdde2d3ebd2a309f2d228e5e2ab0b3eecaea02156709beeaaffe8e721d2",
+     "replaced": "/logos/players/2e1d35382b629752.webp"
+    },
+    "irf_1b716999905f44": {
+     "name": "Genus Biotech",
+     "file": "GENUS-BIOTECH.webp",
+     "sha256": "e4f2b34f1f3b40cd2f26026be3d7ef57296ba32332974bf940caeed321468ee0",
+     "replaced": null
+    },
+    "irf_5fa61b67068984": {
+     "name": "Giacomo Goria",
+     "file": "GIACOMO-GORIA.webp",
+     "sha256": "fb4e065277cfe73a6156888392fa45e13b5fdf399a7aee3df82c77e299f4807c",
+     "replaced": "/logos/players/b046c9b2d811afd2.webp"
+    },
+    "irf_888140b6547943": {
+     "name": "Green HUB S.R.L.",
+     "file": "GREEN-HUB-S-R-L.webp",
+     "sha256": "d4dc2ee1bbf93b72266cc0bebc67992f5ac0402580371c086cd1a2ff70259d9e",
+     "replaced": null
+    },
+    "irf_88cb2ac5a5016d": {
+     "name": "Grosseto Sviluppo",
+     "file": "GROSSETO-SVILUPPO.webp",
+     "sha256": "4badd8a738ae35c1a02b731c20c99f811563e52f88545477cb79c8fd0ee29006",
+     "replaced": "/logos/players/2eea954552471e5a.webp"
+    },
+    "irf_541c1a40d1a395": {
+     "name": "Grownnectia",
+     "file": "GROWNNECTIA.webp",
+     "sha256": "aaffdd46c48b202b812079b62bf4b84ce2f3fcb2ae3dc86fe44278c4337a149d",
+     "replaced": null
+    },
+    "irf_e302202ccd0743": {
+     "name": "Gruppo Bertoldi Holding",
+     "file": "GRUPPO-BERTOLDI-HOLDING.webp",
+     "sha256": "29a4726502ad3705271ea56c6c2442485f26f4b296784aa60643b7f679a051e0",
+     "replaced": "/logos/players/4bec2e7cd5b3bc22.webp"
+    },
+    "irf_8efaa50f85db3f": {
+     "name": "Gruppo Grazioli",
+     "file": "GRUPPO-GRAZIOLI.webp",
+     "sha256": "c8790357046419efe752c711f93ccbfa745d55b40caac4f2d5656a3004bf29e7",
+     "replaced": "/logos/players/574289d5962a9256.webp"
+    },
+    "irf_fdc900b5c9361e": {
+     "name": "Gsvc - Global Social Venture Competition (altis)",
+     "file": "GSVC-GLOBAL-SOCIAL-VENTURE-COMPETITION-ALTIS.webp",
+     "sha256": "cfadd8b800b749057ffcb687264d0378c3fa226fec88b5c5d6add83b28271564",
+     "replaced": "/logos/players/2160281f0baa9847.webp"
+    },
+    "irf_88f2d2123c1b78": {
+     "name": "Healthware",
+     "file": "HEALTHWARE.webp",
+     "sha256": "b48ed4eadda548b84a89f1c2be905fc9c26ffbc55e816238c5db719e7680e86e",
+     "replaced": "/logos/players/917d3c6769b7dfef.webp"
+    },
+    "irf_9fa030dfc74cd5": {
+     "name": "Hub/spoke",
+     "file": "HUB-SPOKE.webp",
+     "sha256": "25f01a2ce04a5caf9e9bb710f90c0474c7d47417c18c0b8c3a8f444ec46dd546",
+     "replaced": "/logos/players/4efc5decc7000c6c.webp"
+    },
+    "irf_a818df4d62d848": {
+     "name": "Human Technopole",
+     "file": "HUMAN-TECHNOPOLE.webp",
+     "sha256": "f106ef770c80f03ad925b8e1ad979233d91416ef38830de26a496bc3822f1164",
+     "replaced": null
+    },
+    "irf_f40da65eecc073": {
+     "name": "Idea-Re",
+     "file": "IDEA-RE.webp",
+     "sha256": "28514ee97da9816fecb0953d13f6e9905260a857b0001011d11a7bdc03708371",
+     "replaced": "/logos/players/8efc8bac6af2563c.webp"
+    },
+    "irf_effd0d19fdfc9c": {
+     "name": "IDM",
+     "file": "IDM.webp",
+     "sha256": "499062c03c66eb16cfd25cee3eec4bbadf02289e0c0f749e30e28a2c80be6cd1",
+     "replaced": "/logos/players/c265680fecb40674.webp"
+    },
+    "irf_3b5ded497c327e": {
+     "name": "IKIGAI",
+     "file": "IKIGAI.webp",
+     "sha256": "34ed8dbe9f8e538ec4c2e07f0e6f97cc49a8457cdd585eb99d5f80863371bbbb",
+     "replaced": "/logos/players/94962e6a48c78d86.webp"
+    },
+    "irf_b8d1e8a72e1843": {
+     "name": "Imatra",
+     "file": "IMATRA.webp",
+     "sha256": "8fa167d4ee3f864784165e7ffb683343a9dbc92504a647ec79d13dff3b48f75d",
+     "replaced": "/logos/players/70554a5ce9fc3c5f.webp"
+    },
+    "irf_0a34548ae4c557": {
+     "name": "Impact Hub Bari",
+     "file": "IMPACT-HUB-BARI.webp",
+     "sha256": "faa7d79bcb256843f7cc55812e19d34d50623a1c9fbeb3507e89d416ecbddc4a",
+     "replaced": "/logos/players/898258fb46d975f5.webp"
+    },
+    "irf_f94b744fd57474": {
+     "name": "Impact Hub Milano",
+     "file": "IMPACT-HUB-MILANO.webp",
+     "sha256": "35c1d58b441d7183ea93c877844f871f02bfc41dadc3e2d9497418e58dd5d2b2",
+     "replaced": "/logos/players/50d5678fe0d77a4b.webp"
+    },
+    "irf_eef2b9419ce263": {
+     "name": "Impact Hub Rome",
+     "file": "IMPACT-HUB-ROME.webp",
+     "sha256": "50346bf02f84de2adfc01d750862d320c61d50674117ef0f18edce07321453a1",
+     "replaced": "/logos/players/898258fb46d975f5.webp"
+    },
+    "irf_61c2f144364540": {
+     "name": "Improovo",
+     "file": "IMPROOVO.webp",
+     "sha256": "af37e2a0e694ff356e2644f77073330787c9fecc55acf07bf057d37708688fd2",
+     "replaced": "/logos/players/bcb1039e386c7da2.webp"
+    },
+    "irf_e82e96e8bbd11a": {
+     "name": "Incubatore Tecnologico Bottega di Leonardo Scarl",
+     "file": "INCUBATORE-TECNOLOGICO-BOTTEGA-DI-LEONARDO-SCARL.webp",
+     "sha256": "ccb481f01594e00672bb93a03ae91925edf519cb527c3dbb525f6526ea0095c0",
+     "replaced": null
+    },
+    "irf_738bc5ada2ee19": {
+     "name": "Indiegogo",
+     "file": "INDIEGOGO.webp",
+     "sha256": "935ba64391df579d05d30ab9feb17e6b0e7a75cae0e403864dcb4880159e8b18",
+     "replaced": null
+    },
+    "irf_28004092223c64": {
+     "name": "Industrio Ventures",
+     "file": "INDUSTRIO-VENTURES.webp",
+     "sha256": "502a76dea28bc48ca2d9b1be1b8bc000e87bc7d8cfea22426ff76c886f776576",
+     "replaced": null
+    },
+    "irf_3e417bb75c6ee1": {
+     "name": "Infinite Area",
+     "file": "INFINITE-AREA.webp",
+     "sha256": "d13aa11028fd64ebe47d199335af2601b7190e8232cb10eae19f8f3b17c8bfb1",
+     "replaced": "/logos/players/696935fb4673b4e8.webp"
+    },
+    "irf_9e47c1c9bafc1f": {
+     "name": "Infn - Istituto Nazionale di Fisica Nucleare",
+     "file": "INFN-ISTITUTO-NAZIONALE-DI-FISICA-NUCLEARE.webp",
+     "sha256": "90176c4af3cf8c5c60b1e7b14b74c5eed96b90549b585cda2dbc3450731b1446",
+     "replaced": "/logos/players/e86687395f128411.webp"
+    },
+    "irf_28e60d58517566": {
+     "name": "Infocamere",
+     "file": "INFOCAMERE.webp",
+     "sha256": "b2f90ab0eb0ca09a3adb0d981f7ff6f65d395fc171ecfe8213de897cd260b030",
+     "replaced": "/logos/players/35713d962414e0f0.webp"
+    },
+    "irf_954a5db46b59eb": {
+     "name": "Innovits",
+     "file": "INNOVITS.webp",
+     "sha256": "78f31d3a7228bbc56b4e77900d7a4bc696a9100bdd616b46c4c6bbc0e2095d1c",
+     "replaced": null
+    },
+    "irf_c19e7042a706d1": {
+     "name": "Inovexus",
+     "file": "INOVEXUS.webp",
+     "sha256": "a85d62c1c35c0eb586b448884e906c42cfcedfd85988fdeec4a246ce5ed3010a",
+     "replaced": null
+    },
+    "irf_1e2f4f54c7a1c4": {
+     "name": "Invent",
+     "file": "INVENT.webp",
+     "sha256": "03a06cb9243ed71c65cb94afbd823034af9eb0b31bac38b8495466b60899f518",
+     "replaced": "/logos/players/eada284d5820ab53.webp"
+    },
+    "irf_7daf90f4bd2e50": {
+     "name": "Investor Club",
+     "file": "INVESTOR-CLUB.webp",
+     "sha256": "e54beb7b9c07d6bf78e4ef7f45e17e27de977f1f2c8ec7505aeeeb2c55521b34",
+     "replaced": "/logos/players/86e5084d59519f61.webp"
+    },
+    "irf_415ea11ac22c90": {
+     "name": "IP4FVG - Digital Innovation HUB Friuli Venezia Giulia",
+     "file": "IP4FVG-DIGITAL-INNOVATION-HUB-FRIULI-VENEZIA-GIULIA.webp",
+     "sha256": "41140d91f2c70fe5a2b3e1e955ca2e6150f306eb5991c796e6d64f37411f7afb",
+     "replaced": "/logos/players/560384eec9db8e06.webp"
+    },
+    "irf_e8a8fc1c1b4f1f": {
+     "name": "Ismea",
+     "file": "ISMEA.webp",
+     "sha256": "da755d7779f8bf1bdb665cf38fb4f65973fdf1c0d677e17f2349d466b0d1f70d",
+     "replaced": "/logos/players/03dc5fde4757d303.webp"
+    },
+    "irf_3142c4353376d8": {
+     "name": "Italgas S.p.A.",
+     "file": "ITALGAS-S-P-A.webp",
+     "sha256": "6441cfc73fe43d5f325d3e3c289f43f273eaafbef7d0d8ab4efe38b749c0d263",
+     "replaced": "/logos/players/ac9d14fe42b37943.webp"
+    },
+    "irf_6986d75ae6ce4f": {
+     "name": "Italia Digitale SRL",
+     "file": "ITALIA-DIGITALE-SRL.webp",
+     "sha256": "6a958a0269dbc6f1e12e60a49c54b48086f1b0d0e91f9c0997ff367e21156ab7",
+     "replaced": "/logos/players/57b3607590f46abb.webp"
+    },
+    "irf_37438e1f7a9f0b": {
+     "name": "Italia Fintech",
+     "file": "ITALIA-FINTECH.webp",
+     "sha256": "dd5bd53e774bf504e70875d611575ee8dacbf3c825cb1452b1af5f441322a845",
+     "replaced": "/logos/players/417b64f41e987797.webp"
+    },
+    "irf_6038d59a1745b5": {
+     "name": "ITALIA4BLOCKCHAIN",
+     "file": "ITALIA4BLOCKCHAIN.webp",
+     "sha256": "d59e2575abdd93c97745798e416253098c91e6bd8dcc6ed582d59f94ee670680",
+     "replaced": null
+    },
+    "irf_4792c1bd9bc2d3": {
+     "name": "Italian Innovation HUB",
+     "file": "ITALIAN-INNOVATION-HUB.webp",
+     "sha256": "e6e0c04a822c7100b77df9fe0ee8bce2f44c246cf424f3dd2c77c8e7b07f113e",
+     "replaced": "/logos/players/f0f83d81e51fc1e3.webp"
+    },
+    "irf_0acca611c34fc8": {
+     "name": "Italy Starts - John Cabot University",
+     "file": "ITALY-STARTS-JOHN-CABOT-UNIVERSITY.webp",
+     "sha256": "2c8b0078484ad19e2d2e1dd2d6c0ed261e78fbd7d3bb0566758d0c2b931e9eaa",
+     "replaced": "/logos/players/3dcb249fb84f6d62.webp"
+    },
+    "irf_22de54b24e47d7": {
+     "name": "Jacobacci&Partners",
+     "file": "JACOBACCI-PARTNERS.webp",
+     "sha256": "d21e266af19d818e8d65e56354a995e01aa844cf789b3e80b3051eab668391ec",
+     "replaced": "/logos/players/19f9e075f0f38a96.webp"
+    },
+    "irf_86a2c51a0f9086": {
+     "name": "KEY4BIZ",
+     "file": "KEY4BIZ.webp",
+     "sha256": "dc4b6bf3dde88674b75a50dd9fc4955e4aec6a9f80ab48781096b2bbcfa9e060",
+     "replaced": "/logos/players/d7ad005bb0a928bb.webp"
+    },
+    "irf_6c059d87234839": {
+     "name": "Konnecta",
+     "file": "KONNECTA.webp",
+     "sha256": "9272554e5a64ab478732952c1a15d7ead35c9e93e6e0ee1ec24f1bc96aafb8ed",
+     "replaced": null
+    },
+    "irf_98ae030f1c86c3": {
+     "name": "La Carica delle 101",
+     "file": "LA-CARICA-DELLE-101.webp",
+     "sha256": "1288548dfd550e10c0f5b4fba731827c4cf34fd817388142dd2abeec6e205623",
+     "replaced": "/logos/players/5b85edfdf8da477f.webp"
+    },
+    "irf_c5c72f37f9d170": {
+     "name": "La finanziaria Trentina",
+     "file": "LA-FINANZIARIA-TRENTINA.webp",
+     "sha256": "84a08bfd7a82785715b3c48c6d55ac6c6d9fec6801ab737b4309d493624ba3ab",
+     "replaced": "/logos/players/704c267788e26a29.webp"
+    },
+    "irf_bbaf426a533180": {
+     "name": "La French Tech Italy",
+     "file": "LA-FRENCH-TECH-ITALY.webp",
+     "sha256": "c37744da449e185a9620178ed339748f5481aa107a5ba4dd40da4ead76a0afa9",
+     "replaced": "/logos/players/c32d8d976ef06ad3.webp"
+    },
+    "irf_6e447bd1c0e07a": {
+     "name": "Ladi - Libera Associazione Disabili Imprenditori APS",
+     "file": "LADI-LIBERA-ASSOCIAZIONE-DISABILI-IMPRENDITORI-APS.webp",
+     "sha256": "51e3616d9386a05ca7d9fefcc4966eb82606a70a5095b1ee30740a393ccffae8",
+     "replaced": "/logos/players/a0591a9bc936486a.webp"
+    },
+    "irf_da738bfb0bd0d7": {
+     "name": "LATTANZIO KIBS",
+     "file": "LATTANZIO-KIBS.webp",
+     "sha256": "e5e8e7d59d4d314cc4aeb59e81c05a2352f2a8fcecae274d63d454826e770542",
+     "replaced": "/logos/players/579b0a9744403ec3.webp"
+    },
+    "irf_7221ada24dc09c": {
+     "name": "Lazio Innova S.P.A.",
+     "file": "LAZIO-INNOVA-S-P-A.webp",
+     "sha256": "e455fa9e73cbae2023c469d9e03c0fb65cb1e932e0009093814fd52b438daa64",
+     "replaced": "/logos/players/5cfa982e0144eda1.webp"
+    },
+    "irf_44b4512de1cd9e": {
+     "name": "Le Village by CA delle Alpi",
+     "file": "LE-VILLAGE-BY-CA-DELLE-ALPI.webp",
+     "sha256": "47b1b43113a4aedc068be9cded583839c16cff570afe166cd1cfb903223d6438",
+     "replaced": "/logos/players/0451b9ce19329779.webp"
+    },
+    "irf_084174cd5a6601": {
+     "name": "LE VILLAGE BY CA SICILIA S.R.L.",
+     "file": "LE-VILLAGE-BY-CA-SICILIA-S-R-L.webp",
+     "sha256": "ff74f424209e50da83bbe9b081f17595fdb4d0d3eb9f241d1b6ee1698d0e23f9",
+     "replaced": "/logos/players/f7fe6105ba89f539.webp"
+    },
+    "irf_0fa5c85cafcbd1": {
+     "name": "Le Village by CA Triveneto",
+     "file": "LE-VILLAGE-BY-CA-TRIVENETO.webp",
+     "sha256": "2cf8c9ee4662d758f5eacabe52b632402fca980146ad53cc3038e9a8519fdd34",
+     "replaced": "/logos/players/f3f0a66138a81cfa.webp"
+    },
+    "irf_f65037732a7e3e": {
+     "name": "Le Village by CA",
+     "file": "LE-VILLAGE-BY-CA.webp",
+     "sha256": "b104ade3bfedfd14e280930700d94ec95d51fd49b8061dfb9562391a3f6f2eb8",
+     "replaced": "/logos/players/c9cfe434a7e84041.webp"
+    },
+    "irf_494a42d1177ccc": {
+     "name": "Legacoop Nazionale",
+     "file": "LEGACOOP-NAZIONALE.webp",
+     "sha256": "9afadc1a397e03a446ed1df5bba1d632093dbebff9637b7425f750803601fa2f",
+     "replaced": "/logos/players/9bfac686b33ba552.webp"
+    },
+    "irf_18ccba186d8757": {
+     "name": "Leonardo",
+     "file": "LEONARDO.webp",
+     "sha256": "781f01d30031f3822382d762c2ffc40f82104413482538827576b60de7a16d41",
+     "replaced": "/logos/players/fd51361ee5e1bf26.webp"
+    },
+    "irf_07a6932a03def0": {
+     "name": "Let'S Venture (CDP Venture Capital Podcast)",
+     "file": "LET-S-VENTURE-CDP-VENTURE-CAPITAL-PODCAST.webp",
+     "sha256": "dda27bae5da61206fd1a401799b46b639fe23ba765eda58bb0f882e2c4c363b8",
+     "replaced": null
+    },
+    "irf_46e1210bf42754": {
+     "name": "Lifeseeder",
+     "file": "LIFESEEDER.webp",
+     "sha256": "7a46dae5b4727a38ccb57974d0ece2a1741a8a052276db109f65303510b55687",
+     "replaced": null
+    },
+    "irf_95d5c565251dc9": {
+     "name": "Linari Medical",
+     "file": "LINARI-MEDICAL.webp",
+     "sha256": "0ca24ddad3681b79875e7ff1029c862ea95bf94ab11eb74672165957d6a07846",
+     "replaced": "/logos/players/2282243b7b4e9378.webp"
+    },
+    "irf_f592e832790d65": {
+     "name": "Links Foundation",
+     "file": "LINKS-FOUNDATION.webp",
+     "sha256": "e6c7bc1095c254a90f5ffd22819f42c7cc3d13ac0f6ad4493081149a8cb8fb03",
+     "replaced": "/logos/players/96eac20043c28ef1.webp"
+    },
+    "irf_1a5743b2134772": {
+     "name": "Lio Capital",
+     "file": "LIO-CAPITAL.webp",
+     "sha256": "acf7ce54085ef5e9aded0ac67d43404e517f0dc9c890461a68aa749bec650200",
+     "replaced": "/logos/players/b1bf3c95338ecf22.webp"
+    },
+    "irf_57725c4d36557d": {
+     "name": "Lombardia Aerospace Cluster",
+     "file": "LOMBARDIA-AEROSPACE-CLUSTER.webp",
+     "sha256": "032d6b791f71500edaa5ee40a67c1940c581ed12db3c24f1135eaa639a4e9178",
+     "replaced": "/logos/players/cab11c02669dd4e9.webp"
+    },
+    "irf_8df6ae66c90777": {
+     "name": "LUISS Business School - Entrepreneurship & Start UP Management",
+     "file": "LUISS-BUSINESS-SCHOOL-ENTREPRENEURSHIP-START-UP-MANAGEMENT.webp",
+     "sha256": "4c47ce5681e4abc12b0968bce3dc2534ec88b246dfb1d0ba6491eefa4bfcbeee",
+     "replaced": null
+    },
+    "irf_b6cf6a89f6b7f2": {
+     "name": "LUISS Business School - Master in Entrepreneurship & Intrapreneurship",
+     "file": "LUISS-BUSINESS-SCHOOL-MASTER-IN-ENTREPRENEURSHIP-INTRAPRENEURSHIP.webp",
+     "sha256": "4c47ce5681e4abc12b0968bce3dc2534ec88b246dfb1d0ba6491eefa4bfcbeee",
+     "replaced": null
+    },
+    "irf_512b185ae52fa1": {
+     "name": "Lumen Ventures",
+     "file": "LUMEN-VENTURES.webp",
+     "sha256": "5f1abaad0996acc300a0250bbbb4c44b41a2d580f0d97f61adb77dde3cd0ed56",
+     "replaced": "/logos/players/a6f79c93da20a12f.webp"
+    },
+    "irf_6a74a560ffd34b": {
+     "name": "LVMH",
+     "file": "LVMH.webp",
+     "sha256": "18b4d8edfb64fc6e28751561cc4758aae07fe3e9e9a0be41fd0d3b74f6cb99f3",
+     "replaced": "/logos/players/0b27aee355c50e0b.webp"
+    },
+    "irf_c60f99384bf873": {
+     "name": "M31 Italia",
+     "file": "M31-ITALIA.webp",
+     "sha256": "fc1e60c975210c83f9061d3774e8d8175790b116cfd3e2d27a96c8608fe580f9",
+     "replaced": "/logos/players/a3620f16d9cf0c04.webp"
+    },
+    "irf_d20bd0e1cb2416": {
+     "name": "Maia Ventures",
+     "file": "MAIA-VENTURES.webp",
+     "sha256": "ec99bedf5d05fc996a113b6aa6e56094f039f456d51ac6f779cd3dde39e16970",
+     "replaced": "/logos/players/205f815026182d50.webp"
+    },
+    "irf_e84730bdfc53fa": {
+     "name": "Maker Faire Rome",
+     "file": "MAKER-FAIRE-ROME.webp",
+     "sha256": "8322e3a86cd3e1fcd9283b14b388807bd2dcc776ff26aa5ecd47e3f844f63962",
+     "replaced": null
+    },
+    "irf_be3660ee98bd4d": {
+     "name": "Mamacrowd",
+     "file": "MAMACROWD.webp",
+     "sha256": "70c6773fc0f461831300074bc5327c4922592a4a02b9515d1f77117096898cd2",
+     "replaced": "/logos/players/7289c69cf6a0c2d6.webp"
+    },
+    "irf_743f86157662e5": {
+     "name": "Marshyellow",
+     "file": "MARSHYELLOW.webp",
+     "sha256": "e9a12378b78858532c8cc63b6fdf5183e51464f8113e03223673a2463990d55a",
+     "replaced": "/logos/players/098d24879c1379a2.webp"
+    },
+    "irf_915da124300075": {
+     "name": "Medeor Associates",
+     "file": "MEDEOR-ASSOCIATES.webp",
+     "sha256": "a650111f4333fe95c2f64da3ba95123ee34b432a448fdf0e46b5ed718dfa331b",
+     "replaced": "/logos/players/1c9d27b8af470576.webp"
+    },
+    "irf_7b2e14f63e9c28": {
+     "name": "MENTORS4U",
+     "file": "MENTORS4U.webp",
+     "sha256": "8858bae4351f8197e2df4627e05a05a740545661cc18bbd831884302cde72951",
+     "replaced": null
+    },
+    "irf_8ce4ee75eed1d8": {
+     "name": "Merakyn",
+     "file": "MERAKYN.webp",
+     "sha256": "1e2f1837ede75e23529fbd4dda323051ff920cc636eeae4f695551bda2299819",
+     "replaced": "/logos/players/c83abbfd6a1dcf2a.webp"
+    },
+    "irf_ea3bd73e2b506e": {
+     "name": "Meta",
+     "file": "META.webp",
+     "sha256": "681a61ea793f857c3ae5ad250553d55f225b12286efa27a0dea4b1d49e75b6aa",
+     "replaced": null
+    },
+    "irf_e8ae10d261a61f": {
+     "name": "Metrica Investimenti",
+     "file": "METRICA-INVESTIMENTI.webp",
+     "sha256": "b186e77c380b8395bf85751a14526439827252e0d51b268e4833dcbc351e2909",
+     "replaced": "/logos/players/412a9cc4d2670632.webp"
+    },
+    "irf_cd8e838b3a5179": {
+     "name": "MF Nextequity",
+     "file": "MF-NEXTEQUITY.webp",
+     "sha256": "6804c79b792cf0e16fff3336a72043c15dbdf3c2f60fe306edd5c3aa6fa31f20",
+     "replaced": null
+    },
+    "irf_6b7b7e52cfc35e": {
+     "name": "MGH7",
+     "file": "MGH7.webp",
+     "sha256": "bd21f690f046debe65bec706dc6fe21c8b17ed391bdc0609a2cc3d72500f4bd3",
+     "replaced": "/logos/players/7651fe48d06cf80e.webp"
+    },
+    "irf_bf1555f5a6c68e": {
+     "name": "Milano Capital",
+     "file": "MILANO-CAPITAL.webp",
+     "sha256": "841c952f2e6ae7305cc50cdfc5c36510fa6e2444598ba47024f7d6fc7c6cdab5",
+     "replaced": "/logos/players/8906c95b0d5cf0cc.webp"
+    },
+    "irf_9f78d267fbaede": {
+     "name": "Milano HUB - Banca D'Italia",
+     "file": "MILANO-HUB-BANCA-D-ITALIA.webp",
+     "sha256": "3df91151d08c6e9acf5a48e1010a92271f64259a27ce6614fb6c7c653004f10a",
+     "replaced": "/logos/players/0aa659898e655e6d.webp"
+    },
+    "irf_1e17828ac00b51": {
+     "name": "Mindsetter",
+     "file": "MINDSETTER.webp",
+     "sha256": "33d16561d5fe6bb953d27e176473f07ddebbaa9ee21998a3e86b63287d63998c",
+     "replaced": null
+    },
+    "irf_00a9f12035134e": {
+     "name": "Myplant&Garden",
+     "file": "MYPLANT-GARDEN.webp",
+     "sha256": "6996ed369c7ac31b94f89d7361e0c5544ee0b3bb05de22d23136d2309324642d",
+     "replaced": "/logos/players/f8363cd5c83bd414.webp"
+    },
+    "irf_ec293ca926f923": {
+     "name": "Nana Bianca",
+     "file": "NANA-BIANCA.webp",
+     "sha256": "496c987a0e4fd11585cc044b4c14a49ff8b83d6099f7bda2f7dc2baad665be1d",
+     "replaced": "/logos/players/5e716dd4712a17f5.webp"
+    },
+    "irf_e55527a9913415": {
+     "name": "Nastartup",
+     "file": "NASTARTUP.webp",
+     "sha256": "bdc8146051cdfcd89b785dc89ab2d3aff87aea811e8f0d646348115a4dade591",
+     "replaced": "/logos/players/b6569079d0da98c7.webp"
+    },
+    "irf_14cfda12408194": {
+     "name": "Netcoa",
+     "file": "NETCOA.webp",
+     "sha256": "3e3dd28d345fec98f7512df5a7dbb3c41ced2d2364e5e1876542d515c8376da5",
+     "replaced": "/logos/players/ad6324664380d5f0.webp"
+    },
+    "irf_b7209736d1d832": {
+     "name": "Netval",
+     "file": "NETVAL.webp",
+     "sha256": "faab96c24b4dcb06859f705fa52d77db6dbf6f6ffab5942bbe6ca42f2a296fca",
+     "replaced": "/logos/players/62a3fbf176001aa1.webp"
+    },
+    "irf_da2fe52f8b1598": {
+     "name": "Network and Knowledge S.R.L. STP",
+     "file": "NETWORK-AND-KNOWLEDGE-S-R-L-STP.webp",
+     "sha256": "70c5fb07360d16fd77fffba8609b4b459a4ac7b46e3adb51d4a75cac05676c89",
+     "replaced": "/logos/players/bd3b005a2dbf1a15.webp"
+    },
+    "irf_519e682bf4d7fa": {
+     "name": "NEU [NÒI]",
+     "file": "NEU-N-I.webp",
+     "sha256": "a6c35c0953ce6d2d5e9cfc2bcf839f970a177e7e015e30f26a35e6e4de3036eb",
+     "replaced": "/logos/players/e3259c76fc71f63b.webp"
+    },
+    "irf_4b414762b2c0af": {
+     "name": "Neva First Italia",
+     "file": "NEVA-FIRST-ITALIA.webp",
+     "sha256": "b3edc9d3984824bded7faa305d15c9ecbce92746fc481191f6640ae3aac4cc08",
+     "replaced": "/logos/players/3b8064cd16d24fc0.webp"
+    },
+    "irf_35fd7737632fcd": {
+     "name": "Next Up",
+     "file": "NEXT-UP.webp",
+     "sha256": "728ec8b2f3d2904f358b0cd29034ba58f60cba03374eae4e07bf70662771815c",
+     "replaced": "/logos/players/64258a823a9e69d2.webp"
+    },
+    "irf_7e69a72ec8867a": {
+     "name": "Nextalia Ventures",
+     "file": "NEXTALIA-VENTURES.webp",
+     "sha256": "f31c7406754e30666014983bfdde12f89d6acb86a9fde9b74e3c0d34783bc076",
+     "replaced": null
+    },
+    "irf_fc96f608abace8": {
+     "name": "NO TIE NO Frills",
+     "file": "NO-TIE-NO-FRILLS.webp",
+     "sha256": "330a907593cc37667db9bf60f4dcd03a51819c10255a431565e5f2ce9be43c34",
+     "replaced": "/logos/players/08b7ee631f87044c.webp"
+    },
+    "irf_264a7b160fde80": {
+     "name": "Nova Venture",
+     "file": "NOVA-VENTURE.webp",
+     "sha256": "cae715ccb3f1b42984601e103cd8a80ebd1d737aecdea3277fcf84549ad4bf1f",
+     "replaced": null
+    },
+    "irf_2a5bad94221821": {
+     "name": "Obloo",
+     "file": "OBLOO.webp",
+     "sha256": "b8dfa4c0337a0d77f233572f414899230c2a6df17efa0e018f3e8f0352202737",
+     "replaced": "/logos/players/f0706abf7bab6aed.webp"
+    },
+    "irf_4ef6f5e336e05a": {
+     "name": "OGS - Istituto Nazionale di Oceanografia e di Geofisica Sperimentale",
+     "file": "OGS-ISTITUTO-NAZIONALE-DI-OCEANOGRAFIA-E-DI-GEOFISICA-SPERIMENTALE.webp",
+     "sha256": "8a9635ab3fad7a325b19ffe7ac10d3162dbb68894a4a0918e2c47a6dba311cd0",
+     "replaced": "/logos/players/85df96f0f4cbeaaf.webp"
+    },
+    "irf_5175b657f696a0": {
+     "name": "One Factory",
+     "file": "ONE-FACTORY.webp",
+     "sha256": "1469c2f4e1e6c715151848582ec0b7170ac7382d3906637665cb9908d4f0566b",
+     "replaced": "/logos/players/bcf800d74bae8547.webp"
+    },
+    "irf_c5eb7b8f88a10c": {
+     "name": "Open Campus",
+     "file": "OPEN-CAMPUS.webp",
+     "sha256": "8918005232d13bde5a1546292a2fa01c9bde91355c4a2372d3f74f7d399fbccb",
+     "replaced": "/logos/players/507b00ae4b708c9b.webp"
+    },
+    "irf_ad7fcd1d09e8d7": {
+     "name": "OVH SRL",
+     "file": "OVH-SRL.webp",
+     "sha256": "fb60ef6014eb0f69d95877f12afbeadc9f9dc07900e60720ddbc83afa930da76",
+     "replaced": "/logos/players/16dbfca87d52cfe2.webp"
+    },
+    "irf_34db593a2bf7bf": {
+     "name": "Pépinières D'Entreprises de la Vallée D'Aoste",
+     "file": "P-PINI-RES-D-ENTREPRISES-DE-LA-VALL-E-D-AOSTE.webp",
+     "sha256": "820ec1804cccd636cb23927b013837c8b3ec816f455c9d87f2a1370bbc632b48",
+     "replaced": "/logos/players/cdccd384ebc689ab.webp"
+    },
+    "irf_766bedb8da34b4": {
+     "name": "P3 Ventures",
+     "file": "P3-VENTURES.webp",
+     "sha256": "3973b7ae83a2315c41c085fcc0b3102ae9f27b055284256aca362ad97e4a78b4",
+     "replaced": "/logos/players/fae052e1f23bbc45.webp"
+    },
+    "irf_c5da2bef5f2cf6": {
+     "name": "Panakes Partners",
+     "file": "PANAKES-PARTNERS.webp",
+     "sha256": "3f2fb0e23fd2b41b6354731206bcb1e2f425b29bae72ae588f0cafe3ecc89c73",
+     "replaced": "/logos/players/2b66ea796bfeee0d.webp"
+    },
+    "irf_64622964bfa12a": {
+     "name": "Paradigma",
+     "file": "PARADIGMA.webp",
+     "sha256": "f3c9a22454fb63d96a1993fadd2658ce09ebb048fbbe0486f8a1154f5a9d24af",
+     "replaced": "/logos/players/f54a2799ce694cd8.webp"
+    },
+    "irf_4d84920de3b7fb": {
+     "name": "Partech",
+     "file": "PARTECH.webp",
+     "sha256": "6176c4bbc5687c9a197552c637bc58eb17cbcf70c6cb096c96245000c518d5b9",
+     "replaced": null
+    },
+    "irf_599b609760ecd6": {
+     "name": "Phygitalab",
+     "file": "PHYGITALAB.webp",
+     "sha256": "8ec4e9ac730a46efb5ee61882c171a6037dba577561df397916d26b17ea1547c",
+     "replaced": "/logos/players/00798a06c43a70cc.webp"
+    },
+    "irf_a50a2783efe3cb": {
+     "name": "Piemonte Innova ( FPI )",
+     "file": "PIEMONTE-INNOVA-FPI.webp",
+     "sha256": "ea1b62fd54bdb9edfb97f4a7a432c4aec6451606a37ededcc666c342090d323d",
+     "replaced": "/logos/players/022e9cbb9d3cbc62.webp"
+    },
+    "irf_36a074052c8e77": {
+     "name": "Pivot Sicily (HIX)",
+     "file": "PIVOT-SICILY-HIX.webp",
+     "sha256": "bdcc7d85425eab4cfda83afdcebe8d1aea4396576fa8be0a1ed494731de2fcaf",
+     "replaced": "/logos/players/3b6b0814a8ec4ab6.webp"
+    },
+    "irf_43e2fcec949eb4": {
+     "name": "Pley Ventures S.R.L. SB",
+     "file": "PLEY-VENTURES-S-R-L-SB.webp",
+     "sha256": "3d01e45ea92d0786046f2ba8c49ec85533986d8a7fd988a28ef6e8ff619062a8",
+     "replaced": "/logos/players/f9d36dccfcbdd845.webp"
+    },
+    "irf_9cb7ed447f1a19": {
+     "name": "Plug and Play",
+     "file": "PLUG-AND-PLAY.webp",
+     "sha256": "ae862a3bb3c476cee4392218eb3930b252c2ae5756f3c6085f810c94bc58a4b3",
+     "replaced": "/logos/players/8ab9a46cdee68c90.webp"
+    },
+    "irf_3c1bb0b71de292": {
+     "name": "PMO Coworking",
+     "file": "PMO-COWORKING.webp",
+     "sha256": "2f0414a78c2c79feffd03326ac96fa41baa124bfc10ce564d432e237af6b3134",
+     "replaced": "/logos/players/6888dd2daa03f73a.webp"
+    },
+    "irf_55b5b0aa3d1635": {
+     "name": "PNI Cube",
+     "file": "PNI-CUBE.webp",
+     "sha256": "7dc61603461be44e97642460858689d0c46dec73e9e26d8d29fd381dc7ef1aea",
+     "replaced": "/logos/players/09c6b02ef1281963.webp"
+    },
+    "irf_6f53b477c6bf5c": {
+     "name": "PNI - Premio Nazionale per L'Innovazione (start CUP)",
+     "file": "PNI-PREMIO-NAZIONALE-PER-L-INNOVAZIONE-START-CUP.webp",
+     "sha256": "7dc61603461be44e97642460858689d0c46dec73e9e26d8d29fd381dc7ef1aea",
+     "replaced": "/logos/players/58eb532827b8abcb.webp"
+    },
+    "irf_563d9077ba99be": {
+     "name": "Polimi Startup Bootcamp",
+     "file": "POLIMI-STARTUP-BOOTCAMP.webp",
+     "sha256": "5cdae8eca606b0a302549f5783f254f79031f6cb2f3ca62bbb0ed51aae0a4828",
+     "replaced": null
+    },
+    "irf_9371be6eee05ef": {
+     "name": "Polo Magona",
+     "file": "POLO-MAGONA.webp",
+     "sha256": "8c732ea72b77be6a9c768b2935b67971792a090810ee3cf7fcd4b33f357d4cea",
+     "replaced": "/logos/players/045c67c8893a7c61.webp"
+    },
+    "irf_00a23608c8f644": {
+     "name": "Polo Tecnologico Alto Adriatico Andrea Galvani Scpa",
+     "file": "POLO-TECNOLOGICO-ALTO-ADRIATICO-ANDREA-GALVANI-SCPA.webp",
+     "sha256": "df861e9ccba37af0356a145db3fd24653d024a2d8612d3d9babf184faa56834a",
+     "replaced": "/logos/players/d6f751f33bbde7d7.webp"
+    },
+    "irf_6194d35ed982c6": {
+     "name": "Polo Tecnologico Lucchese",
+     "file": "POLO-TECNOLOGICO-LUCCHESE.webp",
+     "sha256": "183863e06a1b3decc78a010322df6ea55231bb81421531cff30c2d159ff4f877",
+     "replaced": "/logos/players/b3b7e55207275d51.webp"
+    },
+    "irf_791ae2c32a1d1f": {
+     "name": "PranaVentures",
+     "file": "PRANAVENTURES.webp",
+     "sha256": "4c5ddf540cc081bde7bc5bdc78494b8c0af7e2db0ff6170adca4adde5c5e857f",
+     "replaced": "/logos/players/89ce126292710afe.webp"
+    },
+    "irf_7ec3f67d1d8fe0": {
+     "name": "Premiaweb",
+     "file": "PREMIAWEB.webp",
+     "sha256": "dbfcafba80ae4714d618c701d3bc78c136c6e2bea584617ed6bef50d4aa02620",
+     "replaced": null
+    },
+    "irf_9bd63bb3680328": {
+     "name": "Premio D2T Start CUP",
+     "file": "PREMIO-D2T-START-CUP.webp",
+     "sha256": "eeb308cb0fe6ca43f5956b8d9f4acf8740d9c003ed92213c73cc1ac2a2d95346",
+     "replaced": null
+    },
+    "irf_6d78de220d6154": {
+     "name": "Premio L'Innovazione CHE Parla Italiano",
+     "file": "PREMIO-L-INNOVAZIONE-CHE-PARLA-ITALIANO.webp",
+     "sha256": "d912f0148e2f36e67bf9c27abdb1f22cea15bd2b66120bc42e4859919ed0aadc",
+     "replaced": "/logos/players/8b27daf3620f3c23.webp"
+    },
+    "irf_12e064c6775d22": {
+     "name": "Primo Capital SGR",
+     "file": "PRIMO-CAPITAL-SGR.webp",
+     "sha256": "6895a82362132b16bc1d8a7cc69915fa5f5def9f18f9d4f8f304fdfe1108363e",
+     "replaced": "/logos/players/ff892bb495352ffb.webp"
+    },
+    "irf_0fc6c149e98692": {
+     "name": "Private Equity Partners",
+     "file": "PRIVATE-EQUITY-PARTNERS.webp",
+     "sha256": "c72cac5cbc80c464ba664125820e0a069853a4dafa9b482b4f2b2269895201d0",
+     "replaced": null
+    },
+    "irf_4935d8ec7252a3": {
+     "name": "Pro.ban",
+     "file": "PRO-BAN.webp",
+     "sha256": "0daa1a2cf1b8c515e3964bbe1ae678ce558fd56b157726691705366d40e5d633",
+     "replaced": "/logos/players/15ff2db39e63097e.webp"
+    },
+    "irf_4bd3aa47392a41": {
+     "name": "Progress Tech Transfer",
+     "file": "PROGRESS-TECH-TRANSFER.webp",
+     "sha256": "3ccfa94fec50c021b460de423f76d136d05bc99d312f85afea695a4e23300bc8",
+     "replaced": "/logos/players/94d43bfcb227f2f8.webp"
+    },
+    "irf_10772a155e8091": {
+     "name": "Pugliatechs",
+     "file": "PUGLIATECHS.webp",
+     "sha256": "e795bc2a91e0ca32cc97828b7da6c903e37986f4fe6a5e071f8180c1d3a523e7",
+     "replaced": "/logos/players/b24d641adc5c8a5d.webp"
+    },
+    "irf_e4ffb7bd879b89": {
+     "name": "PwC",
+     "file": "PWC.webp",
+     "sha256": "bfb17f88d8f3d9780ff50cb5dc01c71caa65bc62eac91fa85446163683f562d8",
+     "replaced": "/logos/players/583889252e270418.webp"
+    },
+    "irf_c25906718662f8": {
+     "name": "PWN Milan - Professional Women'S Network",
+     "file": "PWN-MILAN-PROFESSIONAL-WOMEN-S-NETWORK.webp",
+     "sha256": "11e30024e15614d3cbb4cd6937aae1729b482ca5a9026492258bcb170999ca38",
+     "replaced": null
+    },
+    "irf_45b23ca660e33f": {
+     "name": "Reale Mutua",
+     "file": "REALE-MUTUA.webp",
+     "sha256": "93fb031f1df191e3455d43295ca3b9b796d0288223ebe973cf6b36aa05952a1e",
+     "replaced": "/logos/players/14b75ef85fb064bb.webp"
+    },
+    "irf_5923c5258e2da1": {
+     "name": "Recrowd",
+     "file": "RECROWD.webp",
+     "sha256": "11af9b1f8a4b8c87ece4d96281fc12f476b68af24870e03515433cbea0e52635",
+     "replaced": null
+    },
+    "irf_183c9412134612": {
+     "name": "RedSeed Ventures",
+     "file": "REDSEED-VENTURES.webp",
+     "sha256": "1959ca0e064b3e683af66401db63c2d51d470fbce8fa7f099ae90b41368a5107",
+     "replaced": "/logos/players/627a283661aecca0.webp"
+    },
+    "irf_404ff048c1336e": {
+     "name": "Regional Innovation & Coworking HUB - Abruzzo",
+     "file": "REGIONAL-INNOVATION-COWORKING-HUB-ABRUZZO.webp",
+     "sha256": "ba6593035577c8fa154fcc12f117a404e8b0393bcc1d3ad8778b7c150e7f26ae",
+     "replaced": "/logos/players/bd552fdd5aad643b.webp"
+    },
+    "irf_3af9e67e8f1369": {
+     "name": "Regional Innovation & Coworking HUB - Lazio",
+     "file": "REGIONAL-INNOVATION-COWORKING-HUB-LAZIO.webp",
+     "sha256": "e455fa9e73cbae2023c469d9e03c0fb65cb1e932e0009093814fd52b438daa64",
+     "replaced": "/logos/players/5cfa982e0144eda1.webp"
+    },
+    "irf_a1dae59f1bcd17": {
+     "name": "Regional Innovation & Coworking HUB - Lombardia",
+     "file": "REGIONAL-INNOVATION-COWORKING-HUB-LOMBARDIA.webp",
+     "sha256": "9bc943b31841c02c87197e77f95e8af636d6ce9e5ec202cdb9305962346fad76",
+     "replaced": "/logos/players/a030ab569e13a23c.webp"
+    },
+    "irf_59eaef8cc668fd": {
+     "name": "Regional Innovation & Coworking HUB - Piemonte",
+     "file": "REGIONAL-INNOVATION-COWORKING-HUB-PIEMONTE.webp",
+     "sha256": "7d3c09d3a31a6605db6144be90500fb9540b7b408961baa14aa71d2e9f4592c9",
+     "replaced": "/logos/players/cbd09f94dea23736.webp"
+    },
+    "irf_b4ca280cf9238a": {
+     "name": "Regional Innovation & Coworking HUB - Sardegna",
+     "file": "REGIONAL-INNOVATION-COWORKING-HUB-SARDEGNA.webp",
+     "sha256": "afb5fdb7c1ccec69e5bf9a92c2a39cf9abb639f784bbc0fcdfb1110c3389224d",
+     "replaced": "/logos/players/8072fc86d3b433c3.webp"
+    },
+    "irf_2a370593f81b06": {
+     "name": "Regional Innovation & Coworking HUB - Toscana",
+     "file": "REGIONAL-INNOVATION-COWORKING-HUB-TOSCANA.webp",
+     "sha256": "e53298a568e538e9843dfdb8dba240a67ac98a747a88ce134bc1868c8d28edab",
+     "replaced": "/logos/players/63abad7f2213a321.webp"
+    },
+    "irf_df67a9195643c3": {
+     "name": "Republic Europe",
+     "file": "REPUBLIC-EUROPE.webp",
+     "sha256": "a240dc7205d6869361d89d5823785a361ce48761e5e5555954ac92d84f2f6cce",
+     "replaced": null
+    },
+    "irf_a0acf884f1a417": {
+     "name": "Rialto Venture Capital",
+     "file": "RIALTO-VENTURE-CAPITAL.webp",
+     "sha256": "77006d6b6895695202506e874d72a15496ef5201eba60c07d37d8adf9ad5f1e5",
+     "replaced": "/logos/players/fc792fea5021f10f.webp"
+    },
+    "irf_3f187b644118f3": {
+     "name": "Rivista Studio",
+     "file": "RIVISTA-STUDIO.webp",
+     "sha256": "1ec36d76ef37ac1f0b6e4ce5e8398918126edf3b5aa7ed791ee068c450028b01",
+     "replaced": "/logos/players/4bd49b32310c2dbe.webp"
+    },
+    "irf_dac91753dacabb": {
+     "name": "Rome Future Week",
+     "file": "ROME-FUTURE-WEEK.webp",
+     "sha256": "7d2909fa33f4006eb841439b1503401062192a4335db89048ae3c56ff0f724d1",
+     "replaced": null
+    },
+    "irf_5f8b8af5b1dd1a": {
+     "name": "Rome Startup Week",
+     "file": "ROME-STARTUP-WEEK.webp",
+     "sha256": "5d9d7c4b76165f66b67c89851761e607f8ec3f64ead493318412df3a2eca179a",
+     "replaced": null
+    },
+    "irf_fa86650b5d89d2": {
+     "name": "Roundcapital S.R.L.",
+     "file": "ROUNDCAPITAL-S-R-L.webp",
+     "sha256": "54e829d41310992728aed06c2891a00bba00e0065fc2bd2d84db9133af6fef4c",
+     "replaced": null
+    },
+    "irf_6991de4f0a241f": {
+     "name": "Roundx",
+     "file": "ROUNDX.webp",
+     "sha256": "f1542209abec5e2b552b7ee93b78e128eef47be21841c906127d9629e27651bb",
+     "replaced": "/logos/players/e8480c2ee7fe18f9.webp"
+    },
+    "irf_2650b588021f39": {
+     "name": "SAFELAND",
+     "file": "SAFELAND.webp",
+     "sha256": "b3b0e4fb6ec3b03645d59d98a53aab896a960749f3ff0d812ca3b9a307da4b16",
+     "replaced": "/logos/players/c7b4b4fb7c712f81.webp"
+    },
+    "irf_fb77aefe1af142": {
+     "name": "Scientifica S.p.A.",
+     "file": "SCIENTIFICA-S-P-A.webp",
+     "sha256": "c9231f0affd42dc28851bca3d85c021812f0be4b14fea982a037baab6b8bcf7b",
+     "replaced": "/logos/players/a5d0523f29fae4c4.webp"
+    },
+    "irf_19b25856e1c150": {
+     "name": "SEED",
+     "file": "SEED.webp",
+     "sha256": "b31448f6872aec5cb6daaecfef5e91a06f29116ee081f74df71b9d7c823a7797",
+     "replaced": "/logos/players/db44bca2ccfdad2f.webp"
+    },
+    "irf_16baef3fa177ff": {
+     "name": "Sella Ventures",
+     "file": "SELLA-VENTURES.webp",
+     "sha256": "f4f264eb1dacae6b0f8efd83c92be27b36ee354a75df3345ad26a7a04e24c1f0",
+     "replaced": null
+    },
+    "irf_6a90cbce018046": {
+     "name": "Sensible Capital",
+     "file": "SENSIBLE-CAPITAL.webp",
+     "sha256": "f744b65f3ca9e22319b86ca6011a78679b22b1fbaaff7fc771128c3d29d18be2",
+     "replaced": "/logos/players/90d6aa6751064033.webp"
+    },
+    "irf_cfc0d42bd0ad47": {
+     "name": "Seroba Life Sciences",
+     "file": "SEROBA-LIFE-SCIENCES.webp",
+     "sha256": "f91ec8bed887c9a20da50b1a9cbeeae011a9182137305b28a2f3206c9b0d4078",
+     "replaced": null
+    },
+    "irf_70e274f1147680": {
+     "name": "Sicilia Rigenera",
+     "file": "SICILIA-RIGENERA.webp",
+     "sha256": "46011f570d7b5d9ce468ddfa25d447caa9bba507c3aaeab4ed233b1d25f2c1b7",
+     "replaced": null
+    },
+    "irf_211e7e986f3ab5": {
+     "name": "SkillforEquity",
+     "file": "SKILLFOREQUITY.webp",
+     "sha256": "07953e90a49bee572391333fd4014311ff8115b9e6d6c46d980f2b752ace96d1",
+     "replaced": "/logos/players/45e69ab846af35b1.webp"
+    },
+    "irf_e0167507783f22": {
+     "name": "Smart City Expo",
+     "file": "SMART-CITY-EXPO.webp",
+     "sha256": "633fb5b98dee302d473dda96c097ee70838dc8ea8f6072f7eeebac19dbd56911",
+     "replaced": "/logos/players/26c2807771f837a2.webp"
+    },
+    "irf_88f356fbcffa0a": {
+     "name": "Social Innovation Monitor",
+     "file": "SOCIAL-INNOVATION-MONITOR.webp",
+     "sha256": "2aa7930a3326880d730de8ffd8557d51e7bc81f8716c8b89c7fe967b189050e2",
+     "replaced": null
+    },
+    "irf_804929796024aa": {
+     "name": "Socialfare",
+     "file": "SOCIALFARE.webp",
+     "sha256": "f102ae73268e79cbffd3229ed53f5be42024fc0bb3a5dc4063eb9061e1260048",
+     "replaced": "/logos/players/0a6274f39acebf35.webp"
+    },
+    "irf_6203f1b0d674e6": {
+     "name": "Space Kapital S.R.L.",
+     "file": "SPACE-KAPITAL-S-R-L.webp",
+     "sha256": "83c513f6da7bf055f6fb93f65cc754c6104966bf20326671e9b5c328a4745c47",
+     "replaced": "/logos/players/1664905c121f4a06.webp"
+    },
+    "irf_a961cc50721e83": {
+     "name": "Spazio Unodue",
+     "file": "SPAZIO-UNODUE.webp",
+     "sha256": "94caf745fdf9de5c5697669dd8701b91c6098a29d92796f1200da82160cfabc4",
+     "replaced": "/logos/players/f804fab246aa39f3.webp"
+    },
+    "irf_ddc3b8fe0e6a24": {
+     "name": "Starsup",
+     "file": "STARSUP.webp",
+     "sha256": "d98276b1ba69121ffc88e998b4e16756efd5905d99eff60c589b892a244f64e4",
+     "replaced": "/logos/players/7033aa6baeefbf84.webp"
+    },
+    "irf_d8c851f8c8c9b0": {
+     "name": "Start CUP Marche",
+     "file": "START-CUP-MARCHE.webp",
+     "sha256": "438681c806bc9a35023809798052aabe89aec2c6618bd8a1efe8c2e28d86f027",
+     "replaced": "/logos/players/a8d5942cb96afc33.webp"
+    },
+    "irf_3f833d58793d93": {
+     "name": "Start CUP Veneto",
+     "file": "START-CUP-VENETO.webp",
+     "sha256": "a5691fe3fcaad1e85e6cbe7fad7a75adcc1ab78fde67fe7c63514b8e17a5ea48",
+     "replaced": "/logos/players/7d2fb59c98b853fe.webp"
+    },
+    "irf_eb57b0f6754616": {
+     "name": "Start Magazine",
+     "file": "START-MAGAZINE.webp",
+     "sha256": "a59c8a688ca4ce53022a70b85df8475e343d16092c8a510dfdfd97adc2efe0b4",
+     "replaced": null
+    },
+    "irf_82067859f1b82c": {
+     "name": "START2IMPACT",
+     "file": "START2IMPACT.webp",
+     "sha256": "d7eae4786812f0794801e27d34118bfa39357e3a3eeb2daf6c1ea2cf61d4e73a",
+     "replaced": "/logos/players/aac7de17c6f079cf.webp"
+    },
+    "irf_5f6373f960b156": {
+     "name": "Startalia",
+     "file": "STARTALIA.webp",
+     "sha256": "7135f476a8a1a99416c691ea0c1090c90fcdc148f9fd4d0463d1954f30957a49",
+     "replaced": "/logos/players/b5a46a041afb25be.webp"
+    },
+    "irf_0593c2a201186f": {
+     "name": "Startan",
+     "file": "STARTAN.webp",
+     "sha256": "9472e75ae33cc7c506d8ceb3e1b109ce80c0c0c13e213b563cf3c8edfdf6ca2f",
+     "replaced": null
+    },
+    "irf_18b16a244e60a3": {
+     "name": "Startup Bakery",
+     "file": "STARTUP-BAKERY.webp",
+     "sha256": "50dcbf1bcbe72af3aa51fdd7c740004ec0fda8e3f724d5355389f24d4bb78898",
+     "replaced": "/logos/players/6c56b15ae05eb1dd.webp"
+    },
+    "irf_2ca94ddca732fb": {
+     "name": "Startup Club",
+     "file": "STARTUP-CLUB.webp",
+     "sha256": "19d646aff43e3a90ef0bbb6f4b774eac44cc161ed289b2cd43d8ad073a5306e0",
+     "replaced": "/logos/players/4b742b35cd4422be.webp"
+    },
+    "irf_2e5dbd9753d394": {
+     "name": "Startup Geeks",
+     "file": "STARTUP-GEEKS.webp",
+     "sha256": "1b54bfd5e896ae4f9febd139d5bde8eb55fa91721a5012350bd347e607a4f500",
+     "replaced": "/logos/players/4368bd2529e08f8b.webp"
+    },
+    "irf_b368f7dd9fbaf9": {
+     "name": "Startup University",
+     "file": "STARTUP-UNIVERSITY.webp",
+     "sha256": "68f56ac8409862e6002b0ccbc426a04adc014b94882c7e49df39e2d47a8a7323",
+     "replaced": "/logos/players/1b0a73ac43d2c403.webp"
+    },
+    "irf_fcf34495ada34f": {
+     "name": "Startup Weekend Mantova",
+     "file": "STARTUP-WEEKEND-MANTOVA.webp",
+     "sha256": "1a460837d1ac6d79ba1d0354d2a784069d04ff0036dabd4c8d0c197ca5fe0189",
+     "replaced": null
+    },
+    "irf_d16cbdca574303": {
+     "name": "Startup Weekend Padova",
+     "file": "STARTUP-WEEKEND-PADOVA.webp",
+     "sha256": "c31ba8a229dd3fe5dd4e59653d8015e9f78d00450976ae2f5f9ab6ca455be410",
+     "replaced": "/logos/players/0622c7ad262604cf.webp"
+    },
+    "irf_559d75e72e0afb": {
+     "name": "Startup Weekend Siena",
+     "file": "STARTUP-WEEKEND-SIENA.webp",
+     "sha256": "a85cdc82ea125e3fd965b65ea92ecc9ea2b0d95fbb3345f0e7bb17633e1bd641",
+     "replaced": null
+    },
+    "irf_06fe78aaf6547a": {
+     "name": "Startup Wise Guys",
+     "file": "STARTUP-WISE-GUYS.webp",
+     "sha256": "25fce1328c0405b04b2e7f4b7470306cc585533b2f32792dbd0c44207c61d021",
+     "replaced": "/logos/players/ce02947f72c8ade1.webp"
+    },
+    "irf_a54214cbc9e921": {
+     "name": "Step Venture",
+     "file": "STEP-VENTURE.webp",
+     "sha256": "78439107bb679ccbb0e59b0e535d8dc61a27112fade5b845f58679ca418cf660",
+     "replaced": "/logos/players/0568f8cfb869f346.webp"
+    },
+    "irf_893795a551dc31": {
+     "name": "Sviluppo Toscana S.P.A.",
+     "file": "SVILUPPO-TOSCANA-S-P-A.webp",
+     "sha256": "e53298a568e538e9843dfdb8dba240a67ac98a747a88ce134bc1868c8d28edab",
+     "replaced": "/logos/players/63abad7f2213a321.webp"
+    },
+    "irf_4df7e5b049c653": {
+     "name": "Talent Garden",
+     "file": "TALENT-GARDEN.webp",
+     "sha256": "1a8fbe05a744d096c9f2e2937ac7d0d38a970cc920fc59f714c4176266dd52e7",
+     "replaced": "/logos/players/18a1459c7a0ab5c3.webp"
+    },
+    "irf_ee9024291c1dbd": {
+     "name": "Talents Venture",
+     "file": "TALENTS-VENTURE.webp",
+     "sha256": "315025d3c9dd7b51be4bb83896490147752cee9725cfdaba206fb525552276be",
+     "replaced": "/logos/players/98c485564c698bd7.webp"
+    },
+    "irf_c941af061b07fa": {
+     "name": "TECH4PLANET",
+     "file": "TECH4PLANET.webp",
+     "sha256": "4877697e5db4decdc8c9598e581af490543ca2bc8a3410050b4c8b5ca9637c79",
+     "replaced": null
+    },
+    "irf_7317c7c1a9ce48": {
+     "name": "Techstars Startup Weekend Reggio Emilia",
+     "file": "TECHSTARS-STARTUP-WEEKEND-REGGIO-EMILIA.webp",
+     "sha256": "c82aeea49b2af635fb0502b0b94f7a069e6e0dbc1c77a854b7bef5b6cd91b92d",
+     "replaced": "/logos/players/d86db71edf69fae9.webp"
+    },
+    "irf_d3c27f6a31f274": {
+     "name": "Techstars Startup Weekend Rimini 2026",
+     "file": "TECHSTARS-STARTUP-WEEKEND-RIMINI-2026.webp",
+     "sha256": "20ebb24f5561eb37f15cdbc65f9cf0db2739dd156762552c29a5ce1447a3310b",
+     "replaced": null
+    },
+    "irf_d5be3b55207d9b": {
+     "name": "Techstars Transformative World Torino",
+     "file": "TECHSTARS-TRANSFORMATIVE-WORLD-TORINO.webp",
+     "sha256": "5eac44375cde4bf3273cb232fbabaa9223e7f3eda006287765b3eb2236406750",
+     "replaced": "/logos/players/24217b8506688c34.webp"
+    },
+    "irf_5246564a70b94b": {
+     "name": "Tecnopolo Bologna",
+     "file": "TECNOPOLO-BOLOGNA.webp",
+     "sha256": "424f4fc48a8d528fb1c8f06c12ceadae39bd165be9311efaa36accd557669558",
+     "replaced": "/logos/players/243e0ca555a572f7.webp"
+    },
+    "irf_170aed1faaf4ce": {
+     "name": "Teenventures",
+     "file": "TEENVENTURES.webp",
+     "sha256": "6aa20b088c6d3b254ccf4b049c344743c001e0efba6e54628fc9c3d9da67b4ff",
+     "replaced": "/logos/players/649708c06052ac99.webp"
+    },
+    "irf_9e82cc714ef3ce": {
+     "name": "TEF Tech",
+     "file": "TEF-TECH.webp",
+     "sha256": "f819f84f40612414471a91c0e562779f0e97b8cd6db053c0d769260e2e166fcd",
+     "replaced": "/logos/players/7df2557a308b7f88.webp"
+    },
+    "irf_5b691e516dce22": {
+     "name": "The Assistant Academy",
+     "file": "THE-ASSISTANT-ACADEMY.webp",
+     "sha256": "3f41d9d8f5fea34aea8348e589c08689c49edfb90227b7af8e17253280c12a71",
+     "replaced": null
+    },
+    "irf_1c88881dc2f138": {
+     "name": "The Doers",
+     "file": "THE-DOERS.webp",
+     "sha256": "4b2518194f0e0ee96faa0a9249a41cd310bb8890d945986973ccf92bbf2008af",
+     "replaced": null
+    },
+    "irf_be1c65b2ffbda8": {
+     "name": "The People'S Room",
+     "file": "THE-PEOPLE-S-ROOM.webp",
+     "sha256": "51962102edc9aa2f99e88b600f704bd0d7da109f60642157cbd7262ba16abc6e",
+     "replaced": "/logos/players/f7900dc0f965d211.webp"
+    },
+    "irf_be1905f1f51c62": {
+     "name": "The Week in Italian Startups",
+     "file": "THE-WEEK-IN-ITALIAN-STARTUPS.webp",
+     "sha256": "2fc87922687a67eb22ac6d357fdf1fb01954b7a5bec73f1ca3f7b95dd0618ea9",
+     "replaced": "/logos/players/818c28c6ef1126e8.webp"
+    },
+    "irf_760d5ee09ec860": {
+     "name": "TIM Ventures",
+     "file": "TIM-VENTURES.webp",
+     "sha256": "3b9311a7203773d73c2285ee6ff7909510642693b784f1d35b2aa65617f430fa",
+     "replaced": "/logos/players/dbd439ab65062bd2.webp"
+    },
+    "irf_8fe21c7735a576": {
+     "name": "To the Peak / Slush'D Bolzano",
+     "file": "TO-THE-PEAK-SLUSH-D-BOLZANO.webp",
+     "sha256": "8745982f4d23ecebd640e76581e76c57a4befcef0462ad15aabd6fecc6c8c101",
+     "replaced": null
+    },
+    "irf_ebcde20e041c85": {
+     "name": "Tokos SCF Multi Family Office",
+     "file": "TOKOS-SCF-MULTI-FAMILY-OFFICE.webp",
+     "sha256": "5c1ea22e2dcb838bd9be040327adcd77d326deaa43b4a65b5b2f4b55f45b1a02",
+     "replaced": "/logos/players/96a1921a512a876f.webp"
+    },
+    "irf_e781fccec090c5": {
+     "name": "Tosetti Value",
+     "file": "TOSETTI-VALUE.webp",
+     "sha256": "e78d2c129bd01e3341d7c90fc71c854935ade4a0751dac69411fe5f9bb6f50c8",
+     "replaced": "/logos/players/a11f8d9ee84ac495.webp"
+    },
+    "irf_561e04fc1b8800": {
+     "name": "Trentino Invest S.R.L.",
+     "file": "TRENTINO-INVEST-S-R-L.webp",
+     "sha256": "dc08e6e1d4ab80e0d590b1f3b343b20cf8f1819b1c47d288afe8b10c2501cc00",
+     "replaced": "/logos/players/25f14141a9ddf026.webp"
+    },
+    "irf_2690f548967f8f": {
+     "name": "Trentino Social Tank",
+     "file": "TRENTINO-SOCIAL-TANK.webp",
+     "sha256": "53e1f9b53a05b1b4bdffe7edd5a41c715520dd326c44bead55180a666e3142dd",
+     "replaced": "/logos/players/716250e8ed6996a8.webp"
+    },
+    "irf_9f2a79ac14c274": {
+     "name": "Tresquare Technologies",
+     "file": "TRESQUARE-TECHNOLOGIES.webp",
+     "sha256": "2a2fcd1552626511297ab3e0e85b60fcf58e6106a1093af27772e0aaaa984978",
+     "replaced": null
+    },
+    "irf_953b48098aee02": {
+     "name": "Uanema Ventures",
+     "file": "UANEMA-VENTURES.webp",
+     "sha256": "6938b8c810e2f8227000d4128c3d827c7e99525077acf7ca1d409a79a9e7ac53",
+     "replaced": null
+    },
+    "irf_8593150dfeb697": {
+     "name": "Ulixes Capital Partners (UCP)",
+     "file": "ULIXES-CAPITAL-PARTNERS-UCP.webp",
+     "sha256": "9ac29653bdfce759b256c168d5c8d24cfe06cb5661cdf624d780b66f2b8f3cb3",
+     "replaced": "/logos/players/737b8e60a67ed739.webp"
+    },
+    "irf_3a4053dc34f8dc": {
+     "name": "Ultrazio",
+     "file": "ULTRAZIO.webp",
+     "sha256": "c4045687c16945bc6faff0d52cf901642b008e43f0c188af2dbbfadaca9bd9c4",
+     "replaced": "/logos/players/81db25ce05a519a3.webp"
+    },
+    "irf_1e4216961bf3ae": {
+     "name": "Ulule",
+     "file": "ULULE.webp",
+     "sha256": "7dfcd8aeabdf0a88bc7f61f2a4686a69eceee1918f7adb782231737d4a21b8d6",
+     "replaced": "/logos/players/17dac4ee14f7a589.webp"
+    },
+    "irf_88751ca78108d9": {
+     "name": "Umbria Business Group",
+     "file": "UMBRIA-BUSINESS-GROUP.webp",
+     "sha256": "4aae612c9c5d73f0f5685e11da5e3e7386b3e08fa002b7db61fed795a2065ad5",
+     "replaced": "/logos/players/0741d3d423c756d3.webp"
+    },
+    "irf_46a138ca9e840b": {
+     "name": "Universita Degli Studi di Milano - Management of Innovation and Entrepreneurship (MIE)",
+     "file": "UNIVERSITA-DEGLI-STUDI-DI-MILANO-MANAGEMENT-OF-INNOVATION-AND-ENTREPRENEURSHIP-M.webp",
+     "sha256": "6c1d3b8b6b0eb7c3b2303421f1a0a4a2f610d32032a3cec611c42d3265687633",
+     "replaced": "/logos/players/0ebd887457d238cf.webp"
+    },
+    "irf_b50c77783cae30": {
+     "name": "University Startup Challenge",
+     "file": "UNIVERSITY-STARTUP-CHALLENGE.webp",
+     "sha256": "df8fbcda60278f4de99f2333587063252124deebb53e530b323555a164dc357c",
+     "replaced": null
+    },
+    "irf_9133ce36c89442": {
+     "name": "UP to Youth - Associazione Microlab",
+     "file": "UP-TO-YOUTH-ASSOCIAZIONE-MICROLAB.webp",
+     "sha256": "045a0109468b6cade695cf7834b805d252b9ec32d3a83602a9cf7e9c4b0107a1",
+     "replaced": null
+    },
+    "irf_52a69034eeb89d": {
+     "name": "Upsurgeon",
+     "file": "UPSURGEON.webp",
+     "sha256": "e50ed0a201c7b190bad24769999ff0f56535f0abc2642c4d74c89847215af1f3",
+     "replaced": "/logos/players/27c54e29a67dcdf1.webp"
+    },
+    "irf_bca6342b7b2d6d": {
+     "name": "Vaur Coworking",
+     "file": "VAUR-COWORKING.webp",
+     "sha256": "5a04a1402e44505016a69016f3eedf05fef7b888d9db96a7f7ced14f362ff519",
+     "replaced": "/logos/players/129348e0491205e1.webp"
+    },
+    "irf_ce5fb1b1f977c3": {
+     "name": "Vega - Parco Scientifico Tecnologico di Venezia",
+     "file": "VEGA-PARCO-SCIENTIFICO-TECNOLOGICO-DI-VENEZIA.webp",
+     "sha256": "888add6b58869400a816b6909b61e88ed12123ad9e262b364afdb31aef44d450",
+     "replaced": "/logos/players/1fe99b484d8212fe.webp"
+    },
+    "irf_f6daaf404294e0": {
+     "name": "Vertis SGR",
+     "file": "VERTIS-SGR.webp",
+     "sha256": "5123a936618002999f2b2012ef1cbceec3a435a2c617bba69d0621a573aa2d91",
+     "replaced": "/logos/players/c04ba55eceb0bd1a.webp"
+    },
+    "irf_cacc18b1023814": {
+     "name": "Vgen",
+     "file": "VGEN.webp",
+     "sha256": "01372af98b6c56ae354af56068dbede8716ce720f44d40ae4965406473bf7d42",
+     "replaced": "/logos/players/dee9451e0d1f27e6.webp"
+    },
+    "irf_de64b3b6ac0311": {
+     "name": "Vistage Italia",
+     "file": "VISTAGE-ITALIA.webp",
+     "sha256": "4115e3e8cf1f17840c7f198c2724aafa94f7ad962efc8412301b8d4e292b4f95",
+     "replaced": null
+    },
+    "irf_7d8a236da7a6c6": {
+     "name": "Viva Technology",
+     "file": "VIVA-TECHNOLOGY.webp",
+     "sha256": "e9ea9e7dd5ecdf405dc910521403bf13b5694eade5e45e751a976a0a62f1960c",
+     "replaced": null
+    },
+    "irf_c1d29a89bd1276": {
+     "name": "Vulcanic",
+     "file": "VULCANIC.webp",
+     "sha256": "ae96a7575bc79de60ea6e8924054e9f4d8eacf7a5ad76380c843379a9ea61907",
+     "replaced": "/logos/players/a46072d14459f277.webp"
+    },
+    "irf_f6373cedde43f2": {
+     "name": "Wave by Vento",
+     "file": "WAVE-BY-VENTO.webp",
+     "sha256": "190db7ba6d297e79217d0393ab595aad6da7864183650f278d9135f209e11efc",
+     "replaced": "/logos/players/2e976f4b25bcc706.webp"
+    },
+    "irf_584ef3dd4eb02f": {
+     "name": "WE Make Future",
+     "file": "WE-MAKE-FUTURE.webp",
+     "sha256": "1651beed9058f4453fcc445859ea87b6c78eeaab1af40e717f456774465ecf09",
+     "replaced": "/logos/players/8e486d8e4468a223.webp"
+    },
+    "irf_6513da064dc27c": {
+     "name": "Weschool SRL",
+     "file": "WESCHOOL-SRL.webp",
+     "sha256": "dd50e568617707b23fd794671a651eadce5fe91724cb68f9689a4d5c16733163",
+     "replaced": null
+    },
+    "irf_5b81d52d431080": {
+     "name": "Wework",
+     "file": "WEWORK.webp",
+     "sha256": "b0f018222dad732eab490e33e2fab62c05e4bf3cd4b3327c330e048148173caa",
+     "replaced": "/logos/players/b34ff97834cecfc5.webp"
+    },
+    "irf_fda7e5a2ee7ca3": {
+     "name": "Wikiroom",
+     "file": "WIKIROOM.webp",
+     "sha256": "bad1bf2f82d82477b4c9980af1a45ca469e543220e2e505353a5661801ef3927",
+     "replaced": null
+    },
+    "irf_c88af1b7930636": {
+     "name": "Wise",
+     "file": "WISE.webp",
+     "sha256": "b95aa11e37592492be27eefcc19867537325c226b53a8b42ef1c82c313b5d2b1",
+     "replaced": null
+    },
+    "irf_495c20ff516f17": {
+     "name": "WMF - WE Make Future Startup Competition",
+     "file": "WMF-WE-MAKE-FUTURE-STARTUP-COMPETITION.webp",
+     "sha256": "1651beed9058f4453fcc445859ea87b6c78eeaab1af40e717f456774465ecf09",
+     "replaced": "/logos/players/8e486d8e4468a223.webp"
+    },
+    "irf_9366d1e7528d97": {
+     "name": "WMS",
+     "file": "WMS.webp",
+     "sha256": "31d21aff6ac729acd6647bf07c98748e97a7a9e7e71f8b965014e66ecab4db6f",
+     "replaced": null
+    },
+    "irf_3df1a873ce3717": {
+     "name": "Wylab",
+     "file": "WYLAB.webp",
+     "sha256": "fc50612881730a6c491bb8b1bc716ddac9e1e6a187b12566598cdbddcce51005",
+     "replaced": "/logos/players/9dc7d84e99f5ca82.webp"
+    },
+    "irf_d48513d8ba47ef": {
+     "name": "Youcangroup",
+     "file": "YOUCANGROUP.webp",
+     "sha256": "964053bf7f8c8e0e8a6f04478e5e2f1a8a0e7c79053f16ace122140ba3f6fede",
+     "replaced": "/logos/players/da0ac1347d86ca0a.webp"
+    },
+    "irf_e19834c16198c8": {
+     "name": "Zenith Accelerator",
+     "file": "ZENITH-ACCELERATOR.webp",
+     "sha256": "492205ba847335313bcbea20cd81bebe1c1c79f4e87c9f9b6d182ef3033049eb",
+     "replaced": "/logos/players/a73c75d20482ebcd.webp"
+    },
+    "irf_36e328c3837473": {
+     "name": "Zico Coworking",
+     "file": "ZICO-COWORKING.webp",
+     "sha256": "d75b22eb2388ded53fca254a6feb866c439ba1a9928696b1120064f8c106e7cc",
+     "replaced": null
+    }
+   }
+  },
+  {
+   "source": "images sent by the owner in the chat",
+   "approvedOn": "2026-12-04",
+   "logos": {
+    "irf_7e4f76aea7e8f1": {
+     "name": "Primo Ventures",
+     "file": "909.webp",
+     "sha256": "6895a82362132b16bc1d8a7cc69915fa5f5def9f18f9d4f8f304fdfe1108363e",
+     "replaced": null
+    },
+    "irf_e924eed9a56efd": {
+     "name": "Sofinnova Telethon Fund",
+     "file": "910.webp",
+     "sha256": "a3f1077bea9534dd2c3e5f244c180ad2499389ab902ceec779d414291ddc67ee",
+     "replaced": null
+    },
+    "irf_8db1ee2c7b00b8": {
+     "name": "Sviluppo Basilicata S.P.A.",
+     "file": "911.webp",
+     "sha256": "2a6c0c41610ddd26da7121418cf4c023347e53d10203e706e457fff11444b8a9",
+     "replaced": null
+    },
+    "irf_2d7e70f427e5ee": {
+     "name": "TheBestEquity",
+     "file": "912.webp",
+     "sha256": "591645fb3b69c38c8e61125b99a5a7e8a2be29ba50640fb2f332e929b151a8ee",
+     "replaced": null
+    },
+    "irf_4eb86b37ce5aa3": {
+     "name": "Haier Europe Open Enterprise",
+     "file": "913.webp",
+     "sha256": "4d14844f467e746b897770e0aba6657f7365f0eb7e37b7d3d507d80f00d800fc",
+     "replaced": null
+    },
+    "irf_afb48ebe2d4488": {
+     "name": "Most - Centro Nazionale per la Mobilità Sostenibile",
+     "file": "914.webp",
+     "sha256": "3cb8ac0ea1131688ae70e7e4dd9b22e35d5942f2cbaad3c34734252ac5f6302d",
+     "replaced": null
+    },
+    "irf_24d6eca01ce9f8": {
+     "name": "Qanat (polo Innovazione Mediterranea)",
+     "file": "915.webp",
+     "sha256": "f604a03412498e2fc0ee02bba826b0adc56531122b8d3e20ebeeff82447cbdd0",
+     "replaced": null
+    },
+    "irf_e80b5eaffa5741": {
+     "name": "Swiss Crowd SA",
+     "file": "916.webp",
+     "sha256": "1a99f8905f646ab5cc99a600b41abd014228d599d31a14ff904ebc025584466a",
+     "replaced": null
+    },
+    "irf_1631702962f984": {
+     "name": "Foundation-C",
+     "file": "917.webp",
+     "sha256": "f248de6ad00f368a30e026cf5b267cef412f045737731f3df8620826031fa119",
+     "replaced": null
+    },
+    "irf_efe1ec44509264": {
+     "name": "Future Energy Venture Italy Fund",
+     "file": "918.webp",
+     "sha256": "8577fe39c0820b0b14b7929693d2acc4e04ea5304ec5dc2ecb60ffc255772449",
+     "replaced": null
+    },
+    "irf_9aaf642781bf8e": {
+     "name": "Growth Engine",
+     "file": "919.webp",
+     "sha256": "89c5c86d9f0b9f73c0b0dd215722b80bb46965bc450250682a3b1973e73fbb90",
+     "replaced": null
+    },
+    "irf_0d4fadd454750b": {
+     "name": "EGO Venture",
+     "file": "921.webp",
+     "sha256": "847e4c55e61e51c8aa3b1b3f8b2478fd51289614242a65dda945697fcc139b20",
+     "replaced": null
+    },
+    "irf_b8c689481089ed": {
+     "name": "Eu-Startups",
+     "file": "922.webp",
+     "sha256": "265fffb9cd19377fa47da91f67f7f74fafce1af47a18ef9e92ea9220149dcb72",
+     "replaced": null
+    },
+    "irf_92f1fca8afc618": {
+     "name": "Fintech District",
+     "file": "923.webp",
+     "sha256": "743b17dd7a2602758e1b3530fc0bcfdf7e7dad2a38f595a87bb76c41bcc4f1b0",
+     "replaced": null
+    },
+    "irf_8126a1d54895d3": {
+     "name": "Finpiemonte S.P.A.",
+     "file": "924.webp",
+     "sha256": "d768b6ae087f931e9e44f1bb179938dbc09e2e22b43d498afe5c4a426a71f851",
+     "replaced": null
+    }
+   }
+  }
+ ]
+}
