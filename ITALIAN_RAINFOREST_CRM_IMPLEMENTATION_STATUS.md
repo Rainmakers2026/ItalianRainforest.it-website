@@ -16,7 +16,12 @@ Persistent checkpoint: read this first to resume. Architecture and rules:
   `docs/airtable-crm-schema-2026-12-04-before.json`, list in `docs/newsletter.md` §5). Nothing
   renamed, retyped or deleted. The "34 fields to fix" list of 2026-12-02 is superseded.
 - **Reconciliation lease lock**: migration `12_reconcile_lock.sql` + `src/lib/supabase/reconcile-lock.ts`.
-  **Migration 12 and 09 not applied**: the Supabase MCP is read-only (owner: SQL Editor).
+  **Migrations 12 and 09 applied on 2026-12-04 14:46 UTC** (owner approval) with the Supabase CLI
+  (`supabase db query --remote=qwdajoztlpisrzieziup -f …`, no link, no db push). Job `irf-reconcile`
+  installed **disabled** (`active=false`, 09 + `cron.alter_job(active := false)` in one transaction).
+  Enable after the controlled test: `select cron.alter_job(1, active := true);`. Rollback:
+  `select cron.unschedule('irf-reconcile'); drop table if exists public.integration_locks;`.
+  Before / after catalog snapshots: outside the repo (ItalianRainforest-data/supabase-migrations-2026-12-04).
 - **Backlog**: 18 QA form rows + 2 QA newsletter rows (always excluded) and one real-looking
   sign-up of 2026-12-03 (unverifiable) → quarantined by `INTEGRATIONS_SYNC_NOT_BEFORE=2026-12-04T14:30:00Z`
   (local + Preview). Nothing will ever be synced or emailed for them.
