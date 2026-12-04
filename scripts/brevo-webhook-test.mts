@@ -6,6 +6,7 @@
  *
  *   npm run brevo:webhook-test                       status only (read-only, default)
  *   npm run brevo:webhook-test -- create             campaign DRAFT "[IRF TEST] webhook …" (not sent)
+ *   npm run brevo:webhook-test -- create --brevo-only  same, with ONLY the Brevo unsubscribe link (unambiguous click)
  *   npm run brevo:webhook-test -- send <campaignId>  re-checks the list, then sends it
  *   npm run brevo:webhook-test -- unblock            after the test: lifts the Brevo blocklist of the test contact only
  *
@@ -79,8 +80,14 @@ switch (cmd) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#fff;border-radius:16px;padding:28px"><tr><td>
 <p style="margin:0;font-size:12px;letter-spacing:.14em;color:#4b61d1;font-weight:bold">RAINFOREST RADAR — TEST TECNICO</p>
 <h1 style="font-size:24px;margin:8px 0 18px;color:#14304f">Test del webhook di disiscrizione</h1>
-<p>Email di prova inviata solo all'indirizzo di test autorizzato. Per il test clicca il link Brevo in fondo ("Disiscriviti da tutte le email marketing").</p>
-${campaignFooter('it')}
+${
+  // --brevo-only: a single link (Brevo's), so the click cannot hit the list-only site link by mistake.
+  args.includes('--brevo-only')
+    ? `<p>Email di prova inviata solo all'indirizzo di test autorizzato. Contiene un solo link: quello standard di Brevo.</p>
+<p style="margin:24px 0 0"><a href="{{ unsubscribe }}" style="display:inline-block;background:#14304f;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:bold">Disiscriviti (link standard Brevo)</a></p>`
+    : `<p>Email di prova inviata solo all'indirizzo di test autorizzato. Per il test clicca il link Brevo in fondo ("Disiscriviti da tutte le email marketing").</p>
+${campaignFooter('it')}`
+}
 </td></tr></table></td></tr></table></body></html>`;
     const r = await brevo<{ id: number }>('POST', '/v3/emailCampaigns', {
       name: `[IRF TEST] webhook unsubscribe ${stamp}`,
@@ -88,7 +95,6 @@ ${campaignFooter('it')}
       sender: { name: 'Italian Rainforest', email: 'info@italianrainforest.org' },
       htmlContent: html,
       recipients: { listIds: [LIST] },
-      tag: 'irf-webhook-test',
     });
     console.log(`✓ campaign DRAFT ${r.id} created (not sent). Next: npm run brevo:webhook-test -- send ${r.id}`);
     break;

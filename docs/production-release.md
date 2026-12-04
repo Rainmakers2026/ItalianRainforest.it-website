@@ -15,7 +15,7 @@ The short version is the checklist in §15.
 | Templates (2026-12-04) | 10: preheader + heading "Benvenuto nella community di Italian Rainforest", service footer (no Rainforest Radar wording), no `{{ unsubscribe }}`. 11: preheader, footer "without your confirmation you will not be subscribed", no `{{ unsubscribe }}`, tag `optin`. 2: site unsubscribe link. Backups: `C:/Users/charl/ItalianRainforest-data/brevo-templates-2026-12-04*/` |
 | Airtable | CRM tables in base IRF; master refused by the application before any request (§13) |
 | Real tests (only info@italianrainforest.org) | forms → Supabase → Airtable → Brevo SIGNUP → SIGNUP welcome → notifications: passed. RADAR T06 (DOI → `/newsletter/confirmed` → SUBSCRIBED → welcome → Airtable) and T07 (welcome link → `/newsletter/unsubscribe` → UNSUBSCRIBED WEBSITE, list 7 only → Airtable): passed 2026-12-04 20:10. Test data removed |
-| Not yet tested for real | Brevo campaign unsubscribe → webhook (§11; simulated tests only so far) |
+| Webhook (real test 2026-12-04, §11) | Brevo campaign unsubscribe → blocklist → webhook 2718348 delivered and authenticated, recorded once, Airtable reconciled; status change by the webhook alone: simulated only |
 | Held, never sent | QA rows, the unverifiable sign-up of 2026-12-03, a real gmail.com sign-up from the public Preview (§12) |
 
 ## 1. Go / no-go preconditions (owner)
@@ -23,10 +23,11 @@ The short version is the checklist in §15.
 1. **Privacy notice** approved by legal counsel; final `PRIVACY_POLICY_VERSION` / `NEWSLETTER_CONSENT_VERSION`
    (`draft-2026-11` is refused for Production). The privacy page leaves draft mode. The SIGNUP welcome
    footer names `info@italianrainforest.org` for data requests / objections: the notice must say the same.
+   Material for counsel: `docs/privacy-legal-dossier.md` (texts, flows, retention, cookies, open questions).
 2. **Copy review** of the template 10 / 11 footers and of the campaign footer (§14) — wording by Claude.
-3. **Webhook real test** passed (§11) — recommended before the launch, while list 7 is empty.
+3. **Webhook**: real delivery + authentication passed (§11); optional last cycle for the webhook-only status change.
 4. **Public data**: `npm run data:live-check` → "OK — publishable".
-5. **Airtable CRM token risk** (§13): accepted, or reduced with table editing permissions.
+5. **Airtable CRM token risk** (§13): accepted, or reduced with a technical user (`docs/airtable-technical-user.md`).
 6. **Backups** of §4 done.
 
 ## 2. Separation Preview / Production
@@ -90,31 +91,37 @@ each its Production value:
 - Airtable CRM: `AIRTABLE_SYNC_PAT`, `AIRTABLE_SYNC_BASE_ID`, `AIRTABLE_USER_REQUESTS_TABLE_ID`,
   `AIRTABLE_NEWSLETTER_SUBSCRIBERS_TABLE_ID`, `AIRTABLE_NEWSLETTER_UNSUBSCRIBERS_TABLE_ID`.
 - Guard at first deploy: `INTEGRATIONS_DISABLED=all`, `NEWSLETTER_WELCOME_ENABLED=false`,
-  `SIGNUP_WELCOME_ENABLED=false`, `INTERNAL_NOTIFICATIONS_DISABLED=true` (opened in §6 step 6).
+  `SIGNUP_WELCOME_ENABLED=false`, `INTERNAL_NOTIFICATIONS_DISABLED=true` (opened in §6 step 10, after approval).
 
 ## 6. Launch day (in this order)
 
+Principle: everything real contacts could touch (domain, links, webhook, cron) is switched to
+Production and verified **while the Production gate is still closed**; the Preview is closed
+before Production opens; the gate opens only after the owner's explicit approval (step 10).
+
 1. **Freeze**: no Airtable master edits during the release; `npm run data:live-check` OK.
-2. **Backup** (§4).
+2. **Backup** (§4) + tag.
 3. **Merge** `preview/italianrainforest` → `main` (pull request, review, no force-push). Production deploy
-   from `main`; deployment sha = the merge commit; closed guard (§5).
+   from `main`; deployment sha = the merge commit; guard closed (§5: `INTEGRATIONS_DISABLED=all`,
+   welcomes off, notifications off).
 4. **Domain**: Vercel → project → Domains → add `italianrainforest.it` (+ `www` redirect); the owner sets the
    DNS records Vercel shows at the registrar (separate approval — DNS is never changed by Claude). Wait
-   for the certificate; `https://italianrainforest.it/it` answers 200.
-5. **Public smoke test** (integrations still closed): `/it`, `/en`, map, database, filters (FAMILY OFFICES /
+   for the certificate. Check: `https://italianrainforest.it/it` 200, `/api/newsletter/confirm` and
+   `/it/newsletter/unsubscribe` reachable (invalid-link pages), HTTPS valid.
+5. **Public smoke test** (integrations closed): `/it`, `/en`, map, database, filters (FAMILY OFFICES /
    HOLDINGS = 21), infographic, FAQ numbers, embeds, `/api/players` (count = live check, 0 startups, no
    reserved field), robots / sitemap with the official domain, `/it/privacy` final text.
-6. **Open the gate** (Production only): `INTEGRATIONS_SYNC_NOT_BEFORE` = now (UTC, ISO), `INTEGRATIONS_DISABLED`
-   removed, `NEWSLETTER_WELCOME_ENABLED=true` + `NEWSLETTER_WELCOME_ACTIVE_FROM` = now,
-   `SIGNUP_WELCOME_ENABLED=true` + `SIGNUP_WELCOME_ACTIVE_FROM` = now, `INTERNAL_NOTIFICATIONS_DISABLED=false`;
-   redeploy. Every consent / registration given before "now" (QA, held real rows, Preview tests) is never sent.
-7. **Brevo template links**: `npm run brevo:launch-links` (dry run: template 2 has 2 Preview links), then
+6. **Close the Preview** (no overlap): Preview env `INTEGRATIONS_DISABLED=all`,
+   `INTERNAL_NOTIFICATIONS_DISABLED=true`, welcome flags `false`; redeploy the Preview alias. From here
+   no environment sends anything.
+7. **Brevo template links** (before any real contact can receive an email):
+   `npm run brevo:launch-links` (dry run: template 2 has 2 Preview links), then
    `npm run brevo:launch-links -- --apply --backup-dir=C:/Users/charl/ItalianRainforest-data/brevo-launch`.
-   Only templates 2 / 10 / 11, only the link origin. Not before step 4 works.
+   Only templates 2 / 10 / 11, only the link origin. Check: dry run again → 0 Preview links.
 8. **Webhook**: Brevo → Settings → Webhooks → 2718348 (marketing, `unsubscribed`): URL
    `https://italianrainforest.it/api/newsletter/brevo-webhook`, authentication Token = Production
    `BREVO_WEBHOOK_SECRET`. No second IRF webhook. Never touch 2717970 (Rainmakers).
-   Check: a POST with a wrong token → 401.
+   Check: POST without / with a wrong token → 401; `GET /v3/webhooks?type=marketing` shows the new URL.
 9. **Reconciliation cron** (Supabase SQL, verify the job id first — `select jobid, jobname from cron.job`):
    ```
    select vault.update_secret((select id from vault.secrets where name = 'irf_reconcile_bearer'),
@@ -125,9 +132,12 @@ each its Production value:
        timeout_milliseconds := 55000);
    $job$);
    ```
-   Check the next two runs: `cron.job_run_details` succeeded, `net._http_response` 200.
-10. **Close the Preview**: `INTEGRATIONS_DISABLED=all`, `INTERNAL_NOTIFICATIONS_DISABLED=true` on Preview,
-    redeploy the Preview (visual review only, nothing leaves).
+   Check the next two runs: `cron.job_run_details` succeeded, `net._http_response` 200 (with the gate
+   closed the reconciliation answers 200 and does nothing).
+10. **⛔ Owner approval, then open the gate** (Production only): `INTEGRATIONS_SYNC_NOT_BEFORE` = now (UTC,
+    ISO), `INTEGRATIONS_DISABLED` removed, `NEWSLETTER_WELCOME_ENABLED=true` + `NEWSLETTER_WELCOME_ACTIVE_FROM`
+    = now, `SIGNUP_WELCOME_ENABLED=true` + `SIGNUP_WELCOME_ACTIVE_FROM` = now, `INTERNAL_NOTIFICATIONS_DISABLED=false`;
+    redeploy. Every consent / registration given before "now" (QA, held real rows, Preview tests) is never sent.
 11. **Monthly database sync** (unchanged): Vercel Cron `0 3 1 * *` → `/api/data/refresh` (Production only,
     `CRON_SECRET`); GitHub Actions `monthly-data-sync.yml` opens the data pull request; first run 2027-01-01.
 12. **Final real test** with the authorised address only (info@italianrainforest.org): RADAR form → DOI →
@@ -135,10 +145,11 @@ each its Production value:
     `/it/newsletter/unsubscribe` → confirm; one download sign-up; one update request. Check Supabase,
     Airtable (USERS REQUESTS / SUBSCRIBED / UNSUBSCRIBED), Brevo lists 7 / 14, one internal notification
     per submission (none from the Preview). Then delete only these test rows / records / contact.
+    If anything fails: rollback §10 (gate closed first).
 
 ## 7. No double notifications, no double webhooks
 
-- One webhook (2718348) and one cron job, both on Production (steps 8–9); the Preview gate closed (step 10).
+- One webhook (2718348) and one cron job, both on Production (steps 8–9); the Preview gate closed before (step 6).
 - Every submission carries a browser `request_id` (unique): retries never create rows or emails twice.
 - Welcome emails: atomic claim, at most one per consent cycle; Brevo POSTs are never retried blindly.
 - Webhook events deduplicated by `external_event_id`; stale events ignored.
@@ -181,18 +192,36 @@ the send). Run it before the launch, while list 7 has no real subscriber. Locall
 switch of `.env.local` blocks it: prefix the commands with `INTEGRATIONS_DISABLED=none`.
 
 1. Subscribe info@italianrainforest.org on the Preview (double opt-in, confirm). `npm run brevo:webhook-test` → "ready".
-2. `npm run brevo:webhook-test -- create` → draft `[IRF TEST] webhook unsubscribe …` (footer = real campaign footer).
-3. `npm run brevo:webhook-test -- send <id>`; open the email; check the first link points to
-   `/it/newsletter/unsubscribe?t=…` (list-only link from `IRF_UNSUBSCRIBE_URL`) but **click the second one**
-   (Brevo "Disiscriviti da tutte le email marketing").
-4. Checks: Brevo contact `emailBlacklisted = true`; Supabase row UNSUBSCRIBED, channel BREVO, one event
-   `brevo:unsubscribe:…`; Airtable record in UNSUBSCRIBED USERS, removed from SUBSCRIBED USERS; a second
-   delivery of the same event → `duplicate`.
-5. Cleanup: `npm run brevo:webhook-test -- unblock` (test contact only), delete the test rows (Supabase
-   subscriber + events, Airtable records), remove the contact from list 7 if still there.
+   **Do not touch the welcome email** (template 2) that arrives right after the confirmation: its unsubscribe
+   link is the site link and unsubscribes before the campaign (this happened twice on 2026-12-04).
+2. `npm run brevo:webhook-test -- create --brevo-only` → draft `[IRF TEST] webhook unsubscribe …` with a single
+   link, Brevo's `{{ unsubscribe }}` (without `--brevo-only`: the real two-link campaign footer).
+3. `npm run brevo:webhook-test -- send <id>`; wait for the campaign (not the welcome) and click its button.
+4. Checks: Brevo contact `emailBlacklisted = true`, out of list 7, transactional blocklist unchanged; Supabase
+   row UNSUBSCRIBED, channel BREVO, one event `brevo:unsubscribe:2718348:…`; Airtable record in UNSUBSCRIBED
+   USERS, removed from SUBSCRIBED USERS.
+5. Cleanup: delete the Brevo contact if it did not exist before (else `-- unblock`), the Supabase subscriber +
+   events and the Airtable records. Sent / scheduled campaigns cannot be deleted in Brevo (403): they stay as
+   `[IRF TEST]` records. The free plan refuses the campaign `tag` option (405): neither script sends it.
+
+**Result of the real test (2026-12-04 20:38–21:00 UTC, info@ only, three cycles):**
+- REAL TEST PASSED: double opt-in → SUBSCRIBED in Supabase, Airtable, Brevo list 7 (3 times); `IRF_UNSUBSCRIBE_URL`
+  stored on the Brevo contact; campaign sent to the test contact only, with the list re-checked before each send;
+  Brevo standard link (campaign 14, Brevo: 1 unsubscription) → account-wide **marketing** blocklist, contact removed
+  from list 7, transactional blocklist untouched → Brevo delivered the event to webhook 2718348 (POST 20:51:46 UTC),
+  bearer accepted, event recorded once (`brevo:unsubscribe:2718348:…`, outcome `already_inactive`); Airtable
+  reconciled to UNSUBSCRIBED; Rainmakers lists / templates / webhook 2717970 identical before and after;
+  re-subscription after an unsubscription opens a new double opt-in (status unchanged until the click).
+- The contact had already been unsubscribed 3 s earlier through the welcome-email site link (T07 path, real
+  again), so the webhook found it inactive. The transition SUBSCRIBED → UNSUBSCRIBED (channel BREVO) **by the
+  webhook alone** is covered by the simulated tests only. Campaign 16 (single link) was suspended by Brevo with
+  0 recipients (the contact had left list 7 ten seconds after scheduling) and never delivered. To complete it
+  later: one more cycle following steps 1–5 (do not open the welcome email).
+- The click on the campaign's list-only link (`IRF_UNSUBSCRIBE_URL`) was not exercised for real: the attribute is
+  stored for real and points to the same site page tested in T07.
 
 Simulated (mocks, every test run): webhook auth, batched / duplicate / stale / other-list / no-list events,
-list-only site unsubscription, Brevo failure + retry. Real so far: only the site path (T07).
+SUBSCRIBED → UNSUBSCRIBED (BREVO), list-only site unsubscription, Brevo failure + retry.
 
 ## 12. Real sign-up captured on the Preview (quarantined)
 
@@ -237,7 +266,7 @@ list-only site unsubscription, Brevo failure + retry. Real so far: only the site
 Before (owner):
 - [ ] Privacy notice approved; final privacy / consent versions chosen
 - [ ] Template 10 / 11 footers and campaign footer approved (§14)
-- [ ] Webhook real test passed and cleaned up (§11) — or explicitly postponed
+- [x] Webhook real delivery / authentication test passed and cleaned up (§11); optional extra cycle for the webhook-only status change
 - [ ] Airtable token risk accepted or table editing permissions set (§13)
 - [ ] Production secrets generated and stored (§3); Production variables set with the closed guard (§5)
 - [ ] `npm run data:live-check` OK; lint, typecheck, unit, build, e2e green on the release commit
@@ -245,12 +274,12 @@ Before (owner):
 Launch day (in order, each with approval):
 - [ ] Freeze + backups (§4) + tag
 - [ ] Merge to `main`, Production deploy (guard closed)
-- [ ] Domain + DNS (owner) + certificate
+- [ ] Domain + DNS (owner) + certificate; confirm / unsubscribe pages reachable
 - [ ] Public smoke test
-- [ ] Gate opened with cut-off / activation dates = now, redeploy
-- [ ] `brevo:launch-links -- --apply`
+- [ ] Preview closed (`INTEGRATIONS_DISABLED=all`, notifications and welcomes off)
+- [ ] `brevo:launch-links -- --apply` (dry run afterwards: 0 Preview links)
 - [ ] Webhook 2718348 → Production URL + Production token (401 check)
 - [ ] Cron job → Production URL + Vault secret (two runs 200)
-- [ ] Preview closed (`INTEGRATIONS_DISABLED=all`, notifications off)
+- [ ] ⛔ Explicit owner approval → gate opened with cut-off / activation dates = now, redeploy
 - [ ] Final real test with info@ + cleanup
 - [ ] Monitoring for one week (§9); rollback ready (§10)

@@ -149,7 +149,7 @@ switch (cmd) {
       sender: { name: 'Italian Rainforest', email: env.BREVO_FROM_EMAIL || 'info@italianrainforest.org' },
       htmlContent: campaignHtml(a, `${siteUrl()}/${a.locale}/news/${a.id}`),
       recipients: { listIds: [listId] },
-      tag: 'rainforest-radar',
+      // No 'tag': Brevo refuses it on the current (free) plan (405 method_not_allowed, verified 2026-12-04).
     });
     save({ ...a, brevoCampaignId: r.id });
     console.log(`✓ Brevo campaign DRAFT ${r.id} (not scheduled, not sent)`);
