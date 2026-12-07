@@ -103,7 +103,17 @@ export const PARTNERS: Partner[] = [
       en: 'The reference media outlet for the startup and innovation ecosystem since 2009.',
     },
   },
-  { key: 'startup-wise-guys', group: 'content', name: 'Startup Wise Guys', kind: { it: 'Acceleratore', en: 'Accelerator' } },
+  {
+    // Official logo from startupwiseguys.com (white SVG) in its black monochrome version, so it reads on the white card.
+    key: 'startup-wise-guys',
+    group: 'content',
+    name: 'Startup Wise Guys',
+    url: 'https://startupwiseguys.com/',
+    logo: '/partners/startup-wise-guys.webp',
+    w: 480,
+    h: 155,
+    kind: { it: 'Acceleratore', en: 'Accelerator' },
+  },
 ];
 
 /** Partners with a logo, by infographic group. */
