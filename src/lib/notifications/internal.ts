@@ -4,8 +4,8 @@ import { notificationAllowed } from '@/lib/integrations/guard';
 
 /**
  * Internal notifications: website backend → Brevo SMTP → INTERNAL_NOTIFICATION_EMAIL.
- * Five triggers (download filtered / full, Sharing is Caring, update request, RAINFOREST
- * RADAR request), sent only AFTER the backend validated and stored a NEW submission — never
+ * Six triggers (download filtered / full, Sharing is Caring, update request, RAINFOREST
+ * RADAR request, BECOME A PARTNER), sent only AFTER the backend validated and stored a NEW submission — never
  * for an invalid / automated / duplicated request (the routes call it after their checks).
  * Independent of the CRM flows (Supabase → Airtable / Brevo) and of the user welcome emails.
  *
@@ -18,10 +18,12 @@ import { notificationAllowed } from '@/lib/integrations/guard';
  * characters; subjects are fixed. Outside Production the subject starts with
  * "[TEST PREVIEW]". The send is awaited (serverless-safe) with timeouts; a failure is logged
  * (type + SMTP code, never an email or a credential) and never changes the visitor's answer.
- * Limitation (no persistence, by design): a notification that fails is not retried.
+ * Limitation (no persistence, by design): a notification that fails is not retried — except
+ * BECOME A PARTNER, tracked on partner_requests (src/lib/supabase/partner-notifications.ts),
+ * which uses `delivery` to tell a certain failure (retried) from an ambiguous one (never resent).
  */
 
-export type NotificationKind = 'download_filtered' | 'download_full' | 'sharing' | 'update' | 'radar_request';
+export type NotificationKind = 'download_filtered' | 'download_full' | 'sharing' | 'update' | 'radar_request' | 'partner';
 
 export type NotificationInput = {
   kind: NotificationKind;
@@ -42,6 +44,8 @@ const SUBJECT: Record<NotificationKind, string> = {
   update: '[ITALIAN RAINFOREST] Nuova richiesta – Aggiornamento database',
   // Every sign-up waits for the double opt-in: never announced as a confirmed subscriber.
   radar_request: '[ITALIAN RAINFOREST] Nuova richiesta di iscrizione – Rainforest Radar',
+  // Owner decision 2026-12-08: this exact subject (plus the "[TEST PREVIEW] " prefix outside Production).
+  partner: 'ITALIAN RAINFOREST – BECOME A PARTNER',
 };
 const TITLE: Record<NotificationKind, string> = {
   download_filtered: 'Download Filtered Database',
@@ -49,6 +53,7 @@ const TITLE: Record<NotificationKind, string> = {
   sharing: 'Sharing is Caring – Embed code',
   update: 'Aggiorna il database',
   radar_request: 'Rainforest Radar – Richiesta di iscrizione',
+  partner: 'Diventa partner – Become a partner',
 };
 const INTRO: Record<NotificationKind, string> = {
   download_filtered:
@@ -60,6 +65,8 @@ const INTRO: Record<NotificationKind, string> = {
   update: 'Un utente ha inviato una richiesta di aggiornamento del database di Italian Rainforest.',
   radar_request:
     'Un nuovo utente ha chiesto di iscriversi alla newsletter Rainforest Radar attraverso il sito ItalianRainforest.it. L’iscrizione è in attesa di conferma (double opt-in): non è ancora attiva.',
+  partner:
+    'Una nuova organizzazione ha chiesto di diventare partner di Italian Rainforest attraverso il modulo «Diventa partner / Become a partner» del sito.',
 };
 
 const env = (k: string) => process.env[k]?.trim() ?? '';
@@ -105,6 +112,10 @@ function getTransport(c: Config): Transporter {
 
 /** Abuse cap per server instance: at most 30 notifications per 10 minutes (routes are rate limited too). */
 const sent: number[] = [];
+/** Tests only: empties the per-instance cap (a long suite would otherwise hit it). */
+export function resetNotificationCapForTests() {
+  sent.length = 0;
+}
 function capped(): boolean {
   const now = Date.now();
   while (sent.length && now - sent[0]! > 10 * 60_000) sent.shift();
@@ -181,9 +192,45 @@ ${rows.map(([k, v]) => `<tr><td style="padding:9px 12px 9px 0;border-top:1px sol
   return { subject, text, html };
 }
 
+/**
+ * `delivery` of an SMTP failure: "not_sent" = certainly not delivered (no connection, TLS / auth
+ * failure, envelope or message refused by the server with an SMTP reply) → safe to retry;
+ * "unknown" = the outcome is not known (timeout, socket closed, no reply after the message
+ * was handed over) → the message may have been delivered: never resent automatically.
+ */
 export type NotifyResult =
   | { ok: true; messageId: string }
-  | { ok: false; reason: 'not_configured' | 'invalid_recipient' | 'not_allowlisted' | 'capped' | 'smtp_error'; code?: string };
+  | {
+      ok: false;
+      reason: 'not_configured' | 'invalid_recipient' | 'not_allowlisted' | 'capped' | 'smtp_error';
+      code?: string;
+      delivery?: 'not_sent' | 'unknown';
+    };
+
+/**
+ * Nodemailer failures that prove the message was NOT delivered. Deliberately narrow: a closed
+ * connection ("Connection closed unexpectedly", ECONNECTION / ESOCKET on CONN) or a socket
+ * timeout can happen after the message was transmitted, so they stay "unknown".
+ */
+const REFUSED = new Set(['EENVELOPE', 'EMESSAGE', 'EAUTH', 'ENOAUTH', 'ETLS', 'EDNS']); // a refusal or a pre-send stage
+const NEVER_CONNECTED = new Set(['ECONNREFUSED', 'ENOTFOUND', 'EHOSTUNREACH', 'ENETUNREACH', 'EAI_AGAIN']);
+const SETUP_TIMEOUTS = new Set(['CONNECT_TIMEOUT', 'GREETING_TIMEOUT', 'UPGRADE_TIMEOUT']);
+/** SMTP commands whose 4xx / 5xx reply is a refusal of the message (DATA included: the server answered "no"). */
+const REFUSING_COMMAND = /^(EHLO|HELO|LHLO|STARTTLS|AUTH|MAIL FROM|RCPT TO|DATA)\b/i;
+export function smtpDelivery(err: {
+  code?: string;
+  originalCode?: string;
+  responseCode?: number;
+  command?: string;
+  timeoutType?: string;
+}): 'not_sent' | 'unknown' {
+  if (err.code && REFUSED.has(err.code)) return 'not_sent';
+  if (err.originalCode && NEVER_CONNECTED.has(err.originalCode)) return 'not_sent';
+  if (err.code === 'ETIMEDOUT' && err.timeoutType && SETUP_TIMEOUTS.has(err.timeoutType)) return 'not_sent';
+  if (typeof err.responseCode === 'number' && err.responseCode >= 400 && err.command && REFUSING_COMMAND.test(err.command))
+    return 'not_sent';
+  return 'unknown';
+}
 
 /** Sends one internal notification. Never throws; awaited by the caller (serverless-safe). */
 export async function notifyInternal(n: NotificationInput): Promise<NotifyResult> {
@@ -213,15 +260,15 @@ export async function notifyInternal(n: NotificationInput): Promise<NotifyResult
     const rejected = (info as { rejected?: unknown[] }).rejected ?? [];
     if (rejected.length) {
       console.error(`[notify:${n.kind}] rejected by SMTP`);
-      return { ok: false, reason: 'smtp_error', code: 'rejected' };
+      return { ok: false, reason: 'smtp_error', code: 'rejected', delivery: 'not_sent' };
     }
     const messageId = String((info as { messageId?: string }).messageId ?? '');
     console.info(`[notify:${n.kind}] accepted by SMTP`);
     return { ok: true, messageId };
   } catch (err) {
-    const e = err as { code?: string; responseCode?: number };
+    const e = err as { code?: string; originalCode?: string; responseCode?: number; command?: string; timeoutType?: string };
     const code = `${e.code ?? 'error'}${e.responseCode ? ` ${e.responseCode}` : ''}`.slice(0, 40);
     console.error(`[notify:${n.kind}] failed (${code})`);
-    return { ok: false, reason: 'smtp_error', code };
+    return { ok: false, reason: 'smtp_error', code, delivery: smtpDelivery(e) };
   }
 }

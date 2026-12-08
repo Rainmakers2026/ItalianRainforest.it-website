@@ -16,7 +16,7 @@
 
 type Contact = { id: number; email: string; listIds: number[]; listUnsubscribed: number[]; emailBlacklisted: boolean; attributes: Record<string, unknown> };
 type Rec = { id: string; createdTime: string; fields: Record<string, unknown> };
-type FieldType = 'singleLineText' | 'email' | 'dateTime' | 'singleSelect' | 'checkbox' | 'multilineText' | 'url';
+type FieldType = 'singleLineText' | 'email' | 'dateTime' | 'singleSelect' | 'checkbox' | 'multilineText' | 'url' | 'phoneNumber';
 type FieldDef = { type: FieldType; options?: string[] };
 
 const T: Record<string, FieldDef> = {
@@ -34,8 +34,8 @@ const T: Record<string, FieldDef> = {
 export const AIRTABLE_TABLES = {
   userRequests: {
     Name: T.text!, 'REFERENCE NAME': T.text!, 'REFERENCE SURNAME': T.text!,
-    'TYPE OF REQUEST': { type: 'singleSelect', options: ['NEW PLAYER', 'DATA CORRECTION', 'OTHER'] },
-    Notes: T.date!, EMAIL: T.email!,
+    'TYPE OF REQUEST': { type: 'singleSelect', options: ['NEW PLAYER', 'DATA CORRECTION', 'BECOME A PARTNER', 'OTHER'] },
+    Notes: T.date!, EMAIL: T.email!, 'PHONE NUMBER': { type: 'phoneNumber' },
     Assignee: { type: 'singleSelect', options: ['MAP DOWNLOAD', 'DATABASE DOWNLOAD', 'EMBED CODE', 'DATABASE UPDATE REQUEST'] },
     Status: { type: 'singleSelect', options: ['Todo', 'In progress', 'Done'] },
     'ORGANIZATION CONCERNED': T.text!, WEBSITE: { type: 'url' },
@@ -43,7 +43,9 @@ export const AIRTABLE_TABLES = {
     'UPDATE DETAILS': T.long!, 'PRIVACY ACKNOWLEDGMENT': T.check!, 'NEWSLETTER CONSENT': T.check!,
     'STATUS 2': { type: 'singleSelect', options: ['NEW', 'IN_PROGRESS', 'COMPLETED', 'ARCHIVED'] }, 'INTERNAL NOTES': T.text!,
     'SUPABASE ID': T.text!, 'REQUEST DATE': T.date!,
-    'REQUEST SOURCE': { type: 'singleSelect', options: ['DATABASE DOWNLOAD - FULL', 'DATABASE DOWNLOAD - FILTERED', 'MAP DOWNLOAD', 'EMBED MAP', 'EMBED DATABASE', 'DATABASE UPDATE REQUEST'] },
+    'REQUEST SOURCE': { type: 'singleSelect', options: ['DATABASE DOWNLOAD - FULL', 'DATABASE DOWNLOAD - FILTERED', 'MAP DOWNLOAD', 'EMBED MAP', 'EMBED DATABASE', 'DATABASE UPDATE REQUEST', 'BECOME A PARTNER'] },
+    // Added by hand by the owner on 2026-12-08 for BECOME A PARTNER (verified read-only on the live base).
+    LANGUAGE: { type: 'singleSelect', options: ['IT', 'EN'] },
   } as Record<string, FieldDef>,
   subscribers: {
     Name: T.text!, Notes: T.text!, Assignee: T.text!, Status: { type: 'singleSelect', options: ['Todo', 'In progress', 'Done'] },

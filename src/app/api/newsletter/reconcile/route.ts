@@ -7,12 +7,14 @@ import { guardSummary, integrationsKilled } from '@/lib/integrations/guard';
 import { reconcileSignupContacts } from '@/lib/supabase/signup-contacts-sync';
 import { reconcileSignupWelcome } from '@/lib/supabase/signup-welcome';
 import { reconcileUserRequests } from '@/lib/supabase/user-requests-sync';
+import { reconcilePartnerNotifications } from '@/lib/supabase/partner-notifications';
 import { acquireReconcileLock } from '@/lib/supabase/reconcile-lock';
 
 /**
  * RAINFOREST RADAR reconciliation: double opt-in retries, confirmations seen late, missing
  * welcome emails, unsubscriptions missed by the webhook, Airtable retries; IRF - USERS
- * REQUESTS (Airtable) and the SIGNUP list (Brevo). Each flow runs independently: one failing
+ * REQUESTS (Airtable, BECOME A PARTNER included), the SIGNUP list (Brevo) and the tracked
+ * BECOME A PARTNER internal notifications (retry / stale claims). Each flow runs independently: one failing
  * never stops the others. Called every 10 minutes by Supabase Cron (supabase/sql/09); one run
  * at a time (lease lock, supabase/sql/12).
  * `Authorization: Bearer <NEWSLETTER_CRON_SECRET | CRON_SECRET>` (Vercel Cron sends GET).
@@ -36,6 +38,7 @@ async function run(req: Request) {
     userRequests: reconcileUserRequests,
     signupContacts: reconcileSignupContacts,
     signupWelcome: reconcileSignupWelcome,
+    partnerNotifications: reconcilePartnerNotifications,
   };
   const results = await Promise.allSettled(Object.values(flows).map((f) => f())).finally(() => lease.release().catch(() => {}));
   const report: Record<string, unknown> = {};

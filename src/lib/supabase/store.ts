@@ -1,8 +1,9 @@
 import 'server-only';
 import type { z } from 'zod';
-import type { DownloadReason, DownloadRequestSchema, SignupSchema, SuggestionSchema } from '../leads';
+import type { DownloadReason, DownloadRequestSchema, PartnerRequestSchema, SignupSchema, SuggestionSchema } from '../leads';
 import { json } from '../leads';
 import { subscribe, type SubscribeInput } from '../newsletter/service';
+import { isQaTestAddress } from '../integrations/guard';
 import { getSupabase, supabaseConfigured } from './server';
 
 /**
@@ -12,6 +13,7 @@ import { getSupabase, supabaseConfigured } from './server';
  *   /api/signup  download reasons    → download_registrations           (REGISTRATION | EVENT)
  *   /api/download (POST)             → download_registrations           (EVENT)
  *   /api/suggest                     → database_update_requests
+ *   /api/partner                     → partner_requests (BECOME A PARTNER, no newsletter)
  *   explicit newsletter consent      → newsletter_subscribers (optional, separate)
  *
  * Every row carries the browser-generated `request_id` (unique): a retry or a double
@@ -25,6 +27,7 @@ export const TABLES = {
   embeds: 'sharing_is_caring_registrations',
   downloads: 'download_registrations',
   newsletter: 'newsletter_subscribers',
+  partners: 'partner_requests',
 } as const;
 
 export class StoreError extends Error {
@@ -62,6 +65,7 @@ async function insertOnce(table: string, row: Record<string, unknown>): Promise<
 type Signup = z.infer<typeof SignupSchema>;
 type Download = z.infer<typeof DownloadRequestSchema>;
 type Suggestion = z.infer<typeof SuggestionSchema>;
+type PartnerRequest = z.infer<typeof PartnerRequestSchema>;
 
 const FORMAT_OF: Partial<Record<DownloadReason, 'PNG' | 'PDF'>> = { map_png: 'PNG', map_pdf: 'PDF' };
 
@@ -150,6 +154,39 @@ export async function recordSuggestion(s: Suggestion): Promise<boolean> {
     privacy_consent: true,
     newsletter_consent: s.marketing,
     privacy_policy_version: privacyVersion()!,
+  });
+}
+
+/**
+ * /api/partner: the partnership request (supabase/sql/13). request_type and source are fixed by
+ * the database defaults (BECOME A PARTNER, ITALIAN RAINFOREST WEBSITE); Airtable and the
+ * internal notification start PENDING and are tracked on the row.
+ */
+export async function recordPartnerRequest(p: PartnerRequest): Promise<boolean> {
+  return insertOnce(TABLES.partners, {
+    request_id: p.requestId,
+    first_name: p.firstName,
+    last_name: p.lastName,
+    email: normEmail(p.email),
+    phone: p.phone || null,
+    organization_name: p.organization,
+    website: p.website || null,
+    role: p.role || null,
+    message: p.message,
+    locale: p.locale,
+    ...origin(p.origin),
+    utm: utmOf(p.utm),
+    privacy_consent: true,
+    privacy_policy_version: privacyVersion()!,
+    // The fictitious QA records never leave Supabase (no Airtable record, no notification).
+    ...(isQaTestAddress(p.email)
+      ? {
+          airtable_sync_status: 'SKIPPED',
+          airtable_sync_error: 'qa test record',
+          notification_status: 'SKIPPED',
+          notification_error: 'qa test record',
+        }
+      : {}),
   });
 }
 

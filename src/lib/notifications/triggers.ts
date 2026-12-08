@@ -99,3 +99,48 @@ export function radarNotification(
     ],
   };
 }
+
+/**
+ * BECOME A PARTNER (partner_requests row as stored, so a retry by the reconciliation sends the
+ * same content). Only the fields the form collects; the page language is added by
+ * buildNotification ("Lingua del sito").
+ */
+export type PartnerNotificationRow = {
+  id: string | number;
+  email: string;
+  first_name: string;
+  last_name: string;
+  phone: string | null;
+  organization_name: string;
+  website: string | null;
+  role: string | null;
+  message: string;
+  locale: 'it' | 'en';
+  page_path: string;
+  page_section: string;
+  cta: string;
+};
+
+export function partnerNotification(r: PartnerNotificationRow): NotificationInput {
+  return {
+    kind: 'partner',
+    email: r.email,
+    firstName: r.first_name,
+    lastName: r.last_name,
+    locale: r.locale,
+    origin: { page: r.page_path, section: r.page_section, cta: r.cta },
+    details: [
+      ['Tipo di richiesta', 'BECOME A PARTNER'],
+      ['Organizzazione', r.organization_name],
+      ['Ruolo', r.role],
+      ['Sito web', r.website],
+      ['Nome', r.first_name],
+      ['Cognome', r.last_name],
+      ['Email', r.email],
+      ['Telefono', r.phone],
+      ['Messaggio', r.message],
+      ['Lingua della richiesta', r.locale === 'en' ? 'EN – rispondere in inglese' : 'IT – rispondere in italiano'],
+      ['ID richiesta (Supabase)', `partner_requests:${r.id}`],
+    ],
+  };
+}

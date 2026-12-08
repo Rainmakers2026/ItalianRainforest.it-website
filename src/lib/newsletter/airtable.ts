@@ -220,7 +220,7 @@ export function unsubscriberFields(
 // update requests. Operative fields edited by the team in Airtable (REVIEW STATUS, STATUS,
 // INTERNAL NOTES) are NEVER written: the upsert (PATCH) leaves fields it does not send.
 // ---------------------------------------------------------------------------------------
-export type UserRequestTable = 'download_registrations' | 'sharing_is_caring_registrations' | 'database_update_requests';
+export type UserRequestTable = 'download_registrations' | 'sharing_is_caring_registrations' | 'database_update_requests' | 'partner_requests';
 export type UserRequestRow = {
   id: string | number;
   created_at: string;
@@ -236,8 +236,14 @@ export type UserRequestRow = {
   organization_name?: string | null;
   website?: string | null;
   details?: string | null;
+  /** partner_requests only (supabase/sql/13). */
+  phone?: string | null;
+  role?: string | null;
+  message?: string | null;
+  locale?: 'it' | 'en' | null;
   privacy_consent: boolean;
-  newsletter_consent: boolean;
+  /** Absent on partner_requests: the partner form never collects it (always false in Airtable). */
+  newsletter_consent?: boolean;
 };
 
 /**
@@ -274,6 +280,7 @@ export const userRequestKey = (table: UserRequestTable, id: string | number) => 
  * dialog_all_* / *full_* → FULL, dialog_filtered_* / *filtered_* → FILTERED).
  */
 export function userRequestSource(table: UserRequestTable, r: UserRequestRow): string {
+  if (table === 'partner_requests') return 'BECOME A PARTNER';
   if (table === 'database_update_requests') return 'DATABASE UPDATE REQUEST';
   if (table === 'sharing_is_caring_registrations') return r.embed_kind === 'DATABASE' ? 'EMBED DATABASE' : 'EMBED MAP';
   if (r.request_type === 'MAP_PNG' || r.request_type === 'MAP_PDF') return 'MAP DOWNLOAD';
@@ -298,7 +305,7 @@ const ASSIGNEE: Record<string, string> = {
 export const REQUEST_TYPE: Record<'NEW' | 'CORRECTION' | 'OTHER', string> = { NEW: 'NEW PLAYER', CORRECTION: 'DATA CORRECTION', OTHER: 'OTHER' };
 
 export function userRequestFields(
-  table: UserRequestTable,
+  table: Exclude<UserRequestTable, 'partner_requests'>,
   r: UserRequestRow,
 ): Record<(typeof USER_REQUEST_FIELDS)[number], string | boolean | null> {
   const update = table === 'database_update_requests';
@@ -318,6 +325,54 @@ export function userRequestFields(
     'UPDATE DETAILS': update ? text(r.details) : null,
     'PRIVACY ACKNOWLEDGMENT': !!r.privacy_consent,
     'NEWSLETTER CONSENT': !!r.newsletter_consent,
+  };
+}
+
+/**
+ * BECOME A PARTNER (partner_requests). Written: the fields below only. NEVER sent, so never
+ * overwritten on a retry: Assignee (left to the team), REVIEW STATUS, Status, STATUS 2,
+ * INTERNAL NOTES, Notes, Attachments and the AI fields. PHONE NUMBER only when the applicant gave
+ * a phone. LANGUAGE = the real page language of the submission (IT / EN).
+ */
+export const PARTNER_REQUEST_FIELDS = [
+  'SUPABASE ID',
+  'Name',
+  'REQUEST DATE',
+  'TYPE OF REQUEST',
+  'REQUEST SOURCE',
+  'REFERENCE NAME',
+  'REFERENCE SURNAME',
+  'EMAIL',
+  'PHONE NUMBER',
+  'ORGANIZATION CONCERNED',
+  'WEBSITE',
+  'UPDATE DETAILS',
+  'PRIVACY ACKNOWLEDGMENT',
+  'NEWSLETTER CONSENT',
+  'LANGUAGE',
+] as const;
+export const PARTNER_REQUEST_TYPE = 'BECOME A PARTNER';
+
+export function partnerRequestFields(r: UserRequestRow): Partial<Record<(typeof PARTNER_REQUEST_FIELDS)[number], string | boolean | null>> {
+  const role = text(r.role);
+  const message = text(r.message);
+  const phone = text(r.phone);
+  return {
+    'SUPABASE ID': userRequestKey('partner_requests', r.id),
+    Name: label(r.first_name, r.last_name, r.email),
+    'REQUEST DATE': iso(r.created_at),
+    'TYPE OF REQUEST': PARTNER_REQUEST_TYPE,
+    'REQUEST SOURCE': PARTNER_REQUEST_TYPE,
+    'REFERENCE NAME': text(r.first_name),
+    'REFERENCE SURNAME': text(r.last_name),
+    EMAIL: r.email,
+    ...(phone ? { 'PHONE NUMBER': phone } : {}),
+    'ORGANIZATION CONCERNED': text(r.organization_name),
+    WEBSITE: text(r.website),
+    'UPDATE DETAILS': role && message ? [`${r.locale === 'en' ? 'Role' : 'Ruolo'}: ${role}`, '', message].join('\n') : message,
+    'PRIVACY ACKNOWLEDGMENT': !!r.privacy_consent,
+    'NEWSLETTER CONSENT': false,
+    LANGUAGE: r.locale === 'en' ? 'EN' : 'IT',
   };
 }
 
@@ -377,9 +432,19 @@ export const EXPECTED_SCHEMA: Record<'subscribers' | 'unsubscribers' | 'userRequ
     Name: { type: 'singleLineText', primary: true },
     'SUPABASE ID': TEXT,
     'REQUEST DATE': DATE_TIME,
-    'REQUEST SOURCE': SELECT(['DATABASE DOWNLOAD - FULL', 'DATABASE DOWNLOAD - FILTERED', 'MAP DOWNLOAD', 'EMBED MAP', 'EMBED DATABASE', 'DATABASE UPDATE REQUEST']),
+    'REQUEST SOURCE': SELECT([
+      'DATABASE DOWNLOAD - FULL',
+      'DATABASE DOWNLOAD - FILTERED',
+      'MAP DOWNLOAD',
+      'EMBED MAP',
+      'EMBED DATABASE',
+      'DATABASE UPDATE REQUEST',
+      'BECOME A PARTNER',
+    ]),
     Assignee: SELECT(['MAP DOWNLOAD', 'DATABASE DOWNLOAD', 'EMBED CODE', 'DATABASE UPDATE REQUEST']),
-    'TYPE OF REQUEST': SELECT(['NEW PLAYER', 'DATA CORRECTION', 'OTHER']),
+    'TYPE OF REQUEST': SELECT(['NEW PLAYER', 'DATA CORRECTION', 'OTHER', 'BECOME A PARTNER']),
+    'PHONE NUMBER': { type: 'phoneNumber' },
+    LANGUAGE: SELECT(['IT', 'EN']),
     'REFERENCE NAME': TEXT,
     'REFERENCE SURNAME': TEXT,
     EMAIL: { type: 'email' },

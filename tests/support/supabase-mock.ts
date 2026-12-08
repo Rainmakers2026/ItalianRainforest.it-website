@@ -1,7 +1,7 @@
 /**
  * In-memory stand-in for the Supabase REST API (PostgREST), for tests and e2e only: no test
  * lead ever reaches the real project (CLAUDE.md). It enforces the schema of
- * supabase/sql/01-04 (known columns only, NOT NULL, CHECK values, unique request_id and
+ * supabase/sql/01-13 (known columns only, NOT NULL, CHECK values, unique request_id and
  * unique lower(trim(email)) for the newsletter, defaults) and the service-role key, so a
  * mapping error in src/lib/supabase/store.ts fails the tests instead of production.
  *
@@ -219,6 +219,40 @@ export const SCHEMA = {
     claimed_at: { default: now },
     sent_at: {},
   },
+  /** 13_partner_requests.sql: "Diventa partner / Become a partner" (Airtable + tracked notification). */
+  partner_requests: {
+    id: {
+      default: (() => {
+        let n = 0;
+        return () => ++n;
+      })(),
+    },
+    created_at: { default: now },
+    request_id: req,
+    source: { default: () => 'ITALIAN RAINFOREST WEBSITE', values: ['ITALIAN RAINFOREST WEBSITE'] },
+    request_type: { default: () => 'BECOME A PARTNER', values: ['BECOME A PARTNER'] },
+    first_name: { required: true, chars: [1, 100] },
+    last_name: { required: true, chars: [1, 100] },
+    email: { required: true, chars: [3, 200] },
+    phone: { chars: [6, 30] },
+    organization_name: { required: true, chars: [1, 200] },
+    website: { chars: [0, 300] },
+    role: { chars: [1, 120] },
+    message: { required: true, chars: [10, 3000] },
+    locale: { required: true, values: LOCALE },
+    ...provenance,
+    privacy_consent: { required: true, values: ['true'] },
+    consent_at: { default: now },
+    privacy_policy_version: req,
+    ...atSync,
+    notification_status: { default: () => 'PENDING', values: ['PENDING', 'CLAIMED', 'SENT', 'RETRY', 'AMBIGUOUS', 'SKIPPED'] },
+    notification_attempts: { default: () => 0 },
+    notification_next_attempt_at: {},
+    notification_claimed_at: {},
+    notification_sent_at: {},
+    notification_message_id: {},
+    notification_error: {},
+  },
   /** 12_reconcile_lock.sql: lease lock of the reconciliation. */
   integration_locks: {
     name: { required: true, values: ['irf-reconcile'] },
@@ -236,6 +270,7 @@ const UNIQUE: Record<string, ((r: Row) => unknown)[]> = {
   newsletter_consent_events: [(r) => r.request_id, (r) => r.external_event_id],
   signup_welcome_emails: [(r) => r.email],
   integration_locks: [(r) => r.name],
+  partner_requests: [(r) => r.request_id, (r) => r.airtable_record_id],
 };
 export type TableName = keyof typeof SCHEMA;
 const COLUMNS: Record<string, Table> = SCHEMA;

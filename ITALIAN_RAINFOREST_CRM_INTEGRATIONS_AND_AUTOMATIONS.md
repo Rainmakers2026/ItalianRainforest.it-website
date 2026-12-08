@@ -40,12 +40,12 @@ gate `src/lib/integrations/guard.ts`, except the internal SMTP notifications (ow
 
 | # | Flow | Trigger | Code | Idempotency | Retry |
 |---|---|---|---|---|---|
-| 1 | Forms → Supabase | POST `/api/signup`, `/api/download`, `/api/suggest`, `/api/newsletter` | `src/lib/supabase/store.ts` | unique `request_id` | — (503 if not stored) |
+| 1 | Forms → Supabase | POST `/api/signup`, `/api/download`, `/api/suggest`, `/api/partner`, `/api/newsletter` | `src/lib/supabase/store.ts` | unique `request_id` | — (503 if not stored) |
 | 2 | Supabase → Airtable IRF - USERS REQUESTS | after insert + cron | `src/lib/supabase/user-requests-sync.ts` | key `<table>:<id>` (upsert) | backoff 5 → 1440 min, 10 attempts |
 | 3 | Supabase → Brevo SIGNUP list | after insert + cron | `src/lib/supabase/signup-contacts-sync.ts` | one contact per email across the 3 tables | same backoff |
 | 4 | RAINFOREST RADAR double opt-in → SUBSCRIBED → Airtable / Brevo | form, signed link, webhook, cron | `src/lib/newsletter/service.ts` | per-email row, `doi_cycle_id`, event ids | see docs/newsletter.md |
 | 5 | Unsubscriptions Brevo → Supabase → Airtable | Brevo webhook (bearer) + cron | `src/app/api/newsletter/brevo-webhook` | `external_event_id` | cron |
-| 6 | Internal notifications → info@ | after a NEW stored submission | `src/lib/notifications/*` | inserted rows only (`request_id`) | none (see §6) |
+| 6 | Internal notifications → info@ | after a NEW stored submission | `src/lib/notifications/*` | inserted rows only (`request_id`) | none (see §6); BECOME A PARTNER: tracked, see §6 |
 | 7 | Reconciliation | Supabase Cron every 10 min (`supabase/sql/09`) | `/api/newsletter/reconcile` (bearer) | — | flows run independently |
 
 EVENT rows (later downloads, map files, embed copies) are analytics only: `SKIPPED` for Airtable
@@ -73,7 +73,7 @@ Always excluded: the QA records `test-irf-qa+…@example.com` (every flow, even 
 Held rows stay PENDING and are processed once the gate opens. `/api/newsletter/reconcile`
 returns counts and the gate state only.
 
-## 6. Internal SMTP notifications (5 triggers)
+## 6. Internal SMTP notifications (6 triggers)
 
 Backend → Brevo SMTP (`smtp-relay.brevo.com:587`, STARTTLS required) → `INTERNAL_NOTIFICATION_EMAIL`.
 Sender `BREVO_SMTP_FROM`, name "Italian Rainforest Website"; Reply-To = the visitor's validated
@@ -87,6 +87,7 @@ Outside Production every subject starts with `[TEST PREVIEW]`.
 | Sharing is Caring | `/api/signup` | new REGISTRATION, reason `embed` | Nuova registrazione – Sharing is Caring |
 | Aggiorna il database | `/api/suggest` | every new request | Nuova richiesta – Aggiornamento database |
 | RAINFOREST RADAR | `/api/newsletter`, and `/api/signup` / `/api/suggest` with consent | NEW request (new address or re-subscription) | Nuova richiesta di iscrizione – Rainforest Radar (always pending: double opt-in) |
+| BECOME A PARTNER | `/api/partner` (IT and EN) | every new request | ITALIAN RAINFOREST – BECOME A PARTNER (owner decision 2026-12-08) |
 
 Not notified: invalid / automated submissions, retries and double clicks (same `request_id`),
 EVENT rows, known pending / subscribed / blocked newsletter addresses. Protection: route rate
@@ -95,6 +96,22 @@ kill switch `INTERNAL_NOTIFICATIONS_DISABLED=true`, fixed sender / recipient, es
 Limitation (no persistence, by design: no new table): a failed notification is logged
 (`[notify:<type>] failed (<code>)`) and not retried. The sign-up form does not carry the active
 filters, so the filtered notification states the selection type and format only.
+
+**BECOME A PARTNER: tracked notification** (`src/lib/supabase/partner-notifications.ts`, columns
+`notification_*` of `partner_requests`, migration 13). Content: request type, organisation, role,
+website, name, surname, email, phone, message, request language (IT / EN, "answer in …"), page.
+
+| Status | Meaning | Next |
+|---|---|---|
+| `PENDING` | stored, not attempted yet | claimed right away by the route (or by the reconciliation within 24 h after a crash) |
+| `CLAIMED` | taken by one instance (conditional update) just before SMTP | → `SENT` / `RETRY` / `AMBIGUOUS`; a claim older than 10 min → `AMBIGUOUS` |
+| `SENT` | accepted by SMTP (message id kept) | — |
+| `RETRY` | certainly not delivered: auth / TLS / envelope / message refused with an SMTP reply, never connected (connection refused, DNS, connect / greeting timeout), rate cap | reconciliation, back-off 5, 20, 80 min … 24 h, at most 10 attempts |
+| `AMBIGUOUS` | outcome unknown: connection lost or socket timeout after the hand-over, no answer in 15 s, claim of a stopped instance | **never resent automatically** (check the inbox / Brevo SMTP logs) |
+| `SKIPPED` | blocked at submission: `INTERNAL_NOTIFICATIONS_DISABLED=true`, SMTP not configured, Preview address not allowlisted, QA record | never sent later (the request stays stored and synced) |
+
+The reconciliation leaves a row untouched when its own environment may not send (the Preview
+shares the Supabase project with Production): it never marks another environment's rows.
 
 ## 6b. Welcome emails
 
@@ -166,6 +183,7 @@ Automations: `NEWSLETTER_TOKEN_SECRET`, `NEWSLETTER_CRON_SECRET`, gate variables
 | 08 | Brevo SIGNUP sync state | **no** |
 | 09 | Supabase Cron for the reconciliation (needs the Vault secret first) | **no** |
 | 10 | SIGNUP welcome register (unique email) | **no** |
+| 13 | `partner_requests` (BECOME A PARTNER: Airtable + notification tracking; replaces the empty preliminary table) | yes (owner, 2026-12-08) |
 
 The MCP connection is read-only: migrations are applied by the owner in the Supabase SQL
 editor, in order. Until 06 + 07 are applied, the newsletter form and the EVENT rows fail on

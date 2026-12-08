@@ -1,5 +1,12 @@
 import 'server-only';
-import { AirtableError, upsertBySupabaseId, userRequestFields, type UserRequestRow, type UserRequestTable } from '../newsletter/airtable';
+import {
+  AirtableError,
+  partnerRequestFields,
+  upsertBySupabaseId,
+  userRequestFields,
+  type UserRequestRow,
+  type UserRequestTable,
+} from '../newsletter/airtable';
 import { outboundAllowed } from '../integrations/guard';
 import { airtableUserRequestsConfig } from '../newsletter/config';
 import { getSupabase } from './server';
@@ -10,6 +17,8 @@ import { getSupabase } from './server';
  *   download_registrations           REGISTRATION rows → MAP DOWNLOAD / DATABASE DOWNLOAD - FULL / - FILTERED
  *   sharing_is_caring_registrations  REGISTRATION rows → EMBED MAP / EMBED DATABASE
  *   database_update_requests         every request     → DATABASE UPDATE REQUEST (+ TYPE OF REQUEST)
+ *   partner_requests                 every request     → BECOME A PARTNER (TYPE OF REQUEST + REQUEST SOURCE,
+ *                                                        LANGUAGE, PHONE NUMBER if given; Assignee never sent)
  *
  * Later EVENT rows (each download / copy) are analytics: SKIPPED, never synced.
  * Key: "SUPABASE ID" = "<table>:<id>" (unique across the three tables). Idempotent upsert;
@@ -25,7 +34,11 @@ const COLUMNS: Record<UserRequestTable, string> = {
     'id, created_at, email, first_name, last_name, embed_kind, privacy_consent, newsletter_consent, entry_type, airtable_sync_status, airtable_sync_attempts',
   database_update_requests:
     'id, created_at, email, first_name, last_name, change_type, organization_name, website, details, privacy_consent, newsletter_consent, airtable_sync_status, airtable_sync_attempts',
+  partner_requests:
+    'id, created_at, email, first_name, last_name, phone, organization_name, website, role, message, locale, privacy_consent, airtable_sync_status, airtable_sync_attempts',
 };
+/** Tables with one row per request (no REGISTRATION / EVENT distinction). */
+const EVERY_ROW: readonly UserRequestTable[] = ['database_update_requests', 'partner_requests'];
 export const USER_REQUEST_TABLES = Object.keys(COLUMNS) as UserRequestTable[];
 
 type Row = UserRequestRow & { entry_type?: 'REGISTRATION' | 'EVENT'; airtable_sync_status: string; airtable_sync_attempts: number | null };
@@ -49,14 +62,15 @@ export async function syncUserRequestRow(table: UserRequestTable, row: Row): Pro
   }
   if (!cfg) return 'not_configured'; // stays PENDING: synced once the configuration exists
   if (row.airtable_sync_status === 'SKIPPED' || row.airtable_sync_status === 'SYNCED') return 'skipped';
-  if (table !== 'database_update_requests' && row.entry_type !== 'REGISTRATION') {
+  if (!EVERY_ROW.includes(table) && row.entry_type !== 'REGISTRATION') {
     await mark(table, row.id, { airtable_sync_status: 'SKIPPED' });
     return 'skipped';
   }
   // Gate (kill switch, Preview test allowlist, activation date): stays PENDING.
   if (!outboundAllowed('airtable', row.email, row.created_at)) return 'held';
   try {
-    const recordId = await upsertBySupabaseId(cfg, cfg.tableId, userRequestFields(table, row));
+    const fields = table === 'partner_requests' ? partnerRequestFields(row) : userRequestFields(table, row);
+    const recordId = await upsertBySupabaseId(cfg, cfg.tableId, fields);
     await mark(table, row.id, {
       airtable_record_id: recordId,
       airtable_sync_status: 'SYNCED',
@@ -93,6 +107,34 @@ export async function syncUserRequestByRequestId(table: UserRequestTable, reques
   }
 }
 
+/**
+ * BECOME A PARTNER, right after the submission. Preview and Production share the Supabase project,
+ * so on the Preview (VERCEL_ENV=preview) a request that may not leave NOW (Airtable not configured,
+ * kill switch, address not in the test allowlist, cut-off date) is marked SKIPPED for good: no
+ * reconciliation — of the Preview or, later, of Production — can ever sync a Preview submission
+ * the Preview itself did not sync. Production / local: unchanged (held rows stay PENDING and are
+ * synced once the gate opens).
+ */
+export async function syncPartnerRequestAfterSubmission(requestId: string): Promise<Outcome> {
+  const out = await syncUserRequestByRequestId('partner_requests', requestId);
+  if (process.env.VERCEL_ENV?.trim() !== 'preview' || (out !== 'held' && out !== 'not_configured')) return out;
+  try {
+    const { error } = await getSupabase()
+      .from('partner_requests')
+      .update({
+        airtable_sync_status: 'SKIPPED',
+        airtable_sync_error: `preview submission: ${out === 'held' ? 'not allowed' : 'not configured'}`,
+      })
+      .eq('request_id', requestId)
+      .eq('airtable_sync_status', 'PENDING');
+    if (error) throw new Error(`Supabase partner_requests failed (${error.code || 'network'})`);
+    return 'skipped';
+  } catch (err) {
+    console.error('[airtable:user-requests]', (err as Error).message);
+    return 'error';
+  }
+}
+
 function airtableUserRequestsConfigSafe() {
   try {
     return airtableUserRequestsConfig();
@@ -113,7 +155,7 @@ export async function reconcileUserRequests(limit = 25): Promise<UserRequestsRep
       .from(table)
       .select(`${COLUMNS[table]}, airtable_next_attempt_at`)
       .in('airtable_sync_status', ['PENDING', 'ERROR']);
-    if (table !== 'database_update_requests') q = q.eq('entry_type', 'REGISTRATION');
+    if (!EVERY_ROW.includes(table)) q = q.eq('entry_type', 'REGISTRATION');
     const { data, error } = await q.order('created_at', { ascending: true }).limit(limit);
     if (error) {
       console.error(`[airtable:user-requests] reconcile ${table} (${error.code || 'network'})`);

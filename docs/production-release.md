@@ -40,6 +40,10 @@ secrets, official launch procedure.
    (`draft-2026-11` is refused for Production). The privacy page leaves draft mode. The SIGNUP welcome
    footer names `info@italianrainforest.org` for data requests / objections: the notice must say the same.
    Material for counsel: `docs/privacy-legal-dossier.md` (texts, flows, retention, cookies, open questions).
+   **BLOCKING (2026-12-08): the notice must also cover the "Diventa partner / Become a partner" requests**
+   (purpose, data: name, surname, email, organisation, optional role / website / phone, message, language;
+   recipients: Supabase `partner_requests`, Airtable IRF - USERS REQUESTS, internal notification to
+   info@italianrainforest.org; retention). Without it the partner form does not go to Production.
 2. **Copy review** of the template 10 / 11 footers and of the campaign footer (§14) — wording by Claude.
 3. **Webhook**: real delivery + authentication passed (§11); optional last cycle for the webhook-only status change.
 4. **Public data**: `npm run data:live-check` → "OK — publishable".
@@ -283,6 +287,7 @@ SUBSCRIBED → UNSUBSCRIBED (BREVO), list-only site unsubscription, Brevo failur
 
 Before (owner):
 - [ ] Privacy notice approved; final privacy / consent versions chosen
+- [ ] Privacy notice covers the BECOME A PARTNER requests (blocking for the partner form, §1.1)
 - [ ] Template 10 / 11 footers and campaign footer approved (§14)
 - [x] Webhook real delivery / authentication test passed and cleaned up (§11); optional extra cycle for the webhook-only status change
 - [ ] Airtable token risk accepted or table editing permissions set (§13)

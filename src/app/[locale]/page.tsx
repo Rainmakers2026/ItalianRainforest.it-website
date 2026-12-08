@@ -96,7 +96,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
         <What t={t.what} locale={locale} stats={stats} />
         <ForWhom t={t.forWhom} locale={locale} />
         <Who t={t.who} />
-        <Partners t={t.partners} locale={locale} closeLabel={t.a11y.close} />
+        <Partners t={t.partners} form={t.partnerForm} lead={t.lead} locale={locale} closeLabel={t.a11y.close} />
         <Newsletter t={t.newsletter} lead={t.lead} locale={locale} newsHref={`/${locale}/news`} />
         <LazyExplorer
           locale="en"

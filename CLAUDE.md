@@ -176,8 +176,9 @@ Before every push, all of these pass (fix the cause, never weaken a test):
 
 - **Mapping.** `/api/signup` reason `embed` → `sharing_is_caring_registrations`; `/api/signup`
   download reasons and `/api/download` (POST) → `download_registrations`; `/api/suggest` →
-  `database_update_requests`; explicit newsletter checkbox → `newsletter_subscribers`.
-  `/api/contact-request` is not connected; no newsletter form. Airtable / Brevo: not yet.
+  `database_update_requests`; `/api/partner` ("Diventa partner / Become a partner", IT and EN) →
+  `partner_requests` (migration 13: no newsletter, no Brevo, never the master); explicit newsletter
+  checkbox → `newsletter_subscribers`. `/api/contact-request` is not connected.
 - **REGISTRATION vs EVENT.** The one-time sign-up is a REGISTRATION; every later download /
   embed copy is an EVENT with `registration_id`. Each row has a browser `request_id`
   (unique): retries never duplicate.
@@ -208,6 +209,9 @@ Before every push, all of these pass (fix the cause, never weaken a test):
   (`preview/italianrainforest`), never on `main`, never force-push.
 - Privacy page: draft awaiting legal validation. Do not present it as approved, do not
   invent company name, VAT number, processors or retention periods.
+- **BECOME A PARTNER — blocking for Production:** the privacy notice must cover the partnership
+  requests (`/api/partner` → `partner_requests`, Airtable IRF - USERS REQUESTS, internal notification)
+  before the form goes to Production. Legal text by counsel only: never written or published by Claude.
 - Fix only unambiguous typos in the source data; no editorial markers on the site.
 
 ## RAINFOREST RADAR newsletter (P0, full text: `docs/newsletter.md`)
@@ -231,8 +235,11 @@ Before every push, all of these pass (fix the cause, never weaken a test):
 - Airtable field types cannot be changed through the API: `npm run airtable:schema-check`
   reports them; fixes are manual (never delete / rename / duplicate fields).
 - **IRF - USERS REQUESTS** (`src/lib/supabase/user-requests-sync.ts`, migration 07): only the
-  initial REGISTRATIONS (download / embed) and every update request; EVENT rows are SKIPPED;
-  key `<table>:<id>`; REVIEW STATUS / STATUS / INTERNAL NOTES are never written.
+  initial REGISTRATIONS (download / embed), every update request and every partner request
+  (BECOME A PARTNER: TYPE OF REQUEST + REQUEST SOURCE, LANGUAGE IT / EN, PHONE NUMBER only if given,
+  Assignee never sent); EVENT rows are SKIPPED; key `<table>:<id>`; REVIEW STATUS / STATUS /
+  INTERNAL NOTES are never written. Shared Supabase: a partner request submitted on the Preview that
+  may not leave at submission is SKIPPED for good (never picked up later by any environment).
 - **Brevo POSTs are at-most-once**: retried in-request only on 429; no answer / 5xx on the
   welcome = possibly sent → never resent automatically.
 - CRM base = base IRF `appvqTL4nbC6uzOQ6` (owner decision 2026-12-04; `appUNDlLcUVMhC31V` is obsolete);
@@ -278,12 +285,16 @@ Before every push, all of these pass (fix the cause, never weaken a test):
 - **Brevo SIGNUP list** (`src/lib/supabase/signup-contacts-sync.ts`, migration 08): REGISTRATIONs and
   update requests, one contact per email across the three tables, never the RADAR list, never the
   blocklist. Airtable and Brevo independent; reconciliation every 10 min by Supabase Cron (09).
-- **Internal SMTP notifications** (`src/lib/notifications/*`): 5 triggers → `INTERNAL_NOTIFICATION_EMAIL`
+- **Internal SMTP notifications** (`src/lib/notifications/*`): 6 triggers → `INTERNAL_NOTIFICATION_EMAIL`
   via Brevo SMTP 587 STARTTLS, only after a NEW stored submission (inserted `request_id`), never for
   EVENT rows / retries / known newsletter addresses; RADAR always announced as pending (double
   opt-in). `[TEST PREVIEW]` subject prefix outside Production; kill switch
   `INTERNAL_NOTIFICATIONS_DISABLED`. Tests use a fake transport; e2e disables SMTP — never a real send
-  from tests. Real test sends need explicit authorization each time.
+  from tests. Real test sends need explicit authorization each time. BECOME A PARTNER (subject
+  `ITALIAN RAINFOREST – BECOME A PARTNER`) is the only tracked one (`partner_requests.notification_*`,
+  `src/lib/supabase/partner-notifications.ts`): claimed before SMTP (at most once), RETRY only when
+  certainly not delivered, AMBIGUOUS never resent, SKIPPED when blocked at submission; the
+  reconciliation never marks rows of another environment.
 - Airtable CRM tables (base `appvqTL4nbC6uzOQ6`): IRF - USERS REQUESTS `tblFGREkyT3gpoW6p`, NEWSLETTER IRF
   SUBSCRIBED USERS `tblMRZyQpeLFVW7ee`, NEWSLETTER IRF UNSUBSCRIBED USERS `tblvsJE7InoUjWiBg`. Never the
   master `tblrIdWOLLeGADUuP`, never INNOVATE YOUR COMPANY or other Rainmakers tables.

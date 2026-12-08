@@ -713,6 +713,69 @@ try {
   await postForm('/api/contact-request', { ...person, locale: 'it', playerId: players[0]!.id });
   check(supa.calls.length === contactCalls, '/api/contact-request is not connected to Supabase');
 
+  // "Diventa partner / Become a partner" over HTTP (fictitious data; Airtable simulated, SMTP off).
+  const partnerBody = {
+    firstName: 'E2E',
+    lastName: 'Partner',
+    email: 'e2e.partner@example.com',
+    organization: 'E2E Partner Org',
+    role: 'Tester',
+    website: 'https://partner.example',
+    phone: '+39 000 0000001',
+    message: 'A fictitious partnership request for the end-to-end test.',
+    consent: true,
+    locale: 'it',
+    company_url: '',
+    elapsed: 5000,
+    requestId: randomUUID(),
+    origin: { page: '/it', section: 'partners', cta: 'become_partner' },
+  };
+  const urBefore = ext.airtable.records[RADAR.ur]!.length;
+  check((await postForm('/api/partner', partnerBody)).status === 200, 'become a partner (IT) answers 200');
+  check((await postForm('/api/partner', partnerBody)).status === 200, 'the same partner request again answers 200 (idempotent)');
+  check(
+    (await postForm('/api/partner', { ...partnerBody, requestId: randomUUID(), locale: 'en', phone: '', role: '', website: '' })).status ===
+      200,
+    'become a partner (EN, no optional fields) answers 200',
+  );
+  const pr = tbl('partner_requests');
+  check(
+    pr.length === 2 &&
+      pr.every((r) => r.request_type === 'BECOME A PARTNER' && r.cta === 'become_partner') &&
+      pr.map((r) => r.locale).join() === 'it,en' &&
+      pr[1]!.phone === null &&
+      pr.every((r) => r.notification_status === 'SKIPPED'),
+    'partner → partner_requests: one row per request, IT / EN, notification SKIPPED (SMTP off in e2e)',
+  );
+  const prRecs = ext.airtable.records[RADAR.ur]!.slice(urBefore);
+  check(
+    prRecs.length === 2 &&
+      prRecs.every((r) => r.fields['TYPE OF REQUEST'] === 'BECOME A PARTNER' && r.fields['REQUEST SOURCE'] === 'BECOME A PARTNER') &&
+      prRecs.map((r) => r.fields.LANGUAGE).join() === 'IT,EN' &&
+      prRecs[0]!.fields['PHONE NUMBER'] === '+39 000 0000001' &&
+      !('PHONE NUMBER' in prRecs[1]!.fields) &&
+      prRecs.every((r) => ['Assignee', 'REVIEW STATUS', 'Status', 'STATUS 2', 'INTERNAL NOTES'].every((f) => !(f in r.fields))),
+    'partner → IRF - USERS REQUESTS: BECOME A PARTNER, LANGUAGE IT / EN, phone only if given, no Assignee / team field',
+  );
+  check(
+    (await postForm('/api/partner', { ...partnerBody, requestId: randomUUID(), requestType: 'OTHER' })).status === 400 &&
+      (await postForm('/api/partner', { ...partnerBody, requestId: randomUUID(), consent: false })).status === 400 &&
+      (await postForm('/api/partner', { ...partnerBody, requestId: randomUUID(), company_url: 'http://spam.example' })).status === 200 &&
+      tbl('partner_requests').length === 2,
+    'partner: request type not choosable, privacy mandatory (400), honeypot stores nothing',
+  );
+  supa.state.failOn = 'partner_requests';
+  const failP = await postForm('/api/partner', { ...partnerBody, requestId: randomUUID() });
+  supa.state.failOn = null;
+  check(
+    failP.status === 503 && ext.airtable.records[RADAR.ur]!.length === urBefore + 2,
+    'partner: database unavailable → 503, nothing sent to Airtable',
+  );
+  check(
+    tbl('newsletter_subscribers').length === 1 && ext.brevo.contactWrites.every((w) => !JSON.stringify(w).includes('e2e.partner@')),
+    'partner: no newsletter row, no Brevo contact',
+  );
+
   // ---------- 3. the dialog in a real browser -----------------------------------------
   section('3. "Download database" dialog in headless Chrome (real downloads)');
   if (!CHROME) {
@@ -1189,6 +1252,110 @@ try {
       `(() => { const s = document.querySelector('#newsletter .container-irf'); const [a, b] = s.children; return { stacked: b.getBoundingClientRect().top >= a.getBoundingClientRect().bottom - 1, overflow: document.documentElement.scrollWidth > window.innerWidth + 1 }; })()`,
     );
     check(stacked.stacked && !stacked.overflow, `RADAR section on a phone: stacked, no horizontal scroll (${JSON.stringify(stacked)})`);
+
+    // "Diventa partner / Become a partner": the dialog form in both languages.
+    const partnerFlow = async (locale: 'it' | 'en', mobile: boolean) => {
+      const d = locale === 'it' ? it : en;
+      await openTab(`${BASE}/${locale}#partners`, false);
+      if (mobile) await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+      const CTA = JSON.stringify(d.partners.cta);
+      // Wait for hydration: before it, a click follows the mailto fallback (the no-JavaScript path).
+      await until(
+        `(() => { const a = [...document.querySelectorAll('#partners a')].find((x) => x.textContent.trim() === ${CTA}); return !!a && Object.keys(a).some((k) => k.startsWith('__reactProps')); })()`,
+        30000,
+      );
+      check(
+        (
+          await js<string>(
+            `[...document.querySelectorAll('#partners a')].find((x) => x.textContent.trim() === ${CTA})?.getAttribute('href') ?? ''`,
+          )
+        ).startsWith('mailto:'),
+        `partner CTA (${locale.toUpperCase()}): mailto fallback kept for visitors without JavaScript`,
+      );
+      let opened = false;
+      for (let i = 0; i < 20 && !opened; i++) {
+        await js(`[...document.querySelectorAll('#partners a')].find((a) => a.textContent.trim() === ${CTA}).click()`);
+        opened = await until(`!!document.querySelector('dialog[open] form [name=firstName]')`, 1000);
+      }
+      check(
+        opened && (await js<string>(`location.href`)).includes(`/${locale}`),
+        `partner form (${locale.toUpperCase()}): the CTA opens the dialog (no mailto)`,
+      );
+      const shape = await js<{
+        title: string;
+        names: string[];
+        required: string[];
+        consent: string;
+        lang: string;
+        overflow: boolean;
+      }>(`(() => {
+        const dlg = document.querySelector('dialog[open]'); const f = dlg.querySelector('form');
+        return {
+          title: dlg.querySelector('h2')?.textContent.trim() ?? '',
+          names: [...f.querySelectorAll('input[name], textarea[name]')].map((e) => e.name).filter((n) => n !== 'company_url'),
+          required: [...f.querySelectorAll('[required]')].map((e) => e.name),
+          consent: f.querySelector('[name=consent]')?.closest('label')?.textContent.trim() ?? '',
+          lang: f.lang,
+          overflow: dlg.scrollWidth > dlg.clientWidth + 1 || document.documentElement.scrollWidth > window.innerWidth + 1,
+        };
+      })()`);
+      check(
+        shape.title === d.partnerForm.title &&
+          shape.names.join() === 'firstName,lastName,email,organization,role,website,phone,message,consent' &&
+          shape.required.join() === 'firstName,lastName,email,organization,message,consent' &&
+          shape.consent.includes(d.lead.privacyLink) &&
+          shape.lang === locale &&
+          !shape.names.includes('marketing'),
+        `partner form (${locale.toUpperCase()}): title, 9 fields (6 required), privacy link, no newsletter box (${shape.names.join(', ')})`,
+      );
+      if (mobile) check(!shape.overflow, `partner form (${locale.toUpperCase()}) on a phone: no horizontal scroll`);
+      const before = tbl('partner_requests').length;
+      await js(`document.querySelector('dialog[open] form button[type=submit]').click()`);
+      await wait(300);
+      const errs = await js<string[]>(`[...document.querySelectorAll('dialog[open] [id$=-err]')].map((e) => e.textContent.trim())`);
+      const expected = [
+        d.partnerForm.errors.firstName,
+        d.partnerForm.errors.lastName,
+        d.partnerForm.errors.email,
+        d.partnerForm.errors.organization,
+        d.partnerForm.errors.message,
+        d.partnerForm.errors.consent,
+      ];
+      check(
+        errs.length === 6 && expected.every((e) => errs.includes(e)) && tbl('partner_requests').length === before,
+        `partner form (${locale.toUpperCase()}): empty submit → 6 errors in ${locale.toUpperCase()}, nothing sent`,
+      );
+      await wait(1600); // time-to-submit of a person
+      const email = `e2e.partner.ui.${locale}@example.com`;
+      await js(`(() => {
+        const f = document.querySelector('dialog[open] form');
+        const set = (n, v) => { f.querySelector('[name=' + n + ']').value = v; };
+        set('firstName', 'E2E'); set('lastName', 'Browser'); set('email', ${JSON.stringify(email)});
+        set('organization', 'E2E Browser Org'); set('message', 'Fictitious partnership request from the browser test.');
+        ${locale === 'it' ? `set('phone', '+39 000 0000002'); set('role', 'Tester'); set('website', 'https://ui.example');` : ''}
+        f.querySelector('[name=consent]').click();
+        f.querySelector('button[type=submit]').click();
+      })()`);
+      const ok = await until(
+        `document.querySelector('dialog[open] [role=status]')?.textContent.includes(${JSON.stringify(d.partnerForm.successTitle)})`,
+        15000,
+      );
+      const row = tbl('partner_requests').find((r) => r.email === email);
+      const rec = ext.airtable.records[RADAR.ur]!.find((r) => r.fields.EMAIL === email);
+      check(
+        ok &&
+          row?.locale === locale &&
+          row?.page_path === `/${locale}` &&
+          row?.page_section === 'partners' &&
+          row?.cta === 'become_partner' &&
+          rec?.fields.LANGUAGE === locale.toUpperCase() &&
+          rec?.fields['TYPE OF REQUEST'] === 'BECOME A PARTNER' &&
+          (locale === 'it' ? rec?.fields['PHONE NUMBER'] === '+39 000 0000002' : !('PHONE NUMBER' in (rec?.fields ?? {}))),
+        `partner form (${locale.toUpperCase()}): "${d.partnerForm.successTitle}" shown; row ${row?.locale} · ${row?.page_path}; Airtable LANGUAGE ${String(rec?.fields.LANGUAGE)}`,
+      );
+    };
+    await partnerFlow('it', false);
+    await partnerFlow('en', true);
 
     ws!.close();
     chrome.kill();

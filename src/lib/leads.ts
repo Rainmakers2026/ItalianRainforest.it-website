@@ -134,6 +134,36 @@ export const SuggestionSchema = z.object({
   website: optionalText(300),
   details: text(10, 3000),
 });
+/**
+ * POST /api/partner — "Diventa partner / Become a partner" (IT and EN, same endpoint).
+ * Mandatory: first name, last name, email, organisation, message, privacy acknowledgement.
+ * Optional: phone, website, role. No newsletter consent (the form does not ask it), no
+ * partnership category. The request type is fixed server-side (BECOME A PARTNER).
+ */
+export const PartnerRequestSchema = z
+  .object({
+    email: emailSchema,
+    consent,
+    locale: z.enum(['it', 'en']),
+    utm,
+    ...tracking,
+    company_url: z.string().max(500).optional().default(''),
+    elapsed: z.number().int().min(0),
+    firstName: personName,
+    lastName: personName,
+    organization: text(1, 200),
+    message: text(10, 3000),
+    phone: z
+      .string()
+      .trim()
+      .pipe(z.union([z.literal(''), phoneSchema]))
+      .optional()
+      .default(''),
+    website: optionalText(300),
+    role: optionalText(120),
+  })
+  .strict();
+
 /** POST /api/download — a download by a signed-up visitor (the profile stored at sign-up). */
 export const DownloadRequestSchema = z.object({
   ...common,
