@@ -26,9 +26,9 @@ const COPY: Record<Locale, { eyebrow: string; title: string; url: string }> = {
   it: {
     eyebrow: 'MAPPA · DATABASE · INFOGRAFICA',
     title: 'L’ecosistema italiano dell’innovazione',
-    url: 'italianrainforest.it',
+    url: 'italianrainforest.org',
   },
-  en: { eyebrow: 'MAP · DATABASE · INFOGRAPHIC', title: 'Italy’s innovation ecosystem', url: 'italianrainforest.it' },
+  en: { eyebrow: 'MAP · DATABASE · INFOGRAPHIC', title: 'Italy’s innovation ecosystem', url: 'italianrainforest.org' },
 };
 
 // Full-size art layer (map on the right) and projection: equirectangular, longitudes scaled by cos(42°).

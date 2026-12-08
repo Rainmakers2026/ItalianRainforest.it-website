@@ -4,8 +4,8 @@
  */
 export const SITE = {
   name: 'Italian Rainforest',
-  // TODO(owner): confirm the production domain.
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.italianrainforest.it').replace(/\/$/, ''),
+  // Official domain (owner decision 2026-12-08): www.italianrainforest.org.
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.italianrainforest.org').replace(/\/$/, ''),
   email: 'info@italianrainforest.org',
   // TODO(owner): community channels. Footer: WhatsApp channel (owner request 2026-12-04), a
   // placeholder until NEXT_PUBLIC_WHATSAPP_URL is set. Contact section: Telegram, a placeholder

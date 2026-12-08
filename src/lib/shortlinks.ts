@@ -1,5 +1,5 @@
 /**
- * Native URL shortener of Italian Rainforest: https://italianrainforest.it/r/<slug>.
+ * Native URL shortener of Italian Rainforest: https://www.italianrainforest.org/r/<slug>.
  * No external service, no database, no API key, no DNS change. Full text: docs/native-url-shortener.md.
  *
  * - Registry: content/shortlinks.json, versioned in Git, bundled at build time by
@@ -19,8 +19,8 @@
 import { LOCALES, type Locale } from './i18n/config';
 import { preferredLocale } from './i18n/negotiate';
 
-export const SHORT_BASE_URL = 'https://italianrainforest.it';
-export const PRODUCTION_HOSTS = ['italianrainforest.it', 'www.italianrainforest.it'];
+export const SHORT_BASE_URL = 'https://www.italianrainforest.org';
+export const PRODUCTION_HOSTS = ['italianrainforest.org', 'www.italianrainforest.org'];
 export const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const SLUG_MAX = 40;
 

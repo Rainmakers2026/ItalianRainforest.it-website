@@ -1,6 +1,6 @@
 ---
 name: irf-shortlink
-description: Native Italian Rainforest short links https://italianrainforest.it/r/<slug> (no external shortener) — choose destination and slug, optional channel variants with UTM (ig, igs, fb, fbs, li, x, tt, email, wa), duplicate check, registry entry, publication with an authorised deploy, live verification and CSV report. Use when the user asks for a short link / short URL / tracked link for social or email, independently of the newsletter or for an edition.
+description: Native Italian Rainforest short links https://www.italianrainforest.org/r/<slug> (no external shortener) — choose destination and slug, optional channel variants with UTM (ig, igs, fb, fbs, li, x, tt, email, wa), duplicate check, registry entry, publication with an authorised deploy, live verification and CSV report. Use when the user asks for a short link / short URL / tracked link for social or email, independently of the newsletter or for an edition.
 ---
 
 # /irf-shortlink — native short links `/r/<slug>`
@@ -23,7 +23,7 @@ No external service, no key, no database, no DNS. In Git Bash prefix commands wi
   or reused. Check `list` for an existing slug of the same destination before creating a new one.
 - **Publication = authorised deploy** (commit `content/shortlinks.json`, all checks green, push / deploy
   only with the owner's go). Never deploy on your own.
-- **Never declare a link usable before `verify` on `https://italianrainforest.it`** succeeded. Checks on
+- **Never declare a link usable before `verify` on `https://www.italianrainforest.org`** succeeded. Checks on
   localhost / Preview are technical only. Verified-in-Production links are distributed (locked).
 - No analytics, cookies, IP logging; no Supabase change. Measurement = UTM only (future aggregated counts
   need the owner's authorisation: extension point `onShortLinkHit`).
@@ -38,7 +38,7 @@ No external service, no key, no database, no DNS. In Git Bash prefix commands wi
 4. Checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run test:e2e`; optional local
    proof: `npm run dev` + `npm run shortlink -- verify <slugs> --origin http://localhost:3000`.
 5. Commit; push / deploy **only with explicit authorisation** (Preview / Production rules in CLAUDE.md).
-6. `npm run shortlink -- verify <slugs> --origin https://italianrainforest.it` → commit the recorded result.
+6. `npm run shortlink -- verify <slugs> --origin https://www.italianrainforest.org` → commit the recorded result.
 7. Report: `npm run shortlink -- report [--out …]` (CSV) and a table: short URL, channel, destination, UTM,
    status (registered / checked outside Production / LIVE), verification result.
 

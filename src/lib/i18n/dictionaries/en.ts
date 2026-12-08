@@ -392,7 +392,7 @@ const en: Dictionary = {
     message: 'Why would you like to contact them? (optional)',
     consent: 'I have read the {privacy} and agree to my data being used to handle this request.',
     privacyLink: 'privacy notice',
-    marketing: 'I would like to subscribe to RAINFOREST RADAR, the Italian Rainforest newsletter (optional).',
+    marketing: 'I would like to subscribe to Rainforest Radar, the Italian Rainforest newsletter (optional).',
     submit: 'Request contact',
     sending: 'Sending…',
     successTitle: 'Request received',
@@ -459,7 +459,7 @@ const en: Dictionary = {
     download: 'Download the infographic',
     downloadPng: 'PNG',
     downloadHint: 'Printable PDF or high-resolution PNG · {n} players',
-    hoverHint: 'Hover a logo to enlarge it, click to open the website.',
+    hoverHint: 'Open a player type to see its logos: hover a logo to enlarge it, click to open the website.',
     count: '{n} players',
     family: '{name}',
     visit: 'open the website',
@@ -540,7 +540,7 @@ const en: Dictionary = {
       infographic: 'Infographic',
       partners: 'Partners',
       faq: 'FAQ',
-      newsletter: 'RAINFOREST RADAR',
+      newsletter: 'Rainforest Radar',
       news: 'News',
     },
     communityTitle: 'Community',
@@ -558,7 +558,7 @@ const en: Dictionary = {
     headline: 'Your radar on the Italian innovation ecosystem.',
     intro: 'No innovator grows alone.',
     description:
-      'RAINFOREST RADAR helps you discover, explore and understand the Italian innovation ecosystem, making it more transparent, open and interconnected.',
+      'Rainforest Radar helps you discover, explore and understand the Italian innovation ecosystem, making it more transparent, open and interconnected.',
     benefitsTitle: 'Through our newsletter, you can:',
     benefits: [
       'Stay up to date with the evolution of the Italian innovation ecosystem.',
@@ -568,7 +568,7 @@ const en: Dictionary = {
     ],
     giveback:
       'A Rainmakers giveback initiative for Italy, built on the belief that every innovator’s success also depends on the ability of the entire ecosystem to thrive.',
-    formLabel: 'Subscribe to RAINFOREST RADAR',
+    formLabel: 'Subscribe to Rainforest Radar',
     firstName: 'First name',
     lastName: 'Last name',
     email: 'Email address',
@@ -576,13 +576,13 @@ const en: Dictionary = {
     required: 'required',
     consentPrivacy: 'I acknowledge that I have read the {privacy}.',
     privacyLink: 'privacy notice',
-    consentNewsletter: 'I would like to subscribe to RAINFOREST RADAR, the Italian Rainforest newsletter.',
-    cta: 'Subscribe to RAINFOREST RADAR',
+    consentNewsletter: 'I would like to subscribe to Rainforest Radar, the Italian Rainforest newsletter.',
+    cta: 'Subscribe to Rainforest Radar',
     newsCta: 'Read the news',
     sending: 'Sending…',
     microcopy: 'Free subscription. Unsubscribe at any time.',
     successTitle: 'Check your inbox!',
-    successText: 'We’ve sent you an email to confirm your subscription to RAINFOREST RADAR.',
+    successText: 'We’ve sent you an email to confirm your subscription to Rainforest Radar.',
     errors: {
       firstName: 'Please enter your first name.',
       lastName: 'Please enter your last name.',
@@ -591,8 +591,8 @@ const en: Dictionary = {
       newsletter: 'To subscribe, please tick the newsletter consent.',
     },
     status: {
-      confirmed: { title: 'Subscription confirmed!', text: 'Welcome to RAINFOREST RADAR.' },
-      already: { title: 'Already confirmed', text: 'Your RAINFOREST RADAR subscription is already active.' },
+      confirmed: { title: 'Subscription confirmed!', text: 'Welcome to Rainforest Radar.' },
+      already: { title: 'Already confirmed', text: 'Your Rainforest Radar subscription is already active.' },
       pending: {
         title: 'Confirmation in progress',
         text: 'We are completing the check of your subscription. If you need help, write to {email}.',
@@ -605,17 +605,17 @@ const en: Dictionary = {
   },
   news: {
     metaTitle: 'News — Italian Rainforest',
-    description: 'Italian Rainforest news: mapping updates and what’s new in Italy’s innovation ecosystem. Subscribe to RAINFOREST RADAR.',
+    description: 'Italian Rainforest news: mapping updates and what’s new in Italy’s innovation ecosystem. Subscribe to Rainforest Radar.',
     eyebrow: 'RAINFOREST RADAR',
     title: 'News',
     lead: 'Mapping updates and what’s new in Italy’s innovation ecosystem.',
-    empty: 'The first news will be published here soon. Subscribe to RAINFOREST RADAR to get them by email.',
+    empty: 'The first news will be published here soon. Subscribe to Rainforest Radar to get them by email.',
     back: 'Back to home',
     readMore: 'Read the article',
     backToNews: 'Back to the news',
   },
   newsletterConfirm: {
-    metaTitle: 'RAINFOREST RADAR subscription — Italian Rainforest',
+    metaTitle: 'Rainforest Radar subscription — Italian Rainforest',
     eyebrow: 'RAINFOREST RADAR',
     confirmed: {
       title: 'Subscription confirmed!',
@@ -635,12 +635,12 @@ const en: Dictionary = {
     invalid: {
       title: 'Invalid or expired link.',
       text: 'We could not verify your subscription. You can request a new Rainforest Radar subscription from our website.',
-      cta: 'Subscribe to RAINFOREST RADAR',
+      cta: 'Subscribe to Rainforest Radar',
     },
     home: 'Back to home',
   },
   newsletterUnsubscribe: {
-    metaTitle: 'Unsubscribe from RAINFOREST RADAR — Italian Rainforest',
+    metaTitle: 'Unsubscribe from Rainforest Radar — Italian Rainforest',
     eyebrow: 'RAINFOREST RADAR',
     confirm: {
       title: 'Would you like to unsubscribe from Rainforest Radar?',

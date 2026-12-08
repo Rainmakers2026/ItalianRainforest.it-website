@@ -390,7 +390,7 @@ const it = {
     message: 'Perché vuoi contattarli? (facoltativo)',
     consent: 'Ho letto l’{privacy} e acconsento al trattamento dei miei dati per gestire questa richiesta.',
     privacyLink: 'informativa privacy',
-    marketing: 'Desidero iscrivermi a RAINFOREST RADAR, la newsletter di Italian Rainforest (facoltativo).',
+    marketing: 'Desidero iscrivermi a Rainforest Radar, la newsletter di Italian Rainforest (facoltativo).',
     submit: 'Richiedi contatto',
     sending: 'Invio…',
     successTitle: 'Richiesta ricevuta',
@@ -457,7 +457,7 @@ const it = {
     download: 'Scarica l’infografica',
     downloadPng: 'PNG',
     downloadHint: 'PDF da stampare o PNG ad alta risoluzione · {n} player',
-    hoverHint: 'Passa sopra un logo per ingrandirlo, clicca per aprire il sito.',
+    hoverHint: 'Apri una tipologia di player per vederne i loghi: passa sopra un logo per ingrandirlo, clicca per aprire il sito.',
     count: '{n} player',
     family: 'Abilitatori {name}',
     visit: 'apri il sito web',
@@ -539,7 +539,7 @@ const it = {
       infographic: 'Infografica',
       partners: 'Partner',
       faq: 'FAQ',
-      newsletter: 'RAINFOREST RADAR',
+      newsletter: 'Rainforest Radar',
       news: 'News',
     },
     communityTitle: 'Community',
@@ -557,7 +557,7 @@ const it = {
     headline: 'Il tuo radar sull’ecosistema italiano dell’innovazione.',
     intro: 'Nessun innovatore cresce da solo.',
     description:
-      'RAINFOREST RADAR nasce per aiutarti a conoscere, esplorare e comprendere l’ecosistema italiano dell’innovazione, rendendolo più trasparente, aperto e interconnesso.',
+      'Rainforest Radar nasce per aiutarti a conoscere, esplorare e comprendere l’ecosistema italiano dell’innovazione, rendendolo più trasparente, aperto e interconnesso.',
     benefitsTitle: 'Con la nostra newsletter potrai:',
     benefits: [
       'Rimanere aggiornato sull’evoluzione dell’ecosistema italiano dell’innovazione.',
@@ -567,7 +567,7 @@ const it = {
     ],
     giveback:
       'Un progetto di giveback di Rainmakers all’Italia, pensato per chi crede che il successo di ogni innovatore dipenda anche dalla capacità dell’intero ecosistema di prosperare.',
-    formLabel: 'Iscrizione a RAINFOREST RADAR',
+    formLabel: 'Iscrizione a Rainforest Radar',
     firstName: 'Nome',
     lastName: 'Cognome',
     email: 'Email',
@@ -575,13 +575,13 @@ const it = {
     required: 'obbligatorio',
     consentPrivacy: 'Dichiaro di aver preso visione dell’{privacy}.',
     privacyLink: 'informativa privacy',
-    consentNewsletter: 'Desidero iscrivermi a RAINFOREST RADAR, la newsletter di Italian Rainforest.',
-    cta: 'Iscriviti a RAINFOREST RADAR',
+    consentNewsletter: 'Desidero iscrivermi a Rainforest Radar, la newsletter di Italian Rainforest.',
+    cta: 'Iscriviti a Rainforest Radar',
     newsCta: 'Leggi le news',
     sending: 'Invio…',
     microcopy: 'Iscrizione gratuita. Puoi disiscriverti in qualsiasi momento.',
     successTitle: 'Controlla la tua casella di posta!',
-    successText: 'Ti abbiamo inviato un’email per confermare la tua iscrizione a RAINFOREST RADAR.',
+    successText: 'Ti abbiamo inviato un’email per confermare la tua iscrizione a Rainforest Radar.',
     errors: {
       firstName: 'Inserisci il tuo nome.',
       lastName: 'Inserisci il tuo cognome.',
@@ -590,8 +590,8 @@ const it = {
       newsletter: 'Per iscriverti seleziona il consenso alla newsletter.',
     },
     status: {
-      confirmed: { title: 'Iscrizione confermata!', text: 'Benvenuto in RAINFOREST RADAR.' },
-      already: { title: 'Iscrizione già confermata', text: 'La tua iscrizione a RAINFOREST RADAR è già attiva.' },
+      confirmed: { title: 'Iscrizione confermata!', text: 'Benvenuto in Rainforest Radar.' },
+      already: { title: 'Iscrizione già confermata', text: 'La tua iscrizione a Rainforest Radar è già attiva.' },
       pending: {
         title: 'Conferma in corso',
         text: 'Stiamo completando la verifica della tua iscrizione. Se hai bisogno di aiuto scrivici a {email}.',
@@ -605,17 +605,17 @@ const it = {
   news: {
     metaTitle: 'News — Italian Rainforest',
     description:
-      'Le news di Italian Rainforest: aggiornamenti della mappatura e novità dall’ecosistema italiano dell’innovazione. Iscriviti a RAINFOREST RADAR.',
+      'Le news di Italian Rainforest: aggiornamenti della mappatura e novità dall’ecosistema italiano dell’innovazione. Iscriviti a Rainforest Radar.',
     eyebrow: 'RAINFOREST RADAR',
     title: 'News',
     lead: 'Aggiornamenti della mappatura e novità dall’ecosistema italiano dell’innovazione.',
-    empty: 'Le prime news saranno pubblicate qui a breve. Iscriviti a RAINFOREST RADAR per riceverle via email.',
+    empty: 'Le prime news saranno pubblicate qui a breve. Iscriviti a Rainforest Radar per riceverle via email.',
     back: 'Torna alla home',
     readMore: 'Leggi l’articolo',
     backToNews: 'Torna alle news',
   },
   newsletterConfirm: {
-    metaTitle: 'Iscrizione a RAINFOREST RADAR — Italian Rainforest',
+    metaTitle: 'Iscrizione a Rainforest Radar — Italian Rainforest',
     eyebrow: 'RAINFOREST RADAR',
     confirmed: {
       title: 'Iscrizione confermata!',
@@ -635,12 +635,12 @@ const it = {
     invalid: {
       title: 'Link non valido o scaduto.',
       text: 'Non è stato possibile verificare la tua iscrizione. Puoi richiedere una nuova iscrizione a Rainforest Radar dal nostro sito.',
-      cta: 'Iscriviti a RAINFOREST RADAR',
+      cta: 'Iscriviti a Rainforest Radar',
     },
     home: 'Torna alla home',
   },
   newsletterUnsubscribe: {
-    metaTitle: 'Disiscrizione da RAINFOREST RADAR — Italian Rainforest',
+    metaTitle: 'Disiscrizione da Rainforest Radar — Italian Rainforest',
     eyebrow: 'RAINFOREST RADAR',
     confirm: {
       title: 'Vuoi disiscriverti da Rainforest Radar?',

@@ -1097,10 +1097,10 @@ try {
       await js(spy);
       await wait(300);
       await js(
-        `[...document.querySelectorAll('#map-embed button')].find((b) => b.textContent.trim() === ${JSON.stringify(en.share.copy)}).click()`,
+        `[...document.querySelectorAll('#map-embed button')].find((b) => b.textContent.trim() === ${JSON.stringify((loc === 'it' ? it : en).share.copy)}).click()`,
       );
       const copiedOk = await until(
-        `[...document.querySelectorAll('#map-embed button')].some((b) => b.textContent.includes(${JSON.stringify(en.share.copied)}))`,
+        `[...document.querySelectorAll('#map-embed button')].some((b) => b.textContent.includes(${JSON.stringify((loc === 'it' ? it : en).share.copied)}))`,
         10000,
       );
       const row = tbl('sharing_is_caring_registrations')[0];

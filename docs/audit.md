@@ -74,5 +74,5 @@ Decisioni applicate:
 7. **Destinazione lead/CRM** (`LEAD_WEBHOOK_URL`).
 8. **Provider analytics**.
 9. Press, testimonial e partner **verificati**.
-10. **Dominio finale** (ipotesi `www.italianrainforest.it`).
+10. **Dominio finale**: `https://www.italianrainforest.org` (decisione owner 2026-12-08).
 11. Fuori scope di questa release (dalla presentazione): agente social, agente di popolamento DB, embed counter Sanarico, infografica periodica, newsletter.

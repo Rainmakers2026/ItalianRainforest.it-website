@@ -27,7 +27,7 @@ import {
 const committed = JSON.parse(readFileSync(path.join(process.cwd(), 'content', 'shortlinks.json'), 'utf8')) as ShortLinkRegistry;
 const NOW = '2026-12-04T00:00:00.000Z';
 const call = (slug: string, lang = 'it', method: 'GET' | 'HEAD' = 'GET') =>
-  (method === 'GET' ? GET : HEAD)(new Request(`https://italianrainforest.it/r/${slug}`, { headers: { 'accept-language': lang } }), {
+  (method === 'GET' ? GET : HEAD)(new Request(`https://www.italianrainforest.org/r/${slug}`, { headers: { 'accept-language': lang } }), {
     params: Promise.resolve({ slug }),
   });
 
@@ -229,7 +229,7 @@ function server(opts: { noSection?: boolean; brokenPage?: boolean } = {}): Manua
       headers: { get: (n: string) => (n === 'location' ? (loc ?? null) : null) },
       text: async () => body,
     });
-    if (u.hostname === 'www.italianrainforest.it') return res(308, '', `https://italianrainforest.it${u.pathname}`);
+    if (u.hostname === 'italianrainforest.org') return res(308, '', `https://www.italianrainforest.org${u.pathname}`);
     if (u.pathname.startsWith('/r/')) {
       const r = await GET(new Request(url, { headers }), { params: Promise.resolve({ slug: u.pathname.slice(3) }) });
       const loc = r.headers.get('location') ?? undefined;
@@ -247,17 +247,17 @@ describe('shortlinks — live verification', () => {
   const entry = (slug: string, destination: string): ShortLinkEntry => ({ slug, destination, kind: 'custom', createdAt: NOW });
 
   it('passes for both languages, through the www → apex hop', async () => {
-    expect(await verifyShortLink(entry('map', '/#map'), 'https://www.italianrainforest.it', server())).toEqual([]);
+    expect(await verifyShortLink(entry('map', '/#map'), 'https://italianrainforest.org', server())).toEqual([]);
   });
 
   it('detects a missing section, a broken destination and an unknown slug', async () => {
-    expect((await verifyShortLink(entry('map', '/#map'), 'https://italianrainforest.it', server({ noSection: true }))).join()).toMatch(
+    expect((await verifyShortLink(entry('map', '/#map'), 'https://www.italianrainforest.org', server({ noSection: true }))).join()).toMatch(
       /section #map not found/,
     );
-    expect((await verifyShortLink(entry('news', '/news'), 'https://italianrainforest.it', server({ brokenPage: true }))).join()).toMatch(
+    expect((await verifyShortLink(entry('news', '/news'), 'https://www.italianrainforest.org', server({ brokenPage: true }))).join()).toMatch(
       /404/,
     );
-    expect((await verifyShortLink(entry('nope', '/news'), 'https://italianrainforest.it', server())).join()).toMatch(
+    expect((await verifyShortLink(entry('nope', '/news'), 'https://www.italianrainforest.org', server())).join()).toMatch(
       /404 \(expected 307\)/,
     );
   });
@@ -277,18 +277,19 @@ describe('shortlinks — live verification', () => {
       return { status: 200, headers: { get: () => null }, text: async () => '' };
     };
     const ig = entry('x-ig', '/news?utm_source=instagram&utm_medium=social&utm_campaign=x');
-    expect(await verifyShortLink(ig, 'https://italianrainforest.it', get)).toEqual([]);
+    expect(await verifyShortLink(ig, 'https://www.italianrainforest.org', get)).toEqual([]);
     const dropping: ManualGet = async (url, headers) => {
       const r = await get(url, headers);
       const loc = r.headers.get('location');
       return loc ? { ...r, headers: { get: (n: string) => (n === 'location' ? loc.replace(/\?.*$/, '') : null) } } : r;
     };
-    expect((await verifyShortLink(ig, 'https://italianrainforest.it', dropping)).join()).toMatch(/utm_source lost/);
+    expect((await verifyShortLink(ig, 'https://www.italianrainforest.org', dropping)).join()).toMatch(/utm_source lost/);
   });
 
   it('Production origin only for "usable" links', () => {
-    expect(isProductionOrigin('https://italianrainforest.it')).toBe(true);
-    expect(isProductionOrigin('https://www.italianrainforest.it')).toBe(true);
+    expect(isProductionOrigin('https://italianrainforest.org')).toBe(true);
+    expect(isProductionOrigin('https://www.italianrainforest.org')).toBe(true);
+    expect(isProductionOrigin('https://italianrainforest.it')).toBe(false);
     expect(isProductionOrigin('http://localhost:3200')).toBe(false);
     expect(isProductionOrigin('https://irf-x.vercel.app')).toBe(false);
   });
@@ -305,13 +306,13 @@ describe('shortlinks — monthly CSV', () => {
       campaign: 'rainforest_radar_2612',
       now: NOW,
     });
-    links[0]!.verified = { at: NOW, origin: 'https://italianrainforest.it', production: true, ok: true };
+    links[0]!.verified = { at: NOW, origin: 'https://www.italianrainforest.org', production: true, ok: true };
     links[1]!.note = '=HYPERLINK("x")';
     const csv = linksCsv(links);
     expect(csv.startsWith('﻿edition_id,slug,short_url,channel')).toBe(true);
     expect(csv).toContain('\r\n');
     const rows = csv.trim().split('\r\n');
-    expect(rows[1]).toContain('radar-2026-12,2612,https://italianrainforest.it/r/2612,main (no tracking)');
+    expect(rows[1]).toContain('radar-2026-12,2612,https://www.italianrainforest.org/r/2612,main (no tracking)');
     expect(rows[1]).toContain('LIVE (verified in Production)');
     expect(rows[2]).toContain('linkedin,social,rainforest_radar_2612');
     expect(rows[2]).toContain('registered, not verified');

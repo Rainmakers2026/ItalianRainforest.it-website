@@ -42,7 +42,7 @@ Code: `src/lib/news.ts` (model, pages, campaign HTML), `src/lib/news-cover.ts` (
 5. `npm run news -- publish radar-2027-01` → checks (lint, typecheck, test, build, e2e) → commit
    `content/news/radar-2027-01.json` + `public/news/radar-2027-01/` + `content/shortlinks.json` → push / deploy
    **only with authorisation** (article and redirects go online together; Preview branch rules in CLAUDE.md).
-6. `npm run news -- verify radar-2027-01` (`NEWSLETTER_PUBLIC_URL=https://italianrainforest.it`) — pages IT/EN
+6. `npm run news -- verify radar-2027-01` (`NEWSLETTER_PUBLIC_URL=https://www.italianrainforest.org`) — pages IT/EN
    200 with edition marker and title, cover bytes identical, every `/r/` link 307 → 200 with UTM intact.
    Commit the recorded results. **No URL is declared usable before this check in Production.**
 7. `npm run news -- links radar-2027-01` → table (READY / pending) + CSV for the editorial plan

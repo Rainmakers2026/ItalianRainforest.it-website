@@ -3,7 +3,7 @@
 Stato al 4 dicembre 2026. Documento tecnico preparato per il consulente legale: descrive che cosa il
 sito fa **oggi** (verificato nel codice e sull'ambiente di Preview). **Nessun testo è approvato**:
 l'informativa pubblicata è una bozza (`draft-2026-11`) e va sostituita con il testo validato.
-Lancio previsto: 15 dicembre 2026 su `https://italianrainforest.it`.
+Lancio previsto: 15 dicembre 2026 su `https://www.italianrainforest.org`.
 
 ## 1. Dove si trovano i testi
 

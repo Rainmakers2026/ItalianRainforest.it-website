@@ -17,7 +17,7 @@ import { resolve, join } from 'node:path';
 const TEMPLATES = [2, 10, 11] as const;
 const PREVIEW = 'https://italian-rainforest-it-website-git-preview-it-8179d9-rainmakers3.vercel.app';
 const arg = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
-const TARGET = (arg('to') ?? 'https://italianrainforest.it').replace(/\/$/, '');
+const TARGET = (arg('to') ?? 'https://www.italianrainforest.org').replace(/\/$/, '');
 const apply = process.argv.includes('--apply');
 
 if (existsSync('.env.local'))

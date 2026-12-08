@@ -182,7 +182,7 @@ describe('dedicated form → Supabase PENDING → Brevo double opt-in', () => {
     const consent = db.tables.newsletter_consent_events.find((e) => e.event_type === 'CONSENT_GIVEN')!;
     expect(consent).toMatchObject({
       request_id: body.requestId,
-      consent_text: 'Desidero iscrivermi a RAINFOREST RADAR, la newsletter di Italian Rainforest.',
+      consent_text: 'Desidero iscrivermi a Rainforest Radar, la newsletter di Italian Rainforest.',
       privacy_acknowledged: true,
       source_form: 'NEWSLETTER_SIGNUP',
     });
@@ -751,7 +751,7 @@ describe('other forms, Airtable errors and retries, configuration, secrets', () 
     expect((await post(signup, '/api/signup', reg)).status).toBe(200);
     expect(sub()).toMatchObject({ source_form: 'DOWNLOAD_REGISTRATION', subscription_status: 'PENDING', privacy_acknowledged: true });
     expect(db.tables.newsletter_consent_events[0]).toMatchObject({
-      consent_text: 'I would like to subscribe to RAINFOREST RADAR, the Italian Rainforest newsletter (optional).',
+      consent_text: 'I would like to subscribe to Rainforest Radar, the Italian Rainforest newsletter (optional).',
     });
     expect(ext.brevo.doiRequests).toHaveLength(1);
     await post(signup, '/api/signup', { ...reg, entry: 'event', reason: 'map_png', requestId: id(), registrationId: reg.requestId });

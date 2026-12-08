@@ -50,7 +50,7 @@ export const manualGet: ManualGet = async (url, headers) => {
 
 /**
  * Verifies the entries at `origin` and records the result in the registry. Production = https
- * italianrainforest.it (or www): only there a link becomes usable (and distributed / locked).
+ * italianrainforest.org (or www): only there a link becomes usable (and distributed / locked).
  */
 export async function verifyAndRecord(slugs: string[], origin: string, get: ManualGet = manualGet) {
   const reg = loadRegistry();

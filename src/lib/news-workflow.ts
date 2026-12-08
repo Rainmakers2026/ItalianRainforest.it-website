@@ -15,7 +15,7 @@ export const editionHash = (e: NewsEdition) => contentHash(e, sha256);
 
 /** Origin the campaign links and images point to: public https, never local or a Vercel preview. */
 export function campaignOriginIssues(origin: string | undefined): string[] {
-  if (!origin) return ['NEWSLETTER_PUBLIC_URL missing (public https origin of the site, e.g. https://italianrainforest.it)'];
+  if (!origin) return ['NEWSLETTER_PUBLIC_URL missing (public https origin of the site, e.g. https://www.italianrainforest.org)'];
   let u: URL;
   try {
     u = new URL(origin);

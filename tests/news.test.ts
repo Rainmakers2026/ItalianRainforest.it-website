@@ -195,7 +195,7 @@ describe('news — Brevo campaign HTML', () => {
     const links = editionLinkPlan(e, ['email']);
     const ok = (l: ShortLinkEntry): ShortLinkEntry => ({
       ...l,
-      verified: { at: '', origin: 'https://italianrainforest.it', production: true, ok: true },
+      verified: { at: '', origin: 'https://www.italianrainforest.org', production: true, ok: true },
     });
     expect(editionCampaignHtml(e, ORIGIN, links)).toContain(`href="${ORIGIN}/it/news/radar-test-2026-12"`); // not verified → long URL
     const html = editionCampaignHtml(e, ORIGIN, links.map(ok));

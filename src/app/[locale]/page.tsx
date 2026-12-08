@@ -67,7 +67,8 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
     email: SITE.email,
   };
   const faq = t.faq.items.map((i) => ({ q: i.q, a: fmt(i.a, faqVars) }));
-  // Map and database (filters, lists, popups, downloads) are always in English, on both pages.
+  // Map and database (filters, lists, popups, downloads) are always in English, on both pages;
+  // only the "Sharing is caring" box follows the page language.
   const tx = getDictionary('en');
   const explorerStrings: ExplorerStrings = {
     explorer: tx.explorer,
@@ -75,7 +76,8 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
     database: tx.database,
     download: tx.download,
     lead: tx.lead,
-    share: tx.share,
+    // "Sharing is caring" speaks the language of the page (owner request 2026-12-08).
+    share: t.share,
     a11y: tx.a11y,
   };
 

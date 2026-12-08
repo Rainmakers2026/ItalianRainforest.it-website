@@ -124,7 +124,7 @@ const environment = () =>
   env('VERCEL_ENV') === 'production' ? 'Production' : env('VERCEL_ENV') === 'preview' ? 'Preview' : 'Locale (sviluppo)';
 const siteOrigin = () => {
   if (env('VERCEL_ENV') === 'preview' && env('VERCEL_BRANCH_URL')) return `https://${env('VERCEL_BRANCH_URL')}`;
-  return (env('NEXT_PUBLIC_SITE_URL') || 'https://www.italianrainforest.it').replace(/\/$/, '');
+  return (env('NEXT_PUBLIC_SITE_URL') || 'https://www.italianrainforest.org').replace(/\/$/, '');
 };
 const romeTime = (d: Date) =>
   new Intl.DateTimeFormat('it-IT', {

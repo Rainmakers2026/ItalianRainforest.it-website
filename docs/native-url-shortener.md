@@ -1,4 +1,4 @@
-# Native URL shortener — `https://italianrainforest.it/r/<slug>`
+# Native URL shortener — `https://www.italianrainforest.org/r/<slug>`
 
 Italian Rainforest's own short links, inside the site (Next.js on Vercel). No external service
 (no Short.io / Bitly), no subscription, no API key, no database, no DNS change. Skill: `/irf-shortlink`
@@ -30,7 +30,7 @@ Production, and costs nothing. Supabase is not touched.
   by the tests on the committed registry, and again by the route at request time (a corrupted entry is
   never served).
 - **No open redirect, no localhost / Preview target**: the `Location` header is a relative path, so
-  the browser stays on the domain it asked (`italianrainforest.it` in Production). Encoded tricks
+  the browser stays on the domain it asked (`italianrainforest.org` in Production). Encoded tricks
   (`%2F`, `\`, `//`, control characters) are refused.
 - **307 Temporary Redirect**: destinations may change; the short URL stays. Headers: `Cache-Control:
   no-store`, `Vary: Accept-Language`, `X-Robots-Tag: noindex, nofollow`, no cookie.
@@ -83,7 +83,7 @@ first-touch UTM for the session (`captureUtm`, sessionStorage) for the forms' pr
 ## 5. Verification — "usable" only after a real check in Production
 
 `npm run shortlink -- verify (<slug>… | --edition <id> | --all) [--origin …]` (default origin
-`https://italianrainforest.it`), also run by `npm run news -- verify <id>`. For each language when the
+`https://www.italianrainforest.org`), also run by `npm run news -- verify <id>`. For each language when the
 destination is locale-neutral:
 1. `/r/<slug>` answers **307** with exactly the expected path (only a host hop of the same `/r/<slug>`,
    e.g. www → apex, is followed);
@@ -92,7 +92,7 @@ destination is locale-neutral:
 4. the `#section` exists in the page.
 
 The result is recorded in the registry (`verified`). Only a successful check on
-`https://italianrainforest.it` (or www) marks a link usable — and distributed. Checks on localhost or a
+`https://www.italianrainforest.org` (or www) marks a link usable — and distributed. Checks on localhost or a
 Preview are recorded as "checked outside Production" and never declare a link usable.
 
 ## 6. Monthly report (CSV)
@@ -122,7 +122,7 @@ npm run shortlink -- add  "/#map" --slug map --channels ig,li --campaign irf_map
 npm run shortlink -- add  "/news" --slug promo --authorize "CHANGE promo"         # change (authorised)
 npm run shortlink -- list [--edition radar-2026-12]
 npm run shortlink -- lint
-npm run shortlink -- verify map map-ig --origin https://italianrainforest.it      # after the deploy
+npm run shortlink -- verify map map-ig --origin https://www.italianrainforest.org      # after the deploy
 npm run shortlink -- report --edition radar-2026-12
 ```
 

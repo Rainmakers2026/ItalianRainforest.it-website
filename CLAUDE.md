@@ -260,7 +260,7 @@ Before every push, all of these pass (fix the cause, never weaken a test):
   never `/api`, `/r/`, newsletter confirmation / unsubscribe, embeds; unknown slug → 404. Nothing recorded on a
   click (no cookie, IP, analytics; `onShortLinkHit` is an empty extension point — counting needs authorisation).
 - Editions: `/r/<AAMM>` (+ `-it` / `-en`, `-<channel>` with UTM). A link is usable only after `verify` on
-  `https://italianrainforest.it`; then it is distributed and locked (change: explicit authorisation, `history`).
+  `https://www.italianrainforest.org`; then it is distributed and locked (change: explicit authorisation, `history`).
 
 ## CRM integrations, outbound gate and internal notifications (P0, full text: `ITALIAN_RAINFOREST_CRM_INTEGRATIONS_AND_AUTOMATIONS.md`)
 

@@ -1,4 +1,4 @@
-# Production release procedure — italianrainforest.it (target launch 2026-12-15)
+# Production release procedure — italianrainforest.org (target launch 2026-12-15)
 
 **Not executed.** Every step needs the owner's explicit approval at the time it is run. A Preview
 check is not a Production authorisation. Follow the order below; each step has a check and a way
@@ -55,10 +55,10 @@ may act on real contacts:
 |---|---|---|
 | Outbound gate | `INTEGRATIONS_DISABLED=all` | `INTEGRATIONS_DISABLED` unset, allowlist empty |
 | Internal notifications | `INTERNAL_NOTIFICATIONS_DISABLED=true` | `false` |
-| Reconciliation cron | none (job repointed) | Supabase job → `https://italianrainforest.it/api/newsletter/reconcile` |
-| Brevo webhook | none (webhook repointed) | `https://italianrainforest.it/api/newsletter/brevo-webhook` |
+| Reconciliation cron | none (job repointed) | Supabase job → `https://www.italianrainforest.org/api/newsletter/reconcile` |
+| Brevo webhook | none (webhook repointed) | `https://www.italianrainforest.org/api/newsletter/brevo-webhook` |
 | Secrets | Preview values | NEW values (§3) |
-| `NEWSLETTER_PUBLIC_URL` | stable Preview alias | `https://italianrainforest.it` |
+| `NEWSLETTER_PUBLIC_URL` | stable Preview alias | `https://www.italianrainforest.org` |
 
 Two reconcilers or two webhooks on the same rows would race (lease lock and idempotency keys
 prevent duplicates, but the gates differ per environment): one cron, one webhook, one open gate.
@@ -94,9 +94,9 @@ vercel env add NEWSLETTER_TOKEN_SECRET production --scope rainmakers3     # past
 Start from the Preview set (`vercel env ls preview --scope rainmakers3`, names only) and give
 each its Production value:
 - Data: `AIRTABLE_TOKEN`, `AIRTABLE_BASE_ID`, `AIRTABLE_TABLE`, `AIRTABLE_VIEW`, `DATA_REVALIDATE_SECONDS=21600`,
-  `DATA_REFRESH_SECRET`, `CRON_SECRET`, `EXPORT_COLUMNS=public`, `NEXT_PUBLIC_SITE_URL=https://italianrainforest.it`.
+  `DATA_REFRESH_SECRET`, `CRON_SECRET`, `EXPORT_COLUMNS=public`, `NEXT_PUBLIC_SITE_URL=https://www.italianrainforest.org`.
 - Supabase / consent: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `PRIVACY_POLICY_VERSION`, `NEWSLETTER_CONSENT_VERSION`.
-- Newsletter: **`NEWSLETTER_PUBLIC_URL=https://italianrainforest.it`** (DOI redirect, unsubscribe links,
+- Newsletter: **`NEWSLETTER_PUBLIC_URL=https://www.italianrainforest.org`** (DOI redirect, unsubscribe links,
   `IRF_UNSUBSCRIBE_URL` — without it the confirmation never reaches the site), `NEWSLETTER_TOKEN_SECRET`,
   `NEWSLETTER_CRON_SECRET`.
 - Brevo: `BREVO_API_KEY`, `BREVO_LIST_ID=7`, `BREVO_SIGNUP_LIST_ID=14`, `BREVO_DOI_TEMPLATE_ID=11`,
@@ -120,14 +120,14 @@ before Production opens; the gate opens only after the owner's explicit approval
 3. **Merge** `preview/italianrainforest` → `main` (pull request, review, no force-push). Production deploy
    from `main`; deployment sha = the merge commit; guard closed (§5: `INTEGRATIONS_DISABLED=all`,
    welcomes off, notifications off).
-4. **Domain**: Vercel → project → Domains → add `italianrainforest.it` (+ `www` redirect); the owner sets the
+4. **Domain**: Vercel → project → Domains → add `www.italianrainforest.org` (canonical) and `italianrainforest.org` (308 → `www`); the owner sets the
    DNS records Vercel shows at the registrar (separate approval — DNS is never changed by Claude). Wait
-   for the certificate. Check: `https://italianrainforest.it/it` 200, `/api/newsletter/confirm` and
+   for the certificate. Check: `https://www.italianrainforest.org/it` 200, `/api/newsletter/confirm` and
    `/it/newsletter/unsubscribe` reachable (invalid-link pages), HTTPS valid.
 5. **Public smoke test** (integrations closed): `/it`, `/en`, map, database, filters (FAMILY OFFICES /
    HOLDINGS = 21), infographic, FAQ numbers, embeds, `/api/players` (count = live check, 0 startups, no
    reserved field), robots / sitemap with the official domain, `/it/privacy` final text; short links
-   `npm run shortlink -- verify --all --origin https://italianrainforest.it` (307 → page 200, UTM kept,
+   `npm run shortlink -- verify --all --origin https://www.italianrainforest.org` (307 → page 200, UTM kept,
    unknown slug 404; links become usable / distributed only with this Production check).
 6. **Close the Preview** (no overlap): Preview env `INTEGRATIONS_DISABLED=all`,
    `INTERNAL_NOTIFICATIONS_DISABLED=true`, welcome flags `false`; redeploy the Preview alias. From here
@@ -137,7 +137,7 @@ before Production opens; the gate opens only after the owner's explicit approval
    `npm run brevo:launch-links -- --apply --backup-dir=C:/Users/charl/ItalianRainforest-data/brevo-launch`.
    Only templates 2 / 10 / 11, only the link origin. Check: dry run again → 0 Preview links.
 8. **Webhook**: Brevo → Settings → Webhooks → 2718348 (marketing, `unsubscribed`): URL
-   `https://italianrainforest.it/api/newsletter/brevo-webhook`, authentication Token = Production
+   `https://www.italianrainforest.org/api/newsletter/brevo-webhook`, authentication Token = Production
    `BREVO_WEBHOOK_SECRET`. No second IRF webhook. Never touch 2717970 (Rainmakers).
    Check: POST without / with a wrong token → 401; `GET /v3/webhooks?type=marketing` shows the new URL.
 9. **Reconciliation cron** (Supabase SQL, verify the job id first — `select jobid, jobname from cron.job`):
@@ -145,7 +145,7 @@ before Production opens; the gate opens only after the owner's explicit approval
    select vault.update_secret((select id from vault.secrets where name = 'irf_reconcile_bearer'),
                               '<Production NEWSLETTER_CRON_SECRET>', 'irf_reconcile_bearer', 'IRF reconcile (Production)');
    select cron.alter_job(job_id := <id>, command := $job$
-     select net.http_get(url := 'https://italianrainforest.it/api/newsletter/reconcile',
+     select net.http_get(url := 'https://www.italianrainforest.org/api/newsletter/reconcile',
        headers := jsonb_build_object('Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'irf_reconcile_bearer')),
        timeout_milliseconds := 55000);
    $job$);
@@ -159,7 +159,7 @@ before Production opens; the gate opens only after the owner's explicit approval
 11. **Monthly database sync** (unchanged): Vercel Cron `0 3 1 * *` → `/api/data/refresh` (Production only,
     `CRON_SECRET`); GitHub Actions `monthly-data-sync.yml` opens the data pull request; first run 2027-01-01.
 12. **Final real test** with the authorised address only (info@italianrainforest.org): RADAR form → DOI →
-    `https://italianrainforest.it/it/newsletter/confirmed` → welcome (once) → "Unsubscribe" →
+    `https://www.italianrainforest.org/it/newsletter/confirmed` → welcome (once) → "Unsubscribe" →
     `/it/newsletter/unsubscribe` → confirm; one download sign-up; one update request. Check Supabase,
     Airtable (USERS REQUESTS / SUBSCRIBED / UNSUBSCRIBED), Brevo lists 7 / 14, one internal notification
     per submission (none from the Preview). Then delete only these test rows / records / contact.
@@ -293,7 +293,7 @@ Launch day (in order, each with approval):
 - [ ] Freeze + backups (§4) + tag
 - [ ] Merge to `main`, Production deploy (guard closed)
 - [ ] Domain + DNS (owner) + certificate; confirm / unsubscribe pages reachable
-- [ ] Public smoke test (incl. `npm run shortlink -- verify --all` on `https://italianrainforest.it`; commit the recorded result)
+- [ ] Public smoke test (incl. `npm run shortlink -- verify --all` on `https://www.italianrainforest.org`; commit the recorded result)
 - [ ] Preview closed (`INTEGRATIONS_DISABLED=all`, notifications and welcomes off)
 - [ ] `brevo:launch-links -- --apply` (dry run afterwards: 0 Preview links)
 - [ ] Webhook 2718348 → Production URL + Production token (401 check)

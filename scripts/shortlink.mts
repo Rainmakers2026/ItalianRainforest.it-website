@@ -1,5 +1,5 @@
 /**
- * Native short links https://italianrainforest.it/r/<slug> (skill /irf-shortlink, docs/native-url-shortener.md).
+ * Native short links https://www.italianrainforest.org/r/<slug> (skill /irf-shortlink, docs/native-url-shortener.md).
  * No external service: the registry content/shortlinks.json goes online with an authorised deploy.
  *
  *   npm run shortlink -- plan <internal path> --slug <slug> [--channels ig,fb,…|all] [--campaign <name>]
@@ -9,7 +9,7 @@
  *        elsewhere is refused (change: --authorize "CHANGE <slug>", recorded in history)
  *   npm run shortlink -- list [--edition <id>]
  *   npm run shortlink -- lint                                       registry consistency
- *   npm run shortlink -- verify (<slug>… | --edition <id> | --all) [--origin https://italianrainforest.it]
+ *   npm run shortlink -- verify (<slug>… | --edition <id> | --all) [--origin https://www.italianrainforest.org]
  *        live check (307 to the expected path, 200, UTM kept, section present); recorded in the registry;
  *        OK in Production = usable + distributed (locked)
  *   npm run shortlink -- report [--edition <id>] [--out <file.csv>]  CSV for the editorial plan

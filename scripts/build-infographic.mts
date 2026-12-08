@@ -255,7 +255,7 @@ async function build(locale: 'it' | 'en') {
     year: 'numeric',
   });
   svg.push(
-    `<text x="${M}" y="${H - 60 - licenseLines.length * LICENSE_LINE}" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#6b7690">${esc(`italianrainforest.it · ${t.hero.cardUpdated.replace('{date}', date)} · ${t.infographic.note}`)}</text>`,
+    `<text x="${M}" y="${H - 60 - licenseLines.length * LICENSE_LINE}" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#6b7690">${esc(`italianrainforest.org · ${t.hero.cardUpdated.replace('{date}', date)} · ${t.infographic.note}`)}</text>`,
   );
 
   licenseLines.forEach((line, i) =>

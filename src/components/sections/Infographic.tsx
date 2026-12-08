@@ -6,63 +6,45 @@ import { HTML_LANG, type Locale } from '@/lib/i18n/config';
 import { fmt, type Dictionary } from '@/lib/i18n';
 import { PARTNER_GROUPS, partnersOf } from '@/lib/partners';
 import { OutboundLink } from '../OutboundLink';
+import { InfographicTracker } from './InfographicTracker';
 import { Icon, type IconName } from '../ui/Icon';
 import { SectionHeader } from './SectionHeader';
 
 type Item = Pick<PublicPlayer, 'id' | 'name' | 'logo' | 'website'>;
 
+const esc = (v: string | number) =>
+  String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const httpUrl = (u: string | null | undefined) => {
+  try {
+    const url = new URL(u ?? '');
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null;
+  } catch {
+    return null;
+  }
+};
+
 /**
- * Logo without a frame, linked to the organisation's website (new tab). White/pale
- * artwork is rendered dark so it reads on white.
+ * Logo tiles of one panel as static HTML (every value escaped, websites http(s) only). ~1,000
+ * tiles = ~4,000 DOM nodes: rendered as one string React neither serialises node by node nor
+ * hydrates, which keeps the mobile main thread free. Styling: .irf-tile in globals.css. Logo
+ * without a frame, linked to the organisation's website (new tab); white / pale artwork is
+ * rendered dark so it reads on white. Clicks are tracked by one delegated listener
+ * (InfographicTracker).
  */
-function Tile({ p, visit, color }: { p: Item; visit: string; color: string }) {
-  const art = p.logo ? (
-    <img
-      src={p.logo.onLight ?? p.logo.src}
-      alt={p.name}
-      width={p.logo.w ?? undefined}
-      height={p.logo.h ?? undefined}
-      loading="lazy"
-      decoding="async"
-      className="max-h-10 w-auto max-w-full object-contain"
-    />
-  ) : (
-    <span className="line-clamp-2 text-center text-[0.75rem] leading-tight font-bold text-ink">{p.name}</span>
-  );
-  // On hover/focus the tile lifts above its neighbours as a white card (category-coloured
-  // ring, name underneath); the other logos of the panel fade so it stands out.
-  const box =
-    'irf-tile relative z-0 flex h-14 w-full items-center justify-center rounded-xl px-1.5 outline-none transition-[transform,opacity,box-shadow,background-color] duration-200 ease-out ' +
-    'group-hover/panel:opacity-40 hover:z-20 hover:opacity-100! hover:bg-white focus-visible:z-20 focus-visible:opacity-100! focus-visible:bg-white ' +
-    'motion-safe:hover:scale-[1.6] motion-safe:focus-visible:scale-[1.6] hover:shadow-[0_10px_28px_-8px_rgb(20_45_74/0.45),0_0_0_1.5px_var(--tile)] focus-visible:shadow-[0_10px_28px_-8px_rgb(20_45_74/0.45),0_0_0_2px_var(--tile)]';
-  const label = (
-    <span className="pointer-events-none absolute top-full left-1/2 mt-0.5 max-w-[160%] -translate-x-1/2 truncate rounded-md bg-white px-1 py-0.5 text-center whitespace-nowrap shadow-[0_4px_10px_-4px_rgb(20_45_74/0.35)] text-[0.4375rem] leading-none font-bold text-ink opacity-0 transition-opacity duration-200 [.irf-tile:focus-visible_&]:opacity-100 [.irf-tile:hover_&]:opacity-100">
-      {p.name}
-    </span>
-  );
-  const style = { '--tile': color } as CSSProperties;
-  return (
-    <li className="flex">
-      {p.website ? (
-        <OutboundLink
-          href={p.website}
-          event="outbound_player_website"
-          props={{ player: p.id, from: 'infographic' }}
-          title={`${p.name} · ${visit}`}
-          className={box}
-          style={style}
-        >
-          {art}
-          {label}
-        </OutboundLink>
-      ) : (
-        <span title={p.name} tabIndex={0} className={box} style={style}>
-          {art}
-          {label}
-        </span>
-      )}
-    </li>
-  );
+function tilesHtml(items: Item[], visit: string): string {
+  return items
+    .map((p, i) => {
+      const art = p.logo
+        ? `<img src="${esc(p.logo.onLight ?? p.logo.src)}" alt="${esc(p.name)}"${p.logo.w ? ` width="${esc(p.logo.w)}"` : ''}${p.logo.h ? ` height="${esc(p.logo.h)}"` : ''} loading="lazy" decoding="async">`
+        : `<span class="irf-tile-text">${esc(p.name)}</span>`;
+      const inner = `${art}<span class="irf-tile-label">${esc(p.name)}</span>`;
+      const href = httpUrl(p.website);
+      const tile = href
+        ? `<a href="${esc(href)}" target="_blank" rel="noopener" data-player="${esc(p.id)}" title="${esc(`${p.name} · ${visit}`)}" class="irf-tile">${inner}</a>`
+        : `<span title="${esc(p.name)}" tabindex="0" class="irf-tile">${inner}</span>`;
+      return `<li${i ? ` style="--i:${Math.min(i, 30)}"` : ''}>${tile}</li>`;
+    })
+    .join('');
 }
 
 /**
@@ -114,7 +96,7 @@ export function Infographic({
   // Partners of the initiative, right below the Media panel: content partners on the left,
   // media partners on the right (no heading of their own).
   const partnerRow = (
-    <div className="flex w-full flex-wrap justify-between gap-x-5 gap-y-8">
+    <div className="mt-4 flex w-full flex-wrap justify-between gap-x-5 gap-y-8">
       {PARTNER_GROUPS.map((g) => {
         const list = partnersOf(g);
         return (
@@ -170,6 +152,7 @@ export function Infographic({
 
   return (
     <section id="infographic" aria-labelledby="infographic-title" className="section relative overflow-hidden bg-white">
+      <InfographicTracker />
       <div className="container-irf">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeader caps id="infographic-title" title={t.title} accent={t.accent} lead={t.lead} />
@@ -206,7 +189,7 @@ export function Infographic({
                 </span>
                 {g.label}
               </h3>
-              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-8">
+              <div className="mt-6 flex flex-wrap gap-x-4 gap-y-4">
                 {g.panels.map(({ key, items }) => {
                   const c = CATEGORY_BY_KEY[key];
                   // Width follows the content: as many 7rem columns as a balanced block needs
@@ -217,20 +200,35 @@ export function Infographic({
                   const width = `min(100%, ${Math.max(cols * 7 + 2.5, titleRem)}rem)`;
                   return (
                     <Fragment key={key}>
-                      <section
-                        aria-label={`${c.label[locale]}: ${fmt(t.count, { n: nf.format(n) })}`}
-                        className="relative min-w-0 rounded-[28px] border-[3px] bg-white px-4 pt-7 pb-4"
-                        style={{ borderColor: c.color, width, flex: '0 1 auto' }}
+                      {/* Collapsible panel: every category starts closed; opening one closes the
+                          previous (native exclusive accordion via `name`, no JS). Logos of closed
+                          panels are not rendered, so they are not downloaded until opened. */}
+                      <details
+                        name="irf-infographic"
+                        className="irf-acc group/acc relative min-w-0 rounded-[28px] border-[3px] bg-white"
+                        style={{ borderColor: c.color, width, flex: '0 1 auto' } as CSSProperties}
                       >
-                        <h4 className="absolute -top-3.5 left-6 bg-white px-2.5 text-[0.9375rem] leading-none font-bold text-ink">
-                          {c.label[locale]} <span className="font-semibold text-subtle tabular-nums">· {nf.format(items.length)}</span>
-                        </h4>
-                        <ul className="group/panel grid grid-cols-[repeat(auto-fill,minmax(6.25rem,1fr))] gap-x-2 gap-y-1">
-                          {items.map((p) => (
-                            <Tile key={p.id} p={p} visit={t.visit} color={c.color} />
-                          ))}
-                        </ul>
-                      </section>
+                        <summary
+                          aria-label={`${c.label[locale]}: ${fmt(t.count, { n: nf.format(n) })}`}
+                          className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-[25px] px-5 py-3 select-none [&::-webkit-details-marker]:hidden"
+                        >
+                          <h4 className="text-[0.9375rem] leading-tight font-bold text-ink">
+                            {c.label[locale]} <span className="font-semibold text-subtle tabular-nums">· {nf.format(items.length)}</span>
+                          </h4>
+                          <span
+                            aria-hidden="true"
+                            className="flex size-7 shrink-0 items-center justify-center rounded-full text-white transition-transform duration-300 ease-out group-open/acc:rotate-180"
+                            style={{ background: c.color }}
+                          >
+                            <Icon name="chevronDown" size={16} />
+                          </span>
+                        </summary>
+                        <ul
+                          className="irf-acc-body irf-panel"
+                          style={{ '--tile': c.color } as CSSProperties}
+                          dangerouslySetInnerHTML={{ __html: tilesHtml(items, t.visit) }}
+                        />
+                      </details>
                       {key === 'media' && partnerRow}
                     </Fragment>
                   );

@@ -3,7 +3,7 @@
 One edition per month, written by the owner (Google Docs, IT and EN) with one approved cover
 image. The same edition feeds the NEWS pages (`/it/news`, `/en/news`, `/<locale>/news/<id>`) and
 the Brevo campaign to the RAINFOREST RADAR list (7). Everything runs locally from Claude Code with
-`npm run news` (skill `/irf-newsletter`); native short links `https://italianrainforest.it/r/<slug>`
+`npm run news` (skill `/irf-newsletter`); native short links `https://www.italianrainforest.org/r/<slug>`
 (skill `/irf-shortlink`, `docs/native-url-shortener.md` — no external service).
 
 **Authorisations.** Each of these needs the owner's explicit authorisation, for that edition:
@@ -40,7 +40,7 @@ is monolingual. With both, the email is bilingual (IT, then EN under an anchor).
 | 5 | `npm run news -- shortlinks radar-2027-01` (plan), then `--write` | `/r/2701`, `/r/2701-<channel>` (+ `-it` / `-en`, `-en-email`) in `content/shortlinks.json` |
 | 6 | `npm run news -- publish radar-2027-01` | `PUBLISHED` locally (cover files checked byte by byte) |
 | 7 | lint, typecheck, test, build, e2e → commit (edition + cover + `content/shortlinks.json`) → push / deploy **(authorisation)** | article AND redirects online together |
-| 8 | `npm run news -- verify radar-2027-01` (origin `https://italianrainforest.it`) | pages, cover bytes, every `/r/` link (307, 200, UTM kept) verified → links **usable** |
+| 8 | `npm run news -- verify radar-2027-01` (origin `https://www.italianrainforest.org`) | pages, cover bytes, every `/r/` link (307, 200, UTM kept) verified → links **usable** |
 | 9 | `npm run news -- links radar-2027-01` | ready URLs for Brevo and social + CSV for the editorial plan |
 | 10 | `npm run news -- campaign radar-2027-01` **(authorisation)** | Brevo DRAFT (created or adopted, never duplicated; email links = `/r/2701-email`) |
 | 11 | `npm run news -- test radar-2027-01 --to <allowlisted>` **(authorisation)** | test email checked by the owner |
@@ -82,7 +82,7 @@ is monolingual. With both, the email is bilingual (IT, then EN under an anchor).
 each language page answers 200 with `data-edition="<id>"` and the exact title (no stale build), the
 three cover files answer 200 with the right type and exactly the recorded bytes, and every
 `/r/` link of the edition answers 307 to its destination, which answers 200 with the UTM intact
-(results recorded in `content/shortlinks.json`; only a check on `https://italianrainforest.it` makes a
+(results recorded in `content/shortlinks.json`; only a check on `https://www.italianrainforest.org` makes a
 link usable). `campaign` requires a successful check of the current content
 at the campaign origin; `send` runs it again immediately before calling Brevo.
 
@@ -122,7 +122,7 @@ the repository; the e2e checks the production build shows none. Remove it with `
 
 | Variable | Use |
 |---|---|
-| `NEWSLETTER_PUBLIC_URL` | public https origin for `verify` and campaign links / images (`https://italianrainforest.it`) |
+| `NEWSLETTER_PUBLIC_URL` | public https origin for `verify` and campaign links / images (`https://www.italianrainforest.org`) |
 | `BREVO_API_KEY`, `BREVO_LIST_ID=7`, `BREVO_FROM_EMAIL` | campaign (existing) |
 | `INTEGRATIONS_DISABLED`, `INTEGRATIONS_EMAIL_ALLOWLIST` | kill switch, test recipients (existing) |
 | `NEWS_INCLUDE_TEST=1` | local dev only: show TEST editions |
