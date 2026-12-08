@@ -316,6 +316,42 @@ export type Category = (typeof CATEGORIES)[number];
 export const CATEGORY_KEYS = CATEGORIES.map((c) => c.key) as CategoryKey[];
 export const CATEGORY_BY_KEY = Object.fromEntries(CATEGORIES.map((c) => [c.key, c])) as Record<CategoryKey, Category>;
 
+/**
+ * Italian names of the player types, used ONLY by the two-ring chart of the Italian page
+ * ("Le categorie della Rainforest", owner request 2026-12-08). Everywhere else — map, database,
+ * filters, downloads, infographic — the public name stays the official English `label`.
+ * Based on the Italian spellings of the master where it has one (see `source`).
+ */
+export const RING_NAME_IT: Record<CategoryKey, string> = {
+  university: 'CORSI UNIVERSITARI',
+  training: 'FORMAZIONE INFORMALE',
+  mentors: 'GRUPPI DI MENTOR',
+  founders: 'GRUPPI DI FOUNDER',
+  events: 'EVENTI / PREMI E RICONOSCIMENTI',
+  incubator: 'INCUBATORI / ACCELERATORI PUBBLICI',
+  'private-incubator': 'INCUBATORI / ACCELERATORI PRIVATI',
+  'venture-builder': 'VENTURE BUILDER / STARTUP STUDIO',
+  'venture-clients': 'VENTURE CLIENT',
+  vc: 'FONDI DI VENTURE CAPITAL',
+  angels: 'RETI DI BUSINESS ANGEL',
+  'regional-finance': 'FINANZIARIE REGIONALI',
+  cvc: 'CORPORATE VENTURE CAPITAL',
+  crowdfunding: 'PIATTAFORME DI EQUITY CROWDFUNDING',
+  'family-office': 'FAMILY OFFICE / HOLDING',
+  banks: 'BANCHE PER STARTUP',
+  institution: 'ISTITUZIONI',
+  media: 'MEDIA',
+  associations: 'ASSOCIAZIONI DI CATEGORIA',
+  'science-parks': 'PARCHI SCIENTIFICI E TECNOLOGICI',
+  coworking: 'SPAZI DI COWORKING',
+  other: 'ALTRI ABILITATORI',
+  unclassified: 'DA VERIFICARE',
+  abroad: 'ESTERO',
+};
+/** Name of a player type in the two-ring chart: Italian on the Italian page, else the official label. */
+export const ringName = (key: CategoryKey, locale: Locale) =>
+  locale === 'it' ? RING_NAME_IT[key] : CATEGORY_BY_KEY[key].short[locale];
+
 const sourceKey = (s: string) => s.replace(/\s+/g, ' ').trim().toLowerCase().replace(/\s*\/\s*/g, '/');
 const SOURCE_TO_KEY = new Map<string, CategoryKey>(
   CATEGORIES.flatMap((c) => c.source.map((s) => [sourceKey(s), c.key] as const)),

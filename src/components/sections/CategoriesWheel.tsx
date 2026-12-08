@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CATEGORY_BY_KEY, CATEGORY_FAMILIES, type CategoryKey, type FamilyKey } from '@/lib/data/taxonomy';
+import { CATEGORY_BY_KEY, CATEGORY_FAMILIES, ringName, type CategoryKey, type FamilyKey } from '@/lib/data/taxonomy';
 import { HTML_LANG, type Locale } from '@/lib/i18n/config';
 import { fmt, type Dictionary } from '@/lib/i18n';
 import { Icon, type IconName } from '../ui/Icon';
@@ -168,13 +168,13 @@ export function CategoriesWheel({
     const n = segs.find((s) => s.key === active.key)?.count ?? 0;
     const fam = familyOf(active.key);
     box = {
-      title: c.label[locale],
+      title: locale === 'it' ? ringName(active.key, locale) : c.label[locale],
       text: c.definition[locale],
       color: c.color,
       meta: fam ? familyName(fam) : '',
       query: `category=${active.key}`,
     };
-    centre = { value: nf.format(n), label: c.short[locale] };
+    centre = { value: nf.format(n), label: ringName(active.key, locale) };
   } else if (active?.kind === 'family') {
     const f = families.find((x) => x.key === active.key)!;
     box = {
@@ -254,7 +254,7 @@ export function CategoriesWheel({
                 return (
                   <g
                     key={s.key}
-                    {...sliceProps({ kind: 'category', key: s.key }, `${c.label[locale]}: ${nf.format(s.count)}`, `category=${s.key}`)}
+                    {...sliceProps({ kind: 'category', key: s.key }, `${locale === 'it' ? ringName(s.key, locale) : c.label[locale]}: ${nf.format(s.count)}`, `category=${s.key}`)}
                     transform={hot ? outward(s.a0, s.a1, POP) : undefined}
                     className="transition-[transform,opacity] duration-300"
                     opacity={on ? 1 : 0.5}
@@ -275,7 +275,7 @@ export function CategoriesWheel({
                       style={{ visibility: 'hidden' }}
                     >
                       <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">
-                        {c.short[locale]}
+                        {ringName(s.key, locale)}
                       </textPath>
                     </text>
                   </g>

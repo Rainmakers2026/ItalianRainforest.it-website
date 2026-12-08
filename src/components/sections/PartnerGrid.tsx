@@ -78,7 +78,7 @@ export function PartnerGrid({
           ))}
           <li className="flex min-h-40 flex-col items-center justify-center rounded-[var(--radius-card)] border border-dashed border-line-strong bg-sky-50/60 p-5 text-center">
             <span className="text-sm font-extrabold text-savoia-700">{t.moreTitle}</span>
-            <span className="mt-1 text-sm text-subtle">{t.moreText}</span>
+            {t.moreText && <span className="mt-1 text-sm text-subtle">{t.moreText}</span>}
           </li>
         </ul>
       </div>
@@ -88,13 +88,27 @@ export function PartnerGrid({
           {t.contributorsTitle}
           <span className="rounded-full bg-savoia-50 px-2 py-0.5 text-xs tabular-nums">{contributors.length}</span>
         </h3>
-        <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {/* 2 columns on mobile, 4 on tablet, 3 on desktop (owner request 2026-12-08). */}
+        <ul className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-3">
           {contributors.map((c) => (
-            <li key={c.key} className="card flex flex-col items-center gap-3 px-4 py-6 text-center">
+            <li
+              key={c.key}
+              className="group/c card flex flex-col items-center gap-3 px-4 py-7 text-center transition-[transform,box-shadow] duration-300 ease-out hover:shadow-[0_18px_40px_-18px_rgb(20_45_74/0.35)] motion-safe:hover:-translate-y-1"
+            >
               {c.photo ? (
-                <img src={c.photo} alt={c.name} width={96} height={96} loading="lazy" decoding="async" className="size-24 rounded-full object-cover ring-4 ring-sky-50" />
+                <span className="block overflow-hidden rounded-full bg-white ring-4 ring-sky-50 transition-[box-shadow] duration-300 group-hover/c:ring-savoia/30">
+                  <img
+                    src={c.photo}
+                    alt={c.name}
+                    width={360}
+                    height={360}
+                    loading="lazy"
+                    decoding="async"
+                    className="size-32 object-cover transition-transform duration-500 ease-out motion-safe:group-hover/c:scale-[1.07] sm:size-36"
+                  />
+                </span>
               ) : (
-                <span className="size-24 rounded-full border-2 border-dashed border-line-strong bg-mist" role="img" aria-label={fmt(t.photoSoon, { name: c.name })} />
+                <span className="size-32 rounded-full border-2 border-dashed border-line-strong bg-mist sm:size-36" role="img" aria-label={fmt(t.photoSoon, { name: c.name })} />
               )}
               <span className="text-[0.9375rem] leading-snug font-bold text-ink">{c.name}</span>
               <span className="text-xs font-bold tracking-[0.1em] text-subtle uppercase">{t.contributorRole}</span>

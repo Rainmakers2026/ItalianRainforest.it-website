@@ -200,8 +200,8 @@ const it = {
     sinceLabel: 'Attivo dal',
     websiteLabel: 'Sito web',
     visit: 'Visita il sito',
-    moreTitle: 'More coming soon',
-    moreText: 'A breve nuovi partner!',
+    moreTitle: 'A breve nuovi partner!',
+    moreText: '',
   },
   explorer: {
     loading: 'Caricamento dei dati…',

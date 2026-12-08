@@ -121,7 +121,8 @@ export const partnersOf = (group: PartnerGroup) => PARTNERS.filter((p) => p.grou
 
 /**
  * Personal contributors of the initiative, in the order of the site copy. `photo`: a square
- * close-up in public/contributors (to be provided); until then an empty circle is shown.
+ * portrait in public/contributors/<key>.webp, prepared by scripts/prepare-contributor-photos.py
+ * (white background, same face size, Savoia duotone); without it an empty circle is shown.
  * Paolo Landoni: not published until the owner confirms (copy note).
  */
 export type Contributor = { key: string; name: string; photo?: string };
@@ -136,4 +137,7 @@ export const CONTRIBUTORS: Contributor[] = [
   'Giovanni Iozzia',
   'Luciano De Propris',
   'Stefano Onofri',
-].map((name) => ({ key: name.toLowerCase().replace(/[^a-z]+/g, '-'), name }));
+].map((name) => {
+  const key = name.toLowerCase().replace(/[^a-z]+/g, '-');
+  return { key, name, photo: `/contributors/${key}.webp` };
+});
