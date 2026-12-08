@@ -196,7 +196,6 @@ const en: Dictionary = {
     groups: { content: 'Content partners', media: 'Media partners' },
     ecosystemTitle: 'Ecosystem Partner',
     contributorsTitle: 'Personal contributor',
-    contributorRole: 'Personal contributor',
     photoSoon: 'Photo of {name} coming soon',
     kindLabel: 'Type',
     sinceLabel: 'Active since',

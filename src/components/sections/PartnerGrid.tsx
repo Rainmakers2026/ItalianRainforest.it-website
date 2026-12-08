@@ -108,10 +108,20 @@ export function PartnerGrid({
                   />
                 </span>
               ) : (
-                <span className="size-32 rounded-full border-2 border-dashed border-line-strong bg-mist sm:size-36" role="img" aria-label={fmt(t.photoSoon, { name: c.name })} />
+                <span
+                  className="size-32 rounded-full border-2 border-dashed border-line-strong bg-mist sm:size-36"
+                  role="img"
+                  aria-label={fmt(t.photoSoon, { name: c.name })}
+                />
               )}
               <span className="text-[0.9375rem] leading-snug font-bold text-ink">{c.name}</span>
-              <span className="text-xs font-bold tracking-[0.1em] text-subtle uppercase">{t.contributorRole}</span>
+              {/* Short bio (owner request 2026-12-08): the space is kept, ~4 lines, until the bios are provided. */}
+              <p
+                className="min-h-[5.5rem] max-w-[22rem] text-sm leading-relaxed text-muted"
+                aria-hidden={c.bio?.[locale] ? undefined : true}
+              >
+                {c.bio?.[locale] ?? ''}
+              </p>
             </li>
           ))}
         </ul>

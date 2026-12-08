@@ -93,10 +93,10 @@ export function Infographic({
     .map((g) => ({ ...g, panels: g.types.map((k) => ({ key: k, items: byType.get(k) ?? [] })).filter((x) => x.items.length) }))
     .filter((g) => g.panels.length);
 
-  // Partners of the initiative, right below the Media panel: content partners on the left,
-  // media partners on the right (no heading of their own).
+  // Partners of the initiative, right below the Media panel: content partners, then media partners
+  // right below them (stacked, owner request 2026-12-08; no heading of their own).
   const partnerRow = (
-    <div className="mt-4 flex w-full flex-wrap justify-between gap-x-5 gap-y-8">
+    <div className="mt-4 flex w-full flex-col items-start gap-y-8">
       {PARTNER_GROUPS.map((g) => {
         const list = partnersOf(g);
         return (
@@ -192,6 +192,8 @@ export function Infographic({
               <div className="mt-6 flex flex-wrap gap-x-4 gap-y-4">
                 {g.panels.map(({ key, items }) => {
                   const c = CATEGORY_BY_KEY[key];
+                  // Box, button and logo tiles take the FAMILY colour (owner request 2026-12-08): one colour per
+                  // family in the infographic; the per-type shades stay on the map, ring chart and legends.
                   // Width follows the content: as many 7rem columns as a balanced block needs
                   // (never wider than the row), so no panel keeps large empty areas.
                   const n = items.length;
@@ -206,7 +208,7 @@ export function Infographic({
                       <details
                         name="irf-infographic"
                         className="irf-acc group/acc relative min-w-0 rounded-[28px] border-[3px] bg-white"
-                        style={{ borderColor: c.color, width, flex: '0 1 auto' } as CSSProperties}
+                        style={{ borderColor: g.color, width, flex: '0 1 auto' } as CSSProperties}
                       >
                         <summary
                           aria-label={`${c.label[locale]}: ${fmt(t.count, { n: nf.format(n) })}`}
@@ -218,14 +220,14 @@ export function Infographic({
                           <span
                             aria-hidden="true"
                             className="flex size-7 shrink-0 items-center justify-center rounded-full text-white transition-transform duration-300 ease-out group-open/acc:rotate-180"
-                            style={{ background: c.color }}
+                            style={{ background: g.color }}
                           >
                             <Icon name="chevronDown" size={16} />
                           </span>
                         </summary>
                         <ul
                           className="irf-acc-body irf-panel"
-                          style={{ '--tile': c.color } as CSSProperties}
+                          style={{ '--tile': g.color } as CSSProperties}
                           dangerouslySetInnerHTML={{ __html: tilesHtml(items, t.visit) }}
                         />
                       </details>

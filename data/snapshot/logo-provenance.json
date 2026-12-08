@@ -7958,6 +7958,18 @@
      "replaced": "/logos/players/cce0c5c278ef7a7d.webp"
     }
    }
+  },
+  {
+   "source": "Bocconi wordmark restored from git 3505aa3 (the LOGHI IRF file was cut; owner request 2026-12-08)",
+   "approvedOn": "2026-12-08",
+   "logos": {
+    "irf_bc9c15bdb7f9ed": {
+     "name": "Bocconi - MSC Innovation, Technology and Entrepreneurship (intent)",
+     "file": "BOCCONI-MSC-INNOVATION-TECHNOLOGY-AND-ENTREPRENEURSHIP-INTENT.webp",
+     "sha256": "ea499a6471e1b9c7641e97a66f86023d156e160a059d3d2f7f46467d0c21f7fb",
+     "replaced": "/logos/players/71c32880e8a3d6b6.webp"
+    }
+   }
   }
  ]
 }

@@ -121,11 +121,12 @@ export const partnersOf = (group: PartnerGroup) => PARTNERS.filter((p) => p.grou
 
 /**
  * Personal contributors of the initiative, in the order of the site copy. `photo`: a square
- * portrait in public/contributors/<key>.webp, prepared by scripts/prepare-contributor-photos.py
- * (white background, same face size, Savoia duotone); without it an empty circle is shown.
- * Paolo Landoni: not published until the owner confirms (copy note).
+ * portrait in public/contributors/<key>.webp: the ORIGINAL photo cropped to a face-centred square
+ * (scripts/prepare-contributor-photos.py, ORIGINAL=1, owner request 2026-12-08); without it an empty
+ * circle is shown. `bio`: short bio per language (to be provided by the owner; the card keeps the
+ * space for it meanwhile). Paolo Landoni: not published until the owner confirms (copy note).
  */
-export type Contributor = { key: string; name: string; photo?: string };
+export type Contributor = { key: string; name: string; photo?: string; bio?: { it?: string; en?: string } };
 export const CONTRIBUTORS: Contributor[] = [
   'Andrea Orlando',
   'Andrea Romoli',

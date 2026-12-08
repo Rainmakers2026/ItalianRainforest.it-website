@@ -1,5 +1,7 @@
 """Personal contributor portraits for public/contributors/<slug>.webp (slug = "nome-cognome").
 
+Current mode (owner request 2026-12-08): ORIGINAL=1 — the original photos, only cropped to a face-centred
+square for the round frame (see below). The stylised mode that follows is kept for reference:
 Background removed (white), same face size and position for everyone, exposure / contrast
 homologated, Savoia duotone (#4b61d1, the colour of the "Vedi la mappa" button), photo edges and the
 bottom of the frame fading into white. Source files are named "Nome Cognome.<ext>".
@@ -12,19 +14,43 @@ whose backlit background confused the default human-segmentation model).
 """
 import sys, os, re, json
 import numpy as np, cv2
-from PIL import Image
-from rembg import remove, new_session
+from PIL import Image, ImageOps
 
 src, out = sys.argv[1], sys.argv[2]
 SIZE = 360                     # output square (displayed ~ 140 px → 2.5x)
 FACE_FRAC = 0.46               # face width / output width
 FACE_CY = 0.43                 # face centre, from the top
-MODEL = os.environ.get('MODEL', 'u2net_human_seg')
-session = new_session(MODEL)
 casc = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
 DARK, MID, LIGHT = np.array([22, 32, 92]), np.array([75, 97, 209]), np.array([255, 255, 255])
 
 def slug(name): return re.sub(r'[^a-z]+', '-', name.lower()).strip('-')
+
+# ORIGINAL=1 (owner request 2026-12-08, current mode): the original photo, untouched (own colours and
+# background, no cut-out, no duotone, no fades), only cropped to a square centred on the face so that it
+# fills the round frame. The crop stays inside the photo (never padded) and is only resized (never enlarged
+# beyond the source when avoidable). Needs only pillow, numpy and opencv.
+if os.environ.get('ORIGINAL') == '1':
+    report = {}
+    for f in sorted(os.listdir(src)):
+        name = os.path.splitext(f)[0]
+        img = ImageOps.exif_transpose(Image.open(os.path.join(src, f))).convert('RGB')
+        gray = cv2.cvtColor(np.asarray(img), cv2.COLOR_RGB2GRAY)
+        faces = casc.detectMultiScale(gray, 1.08, 6, minSize=(int(min(gray.shape) * 0.12),) * 2)
+        if len(faces) == 0: raise SystemExit(f'no face: {f}')
+        x, y, w, h = max(faces, key=lambda b: b[2] * b[3])
+        side = int(round(min(w / FACE_FRAC, img.width, img.height)))
+        left = int(round(min(max(x + w / 2 - side / 2, 0), img.width - side)))
+        top = int(round(min(max(y + h / 2 - side * FACE_CY, 0), img.height - side)))
+        crop = img.crop((left, top, left + side, top + side)).resize((SIZE, SIZE), Image.LANCZOS)
+        crop.save(os.path.join(out, slug(name) + '.webp'), 'WEBP', quality=88, method=6)
+        report[name] = dict(source=list(img.size), face=[int(x), int(y), int(w), int(h)], crop=[left, top, side],
+                            faceShare=round(w / side, 2), upscaled=bool(side < SIZE))
+    print(json.dumps(report, indent=1))
+    raise SystemExit(0)
+
+from rembg import remove, new_session
+MODEL = os.environ.get('MODEL', 'u2net_human_seg')
+session = new_session(MODEL)
 
 report = {}
 for f in sorted(os.listdir(src)):

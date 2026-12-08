@@ -194,7 +194,6 @@ const it = {
     groups: { content: 'Content partner', media: 'Media partner' },
     ecosystemTitle: 'Ecosystem Partner',
     contributorsTitle: 'Personal contributor',
-    contributorRole: 'Personal contributor',
     photoSoon: 'Foto di {name} in arrivo',
     kindLabel: 'Tipologia',
     sinceLabel: 'Attivo dal',
