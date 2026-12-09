@@ -107,16 +107,25 @@ async function build(locale: 'it' | 'en') {
   let y = M + 250;
   const families = CATEGORY_FAMILIES.map((f) => ({ f, keys: f.categories as readonly CategoryKey[] }));
   const allPanels: { family: (typeof families)[number]['f']; panels: Panel[]; top: number }[] = [];
-  // Partner panels: content partners on the left, media partners on the right (aligned with `right`).
+  // Partner panels (owner request 2026-12-09): after the four families, full width, stacked (content
+  // partners, then media partners), tiles wrapping onto as many rows as needed.
   const P_TILE_W = 300;
   const P_TILE_H = 120;
-  const placePartners = (top: number, right: number) =>
-    PARTNER_GROUPS.map((g) => {
-      const items = partnersOf(g);
-      const title = t.partners.groups[g];
-      const w = Math.max(items.length * (P_TILE_W + GAP) - GAP + PAD * 4, title.length * 21 + 160);
-      return { g, items, title, w, x: g === 'media' ? right - w : M, y: top, h: P_TILE_H + PAD * 2 + HEAD - 18 };
-    });
+  const placePartners = (top: number, right: number) => {
+    let py = top;
+    return PARTNER_GROUPS.map((g) => partnersOf(g))
+      .map((items, i) => ({ g: PARTNER_GROUPS[i]!, items }))
+      .filter(({ items }) => items.length)
+      .map(({ g, items }) => {
+        const P_COLS = Math.floor((right - M - PAD * 4 + GAP) / (P_TILE_W + GAP));
+        const rows = Math.ceil(items.length / P_COLS);
+        const cols = Math.min(items.length, P_COLS);
+        const h = rows * (P_TILE_H + GAP) - GAP + PAD * 2 + HEAD - 18;
+        const panel = { g, items, cols, title: `${t.partners.groups[g]} · ${items.length}`, w: right - M, x: M, y: py, h };
+        py += h + 56;
+        return panel;
+      });
+  };
   let partnerPanels: ReturnType<typeof placePartners> = [];
   for (const { f, keys } of families) {
     const panels: Panel[] = keys
@@ -127,17 +136,15 @@ async function build(locale: 'it' | 'en') {
       .filter((p) => p.items.length);
     if (!panels.length) continue;
     const top = y + 70;
-    // Partners of the initiative: one row right below the Media panel (no heading of their own).
-    const m = panels.findIndex((p) => p.key === 'media');
-    if (m >= 0) {
-      y = layoutFamily(panels.slice(0, m + 1), top);
-      const media = panels[m]!;
-      partnerPanels = placePartners(y, media.x + media.w);
-      y += Math.max(...partnerPanels.map((p) => p.h)) + 56;
-      if (m + 1 < panels.length) y = layoutFamily(panels.slice(m + 1), y);
-    } else y = layoutFamily(panels, top);
+    y = layoutFamily(panels, top);
     allPanels.push({ family: f, panels, top: top - 70 });
     y += 30;
+  }
+  const right = Math.max(...allPanels.flatMap((f) => f.panels.map((p) => p.x + p.w)));
+  partnerPanels = placePartners(y + 40, right);
+  if (partnerPanels.length) {
+    const last = partnerPanels[partnerPanels.length - 1]!;
+    y = last.y + last.h + 56 + 30;
   }
   const rest = players.filter((p) => p.type === 'other' || p.type === 'unclassified' || p.type === 'abroad');
   if (rest.length) {
@@ -236,16 +243,25 @@ async function build(locale: 'it' | 'en') {
     svg.push(
       `<text x="${p.x + 66}" y="${p.y + 36}" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="38" fill="#14304f">${esc(p.title)}</text>`,
     );
-    const x0 = p.x + (p.w - (p.items.length * (P_TILE_W + GAP) - GAP)) / 2;
+    const x0 = p.x + (p.w - (p.cols * (P_TILE_W + GAP) - GAP)) / 2;
     for (const [i, it] of p.items.entries()) {
+      const tx = Math.round(x0 + (i % p.cols) * (P_TILE_W + GAP));
+      const ty = Math.round(p.y + HEAD + 6 + Math.floor(i / p.cols) * (P_TILE_H + GAP));
+      if (!it.logo) {
+        // No logo: the partner's name.
+        svg.push(
+          `<text x="${tx + P_TILE_W / 2}" y="${ty + P_TILE_H / 2 + 12}" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="28" fill="#14304f">${esc(it.name)}</text>`,
+        );
+        continue;
+      }
       const img = await sharp(path.join(root, 'public', it.logo))
         .resize({ width: P_TILE_W - 20, height: P_TILE_H - 10, fit: 'inside' })
         .png()
         .toBuffer({ resolveWithObject: true });
       composites.push({
         input: img.data,
-        left: Math.round(x0 + i * (P_TILE_W + GAP) + (P_TILE_W - img.info.width) / 2),
-        top: Math.round(p.y + HEAD + 6 + (P_TILE_H - img.info.height) / 2),
+        left: Math.round(tx + (P_TILE_W - img.info.width) / 2),
+        top: Math.round(ty + (P_TILE_H - img.info.height) / 2),
       });
     }
   }

@@ -111,11 +111,136 @@ export const PARTNERS: Partner[] = [
     w: 480,
     h: 155,
     kind: { it: 'Acceleratore', en: 'Accelerator' },
+  }, // Partners added by the owner 2026-12-09 (name, website and group as provided; logos provided by the owner,
+  // trimmed; federica.ai and Future Fashion without a logo; Future Fashion has no active website).
+  {
+    key: 'startup-dogs-podcast',
+    group: 'media',
+    name: 'Startup Dogs Podcast',
+    url: 'https://vois.fm/podcast/startup-dogs/',
+    logo: '/partners/startup-dogs-podcast.webp',
+    w: 640,
+    h: 640,
+    kind: MEDIA,
   },
+  {
+    key: 'the-bologna-gathering',
+    group: 'content',
+    name: 'The Bologna Gathering',
+    url: 'https://www.bolognagathering.com/',
+    logo: '/partners/the-bologna-gathering.webp',
+    w: 200,
+    h: 200,
+  },
+  {
+    key: 'startyouup',
+    group: 'content',
+    name: 'StartYouUp',
+    url: 'https://www.startyouup.eu/',
+    logo: '/partners/startyouup.webp',
+    w: 640,
+    h: 439,
+  },
+  {
+    key: 'open-advisory',
+    group: 'content',
+    name: 'Open Advisory',
+    url: 'https://www.openadvisory.eu/',
+    logo: '/partners/open-advisory.webp',
+    w: 195,
+    h: 200,
+  },
+  {
+    key: 'politecnico-di-milano',
+    group: 'content',
+    name: 'Politecnico di Milano',
+    url: 'https://www.polimi.it/',
+    logo: '/partners/politecnico-di-milano.webp',
+    w: 480,
+    h: 155,
+  },
+  {
+    key: 'lake-como-venture-lab',
+    group: 'content',
+    name: 'Lake Como Venture Lab',
+    url: 'https://lakecomoventurelab.com/',
+    logo: '/partners/lake-como-venture-lab.webp',
+    w: 480,
+    h: 135,
+  },
+  {
+    key: 'team-building-selvatico',
+    group: 'content',
+    name: 'Team Building Selvatico',
+    url: 'https://www.teambuildingselvatico.com/',
+    logo: '/partners/team-building-selvatico.webp',
+    w: 480,
+    h: 103,
+  },
+  { key: 'federica-ai', group: 'content', name: 'federica.ai', url: 'https://www.federica.ai/' },
+  {
+    key: 'hacking-talents',
+    group: 'content',
+    name: 'Hacking Talents',
+    url: 'https://www.linkedin.com/company/hacking-talents/',
+    logo: '/partners/hacking-talents.webp',
+    w: 156,
+    h: 126,
+  },
+  { key: 'sprint', group: 'content', name: 'Sprint Srl', url: 'https://in-sprint.com/', logo: '/partners/sprint.webp', w: 480, h: 171 },
+  {
+    key: 'lego-serious-play',
+    group: 'content',
+    name: 'LEGO® SERIOUS PLAY®',
+    url: 'https://www.lego.com/it-it/themes/serious-play',
+    logo: '/partners/lego-serious-play.webp',
+    w: 640,
+    h: 640,
+  },
+  {
+    key: 'aba-invest-in-austria',
+    group: 'content',
+    name: 'ABA - Invest in Austria',
+    url: 'https://investinaustria.at/',
+    logo: '/partners/aba-invest-in-austria.webp',
+    w: 480,
+    h: 164,
+  },
+  {
+    key: 'tpa-research',
+    group: 'content',
+    name: 'TPA Research',
+    url: 'https://www.tparesearch.com/',
+    logo: '/partners/tpa-research.webp',
+    w: 165,
+    h: 166,
+  },
+  { key: 'fasi', group: 'content', name: 'Fasi', url: 'https://www.fasi.it/', logo: '/partners/fasi.webp', w: 394, h: 120 },
+  {
+    key: 'aspen-institute',
+    group: 'content',
+    name: 'The Aspen Institute',
+    url: 'https://www.aspeninstitute.it/',
+    logo: '/partners/aspen-institute.webp',
+    w: 626,
+    h: 640,
+  },
+  {
+    key: 'fondazione-pensiero-solido',
+    group: 'content',
+    name: 'Fondazione Pensiero Solido',
+    url: 'https://fondazionepensierosolido.it/',
+    logo: '/partners/fondazione-pensiero-solido.webp',
+    w: 480,
+    h: 111,
+  },
+  { key: 'vado-one', group: 'content', name: 'Vado.one', url: 'https://www.vado.one/', logo: '/partners/vado-one.webp', w: 170, h: 170 },
+  { key: 'future-fashion', group: 'content', name: 'Future Fashion' },
+  { key: 'calton', group: 'content', name: 'Calton', url: 'https://www.calton.io/', logo: '/partners/calton.webp', w: 95, h: 156 },
 ];
 
-/** Partners with a logo, by infographic group. */
-export const partnersOf = (group: PartnerGroup) => PARTNERS.filter((p) => p.group === group && p.logo);
+/** Partners by infographic group (logo, or the name when no logo is available). */
+export const partnersOf = (group: PartnerGroup) => PARTNERS.filter((p) => p.group === group);
 
 /**
  * Personal contributors of the initiative, in the order of the site copy. `photo`: a square
@@ -125,47 +250,47 @@ export const partnersOf = (group: PartnerGroup) => PARTNERS.filter((p) => p.grou
  * space for it meanwhile). Paolo Landoni: not published until the owner confirms (copy note).
  */
 export type Contributor = { key: string; name: string; photo?: string; bio?: { it?: string; en?: string } };
-/** Bios: Italian as provided by the owner (2026-12-09); English is a faithful translation for /en. */
+/** Bios: Italian as provided by the owner (2026-12-09, roles updated 2026-12-09); English is a faithful translation for /en. */
 const BIOS: Record<string, { it: string; en: string }> = {
   'Andrea Orlando': {
-    it: 'Fondatore e amministratore delegato di VADO. Ex socio amministratore per l’Italia di Startup Wise Guys.',
-    en: 'Founder and CEO of VADO. Former Managing Partner for Italy at Startup Wise Guys.',
+    it: 'Interim CEO presso Vado.one, Amministratore Delegato - Partner (Italy) presso Startup Wise Guys, Professor a Contratto presso Università degli Studi di Napoli "Parthenope", Board Member presso Future Fashion, Board Member presso Calton.',
+    en: 'Interim CEO at Vado.one, Managing Director - Partner (Italy) at Startup Wise Guys, Adjunct Professor at the University of Naples "Parthenope", Board Member at Future Fashion, Board Member at Calton.',
   },
   'Andrea Romoli': {
-    it: 'Facilitatore strategico per amministratori delegati e gruppi dirigenziali. Specializzato nell’allineamento dei team, nei processi decisionali complessi e nel cambiamento organizzativo.',
-    en: 'Strategic facilitator for CEOs and leadership teams. Specialised in team alignment, complex decision-making and organisational change.',
+    it: 'Founder e Partner | Strategic Facilitator for CEOs e Leadership Teams presso Sprint Srl | Team Alignment, Complex Decisions and Organisational Change presso LEGO® SERIOUS PLAY®.',
+    en: 'Founder and Partner | Strategic Facilitator for CEOs and Leadership Teams at Sprint Srl | Team Alignment, Complex Decisions and Organisational Change at LEGO® SERIOUS PLAY®.',
   },
   'Emil Abirascid': {
-    it: 'Giornalista, fondatore e direttore editoriale di Startupbusiness. Cofondatore di Designtech.',
-    en: 'Journalist, founder and editorial director of Startupbusiness. Co-founder of Designtech.',
+    it: 'Founder e Director di Startupbusiness, Co-Founder presso Designtech, Advisor presso ABA - Invest in Austria (Austrian Business Agency), Professor presso Domus Academy, Contributor presso Wired Italia.',
+    en: 'Founder and Director of Startupbusiness, Co-Founder at Designtech, Advisor at ABA - Invest in Austria (Austrian Business Agency), Professor at Domus Academy, Contributor at Wired Italia.',
   },
   'Federica Pasini': {
-    it: 'federica.ai | Coordinatrice del programma Lake Como Venture Lab | Relatrice TEDx | Startup Dogs Podcast.',
-    en: 'federica.ai | Programme coordinator of Lake Como Venture Lab | TEDx speaker | Startup Dogs Podcast.',
+    it: 'DeepTech Startup Program Coordinator presso Lake Como Venture Lab, Strategic Advisor presso Team Building Selvatico, Founder di federica.ai, CEO & Co-Founder presso Hacking Talents, Startup Dogs Podcast.',
+    en: 'DeepTech Startup Program Coordinator at Lake Como Venture Lab, Strategic Advisor at Team Building Selvatico, Founder of federica.ai, CEO & Co-Founder at Hacking Talents, Startup Dogs Podcast.',
   },
   'Francesca Capella': {
-    it: 'Ricercatrice e codirettrice scientifica dell’Osservatorio Open Innovation Lookout.',
-    en: 'Researcher and scientific co-director of the Open Innovation Lookout Observatory.',
+    it: 'Strategy Manager presso POLIMI - Innovation & Strategy, Teaching Assistant and Tutor - Strategy and Marketing presso Politecnico di Milano.',
+    en: 'Strategy Manager at POLIMI - Innovation & Strategy, Teaching Assistant and Tutor - Strategy and Marketing at Politecnico di Milano.',
   },
   'Francesco Cerruti': {
-    it: 'Direttore generale di Italian Tech Alliance.',
-    en: 'Director General of Italian Tech Alliance.',
+    it: 'General Director presso Italian Tech Alliance, Head of Europe presso TPA Research.',
+    en: 'General Director at Italian Tech Alliance, Head of Europe at TPA Research.',
   },
   'Giorgio Ciron': {
-    it: 'Direttore dell’area Scienze della vita, Sanità e Startup presso Assolombarda, direttore di InnovUp, membro del consiglio di amministrazione di FASI, professore a contratto presso l’Università degli Studi di Milano, giovane membro di Aspen, leader emergente presso ISPI, incluso nella classifica 100 Under 30 di Forbes.',
-    en: 'Director of Life Sciences, Healthcare and Startups at Assolombarda, director of InnovUp, board member of FASI, adjunct professor at the University of Milan, Aspen young member, ISPI emerging leader, included in the Forbes 100 Under 30 list.',
+    it: "Area Sales Director Life Science, Healthcare & Startup presso Assolombarda, Director presso Innovup - Italian Innovation & Startup Ecosystem, Professore a contratto presso Università degli Studi di Milano, Membro del consiglio di amministrazione presso Fasi - Fondo di assistenza sanitaria integrativa, Membro del consiglio di amministrazione presso ECOLE Enti Confindustriali Lombardi per l'Education, Junior Fellow presso The Aspen Institute.",
+    en: "Area Sales Director Life Science, Healthcare & Startup at Assolombarda, Director at Innovup - Italian Innovation & Startup Ecosystem, Adjunct Professor at the University of Milan, Board Member at Fasi - Fondo di assistenza sanitaria integrativa, Board Member at ECOLE Enti Confindustriali Lombardi per l'Education, Junior Fellow at The Aspen Institute.",
   },
   'Giovanni Iozzia': {
-    it: 'Giornalista e consulente editoriale, direttore di EconomyUp e vicepresidente della Fondazione Pensiero Solido.',
-    en: 'Journalist and editorial consultant, editor-in-chief of EconomyUp and vice-president of Fondazione Pensiero Solido.',
+    it: 'Vicepresidente presso Fondazione Pensiero Solido, Chief Editor presso EconomyUp - Network360, Board Member presso Innovup - Italian Innovation & Startup Ecosystem, Senior Contributor presso Forbes Italia.',
+    en: 'Vice-President at Fondazione Pensiero Solido, Chief Editor at EconomyUp - Network360, Board Member at Innovup - Italian Innovation & Startup Ecosystem, Senior Contributor at Forbes Italia.',
   },
   'Luciano De Propris': {
-    it: 'Responsabile dell’innovazione aperta e della sostenibilità presso ELIS.',
-    en: 'Head of Open Innovation and Sustainability at ELIS.',
+    it: 'Consigliere di amministrazione presso Open Advisory, Board Member presso InnovUp, CleanTech Accelerator Srl - Board Member & Chief Technical Officer Acceleratore ZERO presso CDP Venture Capital SGR - Fondo Nazionale Innovazione, Head of Open Innovation & Sustainability presso ELIS Innovation HUB.',
+    en: 'Board Member at Open Advisory, Board Member at InnovUp, CleanTech Accelerator Srl - Board Member & Chief Technical Officer of Acceleratore ZERO at CDP Venture Capital SGR - Fondo Nazionale Innovazione, Head of Open Innovation & Sustainability at ELIS Innovation HUB.',
   },
   'Stefano Onofri': {
-    it: 'Fondatore e co-amministratore delegato di Cubbit, il primo abilitatore di soluzioni cloud geograficamente distribuite.',
-    en: 'Founder and co-CEO of Cubbit, the first enabler of geo-distributed cloud solutions.',
+    it: 'Fondatore e co-amministratore delegato di Cubbit, il primo abilitatore di soluzioni cloud geograficamente distribuite, (pro-bono) co-fondatore di The Bologna Gathering e (pro-bono) co-fondatore di StartYouUp.',
+    en: 'Founder and co-CEO of Cubbit, the first enabler of geo-distributed cloud solutions, (pro bono) co-founder of The Bologna Gathering and (pro bono) co-founder of StartYouUp.',
   },
 };
 

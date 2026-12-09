@@ -4,7 +4,7 @@ import type { PublicPlayer } from '@/lib/data/schema';
 import { CATEGORY_BY_KEY, CATEGORY_FAMILIES, type CategoryKey } from '@/lib/data/taxonomy';
 import { HTML_LANG, type Locale } from '@/lib/i18n/config';
 import { fmt, type Dictionary } from '@/lib/i18n';
-import { PARTNER_GROUPS, partnersOf } from '@/lib/partners';
+import { PARTNER_GROUPS, partnersOf, type Partner } from '@/lib/partners';
 import { OutboundLink } from '../OutboundLink';
 import { InfographicTracker } from './InfographicTracker';
 import { Icon, type IconName } from '../ui/Icon';
@@ -93,23 +93,50 @@ export function Infographic({
     .map((g) => ({ ...g, panels: g.types.map((k) => ({ key: k, items: byType.get(k) ?? [] })).filter((x) => x.items.length) }))
     .filter((g) => g.panels.length);
 
-  // Partners of the initiative, right below the Media panel: content partners, then media partners
-  // right below them (stacked, owner request 2026-12-08; no heading of their own).
+  // Partners of the initiative (owner request 2026-12-09): after the four enabler families, as full-width
+  // collapsible boxes like the category boxes above (content partners, then media partners), in the dark
+  // Savoia blue. Logo linked to the website when known; the name when no logo is available.
+  const partnerLogo = (p: Partner) =>
+    p.logo ? (
+      <img
+        src={p.logo}
+        alt={p.name}
+        width={p.w}
+        height={p.h}
+        loading="lazy"
+        decoding="async"
+        className={`${(p.w ?? 2) / (p.h ?? 1) < 1.5 ? 'max-h-14' : 'max-h-10'} w-auto max-w-full object-contain`}
+      />
+    ) : (
+      <span className="text-center text-sm leading-tight font-black text-navy">{p.name}</span>
+    );
   const partnerRow = (
-    <div className="mt-4 flex w-full flex-col items-start gap-y-8">
+    <div className="reveal flex flex-wrap gap-x-4 gap-y-4">
       {PARTNER_GROUPS.map((g) => {
         const list = partnersOf(g);
+        if (!list.length) return null;
         return (
-          <section
+          <details
             key={g}
-            aria-label={partnerGroups[g]}
-            className="relative min-w-0 rounded-[28px] border-[3px] border-savoia-700 bg-white px-4 pt-7 pb-4"
-            style={{ width: `min(100%, ${Math.max(list.length * 9 + 2.5, 16)}rem)`, flex: '0 1 auto' }}
+            name="irf-infographic"
+            className="irf-acc group/acc relative min-w-0 rounded-[28px] border-[3px] border-savoia-700 bg-white"
+            style={{ width: '100%' }}
           >
-            <h4 className="absolute -top-3.5 left-6 bg-white px-2.5 text-[0.9375rem] leading-none font-bold text-ink">
-              {partnerGroups[g]}
-            </h4>
-            <ul className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-3">
+            <summary
+              aria-label={`${partnerGroups[g]}: ${fmt(t.count, { n: nf.format(list.length) })}`}
+              className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-[25px] px-5 py-3 select-none [&::-webkit-details-marker]:hidden"
+            >
+              <h4 className="text-[0.9375rem] leading-tight font-bold text-ink">
+                {partnerGroups[g]} <span className="font-semibold text-subtle tabular-nums">· {nf.format(list.length)}</span>
+              </h4>
+              <span
+                aria-hidden="true"
+                className="flex size-7 shrink-0 items-center justify-center rounded-full bg-savoia-700 text-white transition-transform duration-300 ease-out group-open/acc:rotate-180"
+              >
+                <Icon name="chevronDown" size={16} />
+              </span>
+            </summary>
+            <ul className="irf-acc-body grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-3 px-4 pb-4">
               {list.map((p) => (
                 <li key={p.key} className="flex h-16 items-center justify-center px-2">
                   {p.url ? (
@@ -120,31 +147,17 @@ export function Infographic({
                       title={p.name}
                       className="flex h-full w-full items-center justify-center"
                     >
-                      <img
-                        src={p.logo}
-                        alt={p.name}
-                        width={p.w}
-                        height={p.h}
-                        loading="lazy"
-                        decoding="async"
-                        className={`${(p.w ?? 2) / (p.h ?? 1) < 1.5 ? 'max-h-14' : 'max-h-10'} w-auto max-w-full object-contain`}
-                      />
+                      {partnerLogo(p)}
                     </OutboundLink>
                   ) : (
-                    <img
-                      src={p.logo}
-                      alt={p.name}
-                      width={p.w}
-                      height={p.h}
-                      loading="lazy"
-                      decoding="async"
-                      className={`${(p.w ?? 2) / (p.h ?? 1) < 1.5 ? 'max-h-14' : 'max-h-10'} w-auto max-w-full object-contain`}
-                    />
+                    <span title={p.name} className="flex h-full w-full items-center justify-center">
+                      {partnerLogo(p)}
+                    </span>
                   )}
                 </li>
               ))}
             </ul>
-          </section>
+          </details>
         );
       })}
     </div>
@@ -227,13 +240,13 @@ export function Infographic({
                           dangerouslySetInnerHTML={{ __html: tilesHtml(items, t.visit) }}
                         />
                       </details>
-                      {key === 'media' && partnerRow}
                     </Fragment>
                   );
                 })}
               </div>
             </div>
           ))}
+          {partnerRow}
         </div>
 
         <p className="reveal mt-10 flex items-start gap-2 text-sm text-subtle">
