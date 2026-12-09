@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "node --import ./scripts/register-ts.mjs scripts/e2e.mts",
+    "gtm:container": "node --import ./scripts/register-ts.mjs scripts/gtm-container.mts",
     "check:airtable-readonly": "node scripts/check-airtable-readonly.mjs",
     "integrations:discover": "node --conditions=react-server --import ./scripts/register-ts.mjs scripts/integrations-discover.mts",
     "airtable:schema-check": "node --conditions=react-server --import ./scripts/register-ts.mjs scripts/airtable-schema-check.mts",
@@ -37,6 +38,7 @@
     "brevo:webhook-test": "node --import ./scripts/register-ts.mjs scripts/brevo-webhook-test.mts"
   },
   "dependencies": {
+    "@next/third-parties": "16.4.6",
     "@supabase/supabase-js": "2.119.0",
     "jspdf": "4.2.1",
     "jspdf-autotable": "5.0.9",

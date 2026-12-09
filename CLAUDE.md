@@ -207,6 +207,17 @@ Before every push, all of these pass (fix the cause, never weaken a test):
   enforces the schema). Tests and e2e use the mock only — never the real project.
 - `draft-2026-11` is the privacy version for tests / preview only, until legal validation.
 
+## Google Tag Manager, GA4 and cookie banner (full text: `docs/gtm/README.md`)
+
+- Container `GTM-W99CBPLX` through `NEXT_PUBLIC_GTM_ID` (read at build; empty = no GTM, no banner), loaded with
+  `@next/third-parties` in the root layout. Never on embeds nor on the newsletter token pages; no `<noscript>` iframe.
+  `build:snapshot` / e2e blank it: tests never contact Google.
+- Consent Mode v2: `irf_environment`, then everything `denied` (except security_storage) before `gtm.js`; only the banner
+  (`src/components/consent/*`, Reject / Accept with equal weight, reopened from the footer) grants analytics. Advertising
+  always denied: no ads tag, pixel or conversion without explicit approval. Banner copy = draft pending legal validation.
+- Events: `ANALYTICS_EVENTS` / `ANALYTICS_PARAMS` in `src/lib/analytics.ts`, never PII. The container is generated from
+  them (`npm run gtm:container`, `docs/gtm/`); a new event means regenerating and re-importing (guarded by `tests/gtm.test.ts`).
+
 ## Working rules
 
 - No production deploy without explicit approval: publish only on the preview branch

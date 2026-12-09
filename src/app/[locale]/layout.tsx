@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation';
 import { HTML_LANG, isLocale, LOCALES } from '@/lib/i18n/config';
 import { isNonProductionDeployment, NOINDEX_ROBOTS } from '@/lib/indexing';
 import { SITE } from '@/lib/site';
+import { consentDefaultScript, gtmId } from '@/lib/gtm';
+import { TagManager } from '@/components/TagManager';
 import '../globals.css';
 
 // Same family as rainmakers.it. Self-hosted at build time by next/font: no runtime request to Google.
@@ -60,14 +62,22 @@ function Analytics() {
 export default async function LocaleLayout({ children, params }: LayoutProps<'/[locale]'>) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const gtm = gtmId();
   return (
     <html lang={HTML_LANG[locale]} className={roboto.variable}>
       <body>
+        {gtm ? (
+          // Google Consent Mode v2 defaults (all denied) — must run before gtm.js (src/lib/gtm.ts).
+          <Script id="irf-consent-default" strategy="beforeInteractive">
+            {consentDefaultScript()}
+          </Script>
+        ) : null}
         <noscript>
           <style>{'.reveal{opacity:1!important;transform:none!important}'}</style>
         </noscript>
         {children}
         <Analytics />
+        {gtm ? <TagManager gtmId={gtm} locale={locale} /> : null}
       </body>
     </html>
   );

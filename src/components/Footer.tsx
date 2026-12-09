@@ -1,6 +1,9 @@
 import type { Locale } from '@/lib/i18n/config';
 import type { Dictionary } from '@/lib/i18n';
 import { SITE } from '@/lib/site';
+import { gtmId } from '@/lib/gtm';
+import { CookieSettingsButton } from './consent/ConsentBanner';
+import { consentCopy } from './consent/copy';
 import { Logo } from './Logo';
 import { LicenseNote } from './LicenseNote';
 import { Icon } from './ui/Icon';
@@ -66,6 +69,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary['footer'] 
             <a href={`/${locale}/privacy`} className="hover:text-ink">
               {t.privacy}
             </a>
+            {gtmId() ? <CookieSettingsButton label={consentCopy(locale).settings} /> : null}
             <a href={`mailto:${SITE.email}`} className="hover:text-ink">
               {SITE.email}
             </a>

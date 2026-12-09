@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useId, useRef, useState } from 'react';
-import { getUtm } from '@/lib/analytics';
+import { getUtm, track } from '@/lib/analytics';
 import { fmt, type Dictionary } from '@/lib/i18n';
 import type { Locale } from '@/lib/i18n/config';
 import { SITE } from '@/lib/site';
@@ -113,6 +113,7 @@ export function PartnerCta({
     setDone(false);
     elapsed.reset();
     setOpen(true);
+    track('partner_form_view');
     setTimeout(() => formRef.current?.querySelector<HTMLElement>('input[name="firstName"]')?.focus({ preventScroll: true }), 60);
   };
 
@@ -147,6 +148,7 @@ export function PartnerCta({
       return;
     }
     setSending(true);
+    track('partner_form_submit');
     requestId.current ||= newRequestId();
     const res = await postJson('/api/partner', {
       ...v,
@@ -169,6 +171,7 @@ export function PartnerCta({
     requestId.current = '';
     formRef.current?.reset();
     setDone(true);
+    track('partner_form_success');
   };
 
   const consentStrings = { ...lead, consent: t.consent };
