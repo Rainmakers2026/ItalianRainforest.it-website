@@ -6,13 +6,15 @@ import { CATEGORY_BY_KEY, type CategoryKey } from '@/lib/data/taxonomy';
 export const REGION_BY_SLUG = new Map(REGIONS.map((r) => [r.slug, r]));
 export const PROVINCE_BY_SLUG = new Map(PROVINCES.map((p) => [p.slug, p]));
 
-export const regionName = (slug: string, locale: Locale) => REGION_BY_SLUG.get(slug)?.[locale] ?? slug;
+/** Region label; the ABROAD pseudo-region of the filter keeps the master's name. */
+export const regionName = (slug: string, locale: Locale) =>
+  slug === 'abroad' ? 'ABROAD' : (REGION_BY_SLUG.get(slug)?.[locale] ?? slug);
 export const provinceName = (slug: string) => PROVINCE_BY_SLUG.get(slug)?.name ?? slug;
 
 export function locationLabel(p: PublicPlayer, locale: Locale): string | null {
   const l = p.location;
   if (!l) return null;
-  const parts = [l.city, l.province && provinceName(l.province), l.region && regionName(l.region, locale)].filter(Boolean);
+  const parts = [l.city, l.province && provinceName(l.province), l.region && regionName(l.region, locale), l.country !== 'Italy' && l.country].filter(Boolean);
   // Avoid "Milano, Milano, Lombardia".
   const unique = parts.filter((v, i) => parts.indexOf(v) === i);
   return unique.length ? unique.join(', ') : l.country;

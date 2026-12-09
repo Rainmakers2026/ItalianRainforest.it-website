@@ -1,7 +1,8 @@
 """Personal contributor portraits for public/contributors/<slug>.webp (slug = "nome-cognome").
 
-Current mode (owner request 2026-12-08): ORIGINAL=1 — the original photos, only cropped to a face-centred
-square for the round frame (see below). The stylised mode that follows is kept for reference:
+Current mode (owner request 2026-12-09): CUTOUT=1 — the person cut out of the original photo, own colours
+(no duotone, no exposure change), on a white background, same face size and position for everyone.
+Previous mode (2026-12-08): ORIGINAL=1 — the original photos, only cropped to a face-centred square. The stylised mode that follows is kept for reference:
 Background removed (white), same face size and position for everyone, exposure / contrast
 homologated, Savoia duotone (#4b61d1, the colour of the "Vedi la mappa" button), photo edges and the
 bottom of the frame fading into white. Source files are named "Nome Cognome.<ext>".
@@ -79,9 +80,9 @@ for f in sorted(os.listdir(src)):
     t = np.clip((lum - lo) / max(hi - lo, 1), 0, 1)
     fm = np.clip((np.median(face) - lo) / max(hi - lo, 1), 0.05, 0.95)
     t = t ** (np.log(0.66) / np.log(fm))          # face mid-tone → 0.66 for every portrait
-    # duotone gradient map: deep Savoia → Savoia #4b61d1 → white
+    # duotone gradient map: deep Savoia → Savoia #4b61d1 → white; CUTOUT=1 keeps the photo's own colours
     t3 = t[..., None]
-    col = np.where(t3 < 0.5, DARK + (MID - DARK) * (t3 / 0.5), MID + (LIGHT - MID) * ((t3 - 0.5) / 0.5))
+    col = rgb if os.environ.get('CUTOUT') == '1' else np.where(t3 < 0.5, DARK + (MID - DARK) * (t3 / 0.5), MID + (LIGHT - MID) * ((t3 - 0.5) / 0.5))
     a = a * edge
     comp = col * a[..., None] + 255 * (1 - a[..., None])
     im = Image.fromarray(np.clip(comp, 0, 255).astype(np.uint8))

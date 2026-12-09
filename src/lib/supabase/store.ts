@@ -4,6 +4,7 @@ import type { DownloadReason, DownloadRequestSchema, PartnerRequestSchema, Signu
 import { json } from '../leads';
 import { subscribe, type SubscribeInput } from '../newsletter/service';
 import { isQaTestAddress } from '../integrations/guard';
+import { deploymentEnvironment } from './environment';
 import { getSupabase, supabaseConfigured } from './server';
 
 /**
@@ -52,11 +53,15 @@ const upper = <T extends string>(s: T) => s.toUpperCase() as Uppercase<T>;
 const origin = (o: { page: string; section: string; cta: string }) => ({ page_path: o.page, page_section: o.section, cta: o.cta });
 const utmOf = (u: Record<string, string> | undefined) => (u && Object.keys(u).length ? u : null);
 
-/** Inserts once per request_id. Returns true only when a NEW row was written (false = a retry / double submission). */
+/**
+ * Inserts once per request_id. Returns true only when a NEW row was written (false = a retry / double submission).
+ * Every row carries its owner environment, decided here by the server only — never by the browser, never a
+ * database default (supabase/sql/14 and 15): the integrations of one environment never touch the rows of another.
+ */
 async function insertOnce(table: string, row: Record<string, unknown>): Promise<boolean> {
   const { data, error } = await getSupabase()
     .from(table)
-    .upsert(row, { onConflict: 'request_id', ignoreDuplicates: true, defaultToNull: false })
+    .upsert({ ...row, environment: deploymentEnvironment() }, { onConflict: 'request_id', ignoreDuplicates: true, defaultToNull: false })
     .select('id');
   if (error) throw new StoreError(table, error.code ?? '');
   return Array.isArray(data) && data.length > 0;

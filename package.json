@@ -31,6 +31,7 @@
     "logos:apply": "node scripts/apply-logo-batch.mjs",
     "news": "node --conditions=react-server --import ./scripts/register-ts.mjs scripts/news.mts",
     "shortlink": "node --import ./scripts/register-ts.mjs scripts/shortlink.mts",
+    "copy:sync": "node --import ./scripts/register-ts.mjs scripts/copy-sync/sync.ts",
     "data:sync": "node --conditions=react-server --import ./scripts/register-ts.mjs scripts/data-sync.mts",
     "brevo:launch-links": "node --import ./scripts/register-ts.mjs scripts/brevo-templates-launch.mts",
     "brevo:webhook-test": "node --import ./scripts/register-ts.mjs scripts/brevo-webhook-test.mts"

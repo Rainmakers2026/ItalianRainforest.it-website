@@ -703,9 +703,9 @@ export default function MapCanvas() {
     const region = filters.region ?? '';
     map.setFilter('region-active', ['==', ['get', 'slug'], region]);
     map.setFilter('region-active-line', ['==', ['get', 'slug'], region]);
-    // A city zooms onto its players; otherwise the region, otherwise Italy.
+    // A city (or ABROAD) zooms onto its players; otherwise the region, otherwise Italy.
     let bbox = ((region && REGION_BY_SLUG.get(region)?.bbox) || ITALY_BBOX) as [number, number, number, number];
-    if (filters.city) {
+    if (filters.city || region === 'abroad') {
       const pts = locatedRef.current.map((p) => [p.location!.lng!, p.location!.lat!] as const);
       if (pts.length) {
         const xs = pts.map((p) => p[0]);

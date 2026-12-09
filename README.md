@@ -33,6 +33,7 @@ npm start
 | `data:import [csv] [logo-dir]` | Imports the IRF database export (CSV) into `data/snapshot/irf-records.json`; with a logo folder (one sub-folder per type, `<Company>.webp`) also rebuilds `public/logos/players`. Writes `docs/data-quality.md` |
 | `data:geocode` | Geocodes new/changed addresses with OpenStreetMap Nominatim (cached in `data/snapshot/geocode-cache.json`), then re-imports |
 | `infographic:build` | Regenerates the downloadable infographic PNGs (`public/infographic/`) from the snapshot |
+| `copy:sync -- <command>` | Google Docs → site copy sync (status, diff, apply, rollback…; `docs/google-docs-copy-sync.md`) |
 | `brand:prepare <dir>` | Regenerates logos and favicon from the official artwork (1.webp white, 2.webp blue) |
 | `geo:build <dir>` | Rebuilds simplified cartography from openpolis/Natural Earth GeoJSON |
 | `visuals:build` | Regenerates the WHY/HOW SVG illustrations |

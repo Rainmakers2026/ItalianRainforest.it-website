@@ -67,7 +67,8 @@ const PUBLIC_VALUES: Record<string, (p: PublicPlayer) => string> = {
   'MAIN TYPE': (p) => p.mainType ?? '',
   'PLAYER TYPE': (p) => p.mainType ?? '', // older exports: same column, older name
   ADDRESS: (p) => (p.location?.source === 'data' ? p.location.address : null) ?? '',
-  REGION: (p) => (p.location?.region && REGION_NAME.get(p.location.region)) ?? '',
+  // Abroad players: the country written in the master's REGION, in its style (e.g. FRANCE).
+  REGION: (p) => (p.location?.region && REGION_NAME.get(p.location.region)) ?? (p.location?.country && p.location.country !== 'Italy' ? p.location.country.toUpperCase() : null) ?? '',
   CITY: (p) => p.location?.city ?? '',
   INDUSTRY: (p) => p.industries.join('; '),
   STATUS: (p) => STATUS_VALUE[p.status],

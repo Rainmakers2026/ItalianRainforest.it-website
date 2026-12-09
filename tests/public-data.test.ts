@@ -172,7 +172,7 @@ describe('reserved fields never reach the browser', () => {
   for (const k of enablerKeys) secondaryOnly.add((original.get(k)?.[col('SECONDARY TYPE')] ?? '').trim().toUpperCase());
 
   it('the snapshot (fixture and published) only holds allowlisted fields', () => {
-    const allowed = new Set(['COMPANY NAME', 'WEBSITE', 'SHORT DESCRIPTION', 'MAIN TYPE', 'MAIN TYPE (EXPORT)', 'ADDRESS', 'ADDRESS CHECK', 'REGION', 'PROVINCE', 'CITY', 'INDUSTRY', 'STATUS', 'SECONDARY TYPE', 'LOGO FLAG', 'LOGO', 'Latitude', 'Longitude', 'GEO PRECISION']);
+    const allowed = new Set(['COMPANY NAME', 'WEBSITE', 'SHORT DESCRIPTION', 'MAIN TYPE', 'MAIN TYPE (EXPORT)', 'ADDRESS', 'ADDRESS CHECK', 'REGION', 'COUNTRY', 'PROVINCE', 'CITY', 'INDUSTRY', 'STATUS', 'SECONDARY TYPE', 'LOGO FLAG', 'LOGO', 'Latitude', 'Longitude', 'GEO PRECISION']);
     const both = [...snapshot.records, ...published.records];
     for (const r of both) for (const k of Object.keys(r.fields)) expect(allowed.has(k), k).toBe(true);
     // SECONDARY TYPE (profile only, owner decision 2026-12-04): official public types only, never STARTUP(S).

@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { noindexHeaderRule } from './src/lib/indexing';
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -43,6 +44,8 @@ const nextConfig: NextConfig = {
         source: '/:locale(it|en)/embed/:path*',
         headers: [...securityHeaders, { key: 'Content-Security-Policy', value: 'frame-ancestors *' }],
       },
+      // No Preview, alias or temporary vercel.app URL is ever indexed (src/lib/indexing.ts).
+      noindexHeaderRule(),
     ];
   },
 };

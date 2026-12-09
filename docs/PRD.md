@@ -482,6 +482,25 @@ result counts stay dynamic.
 **Exports.** `EXPORT_COLUMNS=public`, definitive (owner decision): public columns only, private
 and new columns removed (see § "Public database download" 5–6).
 
+## Google Docs live copy sync (2026-12-08, implemented locally, not activated)
+
+Full text: `docs/google-docs-copy-sync.md`. The static site copy (`src/lib/i18n/dictionaries/{it,en}.ts`) follows
+the official master Google Doc through keyed tables `ID | Italiano | English`. The master is "Italian Rainforest - Master Copy Live"
+(`MASTER_DOC_ID` `1JOAoSyRDMNs5PNb-fVXLRoBWyaz3GTnn`, registered 2026-12-08). The previous free-form version is archived outside the repository.
+The rules:
+- accepted text only;
+- explicit key allowlist (no forms, consents, privacy, newsletter flows, figures, counters, taxonomy or data);
+- one pull request per batch, approved by merge, never auto-merged or sent to Production;
+- no translation invented;
+- dynamic numbers stay placeholders filled by the public dataset (rule "No hardcoded numbers" unchanged).
+
+Independent of the monthly Airtable data sync and of every CRM integration. Activation needs the owner's approval:
+- new document ID;
+- service account with Workload Identity Federation;
+- GitHub variables;
+- the public-repo choice (A, chosen 2026-12-08);
+- the workflow on `main`.
+
 ## Pre-deploy audit — 2026-12-02
 
 Results and evidence: `ITALIAN_RAINFOREST_CRM_IMPLEMENTATION_STATUS.md` § "Audit 2026-12-02".

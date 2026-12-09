@@ -17,7 +17,7 @@ export function Faq({ t, items, visuals = {} }: { t: Dictionary['faq']; items: F
             <details
               key={item.q}
               className="group reveal rounded-[var(--radius-card)] border border-sky-200 bg-white transition-shadow duration-300 open:shadow-[var(--shadow-card)]"
-              open={i === 0 || i in visuals}
+              open={i === 0}
               style={{ transitionDelay: `${(i % 5) * 50}ms` }}
             >
               <summary className="flex cursor-pointer list-none items-start justify-between gap-4 px-4 py-4 text-left sm:gap-6 sm:px-6 sm:py-5 text-[1.0625rem] font-bold text-ink marker:content-none hover:text-savoia [&::-webkit-details-marker]:hidden">

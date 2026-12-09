@@ -21,7 +21,7 @@ export function PlayerProfile({
   headingId: string;
   showHeader?: boolean;
 }) {
-  const { locale, t, setFilters, embed, closePlayer } = useExplorer();
+  const { locale, t, embed, closePlayer } = useExplorer();
   const [copied, setCopied] = useState(false);
   const desc = description(p, locale);
   const loc = locationLabel(p, locale);
@@ -55,9 +55,6 @@ export function PlayerProfile({
             <h3 id={headingId} className="text-lg leading-tight font-black tracking-[-0.01em] text-ink sm:text-xl">
               {p.name}
             </h3>
-            <p className="mt-1.5">
-              <StatusBadge p={p} t={t} />
-            </p>
             <div className="mt-2">
               <CategoryTags p={p} locale={locale} />
             </div>
@@ -123,33 +120,27 @@ export function PlayerProfile({
         </dl>
       )}
 
-      {p.industries.length > 0 && (
-        <dl className="text-sm">
-          <dt className="font-bold text-ink">{t.explorer.industries}</dt>
-          <dd className="mt-2 flex flex-wrap gap-1.5">
-            {p.industries.map((industry) =>
-              embed ? (
+      {/* INDUSTRY and STATUS: profile information only (owner request 2026-12-09), no longer filters. */}
+      <dl className="grid gap-3 text-sm">
+        {p.industries.length > 0 && (
+          <div>
+            <dt className="font-bold text-ink">{t.explorer.industries}</dt>
+            <dd className="mt-2 flex flex-wrap gap-1.5">
+              {p.industries.map((industry) => (
                 <span key={industry} className="rounded-full bg-savoia-50 px-2.5 py-1 text-xs font-semibold text-savoia-700">
                   {industry}
                 </span>
-              ) : (
-                <button
-                  key={industry}
-                  type="button"
-                  onClick={() => {
-                    setFilters({ industry }, 'database');
-                    closePlayer();
-                    window.location.hash = 'database';
-                  }}
-                  className="rounded-full bg-savoia-50 px-2.5 py-1 text-xs font-semibold text-savoia-700 transition-colors hover:bg-savoia hover:text-white"
-                >
-                  {industry}
-                </button>
-              ),
-            )}
+              ))}
+            </dd>
+          </div>
+        )}
+        <div>
+          <dt className="font-bold text-ink">{t.explorer.status}</dt>
+          <dd className="mt-2">
+            <StatusBadge p={p} t={t} />
           </dd>
-        </dl>
-      )}
+        </div>
+      </dl>
 
       <div className="flex flex-wrap justify-between gap-3 border-t border-line pt-4 text-sm">
         <button type="button" onClick={copyLink} className="inline-flex items-center gap-1.5 font-bold text-muted hover:text-ink">

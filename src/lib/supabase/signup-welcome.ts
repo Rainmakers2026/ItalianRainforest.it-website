@@ -2,6 +2,7 @@ import 'server-only';
 import { outboundAllowed } from '../integrations/guard';
 import { BrevoError, sendTemplate } from '../newsletter/brevo';
 import { brevoSignupConfig, type BrevoSignupConfig } from '../newsletter/config';
+import { deploymentEnvironment } from './environment';
 import { getSupabase } from './server';
 
 /**
@@ -18,6 +19,10 @@ import { getSupabase } from './server';
  *   AMBIGUOUS  no answer / 5xx: Brevo may have sent it → never resent automatically
  * Gate: SIGNUP_WELCOME_ENABLED=true + outbound gate (Preview allowlist). Never retroactive:
  * a sign-up that happened while the welcome was off is not welcomed later.
+ *
+ * Environment (supabase/sql/15): the register is unique per (environment, email). A Preview welcome never
+ * blocks the Production one for the same address (and the reverse), and each environment retries only its
+ * own claims; claims of uncertain origin (environment NULL) are never retried.
  */
 
 const T = 'signup_welcome_emails';
@@ -58,7 +63,8 @@ async function deliver(cfg: BrevoSignupConfig, c: Claim): Promise<SignupWelcomeO
         last_error: null,
         next_attempt_at: null,
       })
-      .eq('id', c.id);
+      .eq('id', c.id)
+      .eq('environment', deploymentEnvironment());
     console.info('[brevo:signup-welcome] accepted by Brevo');
     return 'sent';
   } catch (err) {
@@ -72,7 +78,8 @@ async function deliver(cfg: BrevoSignupConfig, c: Claim): Promise<SignupWelcomeO
           ? { status: 'RETRY', attempts, last_error: code.slice(0, 80), next_attempt_at: backoff(attempts) }
           : { status: 'AMBIGUOUS', attempts, last_error: code.slice(0, 80), next_attempt_at: null },
       )
-      .eq('id', c.id);
+      .eq('id', c.id)
+      .eq('environment', deploymentEnvironment());
     console.error(`[brevo:signup-welcome] ${definite ? 'refused' : 'ambiguous'} (${code})`);
     return definite ? 'retry' : 'ambiguous';
   }
@@ -90,10 +97,17 @@ export async function sendSignupWelcome(
   try {
     const { data, error } = await getSupabase()
       .from(T)
-      .insert({ email, source_table: source, source_id: String(row.id), template_id: cfg.welcomeTemplateId, status: 'CLAIMED' })
+      .insert({
+        email,
+        source_table: source,
+        source_id: String(row.id),
+        template_id: cfg.welcomeTemplateId,
+        status: 'CLAIMED',
+        environment: deploymentEnvironment(),
+      })
       .select('id, email, template_id, attempts');
     if (error) {
-      if (error.code === '23505') return 'already'; // this address was already welcomed (or claimed)
+      if (error.code === '23505') return 'already'; // this address was already welcomed (or claimed) in this environment
       console.error(`[brevo:signup-welcome] claim failed (${error.code || 'network'})`);
       return 'error';
     }
@@ -116,6 +130,7 @@ export async function reconcileSignupWelcome(limit = 10): Promise<{ signupWelcom
     .from(T)
     .select('id, email, template_id, attempts, next_attempt_at, created_at')
     .eq('status', 'RETRY')
+    .eq('environment', deploymentEnvironment())
     .order('created_at', { ascending: true })
     .limit(limit);
   if (error) {
@@ -126,7 +141,13 @@ export async function reconcileSignupWelcome(limit = 10): Promise<{ signupWelcom
     if ((row.next_attempt_at && row.next_attempt_at > now) || row.attempts >= 5) continue;
     if (!outboundAllowed('welcome_signup', row.email, row.created_at)) continue;
     // Atomic re-claim: only one run may move RETRY → CLAIMED.
-    const won = await getSupabase().from(T).update({ status: 'CLAIMED' }).eq('id', row.id).eq('status', 'RETRY').select('id');
+    const won = await getSupabase()
+      .from(T)
+      .update({ status: 'CLAIMED' })
+      .eq('id', row.id)
+      .eq('environment', deploymentEnvironment())
+      .eq('status', 'RETRY')
+      .select('id');
     if (!(won.data as unknown[] | null)?.length) continue;
     const out = await deliver(cfg, row);
     if (out === 'sent') r.signupWelcomeSent++;

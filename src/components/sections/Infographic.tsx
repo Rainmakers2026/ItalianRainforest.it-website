@@ -194,12 +194,8 @@ export function Infographic({
                   const c = CATEGORY_BY_KEY[key];
                   // Box, button and logo tiles take the FAMILY colour (owner request 2026-12-08): one colour per
                   // family in the infographic; the per-type shades stay on the map, ring chart and legends.
-                  // Width follows the content: as many 7rem columns as a balanced block needs
-                  // (never wider than the row), so no panel keeps large empty areas.
+                  // Every category box has the same width: the full row (owner request 2026-12-09).
                   const n = items.length;
-                  const cols = n <= 6 ? n : Math.min(12, Math.ceil(Math.sqrt(n * 2.6)));
-                  const titleRem = (c.label[locale].length + 6) * 0.55 + 3;
-                  const width = `min(100%, ${Math.max(cols * 7 + 2.5, titleRem)}rem)`;
                   return (
                     <Fragment key={key}>
                       {/* Collapsible panel: every category starts closed; opening one closes the
@@ -208,7 +204,7 @@ export function Infographic({
                       <details
                         name="irf-infographic"
                         className="irf-acc group/acc relative min-w-0 rounded-[28px] border-[3px] bg-white"
-                        style={{ borderColor: g.color, width, flex: '0 1 auto' } as CSSProperties}
+                        style={{ borderColor: g.color, width: '100%' } as CSSProperties}
                       >
                         <summary
                           aria-label={`${c.label[locale]}: ${fmt(t.count, { n: nf.format(n) })}`}

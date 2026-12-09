@@ -78,7 +78,8 @@ describe('CRM client: writes only to the allowlisted CRM tables, never to RAINMA
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
-  it('the allowlisted CRM tables are reachable', async () => {
+  it('the allowlisted CRM tables are reachable (Production; outside it the production tables are refused: environment-separation tests)', async () => {
+    process.env.VERCEL_ENV = 'production';
     expect(await code(upsertBySupabaseId(cfg, UR, { 'SUPABASE ID': 'x' }))).toBe('no error');
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     expect(String(fetchSpy.mock.calls[0]![0])).toBe(`https://api.airtable.com/v0/${BASE}/${UR}`);

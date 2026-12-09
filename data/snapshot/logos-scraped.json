@@ -4248,6 +4248,14 @@
    "h": 183,
    "tone": "dark",
    "scrapedFrom": "inline svg"
+  },
+  "irf_e6936b014955a8": {
+   "src": "/logos/players/864718da6fa15be1.webp",
+   "onLight": null,
+   "w": 84,
+   "h": 33,
+   "tone": "dark",
+   "scrapedFrom": "https://www.datocms-assets.com/197018/1780064629-venezia_v1_logo.png?fill-color64=I0ZGRkZGRg&fill=solid&fit=fill&h=132&w=132"
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "source": "airtable:IRF Public (RAINMAKERS OS)",
- "importedAt": "2026-12-08T10:20:00.399Z",
- "exportDate": "2026-12-08",
+ "importedAt": "2026-12-09T10:50:10.320Z",
+ "exportDate": "2026-12-09",
  "records": [
   {
    "id": "irf_92f52f049f28a1",
@@ -209,8 +209,8 @@
     "SHORT DESCRIPTION": "21 Next is a European alternative asset investment platform bringing together experienced investment teams (Building on 21 invest and 21 tages) across private equity, infrastructure, energy transition and private debt, operating in Italy, france, spain and the benelux with over EUR 5 billion raised.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "PROVINCE": null,
     "CITY": null,
@@ -268,27 +268,6 @@
     "Latitude": 45.47867,
     "Longitude": 9.20717,
     "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_d792d3ecc44c65",
-   "fields": {
-    "COMPANY NAME": "39 Biontech",
-    "WEBSITE": "https://investors.biontech.de/events/event-details/39th-annual-jp-morgan-healthcare-conference",
-    "SHORT DESCRIPTION": "Biontech is a german biotechnology company headquartered in mainz that develops mrna cancer immunotherapies, next-generation immunomodulators, targeted oncology therapies and vaccines for infectious diseases.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
-    "ADDRESS": "AN DER GOLDGRUBE 12, 55131 MAINZ, GERMANY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": "Mainz",
-    "INDUSTRY": [
-     "Healthcare",
-     "Biotech & Life Sciences"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
    }
   },
   {
@@ -444,8 +423,8 @@
     "SHORT DESCRIPTION": "A2a Life Ventures is the innovation factory of the A2a group for the ecological transition, combining corporate venture capital (Since 2020), corporate venture building, AI, a digital hub and technology transfer in energy, water and environment; it is anchor investor of the 360 Life funds.",
     "MAIN TYPE": "CORPORATE VENTURE CAPITAL",
     "MAIN TYPE (EXPORT)": "CORPORATE VENTURE CAPITAL",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -521,8 +500,8 @@
     "SHORT DESCRIPTION": "Accelera Hub is the startup accelerator of the i.g.i. Investimenti group, investing its own capital and running selective acceleration programs with angel investors and an investment committee, plus special projects, crowdfunding, sector analysis and public tender support.",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -567,11 +546,12 @@
     "COMPANY NAME": "Activant",
     "WEBSITE": "https://activantcapital.com/",
     "SHORT DESCRIPTION": "Activant is a research-led venture growth investment firm headquartered in new york, with offices in san francisco, darien and cape town, that partners with founders through their defining growth stages across software, fintech and commerce.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
+    "MAIN TYPE": "VC FUNDS",
+    "MAIN TYPE (EXPORT)": "VC FUNDS",
     "ADDRESS": "110 GREENE STREET, NEW YORK NY 10012, USA",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "USA",
     "PROVINCE": null,
     "CITY": "New York",
     "INDUSTRY": [
@@ -599,7 +579,9 @@
      "Social Impact & Urban Innovation"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "COWORKING SPACES"
+    ],
     "Latitude": 45.48393,
     "Longitude": 9.22596,
     "GEO PRECISION": "address"
@@ -726,27 +708,6 @@
     "Latitude": 45.45627,
     "Longitude": 9.18009,
     "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_993fa3d82c8059",
-   "fields": {
-    "COMPANY NAME": "Aether Fuels",
-    "WEBSITE": "https://aetherfuels.com",
-    "SHORT DESCRIPTION": "Aether Fuels is a chicago-based climate tech company whose Aether aurora technology converts waste carbon into sustainable liquid Fuels, helping hard-to-abate sectors such as aviation and ocean shipping reach net zero.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
-    "ADDRESS": "171 N ABERDEEN STREET, SUITE 400, CHICAGO IL 60607, USA",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": "Chicago",
-    "INDUSTRY": [
-     "Climate Tech",
-     "Energy & Sustainable Fuels"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
    }
   },
   {
@@ -1095,14 +1056,17 @@
     "MAIN TYPE (EXPORT)": "CATEGORY ASSOCIATIONS",
     "ADDRESS": null,
     "ADDRESS CHECK": null,
-    "REGION": null,
+    "REGION": "Lazio",
     "PROVINCE": null,
-    "CITY": null,
+    "CITY": "Roma",
     "INDUSTRY": [
      "ICT & Software"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
+    "SECONDARY TYPE": [],
+    "Latitude": 41.89332,
+    "Longitude": 12.48293,
+    "GEO PRECISION": "city"
    }
   },
   {
@@ -1439,11 +1403,12 @@
     "COMPANY NAME": "Alter Equity 3P III - CO - Invest Italy",
     "WEBSITE": "https://www.alter-equity.com/home-en",
     "SHORT DESCRIPTION": "Alter Equity is a Paris-based impact investment firm whose funds (Including Alter Equity 3p Iii) Invest in companies contributing to environmental and social challenges such as energy transition, circular economy, health and education.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
+    "MAIN TYPE": "VC FUNDS",
+    "MAIN TYPE (EXPORT)": "VC FUNDS",
     "ADDRESS": "23 RUE DANIELLE CASANOVA, 75001 PARIS, FRANCE",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "France",
     "PROVINCE": null,
     "CITY": "Paris",
     "INDUSTRY": [
@@ -1461,8 +1426,8 @@
     "SHORT DESCRIPTION": "Alto Adige Innovazione is a registered online newspaper (Since 2015) based in Bolzano covering innovation, economy, startups, mobility, environment and culture in South Tyrol.",
     "MAIN TYPE": "MEDIA",
     "MAIN TYPE (EXPORT)": "MEDIA",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "BOLZANO, TRENTINO-ALTO ADIGE, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Trentino-Alto Adige",
     "PROVINCE": null,
     "CITY": "Bolzano",
@@ -1485,10 +1450,10 @@
     "SHORT DESCRIPTION": "Ame Ventures is an investment holding focused on growth companies, whose principals have invested in over 40 early-stage companies with several ipos and trade sales; it focuses on services, technology applied to design and renewable energy, and also runs social Ventures.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "GALLERIA SAN BABILA, 4B, 20122 MILANO MI, ITALY",
+    "ADDRESS CHECK": "ok",
     "REGION": "Lombardia",
-    "PROVINCE": null,
+    "PROVINCE": "MI",
     "CITY": "Milano",
     "INDUSTRY": [
      "Climate Tech",
@@ -1496,9 +1461,9 @@
     ],
     "STATUS": "ACTIVE",
     "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
-    "GEO PRECISION": "city"
+    "Latitude": 45.46631,
+    "Longitude": 9.19827,
+    "GEO PRECISION": "address"
    }
   },
   {
@@ -1509,8 +1474,8 @@
     "SHORT DESCRIPTION": "Amna is a Startup Studio based in Terni that turns ideas into startups in about three months through a fast, lean process, building SaaS products and AI agents that simplify everyday life for people and businesses.",
     "MAIN TYPE": "VENTURE BUILDERS / STARTUP STUDIOS",
     "MAIN TYPE (EXPORT)": "VENTURE BUILDERS / STARTUP STUDIOS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "TERNI, UMBRIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Umbria",
     "PROVINCE": null,
     "CITY": "Terni",
@@ -1994,8 +1959,8 @@
     "SHORT DESCRIPTION": "Argo is the tourism and Traveltech accelerator of the CDP national accelerator network, managed by zest with partners, supporting startups with innovative solutions for tourism and hospitality through investment, acceleration programmes and access to investors and corporates.",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "VENEZIA, VENETO, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Veneto",
     "PROVINCE": null,
     "CITY": "Venezia",
@@ -2166,8 +2131,8 @@
     "SHORT DESCRIPTION": "Assofintech is the Italian association of fintech and insurtech companies, based in Milan, representing and promoting the digital financial innovation sector.",
     "MAIN TYPE": "CATEGORY ASSOCIATIONS",
     "MAIN TYPE (EXPORT)": "CATEGORY ASSOCIATIONS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -2373,8 +2338,8 @@
     "SHORT DESCRIPTION": "AVM Gestioni is a fund management company specializing in private equity and venture capital, with a focus on Italian SMEs. Founded in 2016, it boasts a team of professionals with years of experience in the sector. The company is committed to identifying and investing in companies with growth potential, actively collaborating with management to maximize the value of investments. With a successful track record and a strong focus on risk management, AVM Gestioni stands out for its transparency, integrity, and respect for ethical values.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -3060,23 +3025,21 @@
     "COMPANY NAME": "BFG Blockchain Founders Group",
     "WEBSITE": "https://en.blockchain-founders.io/",
     "SHORT DESCRIPTION": "Blockchain Founders Group (Bfg) is a company builder and venture investor focused on Blockchain, crypto assets and dlt, building startups with entrepreneurs in residence and investing pre-seed/seed tickets up to EUR 250k mainly in Europe.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
+    "MAIN TYPE": "VENTURE BUILDERS / STARTUP STUDIOS",
+    "MAIN TYPE (EXPORT)": "VENTURE BUILDERS / STARTUP STUDIOS",
     "ADDRESS": "HAARDTER STRASSE 13, 67433 NEUSTADT AN DER WEINSTRASSE, GERMANY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Marche",
-    "PROVINCE": "AN",
-    "CITY": "Neustadt",
+    "ADDRESS CHECK": "region-mismatch",
+    "REGION": null,
+    "COUNTRY": "Germany",
+    "PROVINCE": null,
+    "CITY": "Neustadt An Der Weinstrasse",
     "INDUSTRY": [
      "Venture Building & Startup Studio"
     ],
     "STATUS": "ACTIVE",
     "SECONDARY TYPE": [
      "PRIVATE INCUBATORS / ACCELERATORS"
-    ],
-    "Latitude": 43.34584,
-    "Longitude": 13.14159,
-    "GEO PRECISION": "region"
+    ]
    }
   },
   {
@@ -3206,8 +3169,8 @@
     "SHORT DESCRIPTION": "Bic Sicilia is a business incubator founded in 1989 near Catania fontanarossa airport, a certified business innovation centre that hosts and supports startups and new companies with spaces and business services.",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MESSINA, SICILIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Sicilia",
     "PROVINCE": null,
     "CITY": "Messina",
@@ -3227,11 +3190,12 @@
     "COMPANY NAME": "Bio Park",
     "WEBSITE": "https://innovationbridge.info/ibportal/content/bio-park-business-incubator-1",
     "SHORT DESCRIPTION": "Biopark business incubator, run with the gauteng department of agriculture and rural development and egolibio, offers incubation, acceleration, mentoring and coaching to startups in health, agriculture and industrial biotechnology in South africa.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
+    "MAIN TYPE": "PUBLIC INCUBATORS / ACCELERATORS",
+    "MAIN TYPE (EXPORT)": "PUBLIC INCUBATORS / ACCELERATORS",
     "ADDRESS": "GAUTENG, SOUTH AFRICA",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "South Africa",
     "PROVINCE": null,
     "CITY": null,
     "INDUSTRY": [
@@ -3351,8 +3315,8 @@
     "SHORT DESCRIPTION": "Biotarocket is a venture builder backed by sprim, with offices in Milan and madrid, that invests in and supports startups across the health continuum (Pharma, food, nutrition and digital health) with resident incubation and acceleration programmes, mentoring, regulatory and marketing support.",
     "MAIN TYPE": "VENTURE BUILDERS / STARTUP STUDIOS",
     "MAIN TYPE (EXPORT)": "VENTURE BUILDERS / STARTUP STUDIOS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -3401,8 +3365,8 @@
     "SHORT DESCRIPTION": "BiovelocITA is an Italian biotech accelerator that focuses on transforming innovative projects into successful companies in the field of biological sciences. Founded by Silvano Spinelli and Gabriella Camboni, the company collaborates with scientists, entrepreneurs, and investors to promote the creation of innovative biotechnology companies. Based in Milan, BiovelocITA currently has active projects in the areas of inflammatory bowel diseases, type 1 diabetes, and acute T-cell lymphoblastic leukemia.",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -3663,8 +3627,8 @@
     "SHORT DESCRIPTION": "Bper Banca is an Italian banking group headquartered in Modena offering accounts, cards, loans, mortgages and investment services; through its Open Innovation model it takes part in Startup programmes and collaborates with startups on specific Innovation needs.",
     "MAIN TYPE": "STARTUP BANKS",
     "MAIN TYPE (EXPORT)": "STARTUP BANKS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MODENA, EMILIA-ROMAGNA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Emilia-Romagna",
     "PROVINCE": null,
     "CITY": "Modena",
@@ -3735,8 +3699,8 @@
     "SHORT DESCRIPTION": "Family Office and private Investment structure managing capital allocation, direct investments, and long-term wealth strategies.",
     "MAIN TYPE": "FAMILY OFFICES / HOLDINGS",
     "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -3781,8 +3745,8 @@
     "SHORT DESCRIPTION": "Build it up is a non-profit association born in 2012 at ESCP business school that places students as fractional founder's associates alongside startups, helping them grow while spreading an entrepreneurial mindset among younger generations in Europe.",
     "MAIN TYPE": "CATEGORY ASSOCIATIONS",
     "MAIN TYPE (EXPORT)": "CATEGORY ASSOCIATIONS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "TORINO, PIEMONTE, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Piemonte",
     "PROVINCE": null,
     "CITY": "Torino",
@@ -3856,6 +3820,7 @@
     "ADDRESS": "AVENUE DES ARTS 6, 1210 BRUSSELS, BELGIUM",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "Belgium",
     "PROVINCE": null,
     "CITY": "Brussels",
     "INDUSTRY": [
@@ -4044,6 +4009,7 @@
     "ADDRESS": null,
     "ADDRESS CHECK": null,
     "REGION": null,
+    "COUNTRY": "Spain",
     "PROVINCE": null,
     "CITY": null,
     "INDUSTRY": [
@@ -4506,8 +4472,8 @@
     "SHORT DESCRIPTION": "Cibus tec is an international trade fair held in Parma dedicated to food and beverage processing and packaging technologies, showcasing innovation by equipment manufacturers and technology providers for the food industry.",
     "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
     "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "PARMA, EMILIA-ROMAGNA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Emilia-Romagna",
     "PROVINCE": null,
     "CITY": "Parma",
@@ -4604,6 +4570,7 @@
     "ADDRESS": "25 ECCLESTON PLACE, LONDON SW1W 9NF, UNITED KINGDOM",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "United Kingdom",
     "PROVINCE": null,
     "CITY": "London",
     "INDUSTRY": [
@@ -4695,8 +4662,8 @@
     "SHORT DESCRIPTION": "Cleantech for Italy is an organisation and coalition working to make Italy a leader in clean technologies, promoting innovation, research publications and policy collaboration to support a net-zero future and sustainable industrial growth.",
     "MAIN TYPE": "CATEGORY ASSOCIATIONS",
     "MAIN TYPE (EXPORT)": "CATEGORY ASSOCIATIONS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -4868,7 +4835,9 @@
      "AI & Enterprise Software"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "PRIVATE INCUBATORS / ACCELERATORS"
+    ],
     "Latitude": 45.49052,
     "Longitude": 9.19872,
     "GEO PRECISION": "address"
@@ -4953,8 +4922,8 @@
     "SHORT DESCRIPTION": "Cna Giovani Imprenditori is the young entrepreneurs group of Cna Pavia, representing and supporting new small businesses.",
     "MAIN TYPE": "CATEGORY ASSOCIATIONS",
     "MAIN TYPE (EXPORT)": "CATEGORY ASSOCIATIONS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "PAVIA, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Pavia",
@@ -5008,7 +4977,9 @@
      "Multi-Sector Innovation & Venture Ecosystem"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "COWORKING SPACES"
+    ],
     "Latitude": 44.48967,
     "Longitude": 11.21831,
     "GEO PRECISION": "city"
@@ -5022,8 +4993,8 @@
     "SHORT DESCRIPTION": "Coaster cowo in Rome (Prati district): coworking spaces, flexible desks, private offices, meeting rooms, and coffice for professionals and smart workers.",
     "MAIN TYPE": "COWORKING SPACES",
     "MAIN TYPE (EXPORT)": "COWORKING SPACES",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ROMA, LAZIO, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lazio",
     "PROVINCE": null,
     "CITY": "Roma",
@@ -5094,8 +5065,8 @@
     "SHORT DESCRIPTION": "Colabora is a coworking space and business incubator for creative and multi-sector companies in the darsena of Ravenna, promoted by the municipality.",
     "MAIN TYPE": "PUBLIC INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PUBLIC INCUBATORS / ACCELERATORS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "RAVENNA, EMILIA-ROMAGNA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Emilia-Romagna",
     "PROVINCE": null,
     "CITY": "Ravenna",
@@ -5428,8 +5399,8 @@
     "SHORT DESCRIPTION": "Connessioni Future is an innovation event promoted by fondazione di Sardegna and organized by innois, featuring talks, keynotes, masterclasses and workshops on technology and the Future; the 4th edition took place in Sassari on 6-8 october 2026.",
     "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
     "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "SASSARI, SARDEGNA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Sardegna",
     "PROVINCE": null,
     "CITY": "Sassari",
@@ -5727,7 +5698,9 @@
      "Education & Training"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "COWORKING SPACES"
+    ],
     "Latitude": 45.65707,
     "Longitude": 13.78394,
     "GEO PRECISION": "address"
@@ -6047,6 +6020,7 @@
     "ADDRESS": null,
     "ADDRESS CHECK": null,
     "REGION": null,
+    "COUNTRY": "United Kingdom",
     "PROVINCE": null,
     "CITY": null,
     "INDUSTRY": [
@@ -6064,8 +6038,8 @@
     "SHORT DESCRIPTION": "Crowdfunding buzz is the first Italian magazine entirely dedicated to crowdfunding, published by edibeez SRL, covering news, statistics, ongoing and funded campaigns and guides on equity crowdfunding and alternative investment platforms in Italy and worldwide.",
     "MAIN TYPE": "MEDIA",
     "MAIN TYPE (EXPORT)": "MEDIA",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -6074,7 +6048,9 @@
      "Events & Publishing"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "EQUITY CROWDFUNDING PLATFORMS"
+    ],
     "Latitude": 45.46419,
     "Longitude": 9.18963,
     "GEO PRECISION": "city"
@@ -6253,8 +6229,8 @@
     "SHORT DESCRIPTION": "Foundation in the cybersecurity field.",
     "MAIN TYPE": "CATEGORY ASSOCIATIONS",
     "MAIN TYPE (EXPORT)": "CATEGORY ASSOCIATIONS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ROMA, LAZIO, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lazio",
     "PROVINCE": null,
     "CITY": "Roma",
@@ -6351,8 +6327,8 @@
     "SHORT DESCRIPTION": "This company deals with corporate digitalization, startup acceleration, and data analysis. It offers services such as Business Intelligence software integration, custom web and mobile platform development, investments in innovative projects, and support for startup growth.",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -6523,8 +6499,8 @@
     "SHORT DESCRIPTION": "Deutsche Bank Italia, the Italian branch of the Deutsche Bank group, launched a EUR 5 million credit Plafond dedicated to startups of the h-farm, m31 Italia and polihub incubators.",
     "MAIN TYPE": "STARTUP BANKS",
     "MAIN TYPE (EXPORT)": "STARTUP BANKS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -7007,6 +6983,7 @@
     "ADDRESS": "AVENUE ROGER VANDENDRIESSCHE 18, 1150 BRUSSELS, BELGIUM",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "Belgium",
     "PROVINCE": null,
     "CITY": "Brussels",
     "INDUSTRY": [
@@ -7129,7 +7106,9 @@
      "Robotics & AI"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "PUBLIC INCUBATORS / ACCELERATORS"
+    ],
     "Latitude": 44.41037,
     "Longitude": 8.94322,
     "GEO PRECISION": "address"
@@ -7361,8 +7340,8 @@
     "SHORT DESCRIPTION": "Ego Venture is the corporate Venture capital vehicle (Formerly green Venture) of gruppo Ego, an Italian energy group that valorises energy from distributed sources and energy efficiency through AI-based digital platforms for monitoring, aggregation and dispatching.",
     "MAIN TYPE": "CORPORATE VENTURE CAPITAL",
     "MAIN TYPE (EXPORT)": "CORPORATE VENTURE CAPITAL",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -7397,27 +7376,6 @@
     "Latitude": 45.46419,
     "Longitude": 9.18963,
     "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_a1bf53be78b20d",
-   "fields": {
-    "COMPANY NAME": "Ekona Power",
-    "WEBSITE": "https://ekonapower.com/",
-    "SHORT DESCRIPTION": "Ekona Power is a canadian cleantech company based in burnaby, british columbia, developing technology that produces clean hydrogen and carbon black from natural gas wherever it is delivered, helping existing gas infrastructure meet decarbonisation targets.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
-    "ADDRESS": "8170 WINSTON STREET, BURNABY, BC V5A 2H5, CANADA",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": "Burnaby",
-    "INDUSTRY": [
-     "Climate Tech",
-     "Energy & Sustainability"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
    }
   },
   {
@@ -7657,8 +7615,8 @@
     "SHORT DESCRIPTION": "Enel Open Innovability is Enel's Open innovation and crowdsourcing platform connecting startups, SMEs, universities, innovators and investors with the group through innovation hubs and Open challenges to create sustainable solutions for the energy transition.",
     "MAIN TYPE": "VENTURE CLIENTS",
     "MAIN TYPE (EXPORT)": "VENTURE CLIENTS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ROMA, LAZIO, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lazio",
     "PROVINCE": null,
     "CITY": "Roma",
@@ -7882,27 +7840,6 @@
    }
   },
   {
-   "id": "irf_e03ff190d15d63",
-   "fields": {
-    "COMPANY NAME": "Envision",
-    "WEBSITE": "https://ethiack.com/",
-    "SHORT DESCRIPTION": "Ethiack is a portuguese cybersecurity company based in coimbra offering an AI-powered adversarial exposure validation platform: its agent hackian continuously tests attack surfaces, validates exploitability with proof-of-exploit and prioritises what to fix.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
-    "ADDRESS": "R. PEDRO NUNES, BLOCO C, INSTITUTO PEDRO NUNES, 3030-199 COIMBRA, PORTUGAL",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": "Coimbra",
-    "INDUSTRY": [
-     "Digital",
-     "AI & Enterprise Software"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
-   }
-  },
-  {
    "id": "irf_7bdc3b0e277241",
    "fields": {
     "COMPANY NAME": "Eppela",
@@ -7930,8 +7867,8 @@
     "SHORT DESCRIPTION": "Er2digit is the European digital innovation hub of the Emilia-Romagna region, based in Bologna, promoting digital solutions for public services and supporting the digital transformation of public administrations and businesses.",
     "MAIN TYPE": "INSTITUTIONS",
     "MAIN TYPE (EXPORT)": "INSTITUTIONS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "BOLOGNA, EMILIA-ROMAGNA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Emilia-Romagna",
     "PROVINCE": null,
     "CITY": "Bologna",
@@ -8156,6 +8093,7 @@
     "ADDRESS": "AVDA. DIAGONAL, 598, ENT. 1, 08021 BARCELONA, SPAIN",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "Spain",
     "PROVINCE": null,
     "CITY": "Barcelona",
     "INDUSTRY": [
@@ -8255,7 +8193,9 @@
      "Education & Training"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
+    "SECONDARY TYPE": [
+     "PRIVATE INCUBATORS / ACCELERATORS"
+    ]
    }
   },
   {
@@ -8389,8 +8329,8 @@
     "SHORT DESCRIPTION": "Fastweb is a leading Italian telecommunications operator (Now Fastweb + vodafone, swisscom group) providing fibre, mobile and energy services; it supports startups and open innovation through its corporate venturing programme nexxt ventures.",
     "MAIN TYPE": "CORPORATE VENTURE CAPITAL",
     "MAIN TYPE (EXPORT)": "CORPORATE VENTURE CAPITAL",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -8412,19 +8352,19 @@
     "SHORT DESCRIPTION": "Nexxt Ventures is the corporate venturing programme of fastweb + vodafone, run with founders factory, combining strategic investments, incubation of new Ventures and ecosystem collaboration to drive innovation in Italy.",
     "MAIN TYPE": "CORPORATE VENTURE CAPITAL",
     "MAIN TYPE (EXPORT)": "CORPORATE VENTURE CAPITAL",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "PIAZZA ADRIANO OLIVETTI, 1, 20139 MILANO MI, ITALY",
+    "ADDRESS CHECK": "ok",
     "REGION": "Lombardia",
-    "PROVINCE": null,
+    "PROVINCE": "MI",
     "CITY": "Milano",
     "INDUSTRY": [
      "Corporate Venture Capital & Open Innovation"
     ],
     "STATUS": "ACTIVE",
     "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
-    "GEO PRECISION": "city"
+    "Latitude": 45.44312,
+    "Longitude": 9.20432,
+    "GEO PRECISION": "address"
    }
   },
   {
@@ -8742,8 +8682,8 @@
     "SHORT DESCRIPTION": "Regional financial Institutions and Development agencies managing public funds, guarantees, and incentives for Regional enterprises and startups.",
     "MAIN TYPE": "RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS)",
     "MAIN TYPE (EXPORT)": "RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS)",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ROMA, LAZIO, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lazio",
     "PROVINCE": null,
     "CITY": "Roma",
@@ -8887,6 +8827,7 @@
     "ADDRESS": null,
     "ADDRESS CHECK": null,
     "REGION": null,
+    "COUNTRY": "Netherlands",
     "PROVINCE": null,
     "CITY": null,
     "INDUSTRY": [
@@ -8950,20 +8891,19 @@
     "COMPANY NAME": "Five Seasons Ventures",
     "WEBSITE": "https://www.fiveseasons.vc/",
     "SHORT DESCRIPTION": "Five Seasons Ventures is a Paris-based venture capital firm investing up to EUR 15m in fast-growing European consumer brands (Food, beverage, pet, wellness, beauty, home) and sustainability champions, with about EUR 500m under management.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
+    "MAIN TYPE": "VC FUNDS",
+    "MAIN TYPE (EXPORT)": "VC FUNDS",
     "ADDRESS": "107 RUE RÉAUMUR, 75002 PARIS, FRANCE",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "France",
     "PROVINCE": null,
     "CITY": "Paris",
     "INDUSTRY": [
      "Venture Capital & Early-Stage Investing"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [
-     "VC FUNDS"
-    ]
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -9648,8 +9588,8 @@
     "SHORT DESCRIPTION": "Digital manufacturing accelerator of the CDP national accelerator network, based at the gellify phygital hub in casalecchio di reno (Bo).",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "CASALECCHIO DI RENO, EMILIA-ROMAGNA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Emilia-Romagna",
     "PROVINCE": null,
     "CITY": "Casalecchio Di Reno",
@@ -9717,11 +9657,12 @@
     "SHORT DESCRIPTION": "Founders Factory is a London-based venture studio and accelerator that builds and funds startups with entrepreneurs and leading corporates across fintech, industrials, health and deep tech, with 450+ portfolio companies; in Italy it partners with fastweb + vodafone on nexxt ventures.",
     "MAIN TYPE": "VENTURE BUILDERS / STARTUP STUDIOS",
     "MAIN TYPE (EXPORT)": "VENTURE BUILDERS / STARTUP STUDIOS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "LONDON, UNITED KINGDOM",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "United Kingdom",
     "PROVINCE": null,
-    "CITY": null,
+    "CITY": "London",
     "INDUSTRY": [
      "Startup Incubation & Acceleration"
     ],
@@ -9737,20 +9678,19 @@
     "COMPANY NAME": "France Digitale",
     "WEBSITE": "https://www.francedigitale.org/",
     "SHORT DESCRIPTION": "France Digitale is a Paris-based association of startups and investors, among the leading in Europe, that represents and promotes the tech ecosystem through collectives of startups, scale-ups and investors, events and advocacy; it is an international partner of InnovUp.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
+    "MAIN TYPE": "CATEGORY ASSOCIATIONS",
+    "MAIN TYPE (EXPORT)": "CATEGORY ASSOCIATIONS",
     "ADDRESS": "12 RUE VIVIENNE, 75002 PARIS, FRANCE",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "France",
     "PROVINCE": null,
     "CITY": "Paris",
     "INDUSTRY": [
      "Business & Ecosystem Associations"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [
-     "CATEGORY ASSOCIATIONS"
-    ]
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -10744,8 +10684,8 @@
     "SHORT DESCRIPTION": "GoVertical is an investment company that is building a diversified portfolio of profitable internet businesses, with a focus on cashflow opportunities. They are open to partnerships and co-investments and offer a free newsletter with advice for online entrepreneurs and investors.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -11083,8 +11023,8 @@
     "SHORT DESCRIPTION": "Family office co-owned by luigi berlusconi and his sisters; invests in hedge, private equity and venture funds (Lp in several European VC funds) and selected direct deals since 2011.",
     "MAIN TYPE": "FAMILY OFFICES / HOLDINGS",
     "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -11092,7 +11032,9 @@
      "Venture Capital & Early-Stage Investing"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "VC FUNDS"
+    ],
     "Latitude": 45.46419,
     "Longitude": 9.18963,
     "GEO PRECISION": "city"
@@ -11115,7 +11057,9 @@
      "Corporate Venture Capital & Open Innovation"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "VENTURE BUILDERS / STARTUP STUDIOS"
+    ],
     "Latitude": 45.56417,
     "Longitude": 9.30021,
     "GEO PRECISION": "address"
@@ -11129,8 +11073,8 @@
     "SHORT DESCRIPTION": "Boox is a business accelerator, founded in 2012, that supports new-generation entrepreneurs in creating digital companies, with a portfolio mainly focused on e-commerce and SaaS; the listed page is its profile in the portfolio of the web agency Happy Brain.",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -11153,8 +11097,8 @@
     "SHORT DESCRIPTION": "Health Technology Holding is an investment and consulting company that is committed to improving human health through investing in bright innovations in the healthcare sector. Founded in 2020, it collaborates with ZCube-Zambon Research Venture and invests in start-ups dedicated to human health. It offers investment services, due diligence, and co-investment, with a particular focus on biotechnologies and healthcare technologies. The team is composed of experts specialized in the healthcare sector and manages a diversified investment portfolio.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -11221,18 +11165,21 @@
     "SHORT DESCRIPTION": "Hi!founders is an Italian community created by startuppers for startuppers, free for founders, with 900+ members on telegram, aiming to connect Italian startup ecosystems and offering events, an academy and corporate services.",
     "MAIN TYPE": "FOUNDERS GROUPS",
     "MAIN TYPE (EXPORT)": "FOUNDERS GROUPS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": null,
+    "ADDRESS": "VIA SAN VINCENZO, 14, 20123 MILANO MI, ITALY",
+    "ADDRESS CHECK": "ok",
+    "REGION": "Lombardia",
+    "PROVINCE": "MI",
+    "CITY": "Milano",
     "INDUSTRY": [
      "Multi-Sector Innovation & Venture Ecosystem"
     ],
     "STATUS": "ACTIVE",
     "SECONDARY TYPE": [
      "MENTORS GROUPS"
-    ]
+    ],
+    "Latitude": 45.45879,
+    "Longitude": 9.17584,
+    "GEO PRECISION": "address"
    }
   },
   {
@@ -11380,27 +11327,6 @@
    }
   },
   {
-   "id": "irf_0225070d214592",
-   "fields": {
-    "COMPANY NAME": "Hydromea",
-    "WEBSITE": "http://www.hydromea.com",
-    "SHORT DESCRIPTION": "Hydromea is a swiss company developing underwater robotics and wireless optical communication systems, including luma underwater modems and the exray autonomous inspection robot for flooded pipes, serving offshore energy, hydropower, aquaculture, marine science and defense.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
-    "ADDRESS": "SWITZERLAND",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": null,
-    "INDUSTRY": [
-     "Industrial",
-     "Robotics & Manufacturing"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
-   }
-  },
-  {
    "id": "irf_41b7d2891ca1e3",
    "fields": {
     "COMPANY NAME": "I-Nest",
@@ -11464,7 +11390,9 @@
      "Multi-Sector"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "COWORKING SPACES"
+    ],
     "Latitude": 44.80027,
     "Longitude": 10.32686,
     "GEO PRECISION": "address"
@@ -11526,8 +11454,8 @@
     "SHORT DESCRIPTION": "IC406 is a startup incubator that offers support and opportunities to transform innovative ideas into successful businesses in the Fintech sector. With a program dedicated to entrepreneurs, IC406 provides a stimulating and professional environment to develop entrepreneurial projects and access the market effectively. With positive testimonials from past participants, IC406 presents itself as the ideal destination for tomorrow's innovators in the financial technology sector.",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "TORINO, PIEMONTE, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Piemonte",
     "PROVINCE": null,
     "CITY": "Torino",
@@ -11967,7 +11895,9 @@
      "Robotics & Manufacturing"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "COWORKING SPACES"
+    ],
     "Latitude": 41.07205,
     "Longitude": 14.33129,
     "GEO PRECISION": "city"
@@ -12075,8 +12005,8 @@
     "COMPANY NAME": "Indiegogo",
     "WEBSITE": "https://www.indiegogo.com/",
     "SHORT DESCRIPTION": "Indiegogo is a global reward-based crowdfunding platform where entrepreneurs and creators launch and fund new products, also offering pledge management tools.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
+    "MAIN TYPE": "EQUITY CROWDFUNDING PLATFORMS",
+    "MAIN TYPE (EXPORT)": "EQUITY CROWDFUNDING PLATFORMS",
     "ADDRESS": null,
     "ADDRESS CHECK": null,
     "REGION": null,
@@ -12097,11 +12027,11 @@
     "SHORT DESCRIPTION": "Industrio Ventures is an accelerator and early-stage investor focused on hardware, industrial, advanced manufacturing, robotics and IoT startups.",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": "VIA GIACOMO LEOPARDI, 3, 20123 MILANO MI, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "MI",
-    "CITY": "Milano",
+    "ADDRESS": "TRENTO, TRENTINO-ALTO ADIGE, ITALY",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": "Trentino-Alto Adige",
+    "PROVINCE": null,
+    "CITY": "Trento",
     "INDUSTRY": [
      "Hardware",
      "Industrial",
@@ -12113,9 +12043,9 @@
     "SECONDARY TYPE": [
      "VC FUNDS"
     ],
-    "Latitude": 45.46725,
-    "Longitude": 9.17557,
-    "GEO PRECISION": "address"
+    "Latitude": 46.06642,
+    "Longitude": 11.12576,
+    "GEO PRECISION": "city"
    }
   },
   {
@@ -12268,8 +12198,8 @@
     "SHORT DESCRIPTION": "Innogest Capital (Innogest SGR) is an Italian venture Capital firm investing in technology and healthcare companies, partnering with entrepreneurial visionaries to build companies that make the difference.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -12527,6 +12457,7 @@
     "ADDRESS": "710 SANSOME STREET, SAN FRANCISCO CA 94111, USA",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "USA",
     "PROVINCE": null,
     "CITY": "San Francisco",
     "INDUSTRY": [
@@ -12614,20 +12545,19 @@
     "COMPANY NAME": "Inovexus",
     "WEBSITE": "https://inovexus.com",
     "SHORT DESCRIPTION": "Inovexus is a Paris-based early-stage investor community in Europe backing pre-seed and seed startups, including climate tech, through its program, mentor community, founders club and events.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
+    "MAIN TYPE": "VC FUNDS",
+    "MAIN TYPE (EXPORT)": "VC FUNDS",
     "ADDRESS": "PARIS, FRANCE",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "France",
     "PROVINCE": null,
     "CITY": "Paris",
     "INDUSTRY": [
      "Venture Capital & Early-Stage Investing"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [
-     "VC FUNDS"
-    ]
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -12729,8 +12659,8 @@
     "SHORT DESCRIPTION": "Acceleration programme for Italian innovative startups run by Intesa Sanpaolo banca dei territori; third edition in 2026, 120 startups accelerated since launch.",
     "MAIN TYPE": "STARTUP BANKS",
     "MAIN TYPE (EXPORT)": "STARTUP BANKS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "TORINO, PIEMONTE, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Piemonte",
     "PROVINCE": null,
     "CITY": "Torino",
@@ -13233,6 +13163,7 @@
     "ADDRESS": "LANDAUBOGEN 10, 81373 MÜNCHEN, GERMANY",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "Germany",
     "PROVINCE": null,
     "CITY": "Munich",
     "INDUSTRY": [
@@ -13696,27 +13627,6 @@
    }
   },
   {
-   "id": "irf_16884805741dd2",
-   "fields": {
-    "COMPANY NAME": "Joltech Solutions",
-    "WEBSITE": "https://jolt.tech/it/",
-    "SHORT DESCRIPTION": "Jolt Solutions is a barcelona-based company manufacturing sparkfuze electrodes for green hydrogen, chlor-alkali and industrial electrolysis, designed to be more durable and efficient to help decarbonise industry.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
-    "ADDRESS": "BARCELONA, SPAIN",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": "Barcelona",
-    "INDUSTRY": [
-     "Industrial",
-     "Robotics & Manufacturing"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
-   }
-  },
-  {
    "id": "irf_522381f877667d",
    "fields": {
     "COMPANY NAME": "K2 Capital",
@@ -14005,27 +13915,6 @@
    }
   },
   {
-   "id": "irf_111ab2f4536439",
-   "fields": {
-    "COMPANY NAME": "Kuartismed",
-    "WEBSITE": "https://kuartismed.com/",
-    "SHORT DESCRIPTION": "Kuartismed is a biomedical company based at odtü teknokent in ankara developing innovative products for the health and well-being of newborns and preterm infants, such as neosafe for safe feeding.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
-    "ADDRESS": "ODTÜ-TEKNOKENT SILIKON BLOK NO:17/1-118, 06800 ÇANKAYA, ANKARA, TURKEY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": "Ankara",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Devices & Equipment"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
-   }
-  },
-  {
    "id": "irf_98ae030f1c86c3",
    "fields": {
     "COMPANY NAME": "La Carica delle 101",
@@ -14084,6 +13973,7 @@
     "ADDRESS": null,
     "ADDRESS CHECK": null,
     "REGION": null,
+    "COUNTRY": "France",
     "PROVINCE": null,
     "CITY": null,
     "INDUSTRY": [
@@ -14348,26 +14238,6 @@
    }
   },
   {
-   "id": "irf_b351d0aa11e747",
-   "fields": {
-    "COMPANY NAME": "Leelium",
-    "WEBSITE": "https://www.leelium.com",
-    "SHORT DESCRIPTION": "Leelium was listed as a startup community in the Italian ecosystem map; the domain now hosts an Italian architecture, engineering and real estate services network.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": null,
-    "INDUSTRY": [
-     "Multi-Sector Innovation & Venture Ecosystem"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
-   }
-  },
-  {
    "id": "irf_494a42d1177ccc",
    "fields": {
     "COMPANY NAME": "Legacoop Nazionale",
@@ -14422,8 +14292,8 @@
     "SHORT DESCRIPTION": "Podcast by CDP Venture Capital SGR on innovation culture, covering how to invest in, design and launch startups in Italy.",
     "MAIN TYPE": "MEDIA",
     "MAIN TYPE (EXPORT)": "MEDIA",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ROMA, LAZIO, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lazio",
     "PROVINCE": null,
     "CITY": "Roma",
@@ -14476,8 +14346,8 @@
     "SHORT DESCRIPTION": "Lifeseeder is an Italian equity crowdfunding platform listed in the Consob register.",
     "MAIN TYPE": "EQUITY CROWDFUNDING PLATFORMS",
     "MAIN TYPE (EXPORT)": "EQUITY CROWDFUNDING PLATFORMS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -14808,8 +14678,8 @@
     "SHORT DESCRIPTION": "Lvmh is the french family-run world leader in luxury goods, grouping maisons in fashion and leather goods, wines and spirits, perfumes and cosmetics, watches and jewelry and selective retailing; it invests in emerging brands via Lvmh luxury ventures and works with startups on open innovation.",
     "MAIN TYPE": "CORPORATE VENTURE CAPITAL",
     "MAIN TYPE (EXPORT)": "CORPORATE VENTURE CAPITAL",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -14835,8 +14705,8 @@
     "SHORT DESCRIPTION": "Lvmh Luxury Ventures is the corporate venture capital arm of the Lvmh group, taking minority stakes in emerging, high-potential Luxury, fashion and beauty brands.",
     "MAIN TYPE": "CORPORATE VENTURE CAPITAL",
     "MAIN TYPE (EXPORT)": "CORPORATE VENTURE CAPITAL",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -14850,27 +14720,6 @@
     "Latitude": 45.46419,
     "Longitude": 9.18963,
     "GEO PRECISION": "city"
-   }
-  },
-  {
-   "id": "irf_abb7d668757d67",
-   "fields": {
-    "COMPANY NAME": "Lymphatica",
-    "WEBSITE": "https://lymphaticamedtech.com/",
-    "SHORT DESCRIPTION": "Lymphatica medtech sa is a swiss medical device company based in lausanne developing lymphodrain, an implantable active micro-pump system with wearable controller and cloud app for the treatment of lymphedema, currently for investigational use only.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
-    "ADDRESS": "LAUSANNE, SWITZERLAND",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": "Lausanne",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Devices & Equipment"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
    }
   },
   {
@@ -14947,8 +14796,8 @@
     "SHORT DESCRIPTION": "Made it is one of the main Italian entrepreneurship podcasts, created by inès makula and camilla scassellati sforzolini, telling the stories of founders and investors in the startup and venture capital world, with a newsletter.",
     "MAIN TYPE": "MEDIA",
     "MAIN TYPE (EXPORT)": "MEDIA",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -15732,8 +15581,8 @@
     "SHORT DESCRIPTION": "Mind the Bridge is an international innovation advisory organisation, founded in 2007 with Italian roots, that connects startups and corporates through open innovation services, technology scouting, corporate matching, a startup school and research on scaleup ecosystems.",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -15778,8 +15627,8 @@
     "COMPANY NAME": "Mindspace",
     "WEBSITE": "https://www.mindspace.me/",
     "SHORT DESCRIPTION": "Mindspace is an international operator of flexible offices and coworking spaces with locations in the us, UK, germany, poland, netherlands, romania and israel.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
+    "MAIN TYPE": "COWORKING SPACES",
+    "MAIN TYPE (EXPORT)": "COWORKING SPACES",
     "ADDRESS": null,
     "ADDRESS CHECK": null,
     "REGION": null,
@@ -15789,9 +15638,7 @@
      "Coworking & Shared Workspaces"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [
-     "COWORKING SPACES"
-    ]
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -16142,8 +15989,8 @@
     "SHORT DESCRIPTION": "Nastartup is a Napoli-based non-profit, no-equity startup accelerator and community ('the startup gym') that runs free monthly events, startup play pitch sessions, labs and networking for aspiring and existing founders, investors and innovators.",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "NAPOLI, CAMPANIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Campania",
     "PROVINCE": null,
     "CITY": "Napoli",
@@ -16307,8 +16154,8 @@
     "SHORT DESCRIPTION": "Next Age is the silver economy accelerator of CDP venture capital's national accelerator network, based in the Marche and operated with ac75, running yearly batches that invest in and accelerate startups with solutions for an ageing society.",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ANCONA, MARCHE, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Marche",
     "PROVINCE": null,
     "CITY": "Ancona",
@@ -16727,8 +16574,8 @@
     "SHORT DESCRIPTION": "Milan-based venture accelerator and innovation advisory company led by francesco inguscio, active since 2013 in startup acceleration.",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -16865,8 +16712,8 @@
     "SHORT DESCRIPTION": "Okionetwork SRL is a Milano-based startup accelerator that invests in and supports early-stage ventures, leveraging a network of talents, investors and partners to turn new ventures into successful companies (40+ portfolio companies).",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -17227,8 +17074,8 @@
     "SHORT DESCRIPTION": "Research observatory of politecnico di Milano mapping the Italian Open Innovation service providers and offering a platform to help companies find Open Innovation partners.",
     "MAIN TYPE": "MEDIA",
     "MAIN TYPE (EXPORT)": "MEDIA",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -17508,7 +17355,9 @@
      "AI & Enterprise Software"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "COWORKING SPACES"
+    ],
     "Latitude": 45.41101,
     "Longitude": 11.92103,
     "GEO PRECISION": "address"
@@ -17580,7 +17429,9 @@
      "Biotech & Life Sciences"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "PUBLIC INCUBATORS / ACCELERATORS"
+    ],
     "Latitude": 45.20024,
     "Longitude": 9.14142,
     "GEO PRECISION": "address"
@@ -17762,27 +17613,6 @@
    }
   },
   {
-   "id": "irf_7308cf1739efdb",
-   "fields": {
-    "COMPANY NAME": "Patientmpower",
-    "WEBSITE": "https://patientmpower.com/",
-    "SHORT DESCRIPTION": "Patientmpower is a dublin-based digital health company offering remote patient monitoring and digital companion apps for chronic conditions such as asthma, copd, interstitial lung disease, kidney and heart disease, supporting patient-centred care, healthcare providers and pharma clinical research.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
-    "ADDRESS": "DIGITAL HUB, DUBLIN D08 TCV4, IRELAND",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": "Dublin",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Facilities & Services"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
-   }
-  },
-  {
    "id": "irf_c443ca727af8d9",
    "fields": {
     "COMPANY NAME": "Paua Ventures",
@@ -17793,6 +17623,7 @@
     "ADDRESS": "LINIENSTRASSE 40, 10119 BERLIN, GERMANY",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "Germany",
     "PROVINCE": null,
     "CITY": "Berlin",
     "INDUSTRY": [
@@ -17814,6 +17645,7 @@
     "ADDRESS": "158 SOUTH PARK ST, SAN FRANCISCO, CA, USA",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "USA",
     "PROVINCE": null,
     "CITY": "San Francisco",
     "INDUSTRY": [
@@ -17860,6 +17692,7 @@
     "ADDRESS": "10 BROOK STREET, LONDON W1S 1BG, UNITED KINGDOM",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "United Kingdom",
     "PROVINCE": null,
     "CITY": "London",
     "INDUSTRY": [
@@ -17886,7 +17719,9 @@
      "Startup Incubation & Acceleration"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "COWORKING SPACES"
+    ],
     "Latitude": 45.73731,
     "Longitude": 7.3204,
     "GEO PRECISION": "city"
@@ -18466,7 +18301,9 @@
      "Multi-Sector Innovation & Venture Ecosystem"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "COWORKING SPACES"
+    ],
     "Latitude": 45.186,
     "Longitude": 9.15464,
     "GEO PRECISION": "city"
@@ -18489,7 +18326,9 @@
      "Science & Technology Parks"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "COWORKING SPACES"
+    ],
     "Latitude": 43.84284,
     "Longitude": 10.50288,
     "GEO PRECISION": "city"
@@ -18513,7 +18352,9 @@
      "Robotics & Manufacturing"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "PUBLIC INCUBATORS / ACCELERATORS"
+    ],
     "Latitude": 43.66159,
     "Longitude": 10.62806,
     "GEO PRECISION": "address"
@@ -18772,8 +18613,8 @@
     "SHORT DESCRIPTION": "PEP SpA Private Equity Partners S.p.A. is an independent financial company specialized in Private Equity and Venture Capital investments, founded and controlled by Fabio Sattin and Giovanni Campolo. Founded in 1989, PEP operates using its own capital and collaborating with high-profile international investors. The company has extensive experience and an excellent reputation in the sector, with over 60 completed transactions. PEP is committed to supporting medium-sized Italian companies in their expansion and internationalization, offering them professional and qualified support. The company has an international presence in Poland, India, and Brazil, as well as established partnerships in Rus…",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -18875,29 +18716,6 @@
     "Latitude": 45.42661,
     "Longitude": 9.05966,
     "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_d709f478270a59",
-   "fields": {
-    "COMPANY NAME": "Promos Italia",
-    "WEBSITE": "https://www.promositalia.it/",
-    "SHORT DESCRIPTION": "Promo.s. Ssd a r.l. Is a Milano-based sports company that organises ac Milan junior summer football camps, fitwalking courses, walking and running events and instructor training.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "VIALE SAN MICHELE DEL CARSO 22, 20144 MILANO",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Lombardia",
-    "PROVINCE": null,
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Executive & Entrepreneurship Education"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
-    "GEO PRECISION": "city"
    }
   },
   {
@@ -19183,22 +19001,22 @@
    "id": "irf_487e9f327608f2",
    "fields": {
     "COMPANY NAME": "Rainmakers",
-    "WEBSITE": "https://nuvolab.com",
-    "SHORT DESCRIPTION": "Nuvolab (Rainmakers) is a Milano-based venture accelerator and innovation advisory company that designs and manages open innovation and corporate entrepreneurship projects for Italian companies, helps institutions build innovation initiatives with economic impact and supports investors.",
-    "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
-    "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
+    "WEBSITE": "https://www.rainmakers.it/",
+    "SHORT DESCRIPTION": "Rainmakers is a Milan-based collective of entrepreneurs active since 2011, operating as a startup studio and venture development organization (Vdo) focused on meaningful innovation for Italy, people and planet; it supports its tribe of startups and scaleups through the rainforest ecosystem: lab (Scaling as a service), club (Club deal of entrepreneurs) and fund (Investment advisory for vcs, family offices and cvcs).",
+    "MAIN TYPE": "VENTURE BUILDERS / STARTUP STUDIOS",
+    "MAIN TYPE (EXPORT)": "VENTURE BUILDERS / STARTUP STUDIOS",
     "ADDRESS": "VIA CARDUCCI, 8, 20123 MILANO MI, ITALY",
     "ADDRESS CHECK": "ok",
     "REGION": "Lombardia",
     "PROVINCE": "MI",
     "CITY": "Milano",
     "INDUSTRY": [
-     "Professional Advisory",
-     "Legal & HR Services"
+     "Venture Building & Startup Studio",
+     "Meaningful Innovation"
     ],
     "STATUS": "ACTIVE",
     "SECONDARY TYPE": [
-     "INFORMAL EDUCATION"
+     "PRIVATE INCUBATORS / ACCELERATORS"
     ],
     "Latitude": 45.44322,
     "Longitude": 9.09334,
@@ -19404,8 +19222,8 @@
     "SHORT DESCRIPTION": "Basilicata open lab is an open Innovation programme and Innovation community promoted by eni in Basilicata, with annual calls supporting startups, innovators and local projects in the region.",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "POTENZA, BASILICATA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Basilicata",
     "PROVINCE": null,
     "CITY": "Potenza",
@@ -19573,8 +19391,8 @@
     "SHORT DESCRIPTION": "Coworking spaces, Innovation hubs, and collaborative workplaces operating in Marche.",
     "MAIN TYPE": "COWORKING SPACES",
     "MAIN TYPE (EXPORT)": "COWORKING SPACES",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ANCONA, MARCHE, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Marche",
     "PROVINCE": null,
     "CITY": "Ancona",
@@ -20274,8 +20092,8 @@
     "SHORT DESCRIPTION": "Rome Startup Week is an annual Startup festival in Roma, organised by roadstartup, that brings together talent, venture capital and open innovation players from the Italian and international ecosystem, including a hackathon.",
     "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
     "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ROMA, LAZIO, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lazio",
     "PROVINCE": null,
     "CITY": "Roma",
@@ -20298,8 +20116,8 @@
     "SHORT DESCRIPTION": "Romoli is listed as a promoter of Innovation Initiatives, events and Ecosystem programmes connecting entrepreneurs, corporates and investors; its website currently has no content.",
     "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
     "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ROMA, LAZIO, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lazio",
     "PROVINCE": null,
     "CITY": "Roma",
@@ -20343,20 +20161,19 @@
     "COMPANY NAME": "Rubik HUB",
     "WEBSITE": "https://rubikhub.com/",
     "SHORT DESCRIPTION": "Romanian startup Hub and accelerator offering MVP, healthtech and scale-to-UK programmes, mentoring, investor access and coworking.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
+    "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
+    "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
     "ADDRESS": "ROMANIA",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "Romania",
     "PROVINCE": null,
     "CITY": null,
     "INDUSTRY": [
      "Startup Incubation & Acceleration"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [
-     "PRIVATE INCUBATORS / ACCELERATORS"
-    ]
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -20367,8 +20184,8 @@
     "SHORT DESCRIPTION": "Bologna-based Multi-Family Office focused on asset allocation, governance, investment strategy and multigenerational Family wealth.",
     "MAIN TYPE": "FAMILY OFFICES / HOLDINGS",
     "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "BOLOGNA, EMILIA-ROMAGNA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Emilia-Romagna",
     "PROVINCE": null,
     "CITY": "Bologna",
@@ -20413,8 +20230,8 @@
     "SHORT DESCRIPTION": "SACE is an Italian insurance and financial group that supports Italian companies in their growth both in Italy and worldwide. It offers integrated solutions to promote the competitiveness of businesses, with particular attention to sustainability and support for the Green New Deal. With a global presence, SACE is a reliable partner for Italian companies that export and expand abroad.",
     "MAIN TYPE": "INSTITUTIONS",
     "MAIN TYPE (EXPORT)": "INSTITUTIONS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ROMA, LAZIO, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lazio",
     "PROVINCE": null,
     "CITY": "Roma",
@@ -20439,8 +20256,8 @@
     "SHORT DESCRIPTION": "Sardegna Ricerche is a regional agency that assists the regional government in research, innovation, and technological development. It manages the Scientific and Technological Park of Sardinia and offers a wide range of services to businesses and individuals. Its organization is led by a general director and promotes administrative transparency. Sardegna Ricerche has four operational offices and offers innovation spaces, specialized services, and support for research and development projects.",
     "MAIN TYPE": "SCIENCE & TECHNOLOGY PARKS",
     "MAIN TYPE (EXPORT)": "SCIENCE & TECHNOLOGY PARKS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "PULA, SARDEGNA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Sardegna",
     "PROVINCE": null,
     "CITY": "Pula",
@@ -20672,8 +20489,8 @@
     "SHORT DESCRIPTION": "SEFEA IMPACT SGR is an asset management company committed to promoting impact finance capable of generating positive changes in communities. Their theory of change is based on the centrality of the individual, environmental sustainability, cooperation, participation, responsibility, and transparency. They operate through tailored financial instruments, technical assistance, and impact measurement, collaborating with various organizations and institutions to promote impact investing. Their team consists of professionals with experience in the finance sector dedicated to social economy.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "PADOVA, VENETO, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Veneto",
     "PROVINCE": null,
     "CITY": "Padova",
@@ -20753,7 +20570,9 @@
      "Fintech & Financial Services"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "VC FUNDS"
+    ],
     "Latitude": 45.56123,
     "Longitude": 8.05436,
     "GEO PRECISION": "address"
@@ -21098,8 +20917,8 @@
     "SHORT DESCRIPTION": "Silver Economy Network is the first Italian Network of companies developing innovative solutions and services for the Silver Economy (Over-65 population), promoted by assolombarda in 2019 to foster alliances and joint projects along the supply chain.",
     "MAIN TYPE": "CATEGORY ASSOCIATIONS",
     "MAIN TYPE (EXPORT)": "CATEGORY ASSOCIATIONS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -21114,29 +20933,6 @@
    }
   },
   {
-   "id": "irf_9b5786833b964a",
-   "fields": {
-    "COMPANY NAME": "SIM - Startup & Innovation Management / Investment Sims",
-    "WEBSITE": "https://www.consob.it/",
-    "SHORT DESCRIPTION": "Generic entry for Italian Investment firms (Sim) and Startup/Innovation Management players; the linked website is that of Consob, the Italian securities regulator (Rome and Milan offices) that authorises and supervises Sims.",
-    "MAIN TYPE": "TO VERIFY",
-    "MAIN TYPE (EXPORT)": "TO VERIFY",
-    "ADDRESS": "VIA BROLETTO, 7, 20121 MILANO MI, ITALY",
-    "ADDRESS CHECK": "ok",
-    "REGION": "Lombardia",
-    "PROVINCE": "MI",
-    "CITY": "Milano",
-    "INDUSTRY": [
-     "Public Institutions & Policy"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 45.46724,
-    "Longitude": 9.18593,
-    "GEO PRECISION": "address"
-   }
-  },
-  {
    "id": "irf_7294a2916b2bbf",
    "fields": {
     "COMPANY NAME": "Sios - Startupitalia Open Summit",
@@ -21144,8 +20940,8 @@
     "SHORT DESCRIPTION": "Sios - Startupitalia Open Summit is the annual event organised by Startupitalia, presented as the most important event for innovation and startups in Italy, gathering founders, investors, corporates and institutions.",
     "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
     "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -21219,8 +21015,8 @@
     "SHORT DESCRIPTION": "Basilicata network of business incubators with seats in Potenza and Matera.",
     "MAIN TYPE": "PUBLIC INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PUBLIC INCUBATORS / ACCELERATORS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "POTENZA, BASILICATA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Basilicata",
     "PROVINCE": null,
     "CITY": "Potenza",
@@ -21271,6 +21067,7 @@
     "ADDRESS": "BARCELONA, SPAIN",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "Spain",
     "PROVINCE": null,
     "CITY": "Barcelona",
     "INDUSTRY": [
@@ -21333,8 +21130,8 @@
     "SHORT DESCRIPTION": "Smau is an Italian innovation event and roadshow (Smau servizi SRL) connecting companies, public administrations and startups, with editions in Milan and other cities, startup areas, the innovation award and startup safari open innovation tours.",
     "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
     "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -21359,8 +21156,8 @@
     "SHORT DESCRIPTION": "Snam open innovation and startup programmes (Snaminnova, hyaccelerator) and, from the 2026 industrial plan, venture building and corporate venture capital; Snam is also an investor in CDP venture capital energy tech.",
     "MAIN TYPE": "CORPORATE VENTURE CAPITAL",
     "MAIN TYPE (EXPORT)": "CORPORATE VENTURE CAPITAL",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "SAN DONATO MILANESE, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "San Donato Milanese",
@@ -21518,7 +21315,9 @@
      "Venture Capital & Early-Stage Investing"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "VENTURE BUILDERS / STARTUP STUDIOS"
+    ],
     "Latitude": 45.48118,
     "Longitude": 9.19859,
     "GEO PRECISION": "address"
@@ -21935,8 +21734,8 @@
     "SHORT DESCRIPTION": "Start Cup Basilicata is the regional business plan competition promoted by sviluppo Basilicata and università Della Basilicata.",
     "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
     "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "POTENZA, BASILICATA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Basilicata",
     "PROVINCE": null,
     "CITY": "Potenza",
@@ -21983,8 +21782,8 @@
     "SHORT DESCRIPTION": "Start Cup Calabria is the itinerant business plan competition (18th edition in 2026) organised by universita Della Calabria, universita magna graecia, universita mediterranea, regione Calabria and fincalabra, leading to the national innovation prize (Pni).",
     "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
     "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "RENDE, CALABRIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Calabria",
     "PROVINCE": null,
     "CITY": "Rende",
@@ -22031,8 +21830,8 @@
     "SHORT DESCRIPTION": "Regional business plan competition of Emilia-Romagna for research-based startups and spin-offs, regional stage of the national innovation prize (2026 edition).",
     "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
     "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "BOLOGNA, EMILIA-ROMAGNA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Emilia-Romagna",
     "PROVINCE": null,
     "CITY": "Bologna",
@@ -22055,10 +21854,10 @@
     "SHORT DESCRIPTION": "Regional Start Cup competition part of the regione Lombardia startup competition 2026.",
     "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
     "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "PIAZZA CITTÀ DI LOMBARDIA, 1, 20124 MILANO MI, ITALY",
+    "ADDRESS CHECK": "ok",
     "REGION": "Lombardia",
-    "PROVINCE": null,
+    "PROVINCE": "MI",
     "CITY": "Milano",
     "INDUSTRY": [
      "Events",
@@ -22066,9 +21865,9 @@
     ],
     "STATUS": "ACTIVE",
     "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
-    "GEO PRECISION": "city"
+    "Latitude": 45.48604,
+    "Longitude": 9.19596,
+    "GEO PRECISION": "address"
    }
   },
   {
@@ -22151,8 +21950,8 @@
     "SHORT DESCRIPTION": "Regional Start Cup competition of Tuscany, winners access the pni final.",
     "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
     "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "FIRENZE, TOSCANA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Toscana",
     "PROVINCE": null,
     "CITY": "Firenze",
@@ -22175,8 +21974,8 @@
     "SHORT DESCRIPTION": "Start Cup Veneto is the regional business plan competition of the Veneto universities, coordinated by the third mission office of the university of Padua, that trains and accelerates innovative business ideas towards the national innovation prize (Pni).",
     "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
     "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "PADOVA, VENETO, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Veneto",
     "PROVINCE": null,
     "CITY": "Padova",
@@ -22295,8 +22094,8 @@
     "SHORT DESCRIPTION": "National startup fair in Ancona promoted by the municipality, with hackathon and connected calls; 2026 edition focused on music and technology.",
     "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
     "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ANCONA, MARCHE, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Marche",
     "PROVINCE": null,
     "CITY": "Ancona",
@@ -22508,8 +22307,8 @@
     "SHORT DESCRIPTION": "Startup Marathon is a national Startup competition and programme involving Italian universities and business support organisations, with an academy, digital day and final ten, connecting innovative startups with investors and corporates for B2B open innovation.",
     "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
     "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "PADOVA, VENETO, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Veneto",
     "PROVINCE": null,
     "CITY": "Padova",
@@ -22530,8 +22329,8 @@
     "COMPANY NAME": "Startup Network Europe",
     "WEBSITE": "https://startupnetwork.eu/",
     "SHORT DESCRIPTION": "European organisation running Startup, product and AI conferences and communities, with 300+ events hosted in 50 European cities since 2019.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
     "ADDRESS": null,
     "ADDRESS CHECK": null,
     "REGION": null,
@@ -22607,7 +22406,9 @@
      "Education & Training"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "PRIVATE INCUBATORS / ACCELERATORS"
+    ],
     "Latitude": 41.12052,
     "Longitude": 16.86758,
     "GEO PRECISION": "address"
@@ -22619,20 +22420,19 @@
     "COMPANY NAME": "Startup Valencia",
     "WEBSITE": "https://startupvalencia.org/",
     "SHORT DESCRIPTION": "Startup Valencia is the reference association for startups and scaleups in the valencian region (Spain), promoting the local tech ecosystem through committees, projects, a corporate innovation club and Valencia digital summit (Vds).",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
+    "MAIN TYPE": "CATEGORY ASSOCIATIONS",
+    "MAIN TYPE (EXPORT)": "CATEGORY ASSOCIATIONS",
     "ADDRESS": "BASE 2, LA MARINA DE VALENCIA, CALLE DE LA TRAVESIA, 15B, 46024 VALENCIA, SPAIN",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "Spain",
     "PROVINCE": null,
     "CITY": "Valencia",
     "INDUSTRY": [
      "Business & Ecosystem Associations"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [
-     "CATEGORY ASSOCIATIONS"
-    ]
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -22643,8 +22443,8 @@
     "SHORT DESCRIPTION": "Techstars Startup Weekend is a global 54-hour entrepreneurship event format, held in 150+ countries and many Italian cities, where aspiring founders, designers and developers pitch ideas, form teams and build Startup prototypes with mentors.",
     "MAIN TYPE": "INFORMAL EDUCATION",
     "MAIN TYPE (EXPORT)": "INFORMAL EDUCATION",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -23183,8 +22983,8 @@
     "SHORT DESCRIPTION": "Steamiamoci is a project promoted by assolombarda that engages civil, political and business actors to drive a cultural change on women's participation in scientific and technological (Steam) professions, through projects, statistics, role models and the gender equality award.",
     "MAIN TYPE": "CATEGORY ASSOCIATIONS",
     "MAIN TYPE (EXPORT)": "CATEGORY ASSOCIATIONS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -23279,8 +23079,8 @@
     "SHORT DESCRIPTION": "Multi-Family Office supporting entrepreneurial families on wealth management, governance, succession planning and long-term Family strategy.",
     "MAIN TYPE": "FAMILY OFFICES / HOLDINGS",
     "MAIN TYPE (EXPORT)": "FAMILY OFFICES / HOLDINGS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "PADOVA, VENETO, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Veneto",
     "PROVINCE": null,
     "CITY": "Padova",
@@ -23565,8 +23365,8 @@
     "SHORT DESCRIPTION": "Regional development financial institution for Marche supporting enterprises, innovation, and public incentives.",
     "MAIN TYPE": "RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS)",
     "MAIN TYPE (EXPORT)": "RDFIS (REGIONAL DEVELOPMENT FINANCIAL INSTITUTIONS)",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ANCONA, MARCHE, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Marche",
     "PROVINCE": null,
     "CITY": "Ancona",
@@ -23650,36 +23450,17 @@
    }
   },
   {
-   "id": "irf_e80b5eaffa5741",
-   "fields": {
-    "COMPANY NAME": "Swiss Crowd SA",
-    "WEBSITE": "https://swiss-crowd.com/",
-    "SHORT DESCRIPTION": "Swiss Crowd sa is a lugano-based Swiss company offering advanced solutions in artificial intelligence, blockchain, cybersecurity and real world asset (Rwa) tokenization.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
-    "ADDRESS": "VIA GIACOMETTI 1, 6900 LUGANO, SWITZERLAND",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": "Lugano",
-    "INDUSTRY": [
-     "Digital & Innovative Technology"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
-   }
-  },
-  {
    "id": "irf_56bf4ff400c078",
    "fields": {
     "COMPANY NAME": "Swiss Italian Startup Award (sisa)",
     "WEBSITE": "https://www.swissitalianstartupaward.ch/",
     "SHORT DESCRIPTION": "The Swiss Italian Startup Award (Sisa) is an Award for Italian tech startups in the Swiss ecosystem promoted by the Italian chamber of commerce for switzerland, with finalists pitching to a jury of investors at campus biotech in geneva.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
     "ADDRESS": "CAMPUS BIOTECH, GENEVA, SWITZERLAND",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "Switzerland",
     "PROVINCE": null,
     "CITY": "Geneva",
     "INDUSTRY": [
@@ -23791,8 +23572,8 @@
     "SHORT DESCRIPTION": "Free mentoring program founded in 2021 by professionals and entrepreneurs, supporting merit-based, lower-income students and graduates and young entrepreneurs via university partners.",
     "MAIN TYPE": "MENTORS GROUPS",
     "MAIN TYPE (EXPORT)": "MENTORS GROUPS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -23934,8 +23715,8 @@
     "SHORT DESCRIPTION": "Tech4fem is an Italian non-profit association (APS) and the first Italian network dedicated to femtech and women's health and wellbeing, connecting startups, companies and professionals through events, an observatory on the sector and membership activities.",
     "MAIN TYPE": "CATEGORY ASSOCIATIONS",
     "MAIN TYPE (EXPORT)": "CATEGORY ASSOCIATIONS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ROMA, LAZIO, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lazio",
     "PROVINCE": null,
     "CITY": "Roma",
@@ -23959,8 +23740,8 @@
     "SHORT DESCRIPTION": "Second national technology transfer hub of CDP venture capital dedicated to environmental sustainability, EUR 55m, with politecnico di Milano, Torino and Bari; corporate partners include a2a, iren and joule (Eni).",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -23983,11 +23764,12 @@
     "COMPANY NAME": "Techbbq",
     "WEBSITE": "https://techbbq.co/",
     "SHORT DESCRIPTION": "Techbbq is a startup and tech summit held at bella center in copenhagen, denmark, gathering founders, investors and corporates with pitch competitions, startup showcases, investor days and family office and pension summits; the 2027 edition runs on 8-9 september.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
     "ADDRESS": "BELLA CENTER, COPENHAGEN, DENMARK",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "Denmark",
     "PROVINCE": null,
     "CITY": "Copenhagen",
     "INDUSTRY": [
@@ -23995,9 +23777,7 @@
      "Conferences & Competitions"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [
-     "EVENTS / PRIZES AND AWARDS"
-    ]
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -24667,7 +24447,9 @@
      "AI & Enterprise Software"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "COWORKING SPACES"
+    ],
     "Latitude": 39.2172,
     "Longitude": 9.11331,
     "GEO PRECISION": "city"
@@ -24714,7 +24496,9 @@
      "AI & Enterprise Software"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "COWORKING SPACES"
+    ],
     "Latitude": 40.35741,
     "Longitude": 18.17275,
     "GEO PRECISION": "address"
@@ -24870,8 +24654,8 @@
     "SHORT DESCRIPTION": "Tim Ventures is a specialised venture capital firm partnering with early-stage founders in high-growth segments of technology, igaming and media, investing in scalable Ventures that leverage AI, blockchain and automation.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ROMA, LAZIO, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lazio",
     "PROVINCE": null,
     "CITY": "Roma",
@@ -24928,27 +24712,6 @@
     "Latitude": 45.47275,
     "Longitude": 9.18639,
     "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_24ee6ff7a9d4ab",
-   "fields": {
-    "COMPANY NAME": "Tissueaegis",
-    "WEBSITE": "http://tissueaegis.com/",
-    "SHORT DESCRIPTION": "Tissueaegis is a french medtech company founded in 2017 in dijon that develops an innovative medical device for the storage, transport and quality control of human tissue grafts, starting with corneas, based on years of r&d in a public research laboratory.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
-    "ADDRESS": "21000 DIJON, FRANCE",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": "Dijon",
-    "INDUSTRY": [
-     "Healthcare",
-     "Medical Devices & Equipment"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
    }
   },
   {
@@ -25103,8 +24866,8 @@
     "SHORT DESCRIPTION": "Totem - Torino Tech Map is a community-driven project mapping the Torino startup and innovation ecosystem, offering a newsletter, news, practical guides for founders (Ideate, build, launch), an events calendar and 'tribe' networking events.",
     "MAIN TYPE": "MEDIA",
     "MAIN TYPE (EXPORT)": "MEDIA",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "TORINO, PIEMONTE, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Piemonte",
     "PROVINCE": null,
     "CITY": "Torino",
@@ -25126,8 +24889,8 @@
     "SHORT DESCRIPTION": "Tree, part of the opinno group, helps companies, startups and people make innovation happen through open innovation and education.",
     "MAIN TYPE": "INFORMAL EDUCATION",
     "MAIN TYPE (EXPORT)": "INFORMAL EDUCATION",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ROMA, LAZIO, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Lazio",
     "PROVINCE": null,
     "CITY": "Roma",
@@ -25332,7 +25095,9 @@
      "Software"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "VC FUNDS"
+    ],
     "Latitude": 41.89636,
     "Longitude": 12.47641,
     "GEO PRECISION": "address"
@@ -25368,8 +25133,8 @@
     "COMPANY NAME": "Ulule",
     "WEBSITE": "https://it.ulule.com/",
     "SHORT DESCRIPTION": "Ulule is a European reward-based crowdfunding platform that helps creative and sustainable projects raise funds from supporters.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
+    "MAIN TYPE": "EQUITY CROWDFUNDING PLATFORMS",
+    "MAIN TYPE (EXPORT)": "EQUITY CROWDFUNDING PLATFORMS",
     "ADDRESS": null,
     "ADDRESS CHECK": null,
     "REGION": null,
@@ -25390,8 +25155,8 @@
     "SHORT DESCRIPTION": "Umbria Business Group is an association and network of professionals, companies and students in Umbria that spreads entrepreneurial and managerial knowledge through events, a blog on the regional economy and projects such as the gr.o.u.n.d. Innovation camp for sustainability.",
     "MAIN TYPE": "CATEGORY ASSOCIATIONS",
     "MAIN TYPE (EXPORT)": "CATEGORY ASSOCIATIONS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "PERUGIA, UMBRIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
     "REGION": "Umbria",
     "PROVINCE": null,
     "CITY": "Perugia",
@@ -25835,32 +25600,12 @@
      "Venture Capital & Early-Stage Investing"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "VC FUNDS"
+    ],
     "Latitude": 45.43741,
     "Longitude": 10.98089,
     "GEO PRECISION": "address"
-   }
-  },
-  {
-   "id": "irf_7e464f9780e70f",
-   "fields": {
-    "COMPANY NAME": "Vaconcierge",
-    "WEBSITE": "https://vaconcierge.vercel.app/",
-    "SHORT DESCRIPTION": "Vaconcierge provides 24/7 white-label virtual concierge and executive assistance services for hotels and airbnb guests, with a commission-based model for hospitality businesses and access to vip services worldwide.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
-    "ADDRESS": "NIGERIA",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": null,
-    "INDUSTRY": [
-     "Consumer",
-     "Lifestyle",
-     "Retail & Hospitality"
-    ],
-    "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
    }
   },
   {
@@ -26073,7 +25818,9 @@
      "Events & Publishing"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "BUSINESS ANGEL NETWORKS"
+    ],
     "Latitude": 45.46618,
     "Longitude": 9.20211,
     "GEO PRECISION": "address"
@@ -26299,11 +26046,12 @@
     "COMPANY NAME": "Viva Technology",
     "WEBSITE": "https://vivatechnology.com/",
     "SHORT DESCRIPTION": "Vivatech is a large annual Technology and startup event held at Paris expo porte de versailles, gathering around 200,000 attendees from 165 countries, 4,500 exhibitors and over 15,000 startups, investors and business leaders to celebrate innovation.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
     "ADDRESS": "PARIS EXPO PORTE DE VERSAILLES, 1 PLACE DE LA PORTE DE VERSAILLES, 75015 PARIS, FRANCE",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "France",
     "PROVINCE": null,
     "CITY": "Paris",
     "INDUSTRY": [
@@ -26311,9 +26059,7 @@
      "Conferences & Competitions"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [
-     "EVENTS / PRIZES AND AWARDS"
-    ]
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -26358,7 +26104,9 @@
      "Startup Incubation & Acceleration"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "COWORKING SPACES"
+    ],
     "Latitude": 44.71321,
     "Longitude": 11.3066,
     "GEO PRECISION": "city"
@@ -26653,11 +26401,12 @@
     "COMPANY NAME": "Wise",
     "WEBSITE": "https://wise.com",
     "SHORT DESCRIPTION": "Wise is a London-based fintech company offering an international multi-currency account and debit card to send, spend, receive and convert money across 150+ countries and 40 currencies, with services for individuals and businesses and the Wise platform for banks.",
-    "MAIN TYPE": "ABROAD",
-    "MAIN TYPE (EXPORT)": "ABROAD",
+    "MAIN TYPE": "STARTUP BANKS",
+    "MAIN TYPE (EXPORT)": "STARTUP BANKS",
     "ADDRESS": "LONDON, UNITED KINGDOM",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
+    "COUNTRY": "United Kingdom",
     "PROVINCE": null,
     "CITY": "London",
     "INDUSTRY": [
@@ -26976,7 +26725,9 @@
      "Venture Capital & Early-Stage Investing"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "COWORKING SPACES"
+    ],
     "Latitude": 41.9014,
     "Longitude": 12.50353,
     "GEO PRECISION": "address"

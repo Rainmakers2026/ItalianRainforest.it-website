@@ -145,7 +145,7 @@ const records = shaped.records;
 const report = { ...shaped.report, logoMissing: [], logoNoFlag: [], sharedLogos: [], unmatchedLogos: [] };
 
 // Step 6, final gate: only these keys may be written to the public snapshot.
-const PUBLIC_FIELDS = new Set(['COMPANY NAME', 'WEBSITE', 'SHORT DESCRIPTION', 'MAIN TYPE', 'MAIN TYPE (EXPORT)', 'ADDRESS', 'ADDRESS CHECK', 'REGION', 'PROVINCE', 'CITY', 'INDUSTRY', 'STATUS', 'SECONDARY TYPE', 'LOGO', 'Latitude', 'Longitude', 'GEO PRECISION']);
+const PUBLIC_FIELDS = new Set(['COMPANY NAME', 'WEBSITE', 'SHORT DESCRIPTION', 'MAIN TYPE', 'MAIN TYPE (EXPORT)', 'ADDRESS', 'ADDRESS CHECK', 'REGION', 'COUNTRY', 'PROVINCE', 'CITY', 'INDUSTRY', 'STATUS', 'SECONDARY TYPE', 'LOGO', 'Latitude', 'Longitude', 'GEO PRECISION']);
 
 // ---------- logos ----------
 const manifestPath = path.join(root, 'data/snapshot/logos.json');

@@ -4,6 +4,7 @@ import { Footer } from '@/components/Footer';
 import { Logo } from '@/components/Logo';
 import { isLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n';
+import { robotsFor } from '@/lib/indexing';
 import { alternates } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 
@@ -55,7 +56,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/privacy'
     title: getDictionary(locale).meta.privacyTitle,
     alternates: alternates(locale, '/privacy'),
     // Draft: not indexed until the final text is published.
-    robots: { index: false, follow: true },
+    robots: robotsFor({ index: false, follow: true }),
   };
 }
 

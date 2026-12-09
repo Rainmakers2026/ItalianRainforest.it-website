@@ -23,6 +23,10 @@ blocking error for deploy.**
   EQUITY CROWDFUNDING PLATFORMS, FAMILY OFFICES / HOLDINGS, STARTUP BANKS), environmental (INSTITUTIONS,
   MEDIA, CATEGORY ASSOCIATIONS, SCIENCE & TECHNOLOGY PARKS, COWORKING SPACES), plus TO VERIFY
   and ABROAD outside the families. STARTUPS belongs to the owner's taxonomy but is never public.
+- **ABROAD and TO VERIFY are not public** (owner request 2026-12-09): players whose MAIN TYPE maps to
+  ABROAD or TO VERIFY (also an unmapped value) are dropped in `normalizeRecord()` (`NOT_PUBLIC_CATEGORIES`):
+  never on map, database, ring charts, KPIs, infographic or files. Abroad players carry their country in REGION
+  (shaper → `COUNTRY`); the region filter offers ABROAD as its last option (`playerRegion`).
 - **Startup exclusion: MAIN TYPE exactly `STARTUP` or `STARTUPS`** (normalised). **STATUS** of the
   master is Italian: `INATTIVO` (like INACTIVE / NON ATTIVO) is never public, `ATTIVO` = active.
 
@@ -214,6 +218,43 @@ Before every push, all of these pass (fix the cause, never weaken a test):
   before the form goes to Production. Legal text by counsel only: never written or published by Claude.
 - Fix only unambiguous typos in the source data; no editorial markers on the site.
 
+## Permanent Preview URL and end-of-task report (owner instruction 2026-12-08, full text: `docs/preview-url.md`)
+
+- **Permanent URL** (public, shared with the team, active since 2026-12-08):
+  `https://italianrainforest-preview.vercel.app/it` (and `/en`).
+  - It is a Vercel project domain tied to the Git branch `preview/italianrainforest`, so it follows every Preview deployment of that branch
+    (verified automatically on `503ba24` and `93d8b63`; binding unchanged after the repository reconnection of 2026-12-08).
+- **Vercel configuration** (owner, 2026-12-08; read-only check in `docs/preview-url.md`): GitHub repository reconnected,
+  Production branch `main`, Ignored Build Step "Only build pre-production" (Production builds skipped), Production domains
+  unchanged, no Deployment Protection. Git deployments are still **disabled** (`createDeployments = disabled`): a push
+  deploys nothing; every Preview is a CLI deploy from `preview/italianrainforest`, with authorisation.
+- **The branch alias stays and is never removed:**
+  `https://italian-rainforest-it-website-git-preview-it-8179d9-rainmakers3.vercel.app`.
+  - It is used by the Supabase cron (`09_reconcile_cron.sql`), the Brevo templates and the Preview links (`VERCEL_BRANCH_URL`).
+- **The permanent URL always shows the latest authorised Preview deployment of `preview/italianrainforest`.**
+  - Never Production; no purchase, no paid plan.
+  - The Preview is never indexed (`src/lib/indexing.ts`, implemented locally 2026-12-08, not yet deployed):
+    - every Vercel deployment that is not Production gets `noindex, nofollow` (meta + `X-Robots-Tag`);
+    - any host other than `www.italianrainforest.org` gets `X-Robots-Tag: noindex, nofollow`, Production's
+      `*.vercel.app` URLs included;
+    - `robots.txt` keeps `Allow: /` (crawlers must read the noindex), with no sitemap outside Production;
+    - Production on the canonical host is unchanged. Guarded by `tests/indexing.test.ts`.
+  - Vercel protections are never switched off wholesale.
+- **Never declare a deployment done** until all of these are true:
+  - Vercel returns `READY`;
+  - the permanent URL points to the new deployment (`/v4/aliases/<url>` → its `dpl_…`);
+  - the URL answers 200 on `/it` and `/en`.
+- **If the alias did not move**, run `vercel alias set <deployment> italianrainforest-preview.vercel.app`.
+- **Every task report ends with:**
+  1. summary of the changes;
+  2. test results;
+  3. state: local only, or deployed;
+  4. commit actually deployed;
+  5. Vercel deployment state;
+  6. the permanent Preview URL, clickable and verified.
+- If the changes are local only, say clearly that the URL shows the last deployed version, not the new changes.
+- **The last line of every report is always:** `**PREVIEW ITALIAN RAINFOREST: <verified permanent URL>**`
+
 ## RAINFOREST RADAR newsletter (P0, full text: `docs/newsletter.md`)
 
 - Supabase `newsletter_subscribers` (+ append-only `newsletter_consent_events`) is the single
@@ -240,6 +281,15 @@ Before every push, all of these pass (fix the cause, never weaken a test):
   Assignee never sent); EVENT rows are SKIPPED; key `<table>:<id>`; REVIEW STATUS / STATUS /
   INTERNAL NOTES are never written. Shared Supabase: a partner request submitted on the Preview that
   may not leave at submission is SKIPPED for good (never picked up later by any environment).
+  **Environment separation** (`docs/environment-separation.md`):
+  - `environment` on partner_requests (migration 14) and on download / embed / update / signup welcome / newsletter
+    (migration 15), set by the server only; both prepared, NOT yet run: run 14 then 15, then deploy the code at once;
+  - every claim / sync / retry / reconciliation / notification / newsletter query is scoped to the current environment;
+    newsletter and SIGNUP welcome unique per (environment, email); one lease per environment (`irf-reconcile-<env>`);
+  - NULL rows (uncertain origin, the 21 pre-launch rows) are never processed; classified only by hand by the owner;
+  - external targets (`src/lib/integrations/targets.ts`): never Brevo list 6 (GOCCE); outside Production never the
+    production lists 7 / 14 nor the 3 production CRM tables, and no shared Brevo contact attributes (Preview test
+    lists / tables needed).
 - **Brevo POSTs are at-most-once**: retried in-request only on 429; no answer / 5xx on the
   welcome = possibly sent → never resent automatically.
 - CRM base = base IRF `appvqTL4nbC6uzOQ6` (owner decision 2026-12-04; `appUNDlLcUVMhC31V` is obsolete);
@@ -268,6 +318,30 @@ Before every push, all of these pass (fix the cause, never weaken a test):
   click (no cookie, IP, analytics; `onShortLinkHit` is an empty extension point — counting needs authorisation).
 - Editions: `/r/<AAMM>` (+ `-it` / `-en`, `-<channel>` with UTM). A link is usable only after `verify` on
   `https://www.italianrainforest.org`; then it is distributed and locked (change: explicit authorisation, `history`).
+
+## Google Docs live copy sync (full text: `docs/google-docs-copy-sync.md`, skill `/irf-copy-sync`)
+
+- Master document (read-only, never edited by the sync): `1JOAoSyRDMNs5PNb-fVXLRoBWyaz3GTnn`, "Italian Rainforest - Master
+  Copy Live" (`MASTER_DOC_ID`, registered 2026-12-08 after `verify` ok: 16 macro-sections, 187 rows, 374 cells, 100 % =
+  site). The previous free-form version is archived outside the repo (`C:/Users/charl/ItalianRainforest-data/copy-sync/`).
+  Restricted sharing, never public; no email addresses of accounts in public files. Replacing the document needs the
+  owner's explicit written authorisation.
+- Keyed tables `ID | Italiano | English` (ID = dictionary key path); accepted text only (no suggestions, comments,
+  notes); writes only allowlisted keys of `src/lib/i18n/dictionaries/{it,en}.ts` at their key path + its state in
+  `content/copy-sync/`. Never forms, consents, privacy, newsletter flows, explorer labels, counters, figures, taxonomy,
+  data, CRM. Held: single-language changes (no invented translation), new digits / changed `{placeholders}`,
+  conflicts, empty / shrunk / removed rows, markup, notes. Public repo: audit / template outputs outside the repo;
+  snapshot, history, PR and issue texts never carry unpublished document text.
+- Cloud workflow `.github/workflows/copy-sync.yml` (`*/15`, one PR on `copy-sync/pending`, never merge / Production)
+  stays INACTIVE until the owner approves (`IRF_COPY_SYNC_ENABLED`). Auth: the "Italian Rainforest Copy Sync" service
+  account, Viewer of the master only, through Workload Identity Federation (preferred, no key; vars
+  `IRF_GCP_WORKLOAD_IDENTITY_PROVIDER`, `IRF_COPY_SYNC_SERVICE_ACCOUNT`) or the fallback secret
+  `IRF_COPY_SYNC_GOOGLE_SA_KEY`. Never the local OAuth token, never Rainmakers' service account. CI logs carry IDs
+  only. The PR diff shows accepted copy before approval: owner's choice A (accepted).
+- Permanent Preview: see "Permanent Preview URL and end-of-task report" above. Flow: PR → merge into `preview/italianrainforest` →
+  Preview deploy → Production separately, with approval. A Preview merge never triggers Production.
+- Tests: `tests/copy-sync.test.ts`. On Windows run vitest from PowerShell (a Git Bash cwd with an upper-case `C:`
+  loads vitest twice: "Cannot read properties of undefined (reading 'config')").
 
 ## CRM integrations, outbound gate and internal notifications (P0, full text: `ITALIAN_RAINFOREST_CRM_INTEGRATIONS_AND_AUTOMATIONS.md`)
 

@@ -49,6 +49,8 @@ export type ShapeReport = {
   junkDescription: string[];
   addressMismatch: string[];
   noRegion: string[];
+  /** Abroad players: REGION holds a country ("name: Country"). */
+  abroad: string[];
   retyped: string[];
 };
 

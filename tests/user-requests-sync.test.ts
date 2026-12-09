@@ -308,8 +308,8 @@ describe('reconciliation lock (supabase/sql/12): one run at a time', () => {
     delete process.env.AIRTABLE_USER_REQUESTS_TABLE_ID; // the submission stays PENDING
     await post(signup, '/api/signup', reg());
     process.env.AIRTABLE_USER_REQUESTS_TABLE_ID = UR;
-    // Another run holds the lease.
-    db.tables.integration_locks.push({ name: 'irf-reconcile', locked_until: new Date(Date.now() + 60_000).toISOString(), holder: 'other', updated_at: new Date().toISOString() });
+    // Another run of THIS environment holds its lease (15: one lease per environment).
+    db.tables.integration_locks.push({ name: 'irf-reconcile-development', locked_until: new Date(Date.now() + 60_000).toISOString(), holder: 'other', updated_at: new Date().toISOString() });
     const busy = await (await reconcile.GET(reconcileReq())).json();
     expect(busy).toMatchObject({ ok: true, skipped: 'another run in progress' });
     expect(records()).toHaveLength(0);

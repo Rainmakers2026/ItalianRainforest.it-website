@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
 import { REGIONS } from '@/lib/geo/territories';
-import { CATEGORY_BY_KEY, CATEGORY_FAMILIES, STATUSES, type CategoryKey } from '@/lib/data/taxonomy';
+import { CATEGORY_BY_KEY, CATEGORY_FAMILIES, type CategoryKey } from '@/lib/data/taxonomy';
 import type { PublicPlayer } from '@/lib/data/schema';
-import { activeFilterCount, facetCounts, searchSuggestions, type Filters } from '@/lib/filters';
+import { ABROAD_REGION, activeFilterCount, facetCounts, searchSuggestions } from '@/lib/filters';
 import { formatNumber } from '@/lib/i18n/config';
 import { fmt } from '@/lib/i18n';
 import { Dialog } from '../ui/Dialog';
@@ -250,14 +250,12 @@ function Select({
 }
 
 function useFilterOptions() {
-  const { players, filters, locale, t } = useExplorer();
+  const { players, filters, locale } = useExplorer();
   return useMemo(() => {
     const n = (v: number | undefined) => formatNumber(v ?? 0, locale);
     const categoryCounts = facetCounts(players, filters, 'categories');
     const regionCounts = facetCounts(players, filters, 'region');
     const cityCounts = facetCounts(players, filters, 'city');
-    const industryCounts = facetCounts(players, filters, 'industry');
-    const statusCounts = facetCounts(players, filters, 'status');
     const byCount = (m: Map<string, number>) =>
       [...m.entries()].sort((a, b) => a[0].localeCompare(b[0], locale)).map(([v, c]) => ({ value: v, label: `${v} (${n(c)})` }));
     // Player types in the order of the four enablers, then TO VERIFY / ABROAD.
@@ -268,12 +266,12 @@ function useFilterOptions() {
     const regions = REGIONS.filter((r) => regionCounts.get(r.slug) || filters.region === r.slug)
       .map((r) => ({ value: r.slug, label: `${r[locale]} (${n(regionCounts.get(r.slug))})` }))
       .sort((a, b) => a.label.localeCompare(b.label, locale));
-    const status = STATUSES.filter((s) => statusCounts.get(s) || filters.status === s).map((s) => ({
-      value: s,
-      label: `${t.explorer.statusLabels[s]} (${n(statusCounts.get(s))})`,
-    }));
-    return { categories, regions, cities: byCount(cityCounts), industries: byCount(industryCounts), status };
-  }, [players, filters, locale, t]);
+    // ABROAD always last (owner request 2026-12-09).
+    if (regionCounts.get(ABROAD_REGION) || filters.region === ABROAD_REGION)
+      regions.push({ value: ABROAD_REGION, label: `ABROAD (${n(regionCounts.get(ABROAD_REGION))})` });
+    // INDUSTRY and STATUS are no longer filters (owner request 2026-12-09): shown in the player profile.
+    return { categories, regions, cities: byCount(cityCounts) };
+  }, [players, filters, locale]);
 }
 
 function FilterFields({ source, stacked }: { source: Source; stacked: boolean }) {
@@ -305,22 +303,6 @@ function FilterFields({ source, stacked }: { source: Source; stacked: boolean })
         onChange={(v) => setFilters({ city: v }, source)}
         options={o.cities}
         placeholder={t.explorer.allCities}
-      />
-      <Select
-        className={cls}
-        label={t.explorer.industry}
-        value={filters.industry}
-        onChange={(v) => setFilters({ industry: v }, source)}
-        options={o.industries}
-        placeholder={t.explorer.allIndustries}
-      />
-      <Select
-        className={stacked ? 'w-full' : 'w-[10rem]'}
-        label={t.explorer.status}
-        value={filters.status === 'all' ? null : filters.status}
-        onChange={(v) => setFilters({ status: (v as Filters['status']) ?? 'all' }, source)}
-        options={o.status}
-        placeholder={t.explorer.statusAll}
       />
     </>
   );

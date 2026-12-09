@@ -9,6 +9,7 @@ import {
 } from '../newsletter/airtable';
 import { outboundAllowed } from '../integrations/guard';
 import { airtableUserRequestsConfig } from '../newsletter/config';
+import { deploymentEnvironment } from './environment';
 import { getSupabase } from './server';
 
 /**
@@ -29,25 +30,39 @@ import { getSupabase } from './server';
 
 const COLUMNS: Record<UserRequestTable, string> = {
   download_registrations:
-    'id, created_at, email, first_name, last_name, page_section, cta, request_type, download_scope, privacy_consent, newsletter_consent, entry_type, airtable_sync_status, airtable_sync_attempts',
+    'id, created_at, email, first_name, last_name, page_section, cta, request_type, download_scope, privacy_consent, newsletter_consent, entry_type, environment, airtable_sync_status, airtable_sync_attempts',
   sharing_is_caring_registrations:
-    'id, created_at, email, first_name, last_name, embed_kind, privacy_consent, newsletter_consent, entry_type, airtable_sync_status, airtable_sync_attempts',
+    'id, created_at, email, first_name, last_name, embed_kind, privacy_consent, newsletter_consent, entry_type, environment, airtable_sync_status, airtable_sync_attempts',
   database_update_requests:
-    'id, created_at, email, first_name, last_name, change_type, organization_name, website, details, privacy_consent, newsletter_consent, airtable_sync_status, airtable_sync_attempts',
+    'id, created_at, email, first_name, last_name, change_type, organization_name, website, details, privacy_consent, newsletter_consent, environment, airtable_sync_status, airtable_sync_attempts',
   partner_requests:
-    'id, created_at, email, first_name, last_name, phone, organization_name, website, role, message, locale, privacy_consent, airtable_sync_status, airtable_sync_attempts',
+    'id, created_at, email, first_name, last_name, phone, organization_name, website, role, message, locale, privacy_consent, environment, airtable_sync_status, airtable_sync_attempts',
 };
 /** Tables with one row per request (no REGISTRATION / EVENT distinction). */
 const EVERY_ROW: readonly UserRequestTable[] = ['database_update_requests', 'partner_requests'];
 export const USER_REQUEST_TABLES = Object.keys(COLUMNS) as UserRequestTable[];
+/**
+ * Every table records the environment that stored the row (supabase/sql/14 and 15): every read and write is
+ * restricted to the CURRENT environment — Preview and Production (shared Supabase) never sync each other's
+ * rows, and rows of uncertain origin (environment NULL, before 14 / 15) are never processed.
+ */
+type Eq<Q> = { eq(column: string, value: string | number): Q };
+function scoped<Q>(_table: UserRequestTable, q: Q): Q {
+  return (q as unknown as Eq<Q>).eq('environment', deploymentEnvironment());
+}
 
-type Row = UserRequestRow & { entry_type?: 'REGISTRATION' | 'EVENT'; airtable_sync_status: string; airtable_sync_attempts: number | null };
+type Row = UserRequestRow & {
+  entry_type?: 'REGISTRATION' | 'EVENT';
+  environment?: string | null;
+  airtable_sync_status: string;
+  airtable_sync_attempts: number | null;
+};
 type Outcome = 'synced' | 'skipped' | 'error' | 'not_configured' | 'held';
 
 const backoff = (attempts: number) => new Date(Date.now() + Math.min(5 * 4 ** Math.max(0, attempts - 1), 1440) * 60_000).toISOString();
 
 async function mark(table: UserRequestTable, id: string | number, values: Record<string, unknown>) {
-  const { error } = await getSupabase().from(table).update(values).eq('id', id);
+  const { error } = await scoped(table, getSupabase().from(table).update(values).eq('id', id));
   if (error) throw new Error(`Supabase ${table} failed (${error.code || 'network'})`);
 }
 
@@ -62,6 +77,8 @@ export async function syncUserRequestRow(table: UserRequestTable, row: Row): Pro
   }
   if (!cfg) return 'not_configured'; // stays PENDING: synced once the configuration exists
   if (row.airtable_sync_status === 'SKIPPED' || row.airtable_sync_status === 'SYNCED') return 'skipped';
+  // Another environment's row (or of uncertain origin): never touched from here.
+  if (row.environment !== deploymentEnvironment()) return 'held';
   if (!EVERY_ROW.includes(table) && row.entry_type !== 'REGISTRATION') {
     await mark(table, row.id, { airtable_sync_status: 'SKIPPED' });
     return 'skipped';
@@ -97,7 +114,7 @@ export async function syncUserRequestRow(table: UserRequestTable, row: Row): Pro
 export async function syncUserRequestByRequestId(table: UserRequestTable, requestId: string): Promise<Outcome> {
   if (!airtableUserRequestsConfigSafe()) return 'not_configured';
   try {
-    const { data, error } = await getSupabase().from(table).select(COLUMNS[table]).eq('request_id', requestId).limit(1);
+    const { data, error } = await scoped(table, getSupabase().from(table).select(COLUMNS[table]).eq('request_id', requestId)).limit(1);
     if (error) throw new Error(`Supabase ${table} failed (${error.code || 'network'})`);
     const row = (data as unknown as Row[] | null)?.[0];
     return row ? await syncUserRequestRow(table, row) : 'skipped';
@@ -126,6 +143,7 @@ export async function syncPartnerRequestAfterSubmission(requestId: string): Prom
         airtable_sync_error: `preview submission: ${out === 'held' ? 'not allowed' : 'not configured'}`,
       })
       .eq('request_id', requestId)
+      .eq('environment', deploymentEnvironment())
       .eq('airtable_sync_status', 'PENDING');
     if (error) throw new Error(`Supabase partner_requests failed (${error.code || 'network'})`);
     return 'skipped';
@@ -151,10 +169,10 @@ export async function reconcileUserRequests(limit = 25): Promise<UserRequestsRep
   if (!airtableUserRequestsConfigSafe()) return r;
   const now = new Date().toISOString();
   for (const table of USER_REQUEST_TABLES) {
-    let q = getSupabase()
-      .from(table)
-      .select(`${COLUMNS[table]}, airtable_next_attempt_at`)
-      .in('airtable_sync_status', ['PENDING', 'ERROR']);
+    let q = scoped(
+      table,
+      getSupabase().from(table).select(`${COLUMNS[table]}, airtable_next_attempt_at`).in('airtable_sync_status', ['PENDING', 'ERROR']),
+    );
     if (!EVERY_ROW.includes(table)) q = q.eq('entry_type', 'REGISTRATION');
     const { data, error } = await q.order('created_at', { ascending: true }).limit(limit);
     if (error) {

@@ -1,0 +1,150 @@
+# Italian Rainforest — Google Docs live copy sync (docs/google-docs-copy-sync.md).
+# Every 15 minutes: has the master document changed (Drive metadata, one cheap call)? → read it with the read-only
+# service account → compare with the approved snapshot → write ONLY allowlisted copy keys of the two dictionaries →
+# checks → ONE dedicated pull request (reused while open, never force-pushed) (+ Vercel Preview if configured).
+# Nothing is merged, deployed to Production or published automatically. No change → no commit, no PR, no deploy.
+#
+# INACTIVE until the owner approves the activation:
+#   - repository variable IRF_COPY_SYNC_ENABLED = true (without it the job is skipped);
+#   - Google login of the IRF service account (Viewer of the IRF master document only, no IAM role):
+#       preferred, no key anywhere: Workload Identity Federation — variables IRF_GCP_WORKLOAD_IDENTITY_PROVIDER
+#       (projects/<number>/locations/global/workloadIdentityPools/<pool>/providers/<provider>, limited to this
+#       repository) and IRF_COPY_SYNC_SERVICE_ACCOUNT (service account email); not secrets;
+#       fallback only: repository secret IRF_COPY_SYNC_GOOGLE_SA_KEY (JSON key);
+#   - scheduled workflows run from the default branch: active only once this file is on main.
+# Optional: secret IRF_COPY_SYNC_VERCEL_TOKEN + variables VERCEL_ORG_ID / VERCEL_PROJECT_ID → Preview deploy (never Production).
+# Independent of the monthly Airtable data sync (other concurrency group, other files) and of the Supabase / Brevo /
+# Airtable CRM / Radar schedulers (this job never calls them).
+name: Copy sync (Google Docs → sito)
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write # Workload Identity Federation (GitHub OIDC token → Google), nothing else
+
+concurrency:
+  group: irf-copy-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: vars.IRF_COPY_SYNC_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: ${{ vars.IRF_COPY_SYNC_BASE_BRANCH || 'preview/italianrainforest' }}
+      BRANCH: copy-sync/pending
+      IRF_COPY_SYNC_GOOGLE_SA_KEY: ${{ secrets.IRF_COPY_SYNC_GOOGLE_SA_KEY }}
+      HAS_VERCEL: ${{ secrets.IRF_COPY_SYNC_VERCEL_TOKEN != '' }}
+      GH_TOKEN: ${{ github.token }}
+      # outbound integrations stay closed in every step of this job
+      INTEGRATIONS_DISABLED: all
+      INTERNAL_NOTIFICATIONS_DISABLED: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Working branch (open PR reused, never force-push)
+        run: |
+          git config user.name "irf-copy-sync"
+          git config user.email "irf-copy-sync@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+            git merge --no-edit "origin/$BASE"   # a conflict stops the job: nothing is written
+          else
+            git checkout -B "$BRANCH" "origin/$BASE"
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '25'
+
+      - name: Google login without a key (Workload Identity Federation)
+        id: gauth
+        if: vars.IRF_GCP_WORKLOAD_IDENTITY_PROVIDER != ''
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.IRF_GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.IRF_COPY_SYNC_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/drive.readonly,https://www.googleapis.com/auth/documents.readonly
+          access_token_lifetime: 900s
+          create_credentials_file: false # no credentials file in the workspace
+
+      - name: Pass the short-lived token to the next steps (masked)
+        if: steps.gauth.outcome == 'success'
+        run: echo "IRF_COPY_SYNC_GOOGLE_ACCESS_TOKEN=${{ steps.gauth.outputs.access_token }}" >> "$GITHUB_ENV"
+
+      - name: Has the document changed?
+        id: check
+        run: node --import ./scripts/register-ts.mjs scripts/copy-sync/sync.ts check-remote
+
+      - name: Apply the approvable changes
+        id: apply
+        if: steps.check.outputs.changed == 'true'
+        run: node --import ./scripts/register-ts.mjs scripts/copy-sync/sync.ts apply --remote --pr-body "$RUNNER_TEMP/pr.md" --issues-out "$RUNNER_TEMP/issues.md"
+
+      - name: Only allowlisted files changed
+        if: steps.apply.outputs.applied != '' && steps.apply.outputs.applied != '0'
+        run: |
+          bad=$(git status --porcelain | awk '{print $2}' | grep -Ev '^(src/lib/i18n/dictionaries/(it|en)\.ts|content/copy-sync/(snapshot\.json|history\.jsonl))$' || true)
+          if [ -n "$bad" ]; then echo "File non autorizzati modificati:"; echo "$bad"; exit 1; fi
+
+      - name: Checks
+        id: tests
+        if: steps.apply.outputs.applied != '' && steps.apply.outputs.applied != '0'
+        env:
+          # the checks never see a Google credential (tests use mocks only)
+          IRF_COPY_SYNC_GOOGLE_ACCESS_TOKEN: ''
+          IRF_COPY_SYNC_GOOGLE_SA_KEY: ''
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test
+
+      - name: Commit and pull request
+        id: pr
+        if: steps.tests.outcome == 'success'
+        run: |
+          git add src/lib/i18n/dictionaries/it.ts src/lib/i18n/dictionaries/en.ts content/copy-sync
+          git commit -m "Copy: aggiornamento dal documento master (${{ steps.apply.outputs.sync_id }})"
+          git push origin "$BRANCH"
+          {
+            cat "$RUNNER_TEMP/pr.md"
+            echo
+            echo "Test: lint, typecheck e test superati (run ${{ github.run_id }})."
+          } > "$RUNNER_TEMP/body.md"
+          if [ "$(gh pr view "$BRANCH" --json state -q .state 2>/dev/null)" = "OPEN" ]; then
+            gh pr comment "$BRANCH" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base "$BASE" --head "$BRANCH" --title "Copy: aggiornamento dal documento master" --body-file "$RUNNER_TEMP/body.md"
+          fi
+
+      - name: Held changes → one issue (updated only when the document state changes)
+        if: steps.apply.outputs.held != '' && steps.apply.outputs.held != '0'
+        run: |
+          hash="${{ steps.apply.outputs.doc_hash }}"
+          num=$(gh issue list --state open --search "in:title \"Copy sync: modifiche in attesa\"" --json number -q '.[0].number')
+          if [ -z "$num" ]; then
+            gh issue create --title "Copy sync: modifiche in attesa" --body-file "$RUNNER_TEMP/issues.md"
+          elif ! gh issue view "$num" --json body -q .body | grep -q "$hash"; then
+            gh issue edit "$num" --body-file "$RUNNER_TEMP/issues.md"
+          fi
+
+      - name: Vercel Preview (only if configured, never Production)
+        if: steps.pr.outcome == 'success' && env.HAS_VERCEL == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.IRF_COPY_SYNC_VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+        run: |
+          url=$(npx -y vercel@63.1.2 deploy --yes --target preview --token "$VERCEL_TOKEN" | tail -1)
+          gh pr comment "$BRANCH" --body "Preview: $url (prima/dopo: confrontare con https://italianrainforest-preview.vercel.app/it)"

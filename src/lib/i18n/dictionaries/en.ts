@@ -31,6 +31,7 @@ const en: Dictionary = {
     infographic: 'Infographic',
     faq: 'FAQ',
     newsletter: 'Newsletter',
+    update: 'Update the database',
     cta: 'See the map',
     ctaShort: 'Map',
   },

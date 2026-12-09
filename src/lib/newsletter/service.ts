@@ -1,6 +1,7 @@
 import 'server-only';
 import { randomUUID } from 'node:crypto';
 import { getDictionary } from '../i18n';
+import { deploymentEnvironment } from '../supabase/environment';
 import { getSupabase } from '../supabase/server';
 import {
   AirtableError,
@@ -29,6 +30,13 @@ import { signConfirmToken, signUnsubscribeToken, verifyConfirmToken, verifyUnsub
  * Rules: only a verified confirmation makes SUBSCRIBED; nothing reactivates an UNSUBSCRIBED
  * or BLOCKED contact without a new explicit consent AND a new double opt-in; the original
  * consent is never overwritten (every consent is a new history row). Logs carry codes only.
+ *
+ * Environment (supabase/sql/15): one row per (environment, email). Every read and write below is restricted
+ * to the CURRENT environment — a Preview subscription, confirmation, unsubscription, webhook or
+ * reconciliation never reads or changes the Production consent of the same address (and the reverse). A
+ * signed link of another environment's row resolves to nothing ("invalid"). Rows of uncertain origin
+ * (environment NULL, before 15) are never processed. Brevo / Airtable targets of the Preview: see
+ * src/lib/integrations/targets.ts.
  */
 
 export const T_SUBS = 'newsletter_subscribers';
@@ -74,12 +82,12 @@ const describe = (err: unknown) => (err instanceof Error ? err.message : 'unexpe
 const log = (scope: string, err: unknown) => console.error(`[newsletter:${scope}]`, describe(err));
 
 async function load(id: string): Promise<Sub | null> {
-  const { data, error } = await sb().from(T_SUBS).select('*').eq('id', id).limit(1);
+  const { data, error } = await sb().from(T_SUBS).select('*').eq('id', id).eq('environment', deploymentEnvironment()).limit(1);
   if (error) throw new DbError(T_SUBS, error.code);
   return (data?.[0] as Sub | undefined) ?? null;
 }
 async function findByEmail(email: string): Promise<Sub | null> {
-  const { data, error } = await sb().from(T_SUBS).select('*').eq('email', email).limit(1);
+  const { data, error } = await sb().from(T_SUBS).select('*').eq('email', email).eq('environment', deploymentEnvironment()).limit(1);
   if (error) throw new DbError(T_SUBS, error.code);
   return (data?.[0] as Sub | undefined) ?? null;
 }
@@ -87,7 +95,8 @@ async function patch(id: string, values: Record<string, unknown>, guard: Record<
   let q = sb()
     .from(T_SUBS)
     .update({ ...values, updated_at: now() })
-    .eq('id', id);
+    .eq('id', id)
+    .eq('environment', deploymentEnvironment());
   for (const [k, v] of Object.entries(guard)) q = v === null ? q.is(k, null) : q.eq(k, v);
   const { data, error } = await q.select('id');
   if (error) throw new DbError(T_SUBS, error.code);
@@ -199,6 +208,8 @@ export async function subscribe(
         status_changed_at: at,
         ...origin,
         utm,
+        // Decided by the server only (VERCEL_ENV), never by the form.
+        environment: deploymentEnvironment(),
       });
     if (error && error.code !== '23505') throw new DbError(T_SUBS, error.code);
     sub = await findByEmail(email);
@@ -743,7 +754,7 @@ export type ReconcileReport = Record<
 >;
 
 async function queue(build: (q: any) => any, limit: number): Promise<Sub[]> {
-  const { data, error } = await build(sb().from(T_SUBS).select('*')).limit(limit);
+  const { data, error } = await build(sb().from(T_SUBS).select('*').eq('environment', deploymentEnvironment())).limit(limit);
   if (error) throw new DbError(T_SUBS, error.code);
   return (data as Sub[]) ?? [];
 }

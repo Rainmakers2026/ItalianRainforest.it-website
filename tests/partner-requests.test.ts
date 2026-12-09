@@ -678,6 +678,151 @@ describe('protections: kill switches, Preview, QA records, rollback', () => {
   });
 });
 
+describe('environment separation on the shared Supabase (supabase/sql/14)', () => {
+  /** A stored request of `environment` (NULL = before 14, uncertain origin) in the given states. */
+  const seed = async (environment: string | null, states: Record<string, unknown>[], email = INBOX) => {
+    process.env.INTEGRATIONS_DISABLED = 'all';
+    process.env.INTERNAL_NOTIFICATIONS_DISABLED = 'true';
+    await post(it_());
+    const template = { ...rows()[0]! };
+    db.reset();
+    for (const k of EXTRA) delete process.env[k];
+    Object.assign(process.env, ENV);
+    states.forEach((st, i) =>
+      rows().push({
+        ...template,
+        id: 900 + i,
+        request_id: id(),
+        email,
+        environment,
+        airtable_sync_status: 'PENDING',
+        airtable_sync_attempts: 0,
+        airtable_next_attempt_at: null,
+        notification_status: 'PENDING',
+        notification_attempts: 0,
+        notification_next_attempt_at: null,
+        notification_error: null,
+        ...st,
+      }),
+    );
+  };
+  const OPEN_STATES = [
+    { airtable_sync_status: 'PENDING', notification_status: 'PENDING' },
+    { airtable_sync_status: 'ERROR', airtable_sync_attempts: 1, notification_status: 'RETRY', notification_attempts: 1 },
+    { notification_status: 'CLAIMED', notification_attempts: 1, notification_claimed_at: new Date(Date.now() - 3_600_000).toISOString() },
+    { notification_status: 'AMBIGUOUS', notification_attempts: 1 },
+  ];
+  const snapshot = () => JSON.stringify(rows());
+  const runAs = async (environment: 'production' | 'preview' | undefined, allowlist?: string) => {
+    if (environment) process.env.VERCEL_ENV = environment;
+    else delete process.env.VERCEL_ENV;
+    if (allowlist) process.env.INTEGRATIONS_EMAIL_ALLOWLIST = allowlist;
+    makeDue();
+    await reconcile.GET(reconcileReq());
+    await reconcile.GET(reconcileReq());
+  };
+
+  it('the environment is decided by the server only: development locally, preview, production', async () => {
+    await post(it_());
+    process.env.VERCEL_ENV = 'preview';
+    process.env.INTEGRATIONS_EMAIL_ALLOWLIST = INBOX;
+    await post(it_());
+    process.env.VERCEL_ENV = 'production';
+    await post(en_());
+    expect(rows().map((r) => r.environment)).toEqual(['development', 'preview', 'production']);
+  });
+
+  it('a client-sent environment is refused (strict schema): 400, nothing stored', async () => {
+    for (const environment of ['production', 'preview', null]) {
+      const res = await post(it_({ environment }));
+      expect(res.status).toBe(400);
+    }
+    expect(rows()).toHaveLength(0);
+    expect(mails).toHaveLength(0);
+  });
+
+  it('Production never claims, syncs, retries, marks or notifies Preview rows (PENDING, ERROR / RETRY, CLAIMED, AMBIGUOUS)', async () => {
+    await seed('preview', OPEN_STATES);
+    const before = snapshot();
+    await runAs('production');
+    expect(snapshot()).toBe(before); // not even the stale claim → AMBIGUOUS
+    expect(ext.airtable.requests).toHaveLength(0);
+    expect(mails).toHaveLength(0);
+  });
+
+  it('the Preview never touches Production rows, even when their address is in the Preview test allowlist', async () => {
+    await seed('production', OPEN_STATES, INBOX);
+    const before = snapshot();
+    await runAs('preview', INBOX);
+    expect(snapshot()).toBe(before);
+    expect(ext.airtable.requests).toHaveLength(0);
+    expect(mails).toHaveLength(0);
+  });
+
+  it('rows of uncertain origin (environment NULL, before 14) are never processed by any environment', async () => {
+    await seed(null, OPEN_STATES);
+    const before = snapshot();
+    await runAs('production');
+    await runAs('preview', INBOX);
+    await runAs(undefined);
+    expect(snapshot()).toBe(before);
+    expect(ext.airtable.requests).toHaveLength(0);
+    expect(mails).toHaveLength(0);
+  });
+
+  it('each environment still processes its OWN rows: retry, sync and stale claim → AMBIGUOUS', async () => {
+    await seed('preview', OPEN_STATES, INBOX);
+    await runAs('preview', INBOX);
+    const st = Object.fromEntries(rows().map((r) => [r.id, [r.airtable_sync_status, r.notification_status]]));
+    expect(st).toEqual({
+      900: ['SYNCED', 'SENT'],
+      901: ['SYNCED', 'SENT'],
+      902: ['SYNCED', 'AMBIGUOUS'],
+      903: ['SYNCED', 'AMBIGUOUS'],
+    });
+    expect(mails).toHaveLength(2);
+    expect(records()).toHaveLength(4);
+  });
+
+  it("the after-submission steps, called with another environment's request id, do nothing", async () => {
+    await seed('preview', [{}]);
+    const requestId = String(rows()[0]!.request_id);
+    process.env.VERCEL_ENV = 'production';
+    expect(await notif.notifyPartnerRequestByRequestId(requestId)).toBe('not_claimed');
+    const sync = await import('@/lib/supabase/user-requests-sync');
+    expect(await sync.syncPartnerRequestAfterSubmission(requestId)).toBe('skipped');
+    expect(rows()[0]).toMatchObject({ airtable_sync_status: 'PENDING', notification_status: 'PENDING', environment: 'preview' });
+    expect(ext.airtable.requests).toHaveLength(0);
+    expect(mails).toHaveLength(0);
+  });
+
+  it('no update ever rewrites the environment, and every partner query is scoped to it', async () => {
+    smtpPlan.push({ code: 'EAUTH', responseCode: 535, command: 'AUTH PLAIN' });
+    await post(it_());
+    await post(en_());
+    makeDue();
+    await reconcile.GET(reconcileReq());
+    const writes = db.calls.filter((c) => c.table === 'partner_requests' && c.method === 'PATCH');
+    expect(writes.length).toBeGreaterThan(0);
+    for (const w of writes) expect(Object.keys(w.body as object)).not.toContain('environment');
+  });
+
+  it('the simulated schema enforces 14: environment required on insert, immutable once set', async () => {
+    const base = 'http://127.0.0.1:54361/rest/v1/partner_requests';
+    const h = { apikey: KEY, authorization: `Bearer ${KEY}`, 'content-type': 'application/json' };
+    await post(it_());
+    const row = rows()[0]!;
+    const { id: _id, environment: _env, ...noEnv } = row;
+    const ins = await db.handle(new Request(base, { method: 'POST', headers: h, body: JSON.stringify({ ...noEnv, request_id: id() }) }));
+    expect(ins.status).toBe(400);
+    const upd = await db.handle(
+      new Request(`${base}?id=eq.${row.id}`, { method: 'PATCH', headers: h, body: JSON.stringify({ environment: 'production' }) }),
+    );
+    expect(upd.status).toBe(400);
+    expect(rows()[0]!.environment).toBe('development');
+  });
+});
+
 describe('SMTP outcome classification (smtpDelivery)', () => {
   it.each([
     [{ code: 'EAUTH', responseCode: 535, command: 'AUTH PLAIN' }, 'not_sent'],

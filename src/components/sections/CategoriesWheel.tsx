@@ -23,6 +23,8 @@ const wrapWords = (text: string, max: number) =>
 const R_FAM = [96, 150] as const; // inner ring: kinds of enablers
 const R_CAT = [156, 248] as const; // outer ring: player types
 const PAD = 0.008; // radians between slices
+/** Outer-ring labels shown only while the user hovers / focuses their slice (owner request 2026-12-09). */
+const LABEL_ON_HOVER_ONLY: ReadonlySet<CategoryKey> = new Set<CategoryKey>(['vc', 'media']);
 const MIN_SPAN = 0.12; // radians: the smallest types stay visible, hoverable and labelled
 const POP = 7; // px: the slice in focus moves outwards
 const TOUR_MS = 3200;
@@ -75,24 +77,21 @@ export function CategoriesWheel({
 
   const { segs, families, total } = useMemo(() => {
     const byKey = new Map(counts.map((c) => [c.key, c.count]));
-    const order: { key: CategoryKey; family: FamilyId }[] = [
-      ...CATEGORY_FAMILIES.flatMap((f) => f.categories.map((key) => ({ key: key as CategoryKey, family: f.key as FamilyId }))),
-      { key: 'other', family: 'other' },
-      { key: 'unclassified', family: 'other' },
-      { key: 'abroad', family: 'other' },
-    ];
+    // The four enabler families only: ABROAD / TO VERIFY / other (grey) are not drawn on the ring
+    // (owner request 2026-12-09). The centre total still counts every published player (= KPI).
+    const order: { key: CategoryKey; family: FamilyId }[] = CATEGORY_FAMILIES.flatMap((f) =>
+      f.categories.map((key) => ({ key: key as CategoryKey, family: f.key as FamilyId })),
+    );
     const items = order.map((o) => ({ ...o, count: byKey.get(o.key) ?? 0 })).filter((o) => o.count > 0);
     const sum = items.reduce((s, o) => s + o.count, 0) || 1;
     const raw = items.map((o) => (o.count / sum) * Math.PI * 2);
     const small = raw.filter((s) => s < MIN_SPAN);
     const big = raw.reduce((s, x) => s + x, 0) - small.reduce((s, x) => s + x, 0) || 1;
     const scale = (Math.PI * 2 - small.length * MIN_SPAN) / big;
-    let a = 0;
+    const spans = raw.map((r) => (r < MIN_SPAN ? MIN_SPAN : r * scale));
     const segs: Seg[] = items.map((o, i) => {
-      const span = raw[i]! < MIN_SPAN ? MIN_SPAN : raw[i]! * scale;
-      const s = { ...o, a0: a, a1: a + span };
-      a += span;
-      return s;
+      const a0 = spans.slice(0, i).reduce((x, y) => x + y, 0);
+      return { ...o, a0, a1: a0 + spans[i]! };
     });
     const families = ([...CATEGORY_FAMILIES.map((f) => f.key), 'other'] as FamilyId[])
       .map((key) => {
@@ -110,8 +109,8 @@ export function CategoriesWheel({
         };
       })
       .filter((f): f is NonNullable<typeof f> => !!f);
-    // Every player counted once (four families + TO VERIFY / ABROAD): equals the KPI total.
-    const totalPlayers = items.reduce((s, o) => s + o.count, 0);
+    // Every player counted once (also those not drawn): equals the KPI total.
+    const totalPlayers = counts.reduce((s, o) => s + o.count, 0);
     return { segs, families, total: totalPlayers || sum };
   }, [counts, familyCounts]);
   const four = families.filter((f) => f.key !== 'other');
@@ -272,6 +271,8 @@ export function CategoriesWheel({
                       fill="#ffffff"
                       fontWeight="700"
                       pointerEvents="none"
+                      opacity={LABEL_ON_HOVER_ONLY.has(s.key) && !(hot && touched) ? 0 : 1}
+                      className="transition-opacity duration-300"
                       style={{ visibility: 'hidden' }}
                     >
                       <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">

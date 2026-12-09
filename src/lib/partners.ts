@@ -31,7 +31,6 @@ const MEDIA: Text = { it: 'Media', en: 'Media' };
  * Social Innovation Monitor: not published until the owner confirms (copy note).
  */
 export const PARTNERS: Partner[] = [
-  { key: 'bologna-the-gathering', group: 'content', name: 'Bologna The Gathering', kind: ASSOCIATION },
   {
     key: 'economyup',
     group: 'media',
@@ -87,7 +86,6 @@ export const PARTNERS: Partner[] = [
     h: 1280,
     kind: ASSOCIATION,
   },
-  { key: 'politecnico-di-milano', group: 'content', name: 'Politecnico di Milano', kind: { it: 'Osservatorio', en: 'Observatory' } },
   {
     key: 'startupbusiness',
     group: 'media',

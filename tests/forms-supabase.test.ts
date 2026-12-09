@@ -492,6 +492,7 @@ describe('explicit newsletter consent → newsletter_subscribers (separate, opti
         last_name: null,
         newsletter_consent_at: '2026-01-01T00:00:00.000Z',
         status_changed_at: '2026-01-01T00:00:00.000Z',
+        environment: 'development', // stored by this environment (15)
       });
     seed('gone@example.com', 'UNSUBSCRIBED');
     seed('blocked@example.com', 'BLOCKED');

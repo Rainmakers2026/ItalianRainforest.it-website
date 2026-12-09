@@ -25,7 +25,18 @@ export const DEFAULT_FILTERS: Filters = {
   status: 'all',
 };
 
-const REGION_SLUGS = new Set(REGIONS.map((r) => r.slug));
+/**
+ * "ABROAD" in the region filter (last option, owner request 2026-12-09): players located outside
+ * Italy — a country in the master's REGION (location.country) or, in older data, MAIN TYPE ABROAD.
+ * Exclusive: an abroad player never also counts for an Italian region.
+ */
+export const ABROAD_REGION = 'abroad';
+const REGION_SLUGS = new Set([...REGIONS.map((r) => r.slug), ABROAD_REGION]);
+
+export const isAbroad = (p: PublicPlayer) =>
+  p.categories.includes('abroad') || (!!p.location?.country && p.location.country !== 'Italy');
+/** The region facet value of a player: ABROAD for players outside Italy, else the region slug. */
+export const playerRegion = (p: PublicPlayer): string | null => (isAbroad(p) ? ABROAD_REGION : (p.location?.region ?? null));
 
 export function parseFilters(sp: URLSearchParams): Filters {
   const categories = (sp.get('category') ?? '').split(',').filter((c): c is CategoryKey => (CATEGORY_KEYS as string[]).includes(c));
@@ -106,7 +117,7 @@ const sameCity = (a: string | null | undefined, b: string) => !!a && fold(a) ===
 function matches(p: PublicPlayer, f: Filters, skip?: Facet): boolean {
   if (skip !== 'status' && f.status !== 'all' && p.status !== f.status) return false;
   if (skip !== 'categories' && f.categories.length && !p.categories.some((c) => f.categories.includes(c))) return false;
-  if (skip !== 'region' && f.region && p.location?.region !== f.region) return false;
+  if (skip !== 'region' && f.region && playerRegion(p) !== f.region) return false;
   if (skip !== 'city' && f.city && !sameCity(p.location?.city, f.city)) return false;
   if (skip !== 'industry' && f.industry && !p.industries.includes(f.industry)) return false;
   if (skip !== 'q' && f.q.trim()) {
@@ -176,7 +187,7 @@ export function facetCounts(players: PublicPlayer[], f: Filters, facet: Exclude<
       facet === 'categories'
         ? p.categories
         : facet === 'region'
-          ? [p.location?.region]
+          ? [playerRegion(p)]
           : facet === 'city'
             ? [p.location?.city]
             : facet === 'industry'

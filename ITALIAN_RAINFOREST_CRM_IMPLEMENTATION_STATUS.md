@@ -3,6 +3,29 @@
 Persistent checkpoint: read this first to resume. Architecture and rules:
 `ITALIAN_RAINFOREST_CRM_INTEGRATIONS_AND_AUTOMATIONS.md`. Last update: 2026-12-04.
 
+## Google Docs copy sync — 2026-12-08 (local only)
+
+**Done.**
+- Code: `scripts/copy-sync/*`, CLI `npm run copy:sync`.
+- Tests: `tests/copy-sync.test.ts`.
+- Skill `/irf-copy-sync`, documentation `docs/google-docs-copy-sync.md`.
+- Workflow `.github/workflows/copy-sync.yml`, inactive.
+
+**Master document** `1JOAoSyRDMNs5PNb-fVXLRoBWyaz3GTnn`, "Italian Rainforest - Master Copy Live":
+- readable by the "account tecnico di lettura";
+- structured copy pasted in by the owner on 2026-12-08: 16 macro-sections, 187 rows, 374 cells;
+- `verify` ok (100 % identical to the site); registered with the owner's approval;
+- the previous free-form version is archived outside the repo.
+
+**Waiting for the owner:**
+- the "Italian Rainforest Copy Sync" service account and Workload Identity Federation (or the fallback secret);
+- the baseline commit;
+- the workflow on `main`;
+- `IRF_COPY_SYNC_ENABLED`;
+- the permanent Preview alias.
+
+Nothing has been committed, pushed or activated.
+
 ## Activation 2026-12-04 afternoon (Preview; supersedes the safety configuration below)
 
 - **Brevo**: domain italianrainforest.org authenticated (owner); sender id 2 "Italian Rainforest"

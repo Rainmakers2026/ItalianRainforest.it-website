@@ -25,6 +25,7 @@ const DEFAULT_FIELDS = {
   address: 'ADDRESS',
   addressCheck: 'ADDRESS CHECK', // set by the CSV importer only
   region: 'REGION',
+  country: 'COUNTRY', // set by the shaper when REGION holds a foreign country (abroad players)
   province: 'PROVINCE',
   city: 'CITY',
   industry: 'INDUSTRY',
@@ -188,9 +189,10 @@ function normalizeLocation(f: Record<string, unknown>, geo: Lookups['geo'][strin
   if (osm) ({ lat, lng } = osm), (precision = 'address');
   if ((lat === null || lng === null) && geo?.lat != null) ({ lat, lng, precision } = geo);
   const validCoords = lat !== null && lng !== null && !(lat === 0 && lng === 0);
-  if (!regionSlug && !city && !validCoords) return null;
+  const country = regionSlug ? null : str(f[FIELDS.country]);
+  if (!regionSlug && !city && !validCoords && !country) return null;
   return {
-    country: 'Italy',
+    country: country ?? 'Italy',
     region: regionSlug,
     province: prov?.slug ?? null,
     city,
@@ -253,6 +255,9 @@ export function mainTypeOf(f: Record<string, unknown>): string | null {
  * read). Returns null for unusable rows, for every record whose MAIN TYPE is STARTUP and
  * for inactive organisations: what it returns is the public dataset, nothing else is.
  */
+/** Classifications that are never public: ABROAD and TO VERIFY (outside the four families). */
+export const NOT_PUBLIC_CATEGORIES: ReadonlySet<CategoryKey> = new Set<CategoryKey>(['abroad', 'unclassified']);
+
 export function normalizeRecord(rec: RawRecord, lookups: Lookups = { logos: {}, geo: {} }): PublicPlayer | null {
   const f = rec.fields;
   const name = str(f[FIELDS.name]);
@@ -261,6 +266,10 @@ export function normalizeRecord(rec: RawRecord, lookups: Lookups = { logos: {}, 
   const mainType = mainTypeOf(f);
   if (isStartup(mainType)) return null; // startups are not enablers: never public
   const category: CategoryKey = (mainType && categoryFromSource(mainType)) || 'unclassified';
+  // MAIN TYPE ABROAD and TO VERIFY (also a value not yet in the taxonomy) are not public (owner
+  // request 2026-12-09): hidden from map, database, charts, counts and files alike. A whole type
+  // vanishing this way is caught by the live validation (assessLive, type-missing).
+  if (NOT_PUBLIC_CATEGORIES.has(category)) return null;
   const status = normalizeStatus(f[FIELDS.status]);
   // Other publishability rule: organisations marked INACTIVE are not shown anywhere, so
   // database, map, KPIs, ring and infographic all share the same perimeter.

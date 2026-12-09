@@ -20,6 +20,7 @@ export function Header({ locale, t }: { locale: Locale; t: Pick<Dictionary, 'nav
     ['who', t.nav.who],
     ['partners', t.nav.partners],
     ['newsletter', t.nav.newsletter],
+    ['update', t.nav.update],
   ] as const;
 
   // Highlight the section under the middle of the viewport. Re-queries the DOM on
@@ -62,14 +63,14 @@ export function Header({ locale, t }: { locale: Locale; t: Pick<Dictionary, 'nav
           <Logo size={46} tone="white" />
         </a>
 
-        <nav aria-label={t.a11y.mainNav} className="hidden lg:block">
+        <nav aria-label={t.a11y.mainNav} className="hidden xl:block">
           <ul className="flex items-center gap-0 text-[0.9375rem] font-medium xl:gap-0.5">
             {links.map(([id, label]) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? 'location' : undefined}
-                  className={`relative rounded-full px-2.5 py-2 transition-colors xl:px-3 hover:bg-white/[0.06] ${
+                  className={`relative rounded-full px-2.5 py-2 whitespace-nowrap transition-colors xl:px-3 hover:bg-white/[0.06] ${
                     active === id
                       ? 'bg-white/[0.06] text-white after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-[image:var(--grad-brand)]'
                       : 'text-white/85 hover:text-white'
@@ -93,7 +94,7 @@ export function Header({ locale, t }: { locale: Locale; t: Pick<Dictionary, 'nav
           </a>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full text-white hover:bg-white/10 lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full text-white hover:bg-white/10 xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? t.a11y.closeMenu : t.a11y.menu}
@@ -107,7 +108,7 @@ export function Header({ locale, t }: { locale: Locale; t: Pick<Dictionary, 'nav
       <div
         id="mobile-nav"
         hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-white/10 bg-deep/95 backdrop-blur-md lg:hidden"
+        className="absolute inset-x-0 top-full border-b border-white/10 bg-deep/95 backdrop-blur-md xl:hidden"
       >
         <nav aria-label={t.a11y.mainNav} className="container-irf py-3">
           <ul className="grid gap-1 text-lg font-bold">

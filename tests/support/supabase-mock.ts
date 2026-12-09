@@ -1,8 +1,9 @@
 /**
  * In-memory stand-in for the Supabase REST API (PostgREST), for tests and e2e only: no test
  * lead ever reaches the real project (CLAUDE.md). It enforces the schema of
- * supabase/sql/01-13 (known columns only, NOT NULL, CHECK values, unique request_id and
- * unique lower(trim(email)) for the newsletter, defaults) and the service-role key, so a
+ * supabase/sql/01-15 (known columns only, NOT NULL, CHECK values, unique request_id, unique
+ * (environment, lower(trim(email))) for the newsletter and the SIGNUP welcome register, environment
+ * required on new / updated rows and immutable, defaults) and the service-role key, so a
  * mapping error in src/lib/supabase/store.ts fails the tests instead of production.
  *
  * Supported: POST (insert / upsert with ignore-duplicates on request_id), GET with
@@ -39,6 +40,23 @@ const brevoSync: Table = {
   brevo_next_attempt_at: {},
 };
 const ENTRY = ['REGISTRATION', 'EVENT'] as const;
+export const ENVIRONMENTS = ['production', 'preview', 'development'] as const;
+/**
+ * 14 / 15: owner environment, set by the server, required for every NEW row (CHECK … NOT VALID: rows stored
+ * before 14 / 15 — seeded directly in tests — may be NULL and are then frozen), immutable once set (trigger).
+ */
+const environment: Table = { environment: { required: true, values: ENVIRONMENTS } };
+/** Tables carrying `environment` (14: partner_requests; 15: the other five). */
+export const ENV_TABLES = [
+  'download_registrations',
+  'sharing_is_caring_registrations',
+  'database_update_requests',
+  'signup_welcome_emails',
+  'newsletter_subscribers',
+  'partner_requests',
+] as const;
+/** coalesce(environment, 'legacy') of the per-environment unique indexes (15). */
+const envKey = (r: Row) => String(r.environment ?? 'legacy');
 
 const provenance: Table = { page_path: req, page_section: req, cta: req, utm: {} };
 const consents: Table = {
@@ -74,6 +92,7 @@ export const SCHEMA = {
     review_status: { default: () => 'PENDING', values: ['PENDING', 'IN_REVIEW', 'APPROVED', 'REJECTED', 'PUBLISHED'] },
     ...atSync,
     ...brevoSync,
+    ...environment,
   },
   sharing_is_caring_registrations: {
     id: { default: uuid },
@@ -92,6 +111,7 @@ export const SCHEMA = {
     embed_kind: { required: true, values: ['MAP', 'DATABASE'] },
     embed_locale: { values: LOCALE },
     ...provenance,
+    ...environment,
   },
   download_registrations: {
     id: { default: uuid },
@@ -113,6 +133,7 @@ export const SCHEMA = {
     ...consents,
     ...atSync,
     ...brevoSync,
+    ...environment,
   },
   newsletter_subscribers: {
     id: { default: uuid },
@@ -162,6 +183,7 @@ export const SCHEMA = {
     airtable_sync_error: {},
     airtable_sync_attempts: { default: () => 0 },
     airtable_next_attempt_at: {},
+    ...environment,
   },
   newsletter_consent_events: {
     id: { default: uuid },
@@ -218,6 +240,7 @@ export const SCHEMA = {
     next_attempt_at: {},
     claimed_at: { default: now },
     sent_at: {},
+    ...environment,
   },
   /** 13_partner_requests.sql: "Diventa partner / Become a partner" (Airtable + tracked notification). */
   partner_requests: {
@@ -252,10 +275,11 @@ export const SCHEMA = {
     notification_sent_at: {},
     notification_message_id: {},
     notification_error: {},
+    ...environment,
   },
-  /** 12_reconcile_lock.sql: lease lock of the reconciliation. */
+  /** 12_reconcile_lock.sql: lease lock of the reconciliation; 15: one lease per environment (old name kept valid). */
   integration_locks: {
-    name: { required: true, values: ['irf-reconcile'] },
+    name: { required: true, values: ['irf-reconcile', 'irf-reconcile-production', 'irf-reconcile-preview', 'irf-reconcile-development'] },
     locked_until: { default: now },
     holder: {},
     updated_at: { default: now },
@@ -266,9 +290,14 @@ const UNIQUE: Record<string, ((r: Row) => unknown)[]> = {
   database_update_requests: [(r) => r.request_id],
   sharing_is_caring_registrations: [(r) => r.request_id],
   download_registrations: [(r) => r.request_id],
-  newsletter_subscribers: [(r) => String(r.email).trim().toLowerCase()],
+  // 15: one subscriber per (environment, address) and per (environment, Brevo contact).
+  newsletter_subscribers: [
+    (r) => `${envKey(r)}|${String(r.email).trim().toLowerCase()}`,
+    (r) => (r.brevo_contact_id === null || r.brevo_contact_id === undefined ? null : `${envKey(r)}|${String(r.brevo_contact_id)}`),
+  ],
   newsletter_consent_events: [(r) => r.request_id, (r) => r.external_event_id],
-  signup_welcome_emails: [(r) => r.email],
+  // 15: one SIGNUP welcome per (environment, address).
+  signup_welcome_emails: [(r) => `${envKey(r)}|${String(r.email).trim().toLowerCase()}`],
   integration_locks: [(r) => r.name],
   partner_requests: [(r) => r.request_id, (r) => r.airtable_record_id],
 };
@@ -428,6 +457,15 @@ export function createSupabaseMock(serviceKey: string) {
       const fs = filtersOf(sp);
       if (!fs.length) throw new Error('mock: PATCH without filter');
       const hit = rows.filter((r) => fs.every((f) => f(r)));
+      if ((ENV_TABLES as readonly string[]).includes(table)) {
+        // 14 / 15: "required" CHECK (NOT VALID → every updated row) and the immutability trigger.
+        for (const r of hit) {
+          const next = 'environment' in patch ? patch.environment : r.environment;
+          if (next === null || next === undefined) return pgError(400, '23514', `check constraint "${table}_environment_required"`);
+          if (r.environment !== null && r.environment !== undefined && next !== r.environment)
+            return pgError(400, '23514', `${table}.environment is immutable`);
+        }
+      }
       for (const r of hit) Object.assign(r, patch);
       record(hit.length ? 200 : 204, patch);
       // Prefer: return=representation (supabase-js .update().select()) → the updated rows.

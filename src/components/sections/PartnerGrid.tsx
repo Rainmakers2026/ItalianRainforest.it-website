@@ -15,7 +15,9 @@ import { Icon } from '../ui/Icon';
  * Two lists (site copy 2026-12-04): Ecosystem Partner — one card per organisation (logo, or
  * its name when no logo is available, and its type always visible), each opening a card with
  * the profile and the website when known; Personal contributor — one card per person with a
- * round close-up (an empty circle until the photo is provided, see CONTRIBUTORS).
+ * round close-up (an empty circle until the photo is provided, see CONTRIBUTORS). Owner request 2026-12-09:
+ * the portrait is cut out on white (scripts/prepare-contributor-photos.py, CUTOUT=1), the card is Savoia
+ * (the colour of the "Vedi la mappa" button).
  */
 export function PartnerGrid({
   partners,
@@ -93,10 +95,10 @@ export function PartnerGrid({
           {contributors.map((c) => (
             <li
               key={c.key}
-              className="group/c card flex flex-col items-center gap-3 px-4 py-7 text-center transition-[transform,box-shadow] duration-300 ease-out hover:shadow-[0_18px_40px_-18px_rgb(20_45_74/0.35)] motion-safe:hover:-translate-y-1"
+              className="group/c flex flex-col items-center gap-3 rounded-[var(--radius-card)] bg-savoia px-4 py-7 text-center text-white shadow-[var(--shadow-card)] transition-[transform,box-shadow] duration-300 ease-out hover:shadow-[0_18px_40px_-18px_rgb(20_45_74/0.45)] motion-safe:hover:-translate-y-1"
             >
               {c.photo ? (
-                <span className="block overflow-hidden rounded-full bg-white ring-4 ring-sky-50 transition-[box-shadow] duration-300 group-hover/c:ring-savoia/30">
+                <span className="block overflow-hidden rounded-full bg-white ring-4 ring-white/25 transition-[box-shadow] duration-300 group-hover/c:ring-white/60">
                   <img
                     src={c.photo}
                     alt={c.name}
@@ -109,15 +111,15 @@ export function PartnerGrid({
                 </span>
               ) : (
                 <span
-                  className="size-32 rounded-full border-2 border-dashed border-line-strong bg-mist sm:size-36"
+                  className="size-32 rounded-full border-2 border-dashed border-white/50 bg-white sm:size-36"
                   role="img"
                   aria-label={fmt(t.photoSoon, { name: c.name })}
                 />
               )}
-              <span className="text-[0.9375rem] leading-snug font-bold text-ink">{c.name}</span>
+              <span className="text-[0.9375rem] leading-snug font-bold text-white">{c.name}</span>
               {/* Short bio (owner request 2026-12-08): the space is kept, ~4 lines, until the bios are provided. */}
               <p
-                className="min-h-[5.5rem] max-w-[22rem] text-sm leading-relaxed text-muted"
+                className="min-h-[5.5rem] max-w-[22rem] text-sm leading-relaxed text-white/85"
                 aria-hidden={c.bio?.[locale] ? undefined : true}
               >
                 {c.bio?.[locale] ?? ''}

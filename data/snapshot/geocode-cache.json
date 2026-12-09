@@ -174,10 +174,10 @@
   "precision": "address"
  },
  "irf_b176562b18d25e": {
-  "sig": "||Milano|Lombardia",
-  "lat": 45.46419,
-  "lng": 9.18963,
-  "precision": "city"
+  "sig": "GALLERIA SAN BABILA, 4B, 20122 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.46631,
+  "lng": 9.19827,
+  "precision": "address"
  },
  "irf_519ba91a5a5b4a": {
   "sig": "VIA OBERDAN, 70, 70043 MONOPOLI BA, ITALY|ok|Monopoli|Puglia",
@@ -1338,10 +1338,10 @@
   "precision": "address"
  },
  "irf_28004092223c64": {
-  "sig": "VIA GIACOMO LEOPARDI, 3, 20123 MILANO MI, ITALY|ok|Milano|Lombardia",
-  "lat": 45.46725,
-  "lng": 9.17557,
-  "precision": "address"
+  "sig": "TRENTO, TRENTINO-ALTO ADIGE, ITALY|unparsed|Trento|Trentino-Alto Adige",
+  "lat": 46.06642,
+  "lng": 11.12576,
+  "precision": "city"
  },
  "irf_8583e1c9b98a75": {
   "sig": "VIA ENRICO FERMI, 20B, 39100 BOLZANO BZ, ITALY|ok|Bolzano|Trentino-Alto Adige",
@@ -3492,13 +3492,13 @@
   "precision": "address"
  },
  "irf_5d2539113fed89": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
  },
  "irf_7a74816e7515a6": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -3564,13 +3564,13 @@
   "precision": "address"
  },
  "irf_c4c2efa3d08612": {
-  "sig": "||Bolzano|Trentino-Alto Adige",
+  "sig": "BOLZANO, TRENTINO-ALTO ADIGE, ITALY|unparsed|Bolzano|Trentino-Alto Adige",
   "lat": 46.49848,
   "lng": 11.35474,
   "precision": "city"
  },
  "irf_404bf7965e40e6": {
-  "sig": "||Terni|Umbria",
+  "sig": "TERNI, UMBRIA, ITALY|unparsed|Terni|Umbria",
   "lat": 42.56414,
   "lng": 12.64055,
   "precision": "city"
@@ -3624,7 +3624,7 @@
   "precision": "address"
  },
  "irf_9bcdcbca3ae3f7": {
-  "sig": "||Venezia|Veneto",
+  "sig": "VENEZIA, VENETO, ITALY|unparsed|Venezia|Veneto",
   "lat": 45.43719,
   "lng": 12.33459,
   "precision": "city"
@@ -3654,7 +3654,7 @@
   "precision": "address"
  },
  "irf_a0cf6c24408547": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -3672,7 +3672,7 @@
   "precision": "address"
  },
  "irf_03a507fc8f8129": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -3792,7 +3792,7 @@
   "precision": "address"
  },
  "irf_510e18f938af7e": {
-  "sig": "||Messina|Sicilia",
+  "sig": "MESSINA, SICILIA, ITALY|unparsed|Messina|Sicilia",
   "lat": 38.19376,
   "lng": 15.55421,
   "precision": "city"
@@ -3810,13 +3810,13 @@
   "precision": "address"
  },
  "irf_8142a1af23fdc2": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
  },
  "irf_72e69e99043b41": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -3846,7 +3846,7 @@
   "precision": "city"
  },
  "irf_1eaeacbe58d9eb": {
-  "sig": "||Modena|Emilia-Romagna",
+  "sig": "MODENA, EMILIA-ROMAGNA, ITALY|unparsed|Modena|Emilia-Romagna",
   "lat": 44.64589,
   "lng": 10.92557,
   "precision": "city"
@@ -3858,7 +3858,7 @@
   "precision": "address"
  },
  "irf_79ee1436252d46": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -3870,7 +3870,7 @@
   "precision": "address"
  },
  "irf_213c35ad4f1464": {
-  "sig": "||Torino|Piemonte",
+  "sig": "TORINO, PIEMONTE, ITALY|unparsed|Torino|Piemonte",
   "lat": 45.06776,
   "lng": 7.68249,
   "precision": "city"
@@ -3966,7 +3966,7 @@
   "precision": "city"
  },
  "irf_4d9dfde7859fd4": {
-  "sig": "||Parma|Emilia-Romagna",
+  "sig": "PARMA, EMILIA-ROMAGNA, ITALY|unparsed|Parma|Emilia-Romagna",
   "lat": 44.80153,
   "lng": 10.32798,
   "precision": "city"
@@ -4008,7 +4008,7 @@
   "precision": "address"
  },
  "irf_9753936be5dfc0": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -4032,13 +4032,13 @@
   "precision": "address"
  },
  "irf_98f2f59855fabb": {
-  "sig": "||Pavia|Lombardia",
+  "sig": "PAVIA, LOMBARDIA, ITALY|unparsed|Pavia|Lombardia",
   "lat": 45.186,
   "lng": 9.15464,
   "precision": "city"
  },
  "irf_2046d824313691": {
-  "sig": "||Roma|Lazio",
+  "sig": "ROMA, LAZIO, ITALY|unparsed|Roma|Lazio",
   "lat": 41.89332,
   "lng": 12.48293,
   "precision": "city"
@@ -4056,7 +4056,7 @@
   "precision": "address"
  },
  "irf_4dbf1b0aa8267c": {
-  "sig": "||Ravenna|Emilia-Romagna",
+  "sig": "RAVENNA, EMILIA-ROMAGNA, ITALY|unparsed|Ravenna|Emilia-Romagna",
   "lat": 44.41614,
   "lng": 12.20176,
   "precision": "city"
@@ -4104,7 +4104,7 @@
   "precision": "address"
  },
  "irf_981e14fbdce291": {
-  "sig": "||Sassari|Sardegna",
+  "sig": "SASSARI, SARDEGNA, ITALY|unparsed|Sassari|Sardegna",
   "lat": 40.72347,
   "lng": 8.56127,
   "precision": "city"
@@ -4200,7 +4200,7 @@
   "precision": "address"
  },
  "irf_cb7dff501dcf57": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -4230,7 +4230,7 @@
   "precision": "address"
  },
  "irf_cb7eb316eccbdd": {
-  "sig": "||Roma|Lazio",
+  "sig": "ROMA, LAZIO, ITALY|unparsed|Roma|Lazio",
   "lat": 41.89332,
   "lng": 12.48293,
   "precision": "city"
@@ -4248,7 +4248,7 @@
   "precision": "address"
  },
  "irf_2292c3735c432c": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -4278,7 +4278,7 @@
   "precision": "address"
  },
  "irf_d3c130e16962eb": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -4404,7 +4404,7 @@
   "precision": "address"
  },
  "irf_0d4fadd454750b": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -4428,7 +4428,7 @@
   "precision": "address"
  },
  "irf_b56ba6f66429bf": {
-  "sig": "||Roma|Lazio",
+  "sig": "ROMA, LAZIO, ITALY|unparsed|Roma|Lazio",
   "lat": 41.89332,
   "lng": 12.48293,
   "precision": "city"
@@ -4458,7 +4458,7 @@
   "precision": "address"
  },
  "irf_cf83bd7376a606": {
-  "sig": "||Bologna|Emilia-Romagna",
+  "sig": "BOLOGNA, EMILIA-ROMAGNA, ITALY|unparsed|Bologna|Emilia-Romagna",
   "lat": 44.49382,
   "lng": 11.34263,
   "precision": "city"
@@ -4506,7 +4506,7 @@
   "precision": "address"
  },
  "irf_d530e674d548f1": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -4542,7 +4542,7 @@
   "precision": "address"
  },
  "irf_26f33344d05cc0": {
-  "sig": "||Roma|Lazio",
+  "sig": "ROMA, LAZIO, ITALY|unparsed|Roma|Lazio",
   "lat": 41.89332,
   "lng": 12.48293,
   "precision": "city"
@@ -4626,7 +4626,7 @@
   "precision": "address"
  },
  "irf_0ddc3624efc1ba": {
-  "sig": "||Casalecchio Di Reno|Emilia-Romagna",
+  "sig": "CASALECCHIO DI RENO, EMILIA-ROMAGNA, ITALY|unparsed|Casalecchio Di Reno|Emilia-Romagna",
   "lat": 44.47602,
   "lng": 11.27569,
   "precision": "city"
@@ -4710,7 +4710,7 @@
   "precision": "address"
  },
  "irf_1bd0d5e1163817": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -4752,7 +4752,7 @@
   "precision": "city"
  },
  "irf_6ae40a4179b771": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -4770,7 +4770,7 @@
   "precision": "address"
  },
  "irf_433e940d00ac73": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -4848,7 +4848,7 @@
   "precision": "city"
  },
  "irf_a9eb88dc169ce7": {
-  "sig": "||Torino|Piemonte",
+  "sig": "TORINO, PIEMONTE, ITALY|unparsed|Torino|Piemonte",
   "lat": 45.06776,
   "lng": 7.68249,
   "precision": "city"
@@ -4938,7 +4938,7 @@
   "precision": "city"
  },
  "irf_b3ece450a96fb7": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -4974,7 +4974,7 @@
   "precision": "address"
  },
  "irf_f4fbf6b2198f58": {
-  "sig": "||Torino|Piemonte",
+  "sig": "TORINO, PIEMONTE, ITALY|unparsed|Torino|Piemonte",
   "lat": 45.06776,
   "lng": 7.68249,
   "precision": "city"
@@ -5142,13 +5142,13 @@
   "precision": "address"
  },
  "irf_07a6932a03def0": {
-  "sig": "||Roma|Lazio",
+  "sig": "ROMA, LAZIO, ITALY|unparsed|Roma|Lazio",
   "lat": 41.89332,
   "lng": 12.48293,
   "precision": "city"
  },
  "irf_46e1210bf42754": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -5214,7 +5214,7 @@
   "precision": "city"
  },
  "irf_6a74a560ffd34b": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -5226,7 +5226,7 @@
   "precision": "address"
  },
  "irf_9b526c3dea385f": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -5310,7 +5310,7 @@
   "precision": "address"
  },
  "irf_3da3638e260834": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -5358,7 +5358,7 @@
   "precision": "address"
  },
  "irf_e55527a9913415": {
-  "sig": "||Napoli|Campania",
+  "sig": "NAPOLI, CAMPANIA, ITALY|unparsed|Napoli|Campania",
   "lat": 40.83588,
   "lng": 14.24877,
   "precision": "city"
@@ -5388,7 +5388,7 @@
   "precision": "address"
  },
  "irf_3dc016556c10c3": {
-  "sig": "||Ancona|Marche",
+  "sig": "ANCONA, MARCHE, ITALY|unparsed|Ancona|Marche",
   "lat": 43.61701,
   "lng": 13.5171,
   "precision": "city"
@@ -5430,7 +5430,7 @@
   "precision": "city"
  },
  "irf_34e64d835d8614": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -5442,7 +5442,7 @@
   "precision": "address"
  },
  "irf_a08f003d14afdd": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -5622,7 +5622,7 @@
   "precision": "address"
  },
  "irf_0fc6c149e98692": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -5694,7 +5694,7 @@
   "precision": "city"
  },
  "irf_5377e712994502": {
-  "sig": "||Potenza|Basilicata",
+  "sig": "POTENZA, BASILICATA, ITALY|unparsed|Potenza|Basilicata",
   "lat": 40.6384,
   "lng": 15.80221,
   "precision": "city"
@@ -5742,7 +5742,7 @@
   "precision": "address"
  },
  "irf_54bfa9fa83b851": {
-  "sig": "||Ancona|Marche",
+  "sig": "ANCONA, MARCHE, ITALY|unparsed|Ancona|Marche",
   "lat": 43.61701,
   "lng": 13.5171,
   "precision": "city"
@@ -5862,13 +5862,13 @@
   "precision": "address"
  },
  "irf_5f8b8af5b1dd1a": {
-  "sig": "||Roma|Lazio",
+  "sig": "ROMA, LAZIO, ITALY|unparsed|Roma|Lazio",
   "lat": 41.89332,
   "lng": 12.48293,
   "precision": "city"
  },
  "irf_f531d9b5b01704": {
-  "sig": "||Roma|Lazio",
+  "sig": "ROMA, LAZIO, ITALY|unparsed|Roma|Lazio",
   "lat": 41.89332,
   "lng": 12.48293,
   "precision": "city"
@@ -5886,25 +5886,25 @@
   "precision": "address"
  },
  "irf_7d9d5f110e5a7c": {
-  "sig": "||Bologna|Emilia-Romagna",
+  "sig": "BOLOGNA, EMILIA-ROMAGNA, ITALY|unparsed|Bologna|Emilia-Romagna",
   "lat": 44.49382,
   "lng": 11.34263,
   "precision": "city"
  },
  "irf_a33cfbf9421438": {
-  "sig": "||Roma|Lazio",
+  "sig": "ROMA, LAZIO, ITALY|unparsed|Roma|Lazio",
   "lat": 41.89332,
   "lng": 12.48293,
   "precision": "city"
  },
  "irf_838210dbc067ec": {
-  "sig": "||Pula|Sardegna",
+  "sig": "PULA, SARDEGNA, ITALY|unparsed|Pula|Sardegna",
   "lat": 39.00743,
   "lng": 9.00165,
   "precision": "city"
  },
  "irf_9eda6df54fc05e": {
-  "sig": "||Padova|Veneto",
+  "sig": "PADOVA, VENETO, ITALY|unparsed|Padova|Veneto",
   "lat": 45.39844,
   "lng": 11.89568,
   "precision": "city"
@@ -5976,7 +5976,7 @@
   "precision": "address"
  },
  "irf_7294a2916b2bbf": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -5988,7 +5988,7 @@
   "precision": "address"
  },
  "irf_bc5e18109d20fa": {
-  "sig": "||Potenza|Basilicata",
+  "sig": "POTENZA, BASILICATA, ITALY|unparsed|Potenza|Basilicata",
   "lat": 40.6384,
   "lng": 15.80221,
   "precision": "city"
@@ -6000,13 +6000,13 @@
   "precision": "address"
  },
  "irf_5540d29008b137": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
  },
  "irf_ed99d0fb4d1ae7": {
-  "sig": "||San Donato Milanese|Lombardia",
+  "sig": "SAN DONATO MILANESE, LOMBARDIA, ITALY|unparsed|San Donato Milanese|Lombardia",
   "lat": 45.41807,
   "lng": 9.27165,
   "precision": "city"
@@ -6090,13 +6090,13 @@
   "precision": "address"
  },
  "irf_b1b1818762ed2b": {
-  "sig": "||Potenza|Basilicata",
+  "sig": "POTENZA, BASILICATA, ITALY|unparsed|Potenza|Basilicata",
   "lat": 40.6384,
   "lng": 15.80221,
   "precision": "city"
  },
  "irf_65f1b226a1f345": {
-  "sig": "||Rende|Calabria",
+  "sig": "RENDE, CALABRIA, ITALY|unparsed|Rende|Calabria",
   "lat": 39.33199,
   "lng": 16.18438,
   "precision": "city"
@@ -6108,16 +6108,16 @@
   "precision": "city"
  },
  "irf_b5d976534e3c74": {
-  "sig": "||Bologna|Emilia-Romagna",
+  "sig": "BOLOGNA, EMILIA-ROMAGNA, ITALY|unparsed|Bologna|Emilia-Romagna",
   "lat": 44.49382,
   "lng": 11.34263,
   "precision": "city"
  },
  "irf_3a9d209f9877b4": {
-  "sig": "||Milano|Lombardia",
-  "lat": 45.46419,
-  "lng": 9.18963,
-  "precision": "city"
+  "sig": "PIAZZA CITTÀ DI LOMBARDIA, 1, 20124 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.48604,
+  "lng": 9.19596,
+  "precision": "address"
  },
  "irf_d8c851f8c8c9b0": {
   "sig": "PIAZZA CAVOUR, 19/F, 62032 CAMERINO MC, ITALY|ok|Camerino|Marche",
@@ -6138,13 +6138,13 @@
   "precision": "address"
  },
  "irf_072521e95583fe": {
-  "sig": "||Firenze|Toscana",
+  "sig": "FIRENZE, TOSCANA, ITALY|unparsed|Firenze|Toscana",
   "lat": 43.7698,
   "lng": 11.25564,
   "precision": "city"
  },
  "irf_3f833d58793d93": {
-  "sig": "||Padova|Veneto",
+  "sig": "PADOVA, VENETO, ITALY|unparsed|Padova|Veneto",
   "lat": 45.39844,
   "lng": 11.89568,
   "precision": "city"
@@ -6162,7 +6162,7 @@
   "precision": "address"
  },
  "irf_0593c2a201186f": {
-  "sig": "||Ancona|Marche",
+  "sig": "ANCONA, MARCHE, ITALY|unparsed|Ancona|Marche",
   "lat": 43.61701,
   "lng": 13.5171,
   "precision": "city"
@@ -6180,7 +6180,7 @@
   "precision": "address"
  },
  "irf_9ad1abdd3f8610": {
-  "sig": "||Padova|Veneto",
+  "sig": "PADOVA, VENETO, ITALY|unparsed|Padova|Veneto",
   "lat": 45.39844,
   "lng": 11.89568,
   "precision": "city"
@@ -6198,7 +6198,7 @@
   "precision": "city"
  },
  "irf_d40b588c2d4bce": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -6216,7 +6216,7 @@
   "precision": "address"
  },
  "irf_c86d1c39907ffc": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -6228,7 +6228,7 @@
   "precision": "address"
  },
  "irf_61cc26440f77d2": {
-  "sig": "||Padova|Veneto",
+  "sig": "PADOVA, VENETO, ITALY|unparsed|Padova|Veneto",
   "lat": 45.39844,
   "lng": 11.89568,
   "precision": "city"
@@ -6246,7 +6246,7 @@
   "precision": "address"
  },
  "irf_5a34e526479208": {
-  "sig": "||Ancona|Marche",
+  "sig": "ANCONA, MARCHE, ITALY|unparsed|Ancona|Marche",
   "lat": 43.61701,
   "lng": 13.5171,
   "precision": "city"
@@ -6288,7 +6288,7 @@
   "precision": "address"
  },
  "irf_ed902eb988745a": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -6300,13 +6300,13 @@
   "precision": "city"
  },
  "irf_7f54f0cec8037d": {
-  "sig": "||Roma|Lazio",
+  "sig": "ROMA, LAZIO, ITALY|unparsed|Roma|Lazio",
   "lat": 41.89332,
   "lng": 12.48293,
   "precision": "city"
  },
  "irf_c941af061b07fa": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -6366,7 +6366,7 @@
   "precision": "address"
  },
  "irf_760d5ee09ec860": {
-  "sig": "||Roma|Lazio",
+  "sig": "ROMA, LAZIO, ITALY|unparsed|Roma|Lazio",
   "lat": 41.89332,
   "lng": 12.48293,
   "precision": "city"
@@ -6396,13 +6396,13 @@
   "precision": "address"
  },
  "irf_73ed41c4d8d555": {
-  "sig": "||Torino|Piemonte",
+  "sig": "TORINO, PIEMONTE, ITALY|unparsed|Torino|Piemonte",
   "lat": 45.06776,
   "lng": 7.68249,
   "precision": "city"
  },
  "irf_2536384fb9f754": {
-  "sig": "||Roma|Lazio",
+  "sig": "ROMA, LAZIO, ITALY|unparsed|Roma|Lazio",
   "lat": 41.89332,
   "lng": 12.48293,
   "precision": "city"
@@ -6426,7 +6426,7 @@
   "precision": "address"
  },
  "irf_88751ca78108d9": {
-  "sig": "||Perugia|Umbria",
+  "sig": "PERUGIA, UMBRIA, ITALY|unparsed|Perugia|Umbria",
   "lat": 43.11196,
   "lng": 12.38901,
   "precision": "city"
@@ -6690,13 +6690,13 @@
   "precision": "address"
  },
  "irf_d9f5983e74a58b": {
-  "sig": "||Milano|Lombardia",
-  "lat": 45.46419,
-  "lng": 9.18963,
-  "precision": "city"
+  "sig": "PIAZZA ADRIANO OLIVETTI, 1, 20139 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.44312,
+  "lng": 9.20432,
+  "precision": "address"
  },
  "irf_06a2dfea2536ea": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -6906,7 +6906,7 @@
   "precision": "address"
  },
  "irf_d11bda9faa6112": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -7020,7 +7020,7 @@
   "precision": "address"
  },
  "irf_75f77abeee2230": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -7128,7 +7128,7 @@
   "precision": "address"
  },
  "irf_94f03fb6ee1cd3": {
-  "sig": "||Milano|Lombardia",
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -7270,5 +7270,17 @@
   "lat": 41.9014,
   "lng": 12.50353,
   "precision": "address"
+ },
+ "irf_ac83c25e8bdb6e": {
+  "sig": "VIA SAN VINCENZO, 14, 20123 MILANO MI, ITALY|ok|Milano|Lombardia",
+  "lat": 45.45879,
+  "lng": 9.17584,
+  "precision": "address"
+ },
+ "irf_7d4016c69511dc": {
+  "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
  }
 }

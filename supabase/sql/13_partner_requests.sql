@@ -92,8 +92,10 @@ begin
     from pg_attribute a where a.attrelid = tbl and a.attnum > 0 and not a.attisdropped;
 
   -- Definitive structure already in place: never dropped.
+  -- (with or without the "environment" column added by 14_partner_requests_environment.sql)
   if id_type = 'bigint' and id_identity = 'a'
-     and column_names = (select array_agg(c order by c) from unnest(definitive_columns) c) then
+     and (column_names = (select array_agg(c order by c) from unnest(definitive_columns) c)
+          or column_names = (select array_agg(c order by c) from unnest(definitive_columns || 'environment'::text) c)) then
     raise notice 'partner_requests: definitive structure already in place, left untouched';
     return;
   end if;

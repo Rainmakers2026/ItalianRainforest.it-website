@@ -1,5 +1,6 @@
 import 'server-only';
 import { assertOutboundOpen } from '../integrations/guard';
+import { brevoListAllowed, sharedContactAttributesAllowed } from '../integrations/targets';
 import type { BrevoConfig } from './config';
 
 /**
@@ -26,6 +27,17 @@ export class BrevoError extends Error {
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 type Conn = Pick<BrevoConfig, 'apiKey' | 'baseUrl'>;
+
+/**
+ * Backstop of src/lib/integrations/targets.ts, checked before any request that writes a list membership:
+ * never GOCCE (6), and outside Production never the production lists. The gate normally stops the flow
+ * earlier (row kept PENDING); reaching this throw means a caller skipped the gate.
+ */
+function assertListAllowed(cfg: Conn, listId: number) {
+  if (!brevoListAllowed(listId, cfg.baseUrl)) throw new BrevoError(0, 'forbidden_list');
+}
+/** Shared (global) contact attributes: written by Production only (targets.ts). */
+const contactAttributes = (cfg: Conn, a: Record<string, string>) => (sharedContactAttributesAllowed(cfg.baseUrl) ? a : {});
 
 async function call<T>(cfg: Conn, method: 'GET' | 'POST', path: string, body?: unknown): Promise<{ status: number; data: T | null }> {
   // Kill switch backstop: INTEGRATIONS_DISABLED=all → no Brevo request at all (reads included).
@@ -75,9 +87,12 @@ export async function requestDoubleOptIn(
   cfg: BrevoConfig,
   p: { email: string; attributes: Record<string, string>; redirectionUrl: string },
 ): Promise<void> {
+  assertListAllowed(cfg, cfg.listId);
   await call(cfg, 'POST', '/v3/contacts/doubleOptinConfirmation', {
     email: p.email,
-    attributes: Object.fromEntries(Object.entries(p.attributes).filter(([k, v]) => cfg.attributes.includes(k) && v !== '')),
+    attributes: Object.fromEntries(
+      Object.entries(contactAttributes(cfg, p.attributes)).filter(([k, v]) => cfg.attributes.includes(k) && v !== ''),
+    ),
     includeListIds: [cfg.listId],
     templateId: cfg.doiTemplateId,
     redirectionUrl: p.redirectionUrl,
@@ -108,6 +123,7 @@ export const isActiveMember = (cfg: BrevoConfig, c: BrevoContact | null) =>
  * blocklist, never another list. A contact already out of the list is a success.
  */
 export async function removeFromList(cfg: Conn, email: string, listId: number): Promise<void> {
+  assertListAllowed(cfg, listId);
   try {
     await call(cfg, 'POST', `/v3/contacts/lists/${listId}/contacts/remove`, { emails: [email] });
   } catch (err) {
@@ -142,7 +158,10 @@ export async function upsertContactInList(
   cfg: Conn & { attributes: string[] },
   p: { email: string; listId: number; attributes: Record<string, string> },
 ): Promise<number> {
-  const attributes = Object.fromEntries(Object.entries(p.attributes).filter(([k, v]) => cfg.attributes.includes(k) && v.trim() !== ''));
+  assertListAllowed(cfg, p.listId);
+  const attributes = Object.fromEntries(
+    Object.entries(contactAttributes(cfg, p.attributes)).filter(([k, v]) => cfg.attributes.includes(k) && v.trim() !== ''),
+  );
   const { data } = await call<{ id?: number }>(cfg, 'POST', '/v3/contacts', {
     email: p.email,
     attributes,

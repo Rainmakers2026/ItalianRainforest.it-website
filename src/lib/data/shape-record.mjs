@@ -124,6 +124,21 @@ export function createShaper({ regions, provinces, displayText, typeMap }) {
   regionByName.set('trentino-alto-adige-sudtirol', regionByName.get('trentino-alto-adige'));
   regionByName.set('piamonte', regionByName.get('piemonte'));
   const provByCode = new Map(provinces.map((p) => [p.code, p]));
+  const provinceSlugs = new Set(provinces.map((p) => p.slug));
+  /**
+   * A REGION value that is not an Italian region is the player's country (owner, 2026-12-09: abroad
+   * players carry their country in REGION, e.g. "FRANCE", "USA"). Plain names only; Italy itself,
+   * Italian provinces and placeholders are not countries. "UNITED KINGDOM" → "United Kingdom", "USA" → "USA".
+   */
+  const countryOf = (raw) => {
+    if (!raw || !/^\p{L}[\p{L} .'’-]{1,40}$/u.test(raw) || PLACEHOLDER.test(raw)) return null;
+    const slug = slugify(raw);
+    if (/^(italy|italia)$/.test(slug) || provinceSlugs.has(slug)) return null;
+    return raw
+      .split(/\s+/)
+      .map((w) => ACRONYMS.get(w.toLowerCase()) ?? titleCase(w))
+      .join(' ');
+  };
   provByCode.set('SU', provinces.find((p) => p.slug === 'sulcis-iglesiente')); // Sud Sardegna (2016+)
 
   const PLACES = new Set(
@@ -203,7 +218,7 @@ export function createShaper({ regions, provinces, displayText, typeMap }) {
    *   Allowlisted public columns only. `industry` is a string ("A; B") or a list.
    */
   function shapeRows(rows) {
-    const report = { empty: 0, template: [], header: 0, secretLike: [], duplicateRows: [], startups: [], inactive: [], reCased: [], junkDescription: [], addressMismatch: [], noRegion: [], retyped: [] };
+    const report = { empty: 0, template: [], header: 0, secretLike: [], duplicateRows: [], startups: [], inactive: [], reCased: [], junkDescription: [], addressMismatch: [], noRegion: [], abroad: [], retyped: [] };
     const seen = new Map();
     for (const row of rows) {
       const name = clean(row.name);
@@ -245,17 +260,20 @@ export function createShaper({ regions, provinces, displayText, typeMap }) {
 
       const regionRaw = clean(r.region);
       const regionMeta = regionRaw ? regionByName.get(slugify(regionRaw)) ?? null : null;
+      // A country in REGION wins: the address is abroad, never read as an Italian province.
+      const country = regionMeta ? null : countryOf(regionRaw);
       const address = clean(r.address);
       const parsed = parseAddress(address);
       const addrRegion = parsed?.province?.region ?? null;
       // The address is trusted for the map only when it agrees with REGION (or REGION is empty).
-      const addressConsistent = !!addrRegion && (!regionMeta || regionMeta.slug === addrRegion);
+      const addressConsistent = !country && !!addrRegion && (!regionMeta || regionMeta.slug === addrRegion);
       if (address && addrRegion && regionMeta && !addressConsistent) report.addressMismatch.push(`${name}: REGION=${regionMeta.it}, address="${address}"`);
       const region = regionMeta ?? (addressConsistent ? regions.find((x) => x.slug === addrRegion) : null);
       const cityFromCol = cleanCity(r.city);
       const city = (addressConsistent ? cleanCity(parsed.city) : null) ?? cityFromCol;
       const province = addressConsistent ? parsed.province : null;
-      if (!region) report.noRegion.push(name);
+      if (country) report.abroad.push(`${name}: ${country}`);
+      else if (!region) report.noRegion.push(name);
 
       const statusRaw = clean(r.status)?.toUpperCase() ?? null;
       // One type per player, from MAIN TYPE.
@@ -274,6 +292,8 @@ export function createShaper({ regions, provinces, displayText, typeMap }) {
           ADDRESS: address,
           'ADDRESS CHECK': address ? (addressConsistent ? 'ok' : addrRegion ? 'region-mismatch' : 'unparsed') : null,
           REGION: region?.it ?? null,
+          // Country of an abroad player (REGION holding a country); absent = Italy.
+          ...(country ? { COUNTRY: country } : {}),
           PROVINCE: province?.code ?? null,
           CITY: city,
           INDUSTRY: [...new Set(text.industry)],

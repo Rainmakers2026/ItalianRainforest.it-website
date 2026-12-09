@@ -1,5 +1,6 @@
 import 'server-only';
 import { assertOutboundOpen } from '../integrations/guard';
+import { airtableTableAllowed } from '../integrations/targets';
 import type { AirtableSyncConfig } from './config';
 
 /**
@@ -55,6 +56,8 @@ export function assertWritableTable(cfg: AirtableConn, path: string): void {
   const table = m[2]!;
   if (table === process.env.AIRTABLE_TABLE?.trim()) throw new AirtableError(0, 'forbidden_master_table');
   if (!writableTableIds().includes(table)) throw new AirtableError(0, 'forbidden_table');
+  // Outside Production, never a production CRM table (src/lib/integrations/targets.ts).
+  if (!airtableTableAllowed(table, cfg.baseUrl)) throw new AirtableError(0, 'forbidden_production_table');
 }
 
 async function call<T>(cfg: AirtableConn, method: 'GET' | 'PATCH' | 'DELETE', path: string, body?: unknown): Promise<T> {

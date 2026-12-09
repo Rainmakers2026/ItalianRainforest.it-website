@@ -722,6 +722,7 @@ describe('no reactivation; voluntary re-subscription needs a new consent and a n
       subscription_status: 'BLOCKED',
       source_form: 'NEWSLETTER_SIGNUP',
       status_changed_at: '2026-01-01T00:00:00.000Z',
+      environment: 'development', // stored by this environment (15)
     });
     const res = await post(newsletter, '/api/newsletter', form());
     expect(res.status).toBe(200);

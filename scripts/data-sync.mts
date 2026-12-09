@@ -49,7 +49,7 @@ const SNAPSHOT = path.join(root, 'data/snapshot/irf-records.json');
 const SCHEMA = path.join(root, 'data/snapshot/export-schema.json');
 const REPORT = path.join(root, 'docs/data-sync-report.md');
 // Same final gate as scripts/import-irf-csv.mjs: only these keys may be written to the snapshot.
-const PUBLIC_FIELDS = new Set(['COMPANY NAME', 'WEBSITE', 'SHORT DESCRIPTION', 'MAIN TYPE', 'MAIN TYPE (EXPORT)', 'ADDRESS', 'ADDRESS CHECK', 'REGION', 'PROVINCE', 'CITY', 'INDUSTRY', 'STATUS', 'SECONDARY TYPE', 'Latitude', 'Longitude', 'GEO PRECISION']);
+const PUBLIC_FIELDS = new Set(['COMPANY NAME', 'WEBSITE', 'SHORT DESCRIPTION', 'MAIN TYPE', 'MAIN TYPE (EXPORT)', 'ADDRESS', 'ADDRESS CHECK', 'REGION', 'COUNTRY', 'PROVINCE', 'CITY', 'INDUSTRY', 'STATUS', 'SECONDARY TYPE', 'Latitude', 'Longitude', 'GEO PRECISION']);
 
 const cfg = airtableConfigFromEnv();
 if (!cfg) {

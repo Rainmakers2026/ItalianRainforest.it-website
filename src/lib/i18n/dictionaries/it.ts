@@ -29,6 +29,7 @@ const it = {
     infographic: 'Infografica',
     faq: 'FAQ',
     newsletter: 'Newsletter',
+    update: 'Aggiorna il database',
     cta: 'Vedi la mappa',
     ctaShort: 'Mappa',
   },

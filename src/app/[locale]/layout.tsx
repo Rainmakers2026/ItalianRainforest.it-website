@@ -3,6 +3,7 @@ import { Roboto } from 'next/font/google';
 import Script from 'next/script';
 import { notFound } from 'next/navigation';
 import { HTML_LANG, isLocale, LOCALES } from '@/lib/i18n/config';
+import { isNonProductionDeployment, NOINDEX_ROBOTS } from '@/lib/indexing';
 import { SITE } from '@/lib/site';
 import '../globals.css';
 
@@ -14,7 +15,11 @@ const roboto = Roboto({
   weight: 'variable',
 });
 
-export const metadata: Metadata = { metadataBase: new URL(SITE.url) };
+// Preview / non-Production deployment: noindex, nofollow on every page without its own robots (src/lib/indexing.ts).
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  ...(isNonProductionDeployment() ? { robots: NOINDEX_ROBOTS } : {}),
+};
 
 export const viewport: Viewport = {
   themeColor: '#0e2136',

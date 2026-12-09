@@ -2,6 +2,7 @@ import 'server-only';
 import { isQaTestAddress, notificationAllowed } from '../integrations/guard';
 import { notificationsConfigured, notifyInternal } from '../notifications/internal';
 import { partnerNotification, type PartnerNotificationRow } from '../notifications/triggers';
+import { deploymentEnvironment } from './environment';
 import { getSupabase } from './server';
 
 /**
@@ -20,14 +21,18 @@ import { getSupabase } from './server';
  *   → SKIPPED           at submission time: notifications off (INTERNAL_NOTIFICATIONS_DISABLED),
  *                       SMTP not configured, Preview address not allowlisted, QA test record
  *
- * The reconciliation never marks a row SKIPPED: when this environment may not send (e.g. the
- * Preview, which shares the Supabase project), the row is left as it is for the environment
- * that may. Logs: status and code only — never an address or a value of the request.
+ * Environment (supabase/sql/14): Preview and Production share the Supabase project; every read,
+ * claim and update below is restricted to rows stored by THIS environment (`environment` column,
+ * set by the server). A row of the other environment — or of uncertain origin (NULL) — is never
+ * claimed, retried, marked AMBIGUOUS or notified from here.
+ *
+ * The reconciliation never marks a row SKIPPED: a row this environment may not send right now is
+ * left as it is. Logs: status and code only — never an address or a value of the request.
  */
 
 const TABLE = 'partner_requests';
 const COLUMNS =
-  'id, created_at, email, first_name, last_name, phone, organization_name, website, role, message, locale, page_path, page_section, cta, notification_status, notification_attempts, notification_next_attempt_at';
+  'id, created_at, email, first_name, last_name, phone, organization_name, website, role, message, locale, page_path, page_section, cta, environment, notification_status, notification_attempts, notification_next_attempt_at';
 export const PARTNER_NOTIFICATION_MAX_ATTEMPTS = 10;
 /** A claim older than this was left by an instance that died mid-send: the outcome is unknown. */
 export const STALE_CLAIM_MS = 10 * 60_000;
@@ -36,6 +41,7 @@ const PENDING_WINDOW_MS = 24 * 60 * 60_000;
 
 type Row = PartnerNotificationRow & {
   created_at: string;
+  environment?: string | null;
   notification_status: string;
   notification_attempts: number | null;
   notification_next_attempt_at: string | null;
@@ -46,7 +52,13 @@ const backoff = (attempts: number) => new Date(Date.now() + Math.min(5 * 4 ** Ma
 const nowIso = () => new Date().toISOString();
 
 async function markFrom(id: string | number, from: string[], values: Record<string, unknown>): Promise<boolean> {
-  const { data, error } = await getSupabase().from(TABLE).update(values).eq('id', id).in('notification_status', from).select('id');
+  const { data, error } = await getSupabase()
+    .from(TABLE)
+    .update(values)
+    .eq('id', id)
+    .eq('environment', deploymentEnvironment())
+    .in('notification_status', from)
+    .select('id');
   if (error) throw new Error(`Supabase ${TABLE} failed (${error.code || 'network'})`);
   return Array.isArray(data) && data.length > 0;
 }
@@ -67,6 +79,8 @@ function blocker(email: string): string | null {
 export async function processPartnerNotification(row: Row, mode: 'submission' | 'reconcile'): Promise<PartnerNotifyOutcome> {
   try {
     if (row.notification_status !== 'PENDING' && row.notification_status !== 'RETRY') return 'not_claimed';
+    // Another environment's row (or of uncertain origin): never touched from here.
+    if (row.environment !== deploymentEnvironment()) return 'held';
     const blocked = blocker(row.email);
     if (blocked) {
       if (mode === 'reconcile') return 'held';
@@ -115,7 +129,12 @@ export async function processPartnerNotification(row: Row, mode: 'submission' | 
 /** Right after /api/partner stored a NEW request. */
 export async function notifyPartnerRequestByRequestId(requestId: string): Promise<PartnerNotifyOutcome> {
   try {
-    const { data, error } = await getSupabase().from(TABLE).select(COLUMNS).eq('request_id', requestId).limit(1);
+    const { data, error } = await getSupabase()
+      .from(TABLE)
+      .select(COLUMNS)
+      .eq('request_id', requestId)
+      .eq('environment', deploymentEnvironment())
+      .limit(1);
     if (error) throw new Error(`Supabase ${TABLE} failed (${error.code || 'network'})`);
     const row = (data as unknown as Row[] | null)?.[0];
     return row ? await processPartnerNotification(row, 'submission') : 'not_claimed';
@@ -135,9 +154,11 @@ export type PartnerNotificationsReport = {
 export async function reconcilePartnerNotifications(limit = 25): Promise<PartnerNotificationsReport> {
   const r: PartnerNotificationsReport = { partnerNotificationsSent: 0, partnerNotificationsRetry: 0, partnerNotificationsAmbiguous: 0 };
   const sb = getSupabase();
+  const env = deploymentEnvironment();
   const stale = await sb
     .from(TABLE)
     .update({ notification_status: 'AMBIGUOUS', notification_error: 'claim not completed (instance stopped): not resent' })
+    .eq('environment', env)
     .eq('notification_status', 'CLAIMED')
     .lt('notification_claimed_at', new Date(Date.now() - STALE_CLAIM_MS).toISOString())
     .select('id');
@@ -147,6 +168,7 @@ export async function reconcilePartnerNotifications(limit = 25): Promise<Partner
   const { data, error } = await sb
     .from(TABLE)
     .select(COLUMNS)
+    .eq('environment', env)
     .in('notification_status', ['PENDING', 'RETRY'])
     .order('created_at', { ascending: true })
     .limit(limit);

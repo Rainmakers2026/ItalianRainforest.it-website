@@ -132,7 +132,9 @@ export function assessLive(live: PublicPlayer[], reference: PublicPlayer[]): str
     }, {});
   const ref = count(reference);
   const now = count(live);
-  for (const [k, n] of Object.entries(ref)) if (k !== 'unclassified' && n >= 10 && !now[k]) problems.push(`type-missing:${k}`);
+  // TO VERIFY and ABROAD are not enabler types but holding buckets the owner empties by
+  // reclassifying (2026-12-09: ABROAD players moved to their real type, the country to REGION).
+  for (const [k, n] of Object.entries(ref)) if (k !== 'unclassified' && k !== 'abroad' && n >= 10 && !now[k]) problems.push(`type-missing:${k}`);
   return problems;
 }
 

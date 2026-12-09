@@ -3,6 +3,7 @@ import type { DatasetStats } from '@/lib/data/stats';
 import { CATEGORY_BY_KEY, CATEGORY_FAMILIES, type FamilyKey } from '@/lib/data/taxonomy';
 import { LOCALES, OG_LOCALE, type Locale } from '@/lib/i18n/config';
 import { fmt, getDictionary } from '@/lib/i18n';
+import { robotsFor } from '@/lib/indexing';
 import { plain } from '@/lib/i18n/rich';
 import { absoluteUrl, SITE } from '@/lib/site';
 
@@ -37,7 +38,7 @@ export function homeMetadata(locale: Locale, stats: DatasetStats): Metadata {
       alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
     },
     twitter: { card: 'summary_large_image', title: t.title, description },
-    robots: { index: true, follow: true },
+    robots: robotsFor({ index: true, follow: true }),
   };
 }
 

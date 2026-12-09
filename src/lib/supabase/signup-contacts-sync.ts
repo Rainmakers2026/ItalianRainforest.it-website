@@ -2,6 +2,7 @@ import 'server-only';
 import { outboundAllowed } from '../integrations/guard';
 import { BrevoError, upsertContactInList } from '../newsletter/brevo';
 import { brevoSignupConfig } from '../newsletter/config';
+import { deploymentEnvironment } from './environment';
 import { getSupabase } from './server';
 import { sendSignupWelcome } from './signup-welcome';
 
@@ -20,12 +21,17 @@ import { sendSignupWelcome } from './signup-welcome';
  * STEP 2). Independent of the Airtable sync: one failing never blocks the other.
  * Failures → ERROR, attempts, next attempt (5, 20, 80 min … 24 h, max 10), retried by the
  * reconciliation. Logs: table + code only, never an email.
+ *
+ * Environment (supabase/sql/15): every read, write and contact lookup is restricted to the rows of the CURRENT
+ * environment (shared Supabase): Preview never syncs, deduplicates against or marks a Production row, and the
+ * reverse; rows of uncertain origin (environment NULL) are never processed. Brevo targets: see
+ * src/lib/integrations/targets.ts (the Preview may not write to the production SIGNUP list).
  */
 
 export type SignupTable = 'download_registrations' | 'sharing_is_caring_registrations' | 'database_update_requests';
 export const SIGNUP_TABLES: SignupTable[] = ['download_registrations', 'sharing_is_caring_registrations', 'database_update_requests'];
 
-const SYNC = 'brevo_contact_id, brevo_sync_status, brevo_sync_attempts, brevo_next_attempt_at';
+const SYNC = 'environment, brevo_contact_id, brevo_sync_status, brevo_sync_attempts, brevo_next_attempt_at';
 const COLUMNS: Record<SignupTable, string> = {
   download_registrations: `id, created_at, email, first_name, last_name, entry_type, ${SYNC}`,
   sharing_is_caring_registrations: `id, created_at, email, first_name, last_name, entry_type, ${SYNC}`,
@@ -39,6 +45,7 @@ type Row = {
   first_name?: string | null;
   last_name?: string | null;
   entry_type?: 'REGISTRATION' | 'EVENT';
+  environment?: string | null;
   brevo_contact_id: string | null;
   brevo_sync_status: string;
   brevo_sync_attempts: number | null;
@@ -59,11 +66,11 @@ function configSafe() {
 }
 
 async function mark(table: SignupTable, id: string | number, values: Record<string, unknown>) {
-  const { error } = await getSupabase().from(table).update(values).eq('id', id);
+  const { error } = await getSupabase().from(table).update(values).eq('id', id).eq('environment', deploymentEnvironment());
   if (error) throw new Error(`Supabase ${table} failed (${error.code || 'network'})`);
 }
 
-/** A Brevo contact already created for this email by any of the three tables. */
+/** A Brevo contact already created for this email by any of the three tables, in the current environment. */
 async function knownContact(email: string): Promise<{ id: string; named: boolean } | null> {
   let found: { id: string; named: boolean } | null = null;
   for (const table of SIGNUP_TABLES) {
@@ -71,6 +78,7 @@ async function knownContact(email: string): Promise<{ id: string; named: boolean
       .from(table)
       .select('brevo_contact_id, first_name')
       .eq('email', email)
+      .eq('environment', deploymentEnvironment())
       .eq('brevo_sync_status', 'SYNCED')
       .not('brevo_contact_id', 'is', null)
       .limit(1);
@@ -89,6 +97,8 @@ export async function syncSignupContactRow(table: SignupTable, row: Row): Promis
   const cfg = configSafe();
   if (!cfg) return 'not_configured'; // stays PENDING: synced once the configuration exists
   if (row.brevo_sync_status === 'SYNCED' || row.brevo_sync_status === 'SKIPPED') return 'skipped';
+  // Another environment's row (or of uncertain origin): never touched from here.
+  if (row.environment !== deploymentEnvironment()) return 'held';
   if (table !== 'database_update_requests' && row.entry_type !== 'REGISTRATION') {
     await mark(table, row.id, { brevo_sync_status: 'SKIPPED' });
     return 'skipped';
@@ -140,7 +150,12 @@ export async function syncSignupContactRow(table: SignupTable, row: Row): Promis
 export async function syncSignupContactByRequestId(table: SignupTable, requestId: string): Promise<SignupOutcome> {
   if (!configSafe()) return 'not_configured';
   try {
-    const { data, error } = await getSupabase().from(table).select(COLUMNS[table]).eq('request_id', requestId).limit(1);
+    const { data, error } = await getSupabase()
+      .from(table)
+      .select(COLUMNS[table])
+      .eq('request_id', requestId)
+      .eq('environment', deploymentEnvironment())
+      .limit(1);
     if (error) throw new Error(`Supabase ${table} failed (${error.code || 'network'})`);
     const row = (data as unknown as Row[] | null)?.[0];
     return row ? await syncSignupContactRow(table, row) : 'skipped';
@@ -158,7 +173,11 @@ export async function reconcileSignupContacts(limit = 25): Promise<SignupContact
   if (!configSafe()) return r;
   const now = new Date().toISOString();
   for (const table of SIGNUP_TABLES) {
-    let q = getSupabase().from(table).select(COLUMNS[table]).in('brevo_sync_status', ['PENDING', 'ERROR']);
+    let q = getSupabase()
+      .from(table)
+      .select(COLUMNS[table])
+      .eq('environment', deploymentEnvironment())
+      .in('brevo_sync_status', ['PENDING', 'ERROR']);
     if (table !== 'database_update_requests') q = q.eq('entry_type', 'REGISTRATION');
     const { data, error } = await q.order('created_at', { ascending: true }).limit(limit);
     if (error) {

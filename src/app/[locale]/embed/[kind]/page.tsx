@@ -5,6 +5,7 @@ import { ExplorerProvider } from '@/components/explorer/ExplorerProvider';
 import { getDataset } from '@/lib/data/provider';
 import { isLocale, LOCALES } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n';
+import { robotsFor } from '@/lib/indexing';
 import { downloadRequiresEmail } from '@/lib/leads';
 import { alternates } from '@/lib/seo';
 
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/embed/[k
   return {
     title: kind === 'map' ? t.embedMapTitle : t.embedDatabaseTitle,
     // Embeds duplicate the main page: keep them out of the index, point to the canonical.
-    robots: { index: false, follow: true },
+    robots: robotsFor({ index: false, follow: true }),
     alternates: { canonical: alternates(locale).canonical },
   };
 }

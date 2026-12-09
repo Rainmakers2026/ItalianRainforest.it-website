@@ -1,4 +1,5 @@
 import 'server-only';
+import { flowTargetsAllowed, targetsSummary } from './targets';
 
 /**
  * One gate in front of every outbound integration (Airtable, Brevo SIGNUP list, Brevo
@@ -25,6 +26,9 @@ import 'server-only';
  * (test-irf-qa+…@example.com). With INTEGRATIONS_DISABLED=all the Brevo and Airtable HTTP
  * clients refuse every request (assertOutboundOpen) and the reconciliation stops before any
  * flow runs: nothing leaves, nothing is marked.
+ *
+ * Targets per environment (targets.ts): outside Production the production Brevo lists / Airtable CRM tables
+ * are refused (the row stays PENDING), GOCCE never.
  */
 
 export type Flow = 'airtable' | 'brevo_signup' | 'brevo_radar' | 'welcome' | 'welcome_signup';
@@ -109,6 +113,7 @@ function tooOld(createdAt: string | null | undefined): boolean {
 export function outboundAllowed(flow: Flow, email: string, createdAt?: string | null, eventAt?: string | null): boolean {
   if (disabled(flow)) return false;
   if (isQaTestAddress(email)) return false;
+  if (!flowTargetsAllowed(flow)) return false;
   if (flow === 'welcome' && env('NEWSLETTER_WELCOME_ENABLED').toLowerCase() !== 'true') return false;
   if (flow === 'welcome_signup' && env('SIGNUP_WELCOME_ENABLED').toLowerCase() !== 'true') return false;
   if ((flow === 'welcome' || flow === 'welcome_signup') && !welcomeActive(flow, eventAt ?? createdAt)) return false;
@@ -139,5 +144,6 @@ export function guardSummary() {
     welcomeActiveFrom: Number.isFinite(validDate(env('NEWSLETTER_WELCOME_ACTIVE_FROM'))) ? env('NEWSLETTER_WELCOME_ACTIVE_FROM') : null,
     signupWelcome: env('SIGNUP_WELCOME_ENABLED').toLowerCase() === 'true',
     signupWelcomeActiveFrom: Number.isFinite(validDate(env('SIGNUP_WELCOME_ACTIVE_FROM'))) ? env('SIGNUP_WELCOME_ACTIVE_FROM') : null,
+    targets: targetsSummary(),
   };
 }

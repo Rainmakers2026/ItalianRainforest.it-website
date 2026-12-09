@@ -159,6 +159,19 @@ campaign looked up by name before any creation; lock file per edition; send reco
 is called and refused for SENT editions or non-draft / modified campaigns. TEST editions are
 synthetic and can never be published or sent. Nothing is scheduled or deployed by the scripts.
 
+## 6e. Site copy — Google Docs master document → dictionaries (copy sync, not activated)
+
+Separate from every CRM flow: it never calls Supabase, Brevo, SMTP or Airtable. Its workflow runs with
+`INTEGRATIONS_DISABLED=all` and `INTERNAL_NOTIFICATIONS_DISABLED=true`.
+
+What it does:
+- reads the master Google Doc read-only, with its own "Italian Rainforest Copy Sync" service account (Workload Identity Federation, fallback secret `IRF_COPY_SYNC_GOOGLE_SA_KEY`);
+- writes only allowlisted keys of `src/lib/i18n/dictionaries/{it,en}.ts`, through a pull request.
+
+What it never touches: form, consent, privacy and newsletter texts, which stay out of its allowlist.
+
+Full procedure: `docs/google-docs-copy-sync.md`. Skill: `/irf-copy-sync`.
+
 ## 7. Environment variables (names only)
 
 Supabase: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `PRIVACY_POLICY_VERSION`, `NEWSLETTER_CONSENT_VERSION`.
