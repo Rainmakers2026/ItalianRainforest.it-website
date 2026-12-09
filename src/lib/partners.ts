@@ -121,22 +121,55 @@ export const partnersOf = (group: PartnerGroup) => PARTNERS.filter((p) => p.grou
  * Personal contributors of the initiative, in the order of the site copy. `photo`: a square
  * portrait in public/contributors/<key>.webp: the ORIGINAL photo cropped to a face-centred square
  * (scripts/prepare-contributor-photos.py, ORIGINAL=1, owner request 2026-12-08); without it an empty
- * circle is shown. `bio`: short bio per language (to be provided by the owner; the card keeps the
+ * circle is shown. `bio`: short bio per language (provided by the owner 2026-12-09; the card keeps the
  * space for it meanwhile). Paolo Landoni: not published until the owner confirms (copy note).
  */
 export type Contributor = { key: string; name: string; photo?: string; bio?: { it?: string; en?: string } };
-export const CONTRIBUTORS: Contributor[] = [
-  'Andrea Orlando',
-  'Andrea Romoli',
-  'Emil Abirascid',
-  'Federica Pasini',
-  'Francesca Capella',
-  'Francesco Cerruti',
-  'Giorgio Ciron',
-  'Giovanni Iozzia',
-  'Luciano De Propris',
-  'Stefano Onofri',
-].map((name) => {
+/** Bios: Italian as provided by the owner (2026-12-09); English is a faithful translation for /en. */
+const BIOS: Record<string, { it: string; en: string }> = {
+  'Andrea Orlando': {
+    it: 'Fondatore e amministratore delegato di VADO. Ex socio amministratore per l’Italia di Startup Wise Guys.',
+    en: 'Founder and CEO of VADO. Former Managing Partner for Italy at Startup Wise Guys.',
+  },
+  'Andrea Romoli': {
+    it: 'Facilitatore strategico per amministratori delegati e gruppi dirigenziali. Specializzato nell’allineamento dei team, nei processi decisionali complessi e nel cambiamento organizzativo.',
+    en: 'Strategic facilitator for CEOs and leadership teams. Specialised in team alignment, complex decision-making and organisational change.',
+  },
+  'Emil Abirascid': {
+    it: 'Giornalista, fondatore e direttore editoriale di Startupbusiness. Cofondatore di Designtech.',
+    en: 'Journalist, founder and editorial director of Startupbusiness. Co-founder of Designtech.',
+  },
+  'Federica Pasini': {
+    it: 'federica.ai | Coordinatrice del programma Lake Como Venture Lab | Relatrice TEDx | Startup Dogs Podcast.',
+    en: 'federica.ai | Programme coordinator of Lake Como Venture Lab | TEDx speaker | Startup Dogs Podcast.',
+  },
+  'Francesca Capella': {
+    it: 'Ricercatrice e codirettrice scientifica dell’Osservatorio Open Innovation Lookout.',
+    en: 'Researcher and scientific co-director of the Open Innovation Lookout Observatory.',
+  },
+  'Francesco Cerruti': {
+    it: 'Direttore generale di Italian Tech Alliance.',
+    en: 'Director General of Italian Tech Alliance.',
+  },
+  'Giorgio Ciron': {
+    it: 'Direttore dell’area Scienze della vita, Sanità e Startup presso Assolombarda, direttore di InnovUp, membro del consiglio di amministrazione di FASI, professore a contratto presso l’Università degli Studi di Milano, giovane membro di Aspen, leader emergente presso ISPI, incluso nella classifica 100 Under 30 di Forbes.',
+    en: 'Director of Life Sciences, Healthcare and Startups at Assolombarda, director of InnovUp, board member of FASI, adjunct professor at the University of Milan, Aspen young member, ISPI emerging leader, included in the Forbes 100 Under 30 list.',
+  },
+  'Giovanni Iozzia': {
+    it: 'Giornalista e consulente editoriale, direttore di EconomyUp e vicepresidente della Fondazione Pensiero Solido.',
+    en: 'Journalist and editorial consultant, editor-in-chief of EconomyUp and vice-president of Fondazione Pensiero Solido.',
+  },
+  'Luciano De Propris': {
+    it: 'Responsabile dell’innovazione aperta e della sostenibilità presso ELIS.',
+    en: 'Head of Open Innovation and Sustainability at ELIS.',
+  },
+  'Stefano Onofri': {
+    it: 'Fondatore e co-amministratore delegato di Cubbit, il primo abilitatore di soluzioni cloud geograficamente distribuite.',
+    en: 'Founder and co-CEO of Cubbit, the first enabler of geo-distributed cloud solutions.',
+  },
+};
+
+export const CONTRIBUTORS: Contributor[] = Object.keys(BIOS).map((name) => {
   const key = name.toLowerCase().replace(/[^a-z]+/g, '-');
-  return { key, name, photo: `/contributors/${key}.webp` };
+  return { key, name, photo: `/contributors/${key}.webp`, bio: BIOS[name] };
 });
