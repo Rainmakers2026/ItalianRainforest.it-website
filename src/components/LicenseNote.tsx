@@ -23,7 +23,7 @@ export function LicenseNote({
         {l.name}
       </a>
       {l.after}
-      {disclaimer && <span className="mt-1.5 block">{DATA_DISCLAIMER[locale]}</span>}
+      {disclaimer && <span className="mt-4 block">{DATA_DISCLAIMER[locale]}</span>}
     </>
   );
 }

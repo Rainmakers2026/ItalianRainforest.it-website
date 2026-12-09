@@ -36,7 +36,7 @@ const it = {
   hero: {
     title: 'Mappa, Database e Infografica di Italian Rainforest',
     titleLead: 'Italian Rainforest: Mappa, Database e Infografica',
-    titleAccent: 'dell’ecosistema italiano dell’innovazione',
+    titleAccent: 'dell’ecosistema italiano dell’innovazione.',
     tagline: 'Chi c’è, dove lo trovi, come lo raggiungi.',
     lead: 'Qui trovi a tua disposizione, sempre aggiornati e liberamente scaricabili e integrabili, la **mappa, il database e l’infografica** degli abilitatori più rilevanti dell’ecosistema dell’innovazione italiano; creati da Rainmakers e dai suoi partner per decision maker, imprenditori e innovatori di qualsiasi nazione, per facilitare la crescita di nuove aziende innovative in Italia grazie al supporto di tutti.',
     ctaMap: 'Naviga la mappa',
@@ -60,7 +60,7 @@ const it = {
     paragraphs: [
       'Nasce come **giveback di Rainmakers al proprio ecosistema nazionale ma diventa subito sforzo collettivo di tutti gli abilitatori della Rainforest italiana**, che ringraziamo di cuore, perché siamo tutti profondamente convinti che nel mondo delle startup e dell’innovazione per ciascuno valga la filosofia **“ubuntu”**: **I am because we are.**',
     ],
-    pillarsTitle: 'Tutta la consapevolezza che serve a un founder di startup o un abilitatore dell’innovazione, italiano o straniero, in un unico posto',
+    pillarsTitle: 'Tutta la consapevolezza che serve a un founder di startup o un abilitatore dell’innovazione, italiano o straniero, in un unico posto.',
     pillars: [
       {
         icon: 'users',

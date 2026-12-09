@@ -38,7 +38,7 @@ const en: Dictionary = {
   hero: {
     title: 'Italian Rainforest map, database and infographic',
     titleLead: 'Italian Rainforest: map, database and infographic',
-    titleAccent: 'of Italy’s innovation ecosystem',
+    titleAccent: 'of Italy’s innovation ecosystem.',
     tagline: 'Who’s there, where they are, how to reach them.',
     lead: 'Here you will find, always updated, freely downloadable and embeddable, the **map and database** of the most relevant enablers in the Italian innovation ecosystem; created by Rainmakers and its partners for decision makers, entrepreneurs and innovators of any nation, to help new innovative companies grow in Italy with the support of everyone.',
     ctaMap: 'Explore the map',
@@ -62,7 +62,7 @@ const en: Dictionary = {
     paragraphs: [
       'It began as a **giveback initiative from Rainmakers** to its national ecosystem and immediately became a **collective effort of all the enablers of the Italian Rainforest**, whom we warmly thank, because we all strongly believe in the **“ubuntu”** philosophy in the world of startups and innovation: **I am because we are.**',
     ],
-    pillarsTitle: 'All the awareness a startup founder or an innovation enabler, Italian or international, needs, in one place',
+    pillarsTitle: 'All the awareness a startup founder or an innovation enabler, Italian or international, needs, in one place.',
     pillars: [
       {
         icon: 'users',
