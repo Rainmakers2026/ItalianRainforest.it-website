@@ -1,7 +1,7 @@
 {
  "source": "airtable:IRF Public (RAINMAKERS OS)",
- "importedAt": "2026-12-09T10:50:10.320Z",
- "exportDate": "2026-12-09",
+ "importedAt": "2026-12-10T14:10:14.963Z",
+ "exportDate": "2026-12-10",
  "records": [
   {
    "id": "irf_92f52f049f28a1",
@@ -73,6 +73,29 @@
     "Latitude": 45.46551,
     "Longitude": 7.87527,
     "GEO PRECISION": "address"
+   }
+  },
+  {
+   "id": "irf_a4baadbfb88737",
+   "fields": {
+    "COMPANY NAME": "4YFN",
+    "WEBSITE": "https://www.4yfn.com/",
+    "SHORT DESCRIPTION": "International startup event held in barcelona (Spain) focused on startups, VC and corporates, targeting founders, investors and corporates; main value: international networking; startup scouting.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Barcelona",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing",
+     "Corporate Venture Capital & Open Innovation"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -500,11 +523,11 @@
     "SHORT DESCRIPTION": "Accelera Hub is the startup accelerator of the i.g.i. Investimenti group, investing its own capital and running selective acceleration programs with angel investors and an investment committee, plus special projects, crowdfunding, sector analysis and public tender support.",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS": "VIALE UMBRIA, 7, 00187",
     "ADDRESS CHECK": "unparsed",
-    "REGION": "Lombardia",
+    "REGION": "Lazio",
     "PROVINCE": null,
-    "CITY": "Milano",
+    "CITY": "Roma",
     "INDUSTRY": [
      "Industrial",
      "Digital & B2B",
@@ -512,8 +535,8 @@
     ],
     "STATUS": "ACTIVE",
     "SECONDARY TYPE": [],
-    "Latitude": 45.46419,
-    "Longitude": 9.18963,
+    "Latitude": 41.89332,
+    "Longitude": 12.48293,
     "GEO PRECISION": "city"
    }
   },
@@ -814,7 +837,7 @@
     "SHORT DESCRIPTION": "Ahk italien is the Italian-german chamber of commerce, based in Milan, supporting business relations between Italy and germany through membership networking, business development and internationalisation services, training and events.",
     "MAIN TYPE": "CATEGORY ASSOCIATIONS",
     "MAIN TYPE (EXPORT)": "CATEGORY ASSOCIATIONS",
-    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS": "VIA GUSTAVO FARA, 26, 20124",
     "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
@@ -910,8 +933,8 @@
     "SHORT DESCRIPTION": "AI Startup School is a free online programme promoted by talent garden, presented as the first Italian School teaching how to build a Startup in the AI era, with lessons from top Italian founders and attention to gender parity.",
     "MAIN TYPE": "INFORMAL EDUCATION",
     "MAIN TYPE (EXPORT)": "INFORMAL EDUCATION",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ONLINE",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "PROVINCE": null,
     "CITY": null,
@@ -1100,8 +1123,8 @@
     "SHORT DESCRIPTION": "Akka is a European investment platform, authorised by the french amf, that allows investors to invest from EUR 300 in vetted startups and pre-IPO tech companies, with a dedicated Italian service.",
     "MAIN TYPE": "EQUITY CROWDFUNDING PLATFORMS",
     "MAIN TYPE (EXPORT)": "EQUITY CROWDFUNDING PLATFORMS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "PROVINCE": null,
     "CITY": null,
@@ -1362,7 +1385,7 @@
     "SHORT DESCRIPTION": "Alpha Venture is an early-stage investor based in Bergamo and Milan that provides the first money to startups in their first months of life, with starter checks of up to EUR 80,000, and actively supports founders on their journey.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": "BERGAMO, LOMBARDIA, ITALY",
+    "ADDRESS": "VIA XX SETTEMBRE, 70, 24122",
     "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
@@ -1385,16 +1408,19 @@
     "SHORT DESCRIPTION": "Alphabeta Ventures is a venture capital firm investing in early-stage technology startups.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
-    "REGION": null,
+    "ADDRESS": "VIA XX SETTEMBRE, 70, 24122",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": "Lombardia",
     "PROVINCE": null,
-    "CITY": null,
+    "CITY": "Bergamo",
     "INDUSTRY": [
      "Venture Capital & Early-Stage Investing"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
+    "SECONDARY TYPE": [],
+    "Latitude": 45.69449,
+    "Longitude": 9.66987,
+    "GEO PRECISION": "city"
    }
   },
   {
@@ -1906,6 +1932,28 @@
    }
   },
   {
+   "id": "irf_b5cb3664f87269",
+   "fields": {
+    "COMPANY NAME": "ARCTIC15",
+    "WEBSITE": "https://arctic15.com/",
+    "SHORT DESCRIPTION": "International startup event held in helsinki (Finland) focused on startup-investor matchmaking, targeting founders, VC and business angels; main value: matchmaking and fundraising.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Helsinki",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
    "id": "irf_775e9f944188a7",
    "fields": {
     "COMPANY NAME": "Arduino",
@@ -1913,17 +1961,20 @@
     "SHORT DESCRIPTION": "Arduino is the Italian-born open-source electronics platform offering boards (Uno, nano), the Arduino ide, cloud services and kits for makers, education and professionals, from beginner to industrial projects.",
     "MAIN TYPE": "VENTURE CLIENTS",
     "MAIN TYPE (EXPORT)": "VENTURE CLIENTS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
-    "REGION": null,
+    "ADDRESS": "VIA ANDREA APPIANI, 25, 20900",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": "Lombardia",
     "PROVINCE": null,
-    "CITY": null,
+    "CITY": "Monza",
     "INDUSTRY": [
      "Digital",
      "AI & Enterprise Software"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
+    "SECONDARY TYPE": [],
+    "Latitude": 45.58449,
+    "Longitude": 9.27491,
+    "GEO PRECISION": "city"
    }
   },
   {
@@ -2223,8 +2274,8 @@
     "SHORT DESCRIPTION": "Atempo Growth is a pan-European Growth lending investor that provides flexible venture debt to European tech companies from series a to pre-IPO, with support from the EU investeu fund.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "PROVINCE": null,
     "CITY": null,
@@ -2338,7 +2389,7 @@
     "SHORT DESCRIPTION": "AVM Gestioni is a fund management company specializing in private equity and venture capital, with a focus on Italian SMEs. Founded in 2016, it boasts a team of professionals with years of experience in the sector. The company is committed to identifying and investing in companies with growth potential, actively collaborating with management to maximize the value of investments. With a successful track record and a strong focus on risk management, AVM Gestioni stands out for its transparency, integrity, and respect for ethical values.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS": "VIA BORGONUOVO, 16, 20121",
     "ADDRESS CHECK": "unparsed",
     "REGION": "Lombardia",
     "PROVINCE": null,
@@ -2385,11 +2436,11 @@
     "SHORT DESCRIPTION": "Axel Carbon Capital, formerly COREangels Climate, is a pan-European climate tech investment holding company founded in 2023 and backed by angel investors, industry experts and single family offices, that co-invests as follower (tickets up to EUR 150k) in pre-seed and seed hardware-first climate startups (TRL 5-7) in CO2 removal, energy transition, blue climate, clean mobility and climate resilience.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": "ROMA, LAZIO, ITALY",
-    "ADDRESS CHECK": "unparsed",
-    "REGION": "Lazio",
+    "ADDRESS": null,
+    "ADDRESS CHECK": null,
+    "REGION": null,
     "PROVINCE": null,
-    "CITY": "Roma",
+    "CITY": null,
     "INDUSTRY": [
      "Climate Tech",
      "Energy",
@@ -2397,10 +2448,7 @@
      "Blue Economy"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
-    "Latitude": 41.89332,
-    "Longitude": 12.48293,
-    "GEO PRECISION": "city"
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -2455,8 +2503,8 @@
     "SHORT DESCRIPTION": "Aziona Ventures is a Milan-based investment company (Aziona Ventures s.r.l.) active in venture capital investments in startups.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
-    "ADDRESS CHECK": "unparsed",
+    "ADDRESS": null,
+    "ADDRESS CHECK": null,
     "REGION": "Lombardia",
     "PROVINCE": null,
     "CITY": "Milano",
@@ -2487,7 +2535,9 @@
      "Venture Capital & Early-Stage Investing"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "EVENTS / PRIZES AND AWARDS"
+    ],
     "Latitude": 45.46008,
     "Longitude": 9.18625,
     "GEO PRECISION": "address"
@@ -3192,7 +3242,7 @@
     "SHORT DESCRIPTION": "Biopark business incubator, run with the gauteng department of agriculture and rural development and egolibio, offers incubation, acceleration, mentoring and coaching to startups in health, agriculture and industrial biotechnology in South africa.",
     "MAIN TYPE": "PUBLIC INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PUBLIC INCUBATORS / ACCELERATORS",
-    "ADDRESS": "GAUTENG, SOUTH AFRICA",
+    "ADDRESS": "ABROAD",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "COUNTRY": "South Africa",
@@ -3381,6 +3431,29 @@
     "Latitude": 45.46419,
     "Longitude": 9.18963,
     "GEO PRECISION": "city"
+   }
+  },
+  {
+   "id": "irf_2043d3630f544e",
+   "fields": {
+    "COMPANY NAME": "Bits & Pretzels",
+    "WEBSITE": "https://bitsandpretzels.com/",
+    "SHORT DESCRIPTION": "International founder festival held in munich (Germany) focused on founders, investors and scaleups, targeting founders, VC and corporates; main value: entrepreneurial networking.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Munich",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing",
+     "Corporate Venture Capital & Open Innovation"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -3594,6 +3667,28 @@
    }
   },
   {
+   "id": "irf_db718456891434",
+   "fields": {
+    "COMPANY NAME": "Borsa della Ricerca",
+    "WEBSITE": "https://www.borsadellaricerca.it/",
+    "SHORT DESCRIPTION": "Italian research and technology transfer event with varying venues across Italy focused on technology transfer and startups, targeting universities, companies and spin-offs; main value: research and spin-off contacts.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": null,
+    "ADDRESS CHECK": null,
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": null,
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Research & Technology Transfer"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
    "id": "irf_dfd7a9d140f997",
    "fields": {
     "COMPANY NAME": "BpCube",
@@ -3745,10 +3840,10 @@
     "SHORT DESCRIPTION": "Build it up is a non-profit association born in 2012 at ESCP business school that places students as fractional founder's associates alongside startups, helping them grow while spreading an entrepreneurial mindset among younger generations in Europe.",
     "MAIN TYPE": "CATEGORY ASSOCIATIONS",
     "MAIN TYPE (EXPORT)": "CATEGORY ASSOCIATIONS",
-    "ADDRESS": "TORINO, PIEMONTE, ITALY",
-    "ADDRESS CHECK": "unparsed",
+    "ADDRESS": "VIA GIUSEPPE GARIBALDI, 5, 10122 TORINO TO, ITALY",
+    "ADDRESS CHECK": "ok",
     "REGION": "Piemonte",
-    "PROVINCE": null,
+    "PROVINCE": "TO",
     "CITY": "Torino",
     "INDUSTRY": [
      "Edtech",
@@ -3758,9 +3853,9 @@
     "SECONDARY TYPE": [
      "VENTURE BUILDERS / STARTUP STUDIOS"
     ],
-    "Latitude": 45.06776,
-    "Longitude": 7.68249,
-    "GEO PRECISION": "city"
+    "Latitude": 45.07158,
+    "Longitude": 7.68384,
+    "GEO PRECISION": "address"
    }
   },
   {
@@ -4006,8 +4101,8 @@
     "SHORT DESCRIPTION": "Capital Cell is a spanish equity crowdfunding platform, authorised by the cnmv with an ecsp licence, specialised in investment opportunities in biotech and life sciences companies, with a secondary market for investors.",
     "MAIN TYPE": "EQUITY CROWDFUNDING PLATFORMS",
     "MAIN TYPE (EXPORT)": "EQUITY CROWDFUNDING PLATFORMS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "COUNTRY": "Spain",
     "PROVINCE": null,
@@ -4722,6 +4817,29 @@
     "Latitude": 45.46419,
     "Longitude": 9.18963,
     "GEO PRECISION": "city"
+   }
+  },
+  {
+   "id": "irf_f33bc80ad3ca39",
+   "fields": {
+    "COMPANY NAME": "Climatelaunchpad",
+    "WEBSITE": "https://climatelaunchpad.org/",
+    "SHORT DESCRIPTION": "European competition focused on climate tech, targeting climate founders, investors and accelerators; main value: climate tech validation and pitching.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": null,
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Climate Tech",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -6017,8 +6135,8 @@
     "SHORT DESCRIPTION": "Crowdcube is a UK-based equity crowdfunding platform that allows retail investors to invest in startups and growth companies across Europe.",
     "MAIN TYPE": "EQUITY CROWDFUNDING PLATFORMS",
     "MAIN TYPE (EXPORT)": "EQUITY CROWDFUNDING PLATFORMS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "COUNTRY": "United Kingdom",
     "PROVINCE": null,
@@ -6873,6 +6991,28 @@
    }
   },
   {
+   "id": "irf_3e3d29f65e8afd",
+   "fields": {
+    "COMPANY NAME": "Dublin Tech Summit",
+    "WEBSITE": "https://dublintechsummit.com/",
+    "SHORT DESCRIPTION": "International technology conference held in Dublin (Ireland) focused on Tech, startups and innovation, targeting startups, Tech companies and investors; main value: networking and partnerships.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Dublin",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
    "id": "irf_732b3fdedfe9bb",
    "fields": {
     "COMPANY NAME": "Dynamo LAB - Crowdinvest Academy",
@@ -7063,6 +7203,33 @@
     "Latitude": 45.49242,
     "Longitude": 9.18668,
     "GEO PRECISION": "address"
+   }
+  },
+  {
+   "id": "irf_3813be0c1b1066",
+   "fields": {
+    "COMPANY NAME": "Ecomondo",
+    "WEBSITE": "https://www.ecomondo.com/",
+    "SHORT DESCRIPTION": "Italian sector trade fair held in Rimini focused on green tech and circular economy, targeting green startups, industry and investors; main value: climate tech scouting.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "RIMINI, EMILIA-ROMAGNA, ITALY",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": "Emilia-Romagna",
+    "PROVINCE": null,
+    "CITY": "Rimini",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Climate Tech",
+     "Industrial",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 44.05939,
+    "Longitude": 12.56844,
+    "GEO PRECISION": "city"
    }
   },
   {
@@ -7353,6 +7520,29 @@
     "Latitude": 45.46419,
     "Longitude": 9.18963,
     "GEO PRECISION": "city"
+   }
+  },
+  {
+   "id": "irf_becd4095ae1c12",
+   "fields": {
+    "COMPANY NAME": "EIC Accelerator",
+    "WEBSITE": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+    "SHORT DESCRIPTION": "European union funding programme run by the European innovation council for high-risk, high-potential deep-tech startups and scaleups, providing access to grant and equity funding; it is a recurring funding call rather than an event prize.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": null,
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Deep Tech",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -7977,8 +8167,8 @@
     "SHORT DESCRIPTION": "EU-Startups Summit is an annual European startup conference organised by the online magazine EU-Startups, gathering founders, investors and ecosystem players with talks and networking; InnovUp partner.",
     "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
     "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "PROVINCE": null,
     "CITY": null,
@@ -8000,8 +8190,8 @@
     "SHORT DESCRIPTION": "EU-startups is a European online magazine on startups and funding, with dedicated coverage of the Milano ecosystem.",
     "MAIN TYPE": "MEDIA",
     "MAIN TYPE (EXPORT)": "MEDIA",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "PROVINCE": null,
     "CITY": null,
@@ -8080,6 +8270,52 @@
     "Latitude": 45.46419,
     "Longitude": 9.18963,
     "GEO PRECISION": "city"
+   }
+  },
+  {
+   "id": "irf_95c42ce6ab4ad5",
+   "fields": {
+    "COMPANY NAME": "European Prize for Women Innovators",
+    "WEBSITE": "https://eic.ec.europa.eu/eic-prizes/european-prize-women-innovators_en",
+    "SHORT DESCRIPTION": "European award focused on female entrepreneurship, targeting founders, female Innovators and investors; main value: European visibility and recognition.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": null,
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
+   "id": "irf_b4e1a1549c5946",
+   "fields": {
+    "COMPANY NAME": "European Startup Prize for Mobility",
+    "WEBSITE": "https://startupprize.eu/",
+    "SHORT DESCRIPTION": "European award and contest focused on sustainable Mobility, targeting Mobility startups, investors and institutions; main value: Mobility tech scouting.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": null,
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Climate Tech",
+     "Mobility",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -8512,6 +8748,53 @@
    }
   },
   {
+   "id": "irf_ac0c4db9dd9f9c",
+   "fields": {
+    "COMPANY NAME": "Festival Città Impresa",
+    "WEBSITE": "https://www.festivalcittaimpresa.it/",
+    "SHORT DESCRIPTION": "Italian business Festival focused on business, manufacturing and innovation, targeting entrepreneurs, managers and institutions; main value: corporate networking.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": null,
+    "ADDRESS CHECK": null,
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": null,
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Industrial"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
+   "id": "irf_a7c980c209284f",
+   "fields": {
+    "COMPANY NAME": "Festival Dell'Economia di Trento",
+    "WEBSITE": "https://www.festivaleconomia.it/",
+    "SHORT DESCRIPTION": "Italian Festival held in Trento focused on economics, innovation and business, targeting entrepreneurs, policymakers and economists; main value: institutional relationships and content.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "TRENTO, TRENTINO-ALTO ADIGE, ITALY",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": "Trentino-Alto Adige",
+    "PROVINCE": null,
+    "CITY": "Trento",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Multi-Sector Innovation & Venture Ecosystem"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 46.06642,
+    "Longitude": 11.12576,
+    "GEO PRECISION": "city"
+   }
+  },
+  {
    "id": "irf_05feebad639a30",
    "fields": {
     "COMPANY NAME": "FG2 Capital",
@@ -8824,8 +9107,8 @@
     "SHORT DESCRIPTION": "Finom is a European fintech (Pnl fintech b.v., registered in the netherlands) offering online business accounts with Italian iban, cards and financial tools for startups, SMEs and freelancers in Italy, and publishing guides on funding opportunities for startups.",
     "MAIN TYPE": "STARTUP BANKS",
     "MAIN TYPE (EXPORT)": "STARTUP BANKS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "COUNTRY": "Netherlands",
     "PROVINCE": null,
@@ -9581,6 +9864,32 @@
    }
   },
   {
+   "id": "irf_d3f3cd4625d53a",
+   "fields": {
+    "COMPANY NAME": "Forum Retail",
+    "WEBSITE": "https://www.forumretail.com/",
+    "SHORT DESCRIPTION": "Italian sector conference held in Milan focused on Retail innovation and commerce, targeting retailers, corporates and startups; main value: corporate innovation.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": "Lombardia",
+    "PROVINCE": null,
+    "CITY": "Milano",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Retail & Hospitality",
+     "Corporate Venture Capital & Open Innovation"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 45.46419,
+    "Longitude": 9.18963,
+    "GEO PRECISION": "city"
+   }
+  },
+  {
    "id": "irf_0ddc3624efc1ba",
    "fields": {
     "COMPANY NAME": "Forward Factory",
@@ -9657,12 +9966,11 @@
     "SHORT DESCRIPTION": "Founders Factory is a London-based venture studio and accelerator that builds and funds startups with entrepreneurs and leading corporates across fintech, industrials, health and deep tech, with 450+ portfolio companies; in Italy it partners with fastweb + vodafone on nexxt ventures.",
     "MAIN TYPE": "VENTURE BUILDERS / STARTUP STUDIOS",
     "MAIN TYPE (EXPORT)": "VENTURE BUILDERS / STARTUP STUDIOS",
-    "ADDRESS": "LONDON, UNITED KINGDOM",
+    "ADDRESS": "ABROAD",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
-    "COUNTRY": "United Kingdom",
     "PROVINCE": null,
-    "CITY": "London",
+    "CITY": null,
     "INDUSTRY": [
      "Startup Incubation & Acceleration"
     ],
@@ -9864,8 +10172,8 @@
     "SHORT DESCRIPTION": "Future Energy ventures is a Venture capital firm (Future Energy ventures gmbh) partnering with founders building the Future Energy system, investing in startups focused on electrification, Energy orchestration and climate technologies across Europe.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "PROVINCE": null,
     "CITY": null,
@@ -10559,6 +10867,30 @@
    }
   },
   {
+   "id": "irf_03b8254a0d2719",
+   "fields": {
+    "COMPANY NAME": "Gitex AI Italy",
+    "WEBSITE": "https://www.gitex.com/",
+    "SHORT DESCRIPTION": "Italian technology trade fair focused on AI, deep tech and startups, targeting startups, investors and tech companies; main value: scouting and partnerships.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": null,
+    "ADDRESS CHECK": null,
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": null,
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "AI & Enterprise Software",
+     "Deep Tech",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
    "id": "irf_ccc4f55e756325",
    "fields": {
     "COMPANY NAME": "Global South Innovation",
@@ -11066,6 +11398,30 @@
    }
   },
   {
+   "id": "irf_9ae03b08035553",
+   "fields": {
+    "COMPANY NAME": "Hannover Messe",
+    "WEBSITE": "https://www.hannovermesse.de/",
+    "SHORT DESCRIPTION": "International industrial trade fair held in Hannover (Germany) focused on industry, automation and deep tech, targeting industry, corporates and startups; main value: corporates innovation and scouting.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Hannover",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Deep Tech",
+     "Industrial",
+     "Corporate Venture Capital & Open Innovation"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
    "id": "irf_d11bda9faa6112",
    "fields": {
     "COMPANY NAME": "Happy Brain",
@@ -11128,6 +11484,30 @@
     "CITY": null,
     "INDUSTRY": [
      "Life Sciences"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
+   "id": "irf_b25d15bb580a66",
+   "fields": {
+    "COMPANY NAME": "Hello Tomorrow Global Summit",
+    "WEBSITE": "https://hello-tomorrow.org/",
+    "SHORT DESCRIPTION": "International deep tech conference held in amsterdam (Netherlands) focused on deep tech, research and technology transfer, targeting deep-tech founders, researchers and investors; main value: deep tech scouting and r&d partnerships.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Amsterdam",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Deep Tech",
+     "Venture Capital & Early-Stage Investing",
+     "Research & Technology Transfer"
     ],
     "STATUS": "ACTIVE",
     "SECONDARY TYPE": []
@@ -11208,6 +11588,28 @@
    }
   },
   {
+   "id": "irf_5740dc6219c916",
+   "fields": {
+    "COMPANY NAME": "HOW to WEB",
+    "WEBSITE": "https://www.howtoweb.co/",
+    "SHORT DESCRIPTION": "International startup conference held in bucharest (Romania) focused on startups, technology and investors, targeting founders, VC and tech companies; main value: central and eastern Europe networking.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Bucharest",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
    "id": "irf_b81c8201acfc76",
    "fields": {
     "COMPANY NAME": "Huawei",
@@ -11277,6 +11679,28 @@
     "Latitude": 39.2172,
     "Longitude": 9.11331,
     "GEO PRECISION": "city"
+   }
+  },
+  {
+   "id": "irf_9e55cb5f110dac",
+   "fields": {
+    "COMPANY NAME": "Hult Prize",
+    "WEBSITE": "https://www.hultprize.org/",
+    "SHORT DESCRIPTION": "International competition focused on social entrepreneurship, targeting student founders and social enterprises; main value: impact and acceleration.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": null,
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Startup a Impatto Sociale"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -12007,8 +12431,8 @@
     "SHORT DESCRIPTION": "Indiegogo is a global reward-based crowdfunding platform where entrepreneurs and creators launch and fund new products, also offering pledge management tools.",
     "MAIN TYPE": "EQUITY CROWDFUNDING PLATFORMS",
     "MAIN TYPE (EXPORT)": "EQUITY CROWDFUNDING PLATFORMS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "PROVINCE": null,
     "CITY": null,
@@ -12164,6 +12588,28 @@
     "Latitude": 41.89332,
     "Longitude": 12.48293,
     "GEO PRECISION": "city"
+   }
+  },
+  {
+   "id": "irf_092ea694b104fa",
+   "fields": {
+    "COMPANY NAME": "Infoshare",
+    "WEBSITE": "https://infoshare.pl/",
+    "SHORT DESCRIPTION": "International technology conference held in gdansk (Poland) focused on technology, startups and business, targeting startups, tech companies and investors; main value: partnerships and scouting.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Gdansk",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -12441,6 +12887,28 @@
     "INDUSTRY": [
      "Media",
      "Events & Publishing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
+   "id": "irf_3180a88fd71233",
+   "fields": {
+    "COMPANY NAME": "Innovation World CUP",
+    "WEBSITE": "https://www.innovationworldcup.com/",
+    "SHORT DESCRIPTION": "International competition focused on innovative technologies, targeting tech startups and corporates; main value: visibility and partnerships.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": null,
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Corporate Venture Capital & Open Innovation"
     ],
     "STATUS": "ACTIVE",
     "SECONDARY TYPE": []
@@ -13041,16 +13509,19 @@
     "SHORT DESCRIPTION": "Istarter is an Italian online portal for startups and companies publishing articles, resources and tools on business, corporate welfare, work, training, startups and web marketing.",
     "MAIN TYPE": "MEDIA",
     "MAIN TYPE (EXPORT)": "MEDIA",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
-    "REGION": null,
-    "PROVINCE": null,
-    "CITY": null,
+    "ADDRESS": "VIA DEL CARMINE, 10140 TORINO TO, ITALY",
+    "ADDRESS CHECK": "ok",
+    "REGION": "Piemonte",
+    "PROVINCE": "TO",
+    "CITY": "Torino",
     "INDUSTRY": [
      "Multi-Sector Innovation & Venture Ecosystem"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": []
+    "SECONDARY TYPE": [],
+    "Latitude": 45.0768,
+    "Longitude": 7.67237,
+    "GEO PRECISION": "address"
    }
   },
   {
@@ -13581,6 +14052,28 @@
    }
   },
   {
+   "id": "irf_9b17361e534a68",
+   "fields": {
+    "COMPANY NAME": "James Dyson Award",
+    "WEBSITE": "https://www.jamesdysonaward.org/",
+    "SHORT DESCRIPTION": "International Award focused on design and technology, targeting inventors, hardware startups and universities; main value: visibility and recognition.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": null,
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Hardware"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
    "id": "irf_0922c499067601",
    "fields": {
     "COMPANY NAME": "Jcube",
@@ -13674,6 +14167,32 @@
     "Latitude": 45.46611,
     "Longitude": 9.18593,
     "GEO PRECISION": "address"
+   }
+  },
+  {
+   "id": "irf_1c108283887e78",
+   "fields": {
+    "COMPANY NAME": "KEY - the Energy Transition Expo",
+    "WEBSITE": "https://www.key-expo.com/",
+    "SHORT DESCRIPTION": "Italian sector trade fair held in Rimini focused on Energy tech and Energy Transition, targeting Energy startups, utilities and industry; main value: Energy tech scouting.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "RIMINI, EMILIA-ROMAGNA, ITALY",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": "Emilia-Romagna",
+    "PROVINCE": null,
+    "CITY": "Rimini",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Energy & Sustainability",
+     "Industrial"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 44.05939,
+    "Longitude": 12.56844,
+    "GEO PRECISION": "city"
    }
   },
   {
@@ -13973,7 +14492,6 @@
     "ADDRESS": null,
     "ADDRESS CHECK": null,
     "REGION": null,
-    "COUNTRY": "France",
     "PROVINCE": null,
     "CITY": null,
     "INDUSTRY": [
@@ -14052,6 +14570,29 @@
     "Latitude": 44.39331,
     "Longitude": 7.55205,
     "GEO PRECISION": "address"
+   }
+  },
+  {
+   "id": "irf_d19ff0eb2c051c",
+   "fields": {
+    "COMPANY NAME": "LATITUDE59",
+    "WEBSITE": "https://latitude59.ee/",
+    "SHORT DESCRIPTION": "International startup conference held in tallinn (Estonia) focused on startups, VC and digital ecosystem, targeting founders, VC and institutions; main value: networking and access to the baltic ecosystem.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Tallinn",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing",
+     "Digital"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -14574,6 +15115,29 @@
     "Latitude": 45.81697,
     "Longitude": 8.82555,
     "GEO PRECISION": "address"
+   }
+  },
+  {
+   "id": "irf_53ad524fa8953e",
+   "fields": {
+    "COMPANY NAME": "London Tech Week",
+    "WEBSITE": "https://londontechweek.com/",
+    "SHORT DESCRIPTION": "International technology festival held in London (United kingdom) focused on Tech, startups and investors, targeting corporates, startups and investors; main value: business development and partnerships.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "London",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing",
+     "Corporate Venture Capital & Open Innovation"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -15629,8 +16193,8 @@
     "SHORT DESCRIPTION": "Mindspace is an international operator of flexible offices and coworking spaces with locations in the us, UK, germany, poland, netherlands, romania and israel.",
     "MAIN TYPE": "COWORKING SPACES",
     "MAIN TYPE (EXPORT)": "COWORKING SPACES",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "PROVINCE": null,
     "CITY": null,
@@ -15791,6 +16355,29 @@
    }
   },
   {
+   "id": "irf_9a43aed8ddb2b3",
+   "fields": {
+    "COMPANY NAME": "MONEY20/20 Europe",
+    "WEBSITE": "https://europe.money2020.com/",
+    "SHORT DESCRIPTION": "International fintech conference held in amsterdam (Netherlands) focused on fintech, payments and financial services, targeting fintech founders, banks and VC; main value: fintech and corporate relationships.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Amsterdam",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Fintech & Financial Services",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
    "id": "irf_7402a0ee1ad514",
    "fields": {
     "COMPANY NAME": "Moonstone VC",
@@ -15929,6 +16516,30 @@
     "Latitude": 43.76907,
     "Longitude": 11.26886,
     "GEO PRECISION": "address"
+   }
+  },
+  {
+   "id": "irf_6b2699b91a7100",
+   "fields": {
+    "COMPANY NAME": "MWC Barcelona",
+    "WEBSITE": "https://www.mwcbarcelona.com/",
+    "SHORT DESCRIPTION": "International technology conference held in Barcelona (Spain) focused on mobile, connectivity and startups, targeting corporates, telco, startups and investors; main value: open innovation and technology partnerships.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Barcelona",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing",
+     "Digital",
+     "Corporate Venture Capital & Open Innovation"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -16075,6 +16686,31 @@
     "Latitude": 40.83299,
     "Longitude": 14.24246,
     "GEO PRECISION": "address"
+   }
+  },
+  {
+   "id": "irf_db5be1aa9743bd",
+   "fields": {
+    "COMPANY NAME": "Netcomm Forum",
+    "WEBSITE": "https://www.netcommforum.it/",
+    "SHORT DESCRIPTION": "Italian sector conference held in Milan focused on e-commerce and retail tech, targeting retailers, startups, brands and tech providers; main value: e-commerce and retail relationships.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": "Lombardia",
+    "PROVINCE": null,
+    "CITY": "Milano",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Retail & Hospitality"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 45.46419,
+    "Longitude": 9.18963,
+    "GEO PRECISION": "city"
    }
   },
   {
@@ -17486,6 +18122,30 @@
    }
   },
   {
+   "id": "irf_746a944dd407c5",
+   "fields": {
+    "COMPANY NAME": "Paris AIR Show",
+    "WEBSITE": "https://www.siae.fr/en/",
+    "SHORT DESCRIPTION": "International sector trade fair held in le bourget (France) focused on aerospace, mobility and deep tech, targeting aerospace, industry and investors; main value: aerospace and supply chain scouting.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Le Bourget",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Deep Tech",
+     "Mobility",
+     "Transport & Aerospace"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
    "id": "irf_dde0e353c571eb",
    "fields": {
     "COMPANY NAME": "Pariter Partners",
@@ -17547,8 +18207,8 @@
     "SHORT DESCRIPTION": "Partech is a global tech investment platform led by former entrepreneurs, with offices in san francisco, Paris, berlin and dakar.",
     "MAIN TYPE": "VC FUNDS",
     "MAIN TYPE (EXPORT)": "VC FUNDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "PROVINCE": null,
     "CITY": null,
@@ -18116,6 +18776,28 @@
    }
   },
   {
+   "id": "irf_a86dd03aa5f1c0",
+   "fields": {
+    "COMPANY NAME": "Podim",
+    "WEBSITE": "https://podim.org/",
+    "SHORT DESCRIPTION": "International startup conference held in maribor (Slovenia) focused on startups, investments and scaleups, targeting founders, investors and accelerators; main value: central Europe networking.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Maribor",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
    "id": "irf_1c83012e8119ef",
    "fields": {
     "COMPANY NAME": "Point Bergamo",
@@ -18483,6 +19165,28 @@
    }
   },
   {
+   "id": "irf_08e5fbd305bca7",
+   "fields": {
+    "COMPANY NAME": "Premio Cambiamenti",
+    "WEBSITE": "https://www.premiocambiamenti.it/",
+    "SHORT DESCRIPTION": "Italian award focused on new businesses and innovation, targeting innovative SMEs, startups and local networks; main value: emerging company scouting.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": null,
+    "ADDRESS CHECK": null,
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": null,
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Multi-Sector Innovation & Venture Ecosystem"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
    "id": "irf_9bd63bb3680328",
    "fields": {
     "COMPANY NAME": "Premio D2T Start CUP",
@@ -18504,6 +19208,28 @@
     "Latitude": 45.88655,
     "Longitude": 11.04524,
     "GEO PRECISION": "city"
+   }
+  },
+  {
+   "id": "irf_21f949b1f06ed5",
+   "fields": {
+    "COMPANY NAME": "Premio Impresa Ambiente",
+    "WEBSITE": "https://www.premioimpresambiente.it/",
+    "SHORT DESCRIPTION": "Italian award focused on sustainability and green innovation, targeting green startups, SMEs and companies; main value: green tech scouting.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": null,
+    "ADDRESS CHECK": null,
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": null,
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Climate Tech"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -18626,6 +19352,28 @@
     "Latitude": 45.46419,
     "Longitude": 9.18963,
     "GEO PRECISION": "city"
+   }
+  },
+  {
+   "id": "irf_70c41a2ece7cb5",
+   "fields": {
+    "COMPANY NAME": "Prix Moovjee",
+    "WEBSITE": "https://www.moovjee.fr/",
+    "SHORT DESCRIPTION": "International award based in france focused on young entrepreneurs, targeting young founders and mentors; main value: recognition and mentoring.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": null,
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Multi-Sector Innovation & Venture Ecosystem"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -19740,8 +20488,8 @@
     "SHORT DESCRIPTION": "Republic Europe (Formerly seedrs) is an equity crowdfunding platform that allows retail and professional investors to buy shares in European startups and scaleups.",
     "MAIN TYPE": "EQUITY CROWDFUNDING PLATFORMS",
     "MAIN TYPE (EXPORT)": "EQUITY CROWDFUNDING PLATFORMS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "PROVINCE": null,
     "CITY": null,
@@ -20109,6 +20857,33 @@
    }
   },
   {
+   "id": "irf_06ff3e7b685c94",
+   "fields": {
+    "COMPANY NAME": "Romecup",
+    "WEBSITE": "https://romecup.org/",
+    "SHORT DESCRIPTION": "Italian innovation event held in Rome focused on robotics, AI and education, targeting research, schools, startups and institutions; main value: AI and robotics relationships.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ROMA, LAZIO, ITALY",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": "Lazio",
+    "PROVINCE": null,
+    "CITY": "Roma",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "AI & Enterprise Software",
+     "Robotics & Automation",
+     "Research & Technology Transfer"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 41.89332,
+    "Longitude": 12.48293,
+    "GEO PRECISION": "city"
+   }
+  },
+  {
    "id": "irf_f531d9b5b01704",
    "fields": {
     "COMPANY NAME": "Romoli - Innovation & Ecosystem Initiatives",
@@ -20163,7 +20938,7 @@
     "SHORT DESCRIPTION": "Romanian startup Hub and accelerator offering MVP, healthtech and scale-to-UK programmes, mentoring, investor access and coworking.",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": "ROMANIA",
+    "ADDRESS": "ABROAD",
     "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "COUNTRY": "Romania",
@@ -20230,10 +21005,10 @@
     "SHORT DESCRIPTION": "SACE is an Italian insurance and financial group that supports Italian companies in their growth both in Italy and worldwide. It offers integrated solutions to promote the competitiveness of businesses, with particular attention to sustainability and support for the Green New Deal. With a global presence, SACE is a reliable partner for Italian companies that export and expand abroad.",
     "MAIN TYPE": "INSTITUTIONS",
     "MAIN TYPE (EXPORT)": "INSTITUTIONS",
-    "ADDRESS": "ROMA, LAZIO, ITALY",
-    "ADDRESS CHECK": "unparsed",
+    "ADDRESS": "PIAZZA POLI, 37, 00187 ROMA RM, ITALY",
+    "ADDRESS CHECK": "ok",
     "REGION": "Lazio",
-    "PROVINCE": null,
+    "PROVINCE": "RM",
     "CITY": "Roma",
     "INDUSTRY": [
      "Export Credit",
@@ -20243,9 +21018,9 @@
     "SECONDARY TYPE": [
      "STARTUP BANKS"
     ],
-    "Latitude": 41.89332,
-    "Longitude": 12.48293,
-    "GEO PRECISION": "city"
+    "Latitude": 41.9019,
+    "Longitude": 12.48264,
+    "GEO PRECISION": "address"
    }
   },
   {
@@ -20256,10 +21031,10 @@
     "SHORT DESCRIPTION": "Sardegna Ricerche is a regional agency that assists the regional government in research, innovation, and technological development. It manages the Scientific and Technological Park of Sardinia and offers a wide range of services to businesses and individuals. Its organization is led by a general director and promotes administrative transparency. Sardegna Ricerche has four operational offices and offers innovation spaces, specialized services, and support for research and development projects.",
     "MAIN TYPE": "SCIENCE & TECHNOLOGY PARKS",
     "MAIN TYPE (EXPORT)": "SCIENCE & TECHNOLOGY PARKS",
-    "ADDRESS": "PULA, SARDEGNA, ITALY",
-    "ADDRESS CHECK": "unparsed",
+    "ADDRESS": "VIA PIXINA MANNA, EDIFICIO 2, 09010 PULA CA, ITALY",
+    "ADDRESS CHECK": "ok",
     "REGION": "Sardegna",
-    "PROVINCE": null,
+    "PROVINCE": "CA",
     "CITY": "Pula",
     "INDUSTRY": [
      "Science & Technology Parks"
@@ -20268,9 +21043,9 @@
     "SECONDARY TYPE": [
      "INSTITUTIONS"
     ],
-    "Latitude": 39.00743,
-    "Longitude": 9.00165,
-    "GEO PRECISION": "city"
+    "Latitude": 38.99006,
+    "Longitude": 8.93022,
+    "GEO PRECISION": "address"
    }
   },
   {
@@ -20838,6 +21613,28 @@
    }
   },
   {
+   "id": "irf_b2e2a132b91161",
+   "fields": {
+    "COMPANY NAME": "Sifted Summit",
+    "WEBSITE": "https://summit.sifted.eu/",
+    "SHORT DESCRIPTION": "International scaleup conference held in London (United kingdom) focused on scaleups, VC and tech, targeting scaleups founders, VC and operators; main value: relationships with scaleups and investors.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "London",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
    "id": "irf_951216126cc0d4",
    "fields": {
     "COMPANY NAME": "Silicon Startup",
@@ -21054,6 +21851,28 @@
     "Latitude": 38.11123,
     "Longitude": 13.35244,
     "GEO PRECISION": "city"
+   }
+  },
+  {
+   "id": "irf_c8ad3a2c773ce5",
+   "fields": {
+    "COMPANY NAME": "Slush",
+    "WEBSITE": "https://slush.org/",
+    "SHORT DESCRIPTION": "International startup event held in helsinki (Finland) focused on founders, VC and early-stage, targeting founders, VC and accelerators; main value: investor meetings and networking.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Helsinki",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -21296,6 +22115,29 @@
     "Latitude": 41.63339,
     "Longitude": 15.92429,
     "GEO PRECISION": "address"
+   }
+  },
+  {
+   "id": "irf_6c75b4f6adb996",
+   "fields": {
+    "COMPANY NAME": "South Summit",
+    "WEBSITE": "https://www.southsummit.io/",
+    "SHORT DESCRIPTION": "International startup conference held in madrid (Spain) focused on startups, VC and corporates innovation, targeting founders, VC, corporates and institutions; main value: networking, scouting and visibility.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Madrid",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing",
+     "Corporate Venture Capital & Open Innovation"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -21631,6 +22473,31 @@
     "SECONDARY TYPE": [],
     "Latitude": 41.12578,
     "Longitude": 16.86203,
+    "GEO PRECISION": "city"
+   }
+  },
+  {
+   "id": "irf_2248ee0363362e",
+   "fields": {
+    "COMPANY NAME": "SPS Italia",
+    "WEBSITE": "https://www.spsitalia.it/",
+    "SHORT DESCRIPTION": "Italian industrial trade fair held in Parma focused on automation and industry 4.0, targeting industry, system integrators and startups; main value: industrial tech scouting.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "PARMA, EMILIA-ROMAGNA, ITALY",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": "Emilia-Romagna",
+    "PROVINCE": null,
+    "CITY": "Parma",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Industrial"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 44.80153,
+    "Longitude": 10.32798,
     "GEO PRECISION": "city"
    }
   },
@@ -22038,6 +22905,28 @@
    }
   },
   {
+   "id": "irf_23b557a6c076c8",
+   "fields": {
+    "COMPANY NAME": "Start Summit",
+    "WEBSITE": "https://www.startglobal.org/",
+    "SHORT DESCRIPTION": "International startup event held in st. Gallen (Switzerland) focused on founders, investors and early-stage, targeting founders, VC and business angels; main value: networking and scouting.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "St. Gallen",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
    "id": "irf_82067859f1b82c",
    "fields": {
     "COMPANY NAME": "START2IMPACT",
@@ -22229,6 +23118,28 @@
    }
   },
   {
+   "id": "irf_9989e263af3ca8",
+   "fields": {
+    "COMPANY NAME": "Startup DAY (tartu)",
+    "WEBSITE": "https://www.startupday.ee/",
+    "SHORT DESCRIPTION": "International Startup festival held in tartu (Estonia) focused on startups, founders and investors, targeting founders, startups and investors; main value: baltic ecosystem networking.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Tartu",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
    "id": "irf_7c69d171626b86",
    "fields": {
     "COMPANY NAME": "Startup DAY UNIBO",
@@ -22285,8 +23196,8 @@
     "SHORT DESCRIPTION": "Startup Grind is a global community for entrepreneurs active in about 120 countries through local chapters, including Italian cities, delivering education, connections and opportunities to startups and scaleups via events, the sg conference, content and an experts network.",
     "MAIN TYPE": "CATEGORY ASSOCIATIONS",
     "MAIN TYPE (EXPORT)": "CATEGORY ASSOCIATIONS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "PROVINCE": null,
     "CITY": null,
@@ -22360,6 +23271,28 @@
     "INDUSTRY": [
      "Media",
      "Events & Publishing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
+   "id": "irf_191c213a208a70",
+   "fields": {
+    "COMPANY NAME": "Startup OLÉ",
+    "WEBSITE": "https://startupole.eu/",
+    "SHORT DESCRIPTION": "International Startup event based in spain focused on startups, investors and accelerators, targeting founders, investors and accelerators; main value: networking and scouting.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": null,
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing"
     ],
     "STATUS": "ACTIVE",
     "SECONDARY TYPE": []
@@ -22453,7 +23386,9 @@
      "Conferences & Competitions"
     ],
     "STATUS": "ACTIVE",
-    "SECONDARY TYPE": [],
+    "SECONDARY TYPE": [
+     "EVENTS / PRIZES AND AWARDS"
+    ],
     "Latitude": 45.46419,
     "Longitude": 9.18963,
     "GEO PRECISION": "city"
@@ -22780,8 +23715,8 @@
     "SHORT DESCRIPTION": "Startup Wise Guys is a European B2B Startup accelerator and early-stage investor running programmes for building, growing and scaling startups in verticals such as cybersecurity, defence, fintech, SaaS and sustainability, with locations including Italy.",
     "MAIN TYPE": "PRIVATE INCUBATORS / ACCELERATORS",
     "MAIN TYPE (EXPORT)": "PRIVATE INCUBATORS / ACCELERATORS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "PROVINCE": null,
     "CITY": null,
@@ -22962,8 +23897,8 @@
     "SHORT DESCRIPTION": "Startups Without Borders is a global platform supporting newcomer and migrant entrepreneurs in africa, the middle east, Europe and north america with early-stage programmes, ecosystem building, a summit, magazine and podcast, and pathways to capital and markets.",
     "MAIN TYPE": "INFORMAL EDUCATION",
     "MAIN TYPE (EXPORT)": "INFORMAL EDUCATION",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "PROVINCE": null,
     "CITY": null,
@@ -23261,6 +24196,28 @@
     "Latitude": 45.50397,
     "Longitude": 9.13734,
     "GEO PRECISION": "address"
+   }
+  },
+  {
+   "id": "irf_6dab4b09222762",
+   "fields": {
+    "COMPANY NAME": "Superreturn International",
+    "WEBSITE": "https://www.superreturn.com/",
+    "SHORT DESCRIPTION": "International investor conference held in berlin (Germany) focused on private equity and venture capital, targeting funds, lp, gp and investors; main value: relationships with institutional investors.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Berlin",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -23804,6 +24761,28 @@
    }
   },
   {
+   "id": "irf_7cf440084e3683",
+   "fields": {
+    "COMPANY NAME": "Techchill",
+    "WEBSITE": "https://techchill.co/",
+    "SHORT DESCRIPTION": "International startup event held in riga (Latvia) focused on startups and venture capital, targeting founders, VC and accelerators; main value: baltic ecosystem networking.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Riga",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
    "id": "irf_790ed2632673f3",
    "fields": {
     "COMPANY NAME": "Techinnova",
@@ -23859,8 +24838,8 @@
     "SHORT DESCRIPTION": "Techstars Startup Week is a five-day celebration of entrepreneurship by Techstars that connects founders, investors and local leaders in cities worldwide, with over 280 events in more than 140 cities and 40 countries.",
     "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
     "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "PROVINCE": null,
     "CITY": null,
@@ -24235,6 +25214,56 @@
     "Latitude": 41.93471,
     "Longitude": 12.63435,
     "GEO PRECISION": "address"
+   }
+  },
+  {
+   "id": "irf_b4e0d58012a718",
+   "fields": {
+    "COMPANY NAME": "Tedxmilano",
+    "WEBSITE": "https://tedxmilano.it/",
+    "SHORT DESCRIPTION": "Italian ideas conference held in Milan focused on innovation, technology and society, targeting innovators, professionals and community; main value: visibility and relationships.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "MILANO, LOMBARDIA, ITALY",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": "Lombardia",
+    "PROVINCE": null,
+    "CITY": "Milano",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Multi-Sector Innovation & Venture Ecosystem"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 45.46419,
+    "Longitude": 9.18963,
+    "GEO PRECISION": "city"
+   }
+  },
+  {
+   "id": "irf_8a2cfca5193a9d",
+   "fields": {
+    "COMPANY NAME": "Tedxroma",
+    "WEBSITE": "https://tedxroma.com/",
+    "SHORT DESCRIPTION": "Italian ideas conference held in Rome focused on innovation, technology and society, targeting innovators, professionals and community; main value: visibility and relationships.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ROMA, LAZIO, ITALY",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": "Lazio",
+    "PROVINCE": null,
+    "CITY": "Roma",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Multi-Sector Innovation & Venture Ecosystem"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": [],
+    "Latitude": 41.89332,
+    "Longitude": 12.48293,
+    "GEO PRECISION": "city"
    }
   },
   {
@@ -25135,8 +26164,8 @@
     "SHORT DESCRIPTION": "Ulule is a European reward-based crowdfunding platform that helps creative and sustainable projects raise funds from supporters.",
     "MAIN TYPE": "EQUITY CROWDFUNDING PLATFORMS",
     "MAIN TYPE (EXPORT)": "EQUITY CROWDFUNDING PLATFORMS",
-    "ADDRESS": null,
-    "ADDRESS CHECK": null,
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
     "REGION": null,
     "PROVINCE": null,
     "CITY": null,
@@ -25922,6 +26951,28 @@
    }
   },
   {
+   "id": "irf_46d6ac37e64335",
+   "fields": {
+    "COMPANY NAME": "Viennaup",
+    "WEBSITE": "https://viennaup.com/",
+    "SHORT DESCRIPTION": "International startup festival held in vienna (Austria) focused on startups, innovation and investments, targeting founders, investors and institutions; main value: European ecosystem networking.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Vienna",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
    "id": "irf_9fe1d981583300",
    "fields": {
     "COMPANY NAME": "Visionalps",
@@ -26113,6 +27164,28 @@
    }
   },
   {
+   "id": "irf_7c8f4dc1a98f51",
+   "fields": {
+    "COMPANY NAME": "W.A. de Vigier Award",
+    "WEBSITE": "https://www.devigier.ch/",
+    "SHORT DESCRIPTION": "International Award based in switzerland focused on innovative startups, targeting founders, investors and business angels; main value: funding and recognition.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": null,
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
+   }
+  },
+  {
    "id": "irf_51e7520e376eb2",
    "fields": {
     "COMPANY NAME": "Walliance",
@@ -26273,6 +27346,29 @@
     "Latitude": 45.69449,
     "Longitude": 9.66987,
     "GEO PRECISION": "city"
+   }
+  },
+  {
+   "id": "irf_965cb9b951b6e9",
+   "fields": {
+    "COMPANY NAME": "WEB Summit",
+    "WEBSITE": "https://websummit.com/",
+    "SHORT DESCRIPTION": "International technology conference held in lisbon (Portugal) focused on startups, investors and corporates, targeting founders, VC, corporates and media; main value: global visibility and networking.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Lisbon",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing",
+     "Corporate Venture Capital & Open Innovation"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
    }
   },
   {
@@ -26463,6 +27559,29 @@
     "Latitude": 44.49532,
     "Longitude": 11.34043,
     "GEO PRECISION": "address"
+   }
+  },
+  {
+   "id": "irf_6db2917bb2e60f",
+   "fields": {
+    "COMPANY NAME": "Wolves Summit",
+    "WEBSITE": "https://www.wolvessummit.com/",
+    "SHORT DESCRIPTION": "International startup event held in warsaw (Poland) focused on fundraising and investor matchmaking, targeting founders, investors and corporates; main value: matchmaking and fundraising.",
+    "MAIN TYPE": "EVENTS / PRIZES AND AWARDS",
+    "MAIN TYPE (EXPORT)": "EVENTS / PRIZES AND AWARDS",
+    "ADDRESS": "ABROAD",
+    "ADDRESS CHECK": "unparsed",
+    "REGION": null,
+    "PROVINCE": null,
+    "CITY": "Warsaw",
+    "INDUSTRY": [
+     "Events",
+     "Conferences & Competitions",
+     "Venture Capital & Early-Stage Investing",
+     "Corporate Venture Capital & Open Innovation"
+    ],
+    "STATUS": "ACTIVE",
+    "SECONDARY TYPE": []
    }
   },
   {

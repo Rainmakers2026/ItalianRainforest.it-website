@@ -3018,7 +3018,7 @@
   "precision": "address"
  },
  "irf_9cff3af3245aa1": {
-  "sig": "BERGAMO, LOMBARDIA, ITALY|unparsed|Bergamo|Lombardia",
+  "sig": "VIA XX SETTEMBRE, 70, 24122|unparsed|Bergamo|Lombardia",
   "lat": 45.69449,
   "lng": 9.66987,
   "precision": "city"
@@ -3498,9 +3498,9 @@
   "precision": "city"
  },
  "irf_7a74816e7515a6": {
-  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
-  "lat": 45.46419,
-  "lng": 9.18963,
+  "sig": "VIALE UMBRIA, 7, 00187|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
   "precision": "city"
  },
  "irf_4b1052b7f3dfe1": {
@@ -3672,7 +3672,7 @@
   "precision": "address"
  },
  "irf_03a507fc8f8129": {
-  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
+  "sig": "VIA BORGONUOVO, 16, 20121|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -3870,10 +3870,10 @@
   "precision": "address"
  },
  "irf_213c35ad4f1464": {
-  "sig": "TORINO, PIEMONTE, ITALY|unparsed|Torino|Piemonte",
-  "lat": 45.06776,
-  "lng": 7.68249,
-  "precision": "city"
+  "sig": "VIA GIUSEPPE GARIBALDI, 5, 10122 TORINO TO, ITALY|ok|Torino|Piemonte",
+  "lat": 45.07158,
+  "lng": 7.68384,
+  "precision": "address"
  },
  "irf_c3c60f0266be85": {
   "sig": "BARI, PUGLIA, ITALY|unparsed|Bari|Puglia",
@@ -5892,16 +5892,16 @@
   "precision": "city"
  },
  "irf_a33cfbf9421438": {
-  "sig": "ROMA, LAZIO, ITALY|unparsed|Roma|Lazio",
-  "lat": 41.89332,
-  "lng": 12.48293,
-  "precision": "city"
+  "sig": "PIAZZA POLI, 37, 00187 ROMA RM, ITALY|ok|Roma|Lazio",
+  "lat": 41.9019,
+  "lng": 12.48264,
+  "precision": "address"
  },
  "irf_838210dbc067ec": {
-  "sig": "PULA, SARDEGNA, ITALY|unparsed|Pula|Sardegna",
-  "lat": 39.00743,
-  "lng": 9.00165,
-  "precision": "city"
+  "sig": "VIA PIXINA MANNA, EDIFICIO 2, 09010 PULA CA, ITALY|ok|Pula|Sardegna",
+  "lat": 38.99006,
+  "lng": 8.93022,
+  "precision": "address"
  },
  "irf_9eda6df54fc05e": {
   "sig": "PADOVA, VENETO, ITALY|unparsed|Padova|Veneto",
@@ -6720,7 +6720,7 @@
   "precision": "address"
  },
  "irf_01324f5cde3499": {
-  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
+  "sig": "VIA GUSTAVO FARA, 26, 20124|unparsed|Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -6756,7 +6756,7 @@
   "precision": "city"
  },
  "irf_208b902fc62c6e": {
-  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
+  "sig": "||Milano|Lombardia",
   "lat": 45.46419,
   "lng": 9.18963,
   "precision": "city"
@@ -7279,6 +7279,78 @@
  },
  "irf_7d4016c69511dc": {
   "sig": "||Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_4a7a999bc7524c": {
+  "sig": "VIA XX SETTEMBRE, 70, 24122|unparsed|Bergamo|Lombardia",
+  "lat": 45.69449,
+  "lng": 9.66987,
+  "precision": "city"
+ },
+ "irf_775e9f944188a7": {
+  "sig": "VIA ANDREA APPIANI, 25, 20900|unparsed|Monza|Lombardia",
+  "lat": 45.58449,
+  "lng": 9.27491,
+  "precision": "city"
+ },
+ "irf_3813be0c1b1066": {
+  "sig": "RIMINI, EMILIA-ROMAGNA, ITALY|unparsed|Rimini|Emilia-Romagna",
+  "lat": 44.05939,
+  "lng": 12.56844,
+  "precision": "city"
+ },
+ "irf_a7c980c209284f": {
+  "sig": "TRENTO, TRENTINO-ALTO ADIGE, ITALY|unparsed|Trento|Trentino-Alto Adige",
+  "lat": 46.06642,
+  "lng": 11.12576,
+  "precision": "city"
+ },
+ "irf_d3f3cd4625d53a": {
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_edf6ec4e350a01": {
+  "sig": "VIA DEL CARMINE, 10140 TORINO TO, ITALY|ok|Torino|Piemonte",
+  "lat": 45.0768,
+  "lng": 7.67237,
+  "precision": "address"
+ },
+ "irf_1c108283887e78": {
+  "sig": "RIMINI, EMILIA-ROMAGNA, ITALY|unparsed|Rimini|Emilia-Romagna",
+  "lat": 44.05939,
+  "lng": 12.56844,
+  "precision": "city"
+ },
+ "irf_db5be1aa9743bd": {
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_06ff3e7b685c94": {
+  "sig": "ROMA, LAZIO, ITALY|unparsed|Roma|Lazio",
+  "lat": 41.89332,
+  "lng": 12.48293,
+  "precision": "city"
+ },
+ "irf_2248ee0363362e": {
+  "sig": "PARMA, EMILIA-ROMAGNA, ITALY|unparsed|Parma|Emilia-Romagna",
+  "lat": 44.80153,
+  "lng": 10.32798,
+  "precision": "city"
+ },
+ "irf_b4e0d58012a718": {
+  "sig": "MILANO, LOMBARDIA, ITALY|unparsed|Milano|Lombardia",
+  "lat": 45.46419,
+  "lng": 9.18963,
+  "precision": "city"
+ },
+ "irf_8a2cfca5193a9d": {
+  "sig": "ROMA, LAZIO, ITALY|unparsed|Roma|Lazio",
   "lat": 41.89332,
   "lng": 12.48293,
   "precision": "city"
