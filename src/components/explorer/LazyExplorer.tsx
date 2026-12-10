@@ -51,7 +51,11 @@ export function LazyExplorer(props: ExplorerProps & { loadingLabel: string }) {
         body={
           <>
             <div className="mt-9">
-              <ViewSwitch view="map" ariaLabel={props.t.map.switchLabel} labels={{ map: props.t.map.viewMap, database: props.t.map.viewDatabase }} />
+              <ViewSwitch
+                view="map"
+                ariaLabel={props.t.map.switchLabel}
+                labels={{ map: props.t.map.viewMap, database: props.t.map.viewDatabase }}
+              />
             </div>
             <div
               className="card mt-6 flex items-center justify-center text-sm font-semibold text-muted shadow-[var(--shadow-pop)]"
@@ -59,6 +63,7 @@ export function LazyExplorer(props: ExplorerProps & { loadingLabel: string }) {
             >
               {props.loadingLabel}
             </div>
+            {props.counter}
           </>
         }
       />

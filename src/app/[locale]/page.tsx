@@ -19,6 +19,7 @@ import { Infographic } from '@/components/sections/Infographic';
 import { Partners } from '@/components/sections/Partners';
 import { Proof } from '@/components/sections/Proof';
 import { SectionHeader } from '@/components/sections/SectionHeader';
+import { StatsCounter } from '@/components/sections/StatsCounter';
 import { What } from '@/components/sections/What';
 import { Who } from '@/components/sections/Who';
 import { Why } from '@/components/sections/Why';
@@ -59,7 +60,9 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
     verified: stats.active,
     categories: stats.categories,
     officialTypes: CATEGORY_FAMILIES.flatMap((f) => f.categories).length,
-    outside: stats.categoryCounts.filter((c) => c.key === 'unclassified' || c.key === 'abroad' || c.key === 'other').reduce((s, c) => s + c.count, 0),
+    outside: stats.categoryCounts
+      .filter((c) => c.key === 'unclassified' || c.key === 'abroad' || c.key === 'other')
+      .reduce((s, c) => s + c.count, 0),
     categoryList: categoryList(stats, locale),
     familyList: familyList(stats, locale, t.what.families),
     // Same date as next to the map and the database (last update of the dataset).
@@ -90,14 +93,8 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
       </a>
       <Header locale={locale} t={{ nav: t.nav, a11y: t.a11y }} />
       <main id="main">
+        {/* Section order: homepage revision of 2026-12-10 (PDF "Revisione homepage"). */}
         <Hero locale={locale} t={t.hero} stats={stats} />
-        <Why t={t.why} stats={stats} />
-        <How t={t.how} players={stats.regionCounts.lombardia ?? 0} locale={locale} />
-        <What t={t.what} locale={locale} stats={stats} />
-        <ForWhom t={t.forWhom} locale={locale} />
-        <Who t={t.who} />
-        <Partners t={t.partners} form={t.partnerForm} lead={t.lead} locale={locale} closeLabel={t.a11y.close} />
-        <Newsletter t={t.newsletter} lead={t.lead} locale={locale} newsHref={`/${locale}/news`} />
         <LazyExplorer
           locale="en"
           t={explorerStrings}
@@ -114,7 +111,15 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
               stamp={stampDark}
             />
           }
+          counter={<StatsCounter locale={locale} t={t.hero} stats={stats} />}
         />
+        <Partners t={t.partners} form={t.partnerForm} lead={t.lead} locale={locale} closeLabel={t.a11y.close} />
+        <Why t={t.why} stats={stats} />
+        <How t={t.how} players={stats.regionCounts.lombardia ?? 0} locale={locale} />
+        <What t={t.what} locale={locale} stats={stats} />
+        <ForWhom t={t.forWhom} locale={locale} />
+        <Who t={t.who} />
+        <Newsletter t={t.newsletter} lead={t.lead} locale={locale} newsHref={`/${locale}/news`} />
         <section id="update" aria-labelledby="update-title" className="section bg-white">
           <div className="container-irf grid gap-10">
             <SectionHeader id="update-title" title={t.update.title} lead={t.update.lead} />

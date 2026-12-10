@@ -11,7 +11,7 @@ import { fmt } from '@/lib/i18n';
 import { Dialog } from '../ui/Dialog';
 import { Icon } from '../ui/Icon';
 import { Avatar } from './Avatar';
-import { CategoryBar } from './CategoryBar';
+import { TypePalette, TypesFilter } from './CategoryBar';
 import { useExplorer } from './ExplorerProvider';
 import { categoryName, locationLabel, regionName } from './labels';
 
@@ -90,7 +90,10 @@ function SearchBox({ source }: { source: Source }) {
     return () => clearTimeout(h);
   }, [filters.q, source]);
 
-  const suggestions = useMemo(() => (value.trim() && value === filters.q ? searchSuggestions(results, filters.q) : []), [results, filters.q, value]);
+  const suggestions = useMemo(
+    () => (value.trim() && value === filters.q ? searchSuggestions(results, filters.q) : []),
+    [results, filters.q, value],
+  );
   const showList = open && suggestions.length > 0;
   const current = active >= 0 && active < suggestions.length ? active : -1;
 
@@ -385,12 +388,14 @@ export function Toolbar({
   const titleId = useId();
 
   return (
-    <div className="grid gap-3">
+    <div className="relative grid gap-3">
       <div className="flex items-center gap-2 md:flex-wrap">
         <SearchBox source={source} />
         {/* Desktop/tablet: inline selects (wrap on tablet) */}
         <div className="hidden md:contents">
           <FilterFields source={source} stacked={false} />
+          {/* The 21 coloured types, folded into one button + popover (homepage revision 2026-12-10). */}
+          {showCategories && <TypesFilter />}
         </div>
         {/* Mobile: one Filters button → bottom sheet */}
         <button
@@ -409,7 +414,6 @@ export function Toolbar({
         </button>
       </div>
       <ActiveChips source={source} />
-      {showCategories && <CategoryBar />}
 
       <Dialog
         open={sheet}
@@ -421,6 +425,13 @@ export function Toolbar({
       >
         <div className="grid gap-4">
           <FilterFields source={source} stacked />
+          {showCategories && (
+            <div>
+              <p className="mb-1 text-xs font-bold text-muted">{t.map.typesTitle}</p>
+              <p className="mb-2 text-xs text-muted">{t.map.typesHint}</p>
+              <TypePalette />
+            </div>
+          )}
         </div>
         <div className="sticky bottom-0 -mx-5 mt-6 border-t border-line bg-white px-5 pt-4 pb-1">
           <button type="button" className="btn btn-primary w-full" onClick={() => setSheet(false)}>

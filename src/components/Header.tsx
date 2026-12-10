@@ -12,13 +12,14 @@ export function Header({ locale, t }: { locale: Locale; t: Pick<Dictionary, 'nav
   const [active, setActive] = useState<string | null>(null);
 
   // Same order as the sections on the page.
+  // The map is the "See the map" button; the partners follow it (homepage revision 2026-12-10).
   const links = [
+    ['partners', t.nav.partners],
     ['why', t.nav.why],
     ['how', t.nav.how],
     ['what', t.nav.what],
     ['for-whom', t.nav.forWhom],
     ['who', t.nav.who],
-    ['partners', t.nav.partners],
     ['newsletter', t.nav.newsletter],
     ['update', t.nav.update],
   ] as const;

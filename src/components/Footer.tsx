@@ -11,13 +11,14 @@ import { Icon } from './ui/Icon';
 /** Light footer with the blue logo, the community channels and the legal lines. */
 export function Footer({ locale, t }: { locale: Locale; t: Dictionary['footer'] }) {
   const nav = [
-    ['#why', t.nav.why],
+    // Page order (homepage revision 2026-12-10).
     ['#map', t.nav.map],
-    ['#infographic', t.nav.infographic],
     ['#partners', t.nav.partners],
+    ['#why', t.nav.why],
+    ['#newsletter', t.nav.newsletter],
+    ['#infographic', t.nav.infographic],
     ['#faq', t.nav.faq],
     ['#contacts', t.contacts],
-    ['#newsletter', t.nav.newsletter],
     ['/news', t.nav.news],
   ] as const;
   return (

@@ -35,6 +35,9 @@ export function PartnerGrid({
   const [openKey, setOpenKey] = useState<string | null>(null);
   const current = useLingering(partners.find((p) => p.key === openKey));
   const close = useCallback(() => setOpenKey(null), []);
+  const [bioKey, setBioKey] = useState<string | null>(null);
+  const bio = useLingering(contributors.find((c) => c.key === bioKey));
+  const closeBio = useCallback(() => setBioKey(null), []);
 
   return (
     <>
@@ -100,44 +103,59 @@ export function PartnerGrid({
           {t.contributorsTitle}
           <span className="rounded-full bg-savoia-50 px-2 py-0.5 text-xs tabular-nums">{contributors.length}</span>
         </h3>
-        {/* 2 columns on mobile, 4 on tablet, 3 on desktop (owner request 2026-12-08). */}
-        <ul className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-3">
+        {/* Same-size cards, 4 per row on desktop (homepage revision 2026-12-10): name + "Read the bio",
+            the full bio opens in a dialog so the grid never grows. */}
+        <ul className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
           {contributors.map((c) => (
             <li
               key={c.key}
-              className="group/c flex flex-col items-center gap-3 rounded-[var(--radius-card)] bg-savoia px-4 py-7 text-center text-white shadow-[var(--shadow-card)] transition-[transform,box-shadow] duration-300 ease-out hover:shadow-[0_18px_40px_-18px_rgb(20_45_74/0.45)] motion-safe:hover:-translate-y-1"
+              className="group/c flex h-full flex-col items-center gap-3 rounded-[var(--radius-card)] bg-savoia px-4 py-6 text-center text-white shadow-[var(--shadow-card)] transition-[transform,box-shadow] duration-300 ease-out hover:shadow-[0_18px_40px_-18px_rgb(20_45_74/0.45)] motion-safe:hover:-translate-y-1"
             >
-              {c.photo ? (
-                <span className="block overflow-hidden rounded-full bg-white ring-4 ring-white/25 transition-[box-shadow] duration-300 group-hover/c:ring-white/60">
-                  <img
-                    src={c.photo}
-                    alt={c.name}
-                    width={360}
-                    height={360}
-                    loading="lazy"
-                    decoding="async"
-                    className="size-32 object-cover transition-transform duration-500 ease-out motion-safe:group-hover/c:scale-[1.07] sm:size-36"
-                  />
-                </span>
-              ) : (
-                <span
-                  className="size-32 rounded-full border-2 border-dashed border-white/50 bg-white sm:size-36"
-                  role="img"
-                  aria-label={fmt(t.photoSoon, { name: c.name })}
-                />
+              <ContributorPhoto c={c} t={t} className="size-24 sm:size-28" />
+              <span className="text-lg leading-snug font-extrabold text-white sm:text-xl">{c.name}</span>
+              {c.bio?.[locale] && (
+                <button
+                  type="button"
+                  onClick={() => setBioKey(c.key)}
+                  aria-haspopup="dialog"
+                  aria-label={fmt(t.readBioAria, { name: c.name })}
+                  className="mt-auto inline-flex min-h-9 items-center gap-1 rounded-full border border-white/40 px-3.5 text-[0.8125rem] font-bold text-white transition-colors hover:border-white hover:bg-white/10"
+                >
+                  {t.readBio}
+                  <Icon name="plus" size={14} />
+                </button>
               )}
-              <span className="text-[0.9375rem] leading-snug font-bold text-white">{c.name}</span>
-              {/* Short bio (owner request 2026-12-08): the space is kept, ~4 lines, until the bios are provided. */}
-              <p
-                className="min-h-[5.5rem] max-w-[22rem] text-sm leading-relaxed text-white/85"
-                aria-hidden={c.bio?.[locale] ? undefined : true}
-              >
-                {c.bio?.[locale] ?? ''}
-              </p>
             </li>
           ))}
         </ul>
       </div>
+
+      <Dialog open={!!bioKey} onClose={closeBio} closeLabel={closeLabel} labelledBy="contributor-title" bare>
+        {bio && (
+          <div className="-mx-5 -mt-5 text-center">
+            <div className="relative h-24 bg-[linear-gradient(135deg,#3a52c2,#4b61d1_55%,#6079e0)]">
+              <button
+                type="button"
+                onClick={closeBio}
+                className="absolute top-3 right-3 inline-flex size-10 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/30"
+                aria-label={closeLabel}
+              >
+                <Icon name="x" />
+              </button>
+            </div>
+            <div className="relative -mt-16 flex justify-center">
+              <ContributorPhoto c={bio} t={t} className="size-32" ring="ring-4 ring-white shadow-[var(--shadow-card)]" />
+            </div>
+            <div className="px-6 pt-4 pb-2">
+              <p className="text-xs font-extrabold tracking-[0.14em] text-savoia-700 uppercase">{t.contributorLabel}</p>
+              <h3 id="contributor-title" className="mt-1 text-2xl font-extrabold text-navy">
+                {bio.name}
+              </h3>
+              <p className="mt-3 leading-relaxed text-muted">{bio.bio?.[locale]}</p>
+            </div>
+          </div>
+        )}
+      </Dialog>
 
       <Dialog open={!!openKey} onClose={close} closeLabel={closeLabel} labelledBy="partner-title" bare>
         {current && (
@@ -211,5 +229,38 @@ export function PartnerGrid({
         )}
       </Dialog>
     </>
+  );
+}
+
+/** Round close-up on white (an empty circle until the photo is provided). */
+function ContributorPhoto({
+  c,
+  t,
+  className,
+  ring = 'ring-4 ring-white/25 group-hover/c:ring-white/60',
+}: {
+  c: Contributor;
+  t: Dictionary['partners'];
+  className: string;
+  ring?: string;
+}) {
+  return c.photo ? (
+    <span className={`block shrink-0 overflow-hidden rounded-full bg-white transition-[box-shadow] duration-300 ${ring}`}>
+      <img
+        src={c.photo}
+        alt={c.name}
+        width={360}
+        height={360}
+        loading="lazy"
+        decoding="async"
+        className={`${className} object-cover transition-transform duration-500 ease-out motion-safe:group-hover/c:scale-[1.07]`}
+      />
+    </span>
+  ) : (
+    <span
+      className={`${className} shrink-0 rounded-full border-2 border-dashed border-white/50 bg-white`}
+      role="img"
+      aria-label={fmt(t.photoSoon, { name: c.name })}
+    />
   );
 }

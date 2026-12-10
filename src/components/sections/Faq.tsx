@@ -4,15 +4,14 @@ import { SectionHeader } from './SectionHeader';
 
 export type FaqItem = { q: string; a: string };
 
-/** Native <details> accordion: accessible, works without JavaScript, content stays crawlable. */
+/** Native <details> accordion: accessible, works without JavaScript, content stays crawlable (FAQPage JSON-LD in the page). */
 export function Faq({ t, items, visuals = {} }: { t: Dictionary['faq']; items: FaqItem[]; visuals?: Record<number, ReactNode> }) {
   return (
     <section id="faq" aria-labelledby="faq-title" className="section section-sky">
-      <div className="container-irf grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
-        <div className="lg:sticky lg:top-[calc(var(--header-h)+32px)] lg:self-start">
-          <SectionHeader id="faq-title" title={t.title} />
-        </div>
-        <div className="grid min-w-0 gap-3">
+      {/* Title on top, questions in two columns on desktop, one on mobile (homepage revision 2026-12-10). */}
+      <div className="container-irf grid gap-10">
+        <SectionHeader id="faq-title" title={t.title} />
+        <div className="grid min-w-0 items-start gap-3 md:grid-cols-2 md:gap-4">
           {items.map((item, i) => (
             <details
               key={item.q}

@@ -18,12 +18,14 @@ export type ExplorerProps = {
   updatedAt: string;
   downloadRequiresEmail: boolean;
   header: ReactNode;
+  /** Server-rendered extended counter (StatsCounter): under the map / database, before "Sharing is caring". */
+  counter?: ReactNode;
 };
 
 export const viewFromHash = (hash: string): ExplorerView => (['#database', '#database-embed'].includes(hash) ? 'database' : 'map');
 
 /** Map (default) and database in one place, behind the Map | Database switch. */
-function UnifiedExplorer() {
+function UnifiedExplorer({ counter }: { counter?: ReactNode }) {
   const { t, state, results, locale } = useExplorer();
   // Client-only component (loaded after hydration by LazyExplorer): reading the hash here is safe.
   const [view, setView] = useState<ExplorerView>(() => viewFromHash(window.location.hash));
@@ -65,25 +67,22 @@ function UnifiedExplorer() {
 
       <div id={ids.map} role="tabpanel" aria-labelledby={`${ids.map}-tab`} hidden={view !== 'map'} className="pop-in mt-6">
         <MapExplorer />
-        <ShareEmbed kind="map" />
       </div>
       <div id={ids.database} role="tabpanel" aria-labelledby={`${ids.database}-tab`} hidden={view !== 'database'} className="pop-in mt-6">
-        {dbMounted && (
-          <>
-            <DatabaseExplorer />
-            <ShareEmbed kind="database" />
-          </>
-        )}
+        {dbMounted && <DatabaseExplorer />}
       </div>
+      {counter}
+      {/* Embed code of the view on screen (#map-embed / #database-embed). */}
+      <ShareEmbed key={view} kind={view} />
     </>
   );
 }
 
 /** Map + Database share one ExplorerProvider (same query state, one data load). Loaded on demand by LazyExplorer. */
-export default function ExplorerSections({ locale, t, updatedAt, downloadRequiresEmail, header }: ExplorerProps) {
+export default function ExplorerSections({ locale, t, updatedAt, downloadRequiresEmail, header, counter }: ExplorerProps) {
   return (
     <ExplorerProvider locale={locale} t={t} initialUpdatedAt={updatedAt} downloadRequiresEmail={downloadRequiresEmail}>
-      <ExplorerShell header={header} body={<UnifiedExplorer />} />
+      <ExplorerShell header={header} body={<UnifiedExplorer counter={counter} />} />
       <PlayerDetail />
       <LeadGate />
     </ExplorerProvider>

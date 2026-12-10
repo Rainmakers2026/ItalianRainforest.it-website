@@ -794,7 +794,11 @@ try {
   );
 
   // ---------- 3. the dialog in a real browser -----------------------------------------
-  section(DOWNLOADS ? '3. "Download database" dialog in headless Chrome (real downloads)' : '3. Headless Chrome: map and database visible, downloads blocked; forms');
+  section(
+    DOWNLOADS
+      ? '3. "Download database" dialog in headless Chrome (real downloads)'
+      : '3. Headless Chrome: map and database visible, downloads blocked; forms',
+  );
   if (!CHROME) {
     check(false, 'Chrome not found (set CHROME_PATH)');
   } else {
@@ -1036,7 +1040,10 @@ try {
       // Downloads blocked (src/lib/features.ts): map and database fully visible, no download control.
       const noDownloadControl = `![...document.querySelectorAll('button')].some((b) => { const t = b.textContent.trim(); return t === ${BTN} || t.startsWith(${JSON.stringify(UI.downloadFiltered)}); }) && !document.querySelector('[data-download-status]')`;
       await openTab(`${BASE}/it#database`);
-      const tableShown = await until(`!!document.querySelector('table caption') && document.querySelectorAll('table tbody tr').length > 0`, 45000);
+      const tableShown = await until(
+        `!!document.querySelector('table caption') && document.querySelectorAll('table tbody tr').length > 0`,
+        45000,
+      );
       await wait(1500);
       check(tableShown && (await js<boolean>(noDownloadControl)), `database visible, no ${BTN} button`);
       for (const [label, metrics] of [
@@ -1047,19 +1054,75 @@ try {
         if (metrics) await send('Emulation.setDeviceMetricsOverride', metrics);
         const mapShown = await until(`!!document.querySelector('.maplibregl-canvas')`, 45000);
         await wait(3000);
-        check(mapShown && (await js<boolean>(noDownloadControl)), `map visible on ${label}, no map download menu (PNG / PDF / CSV / Excel)`);
+        check(
+          mapShown && (await js<boolean>(noDownloadControl)),
+          `map visible on ${label}, no map download menu (PNG / PDF / CSV / Excel)`,
+        );
         if (metrics) await send('Emulation.clearDeviceMetricsOverride');
       }
     }
 
+    // e2) "Types N" toolbar button (homepage revision 2026-12-10): the colour legend folded into a
+    // popover; a type toggles the shared category filter (same applyFilters as the select and the database).
+    await openTab(`${BASE}/it#map`);
+    const typesBtn = `[...document.querySelectorAll('#map button[aria-controls]')].find((b) => b.textContent.trim().startsWith(${JSON.stringify(en.map.typesButton)}) && b.offsetParent)`;
+    const typesReady = await until(
+      `!!(${typesBtn}) && /\\d/.test(document.querySelector('#map [aria-live=polite]')?.textContent ?? '')`,
+      40000,
+    );
+    await wait(1500);
+    const legendHiddenBefore = await js<boolean>(`document.getElementById(${typesBtn}.getAttribute('aria-controls')).hidden`);
+    await js(`${typesBtn}.click()`);
+    const popOpen = await until(`!document.getElementById(${typesBtn}.getAttribute('aria-controls')).hidden`, 3000);
+    const typeCount = await js<number>(
+      `document.getElementById(${typesBtn}.getAttribute('aria-controls')).querySelectorAll('button[aria-pressed]').length`,
+    );
+    const total = await js<string>(`document.querySelector('#map [aria-live=polite]').textContent`);
+    await js(`document.getElementById(${typesBtn}.getAttribute('aria-controls')).querySelector('button[aria-pressed]').click()`);
+    await wait(600);
+    const filtered = await js<string>(`document.querySelector('#map [aria-live=polite]').textContent`);
+    const pressed = await js<boolean>(
+      `document.getElementById(${typesBtn}.getAttribute('aria-controls')).querySelector('button[aria-pressed]').getAttribute('aria-pressed') === 'true'`,
+    );
+    const inUrl = await js<boolean>(`new URLSearchParams(location.search).has('category')`);
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    const closed = await until(
+      `document.getElementById(${typesBtn}.getAttribute('aria-controls')).hidden && document.activeElement === ${typesBtn}`,
+      3000,
+    );
+    check(
+      typesReady && legendHiddenBefore && popOpen && typeCount >= 20 && pressed && inUrl && filtered !== total && closed,
+      `map "Types" popover: hidden by default, ${typeCount} types, a click filters (${total.trim()} → ${filtered.trim()}), Escape closes and refocuses`,
+    );
+    const counterOk = await js<boolean>(
+      `(() => { const c = document.getElementById('counter'); const s = document.getElementById('map-embed'); return !!c && !!s && !!(c.compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING) && c.querySelectorAll('li').length >= 20; })()`,
+    );
+    check(counterOk, 'extended counter under the map, before "Sharing is caring", with every player type');
+
     // f) "Suggest an update" on /en, opened from the Contact section
     supa.reset();
     await openTab(`${BASE}/en#update`);
-    await until(`!!document.querySelector('#update form')`, 30000);
+    // Step 1 (homepage revision 2026-12-10): "add or edit?" — two choices, no form and no type radio yet.
+    const choiceJs = (label: string) =>
+      `[...document.querySelectorAll('#update button')].find((b) => b.textContent.includes(${JSON.stringify(label)}))`;
+    const step1 = await until(`!!(${choiceJs(en.update.addTitle)}) && !!(${choiceJs(en.update.editTitle)})`, 30000);
     await wait(2500);
+    check(
+      step1 && (await js<boolean>(`!document.querySelector('#update form') && !document.querySelector('#update input[type=radio]')`)),
+      'update form step 1: "add" and "edit" choices, no form and no type radio',
+    );
+    // Add → form with organisation + website; "Change choice" goes back to step 1.
+    await js(`${choiceJs(en.update.addTitle)}.click()`);
+    const addForm = await until(`!!document.querySelector('#update form [name=website]')`, 5000);
+    await js(`${choiceJs(en.update.changeChoice)}.click()`);
+    const back = await until(`!document.querySelector('#update form') && !!(${choiceJs(en.update.editTitle)})`, 5000);
+    check(addForm && back, 'update form: "add" opens the add form, "change choice" returns to step 1');
+    // Edit → player search over the public dataset + "what needs to be corrected?".
+    await js(`${choiceJs(en.update.editTitle)}.click()`);
+    await until(`!!document.querySelector('#update form [role=combobox][name=organization]')`, 5000);
     await js(`(() => {
       const f = document.querySelector('#update form');
-      f.querySelector('input[type=radio][value=correction]').click();
       const org = f.querySelector('[name=organization]');
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(org, 'E2E Example Hub');
       org.dispatchEvent(new Event('input', { bubbles: true }));

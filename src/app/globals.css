@@ -304,7 +304,7 @@ body {
     padding-right: 2.4rem;
     background-position: right 1rem center;
   }
-  select.field-pill.is-set {
+  .field-pill.is-set {
     background-color: var(--color-savoia-50);
     border-color: var(--color-savoia);
     color: var(--color-savoia-700);

@@ -192,7 +192,9 @@ export function CategoriesWheel({
     'aria-label': label,
     onMouseEnter: () => focus(a),
     onFocus: () => focus(a),
-    onClick: () => openExplorer(query),
+    // Touch screens: a tap selects the slice (details in the box, which has the map button);
+    // pointer devices open the map directly, as before.
+    onClick: () => (window.matchMedia('(hover: hover)').matches ? openExplorer(query) : focus(a)),
     onKeyDown: (e: React.KeyboardEvent) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -204,33 +206,43 @@ export function CategoriesWheel({
 
   return (
     <div ref={root} className="reveal mt-10" onMouseLeave={() => touched && setActive(null)}>
-      {/* Description of what is under the pointer — above the chart and the list. */}
-      <div aria-live="polite" className="glass min-h-[8.75rem] p-5 sm:p-6">
-        {box ? (
-          <div key={box.title} className="fade-in grid gap-2 sm:grid-cols-[1fr_auto] sm:items-start sm:gap-6">
-            <div>
-              <p className="flex items-center gap-2.5 text-lg font-black">
-                <span className="size-3 shrink-0 rounded-[4px]" style={{ background: box.color }} aria-hidden="true" />
-                {box.title}
-              </p>
-              <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-white/85">{box.text}</p>
-              {box.meta && <p className="mt-2 text-[0.8125rem] font-bold text-sky">{box.meta}</p>}
-            </div>
-            <ExploreLink query={box.query} className="btn btn-light btn-sm w-fit">
-              {t.explore}
-              <Icon name="arrowRight" size={16} />
-            </ExploreLink>
-          </div>
-        ) : (
-          <p className="flex items-center gap-2 text-[0.9375rem] text-white/80">
-            <Icon name="info" size={18} className="text-sky" />
-            {t.hoverHint}
-          </p>
-        )}
-      </div>
+      {/* The four kinds of enablers in one full-width row on top (homepage revision 2026-12-10). */}
+      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label={t.categoriesTitle}>
+        {four.map((f) => {
+          const on = activeFamily === f.key;
+          return (
+            <li key={f.key}>
+              <button
+                type="button"
+                onMouseEnter={() => focus({ kind: 'family', key: f.key })}
+                onFocus={() => focus({ kind: 'family', key: f.key })}
+                onClick={() => focus({ kind: 'family', key: f.key })}
+                className={`group flex h-full w-full items-center gap-3 rounded-2xl px-3 py-3 text-left sm:gap-4 sm:px-4 sm:py-4 ring-1 transition-colors duration-300 ${on ? 'bg-white/[0.14] ring-white/40' : 'bg-white/[0.05] ring-white/10 hover:bg-white/[0.1]'}`}
+              >
+                <span
+                  className="flex size-11 shrink-0 items-center justify-center rounded-2xl sm:size-14 text-white shadow-[0_10px_22px_-12px_rgb(0_0_0/0.6)]"
+                  style={{ background: f.color }}
+                >
+                  <Icon name={f.icon} size={28} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[0.9375rem] leading-tight font-bold sm:text-[1.0625rem]">
+                    {t.families[f.key as FamilyKey]}
+                  </span>
+                  <span
+                    className={`mt-0.5 block min-h-10 text-[0.8125rem] leading-5 font-semibold text-sky sm:min-h-5 tabular-nums transition-opacity duration-300 ${on ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
+                  >
+                    {fmt(t.familyCount, { n: nf.format(f.players) })} · {fmt(t.typesCount, { n: f.cats.length })}
+                  </span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
 
-      {/* Chart and the four kinds of enablers side by side, the list centred on the chart. */}
-      <div className="mt-6 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-12">
+      {/* Chart on the left, the dynamic box on the right. */}
+      <div className="mt-8 grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-12">
         <figure className="mx-auto w-full max-w-[34rem] min-w-0">
           <svg ref={svgRef} viewBox="0 0 520 520" className="h-auto w-full overflow-visible" role="group" aria-label={t.categoriesTitle}>
             <defs>
@@ -253,7 +265,11 @@ export function CategoriesWheel({
                 return (
                   <g
                     key={s.key}
-                    {...sliceProps({ kind: 'category', key: s.key }, `${locale === 'it' ? ringName(s.key, locale) : c.label[locale]}: ${nf.format(s.count)}`, `category=${s.key}`)}
+                    {...sliceProps(
+                      { kind: 'category', key: s.key },
+                      `${locale === 'it' ? ringName(s.key, locale) : c.label[locale]}: ${nf.format(s.count)}`,
+                      `category=${s.key}`,
+                    )}
                     transform={hot ? outward(s.a0, s.a1, POP) : undefined}
                     className="transition-[transform,opacity] duration-300"
                     opacity={on ? 1 : 0.5}
@@ -358,38 +374,30 @@ export function CategoriesWheel({
           <figcaption className="mt-3 text-center text-[0.8125rem] text-white/70">{t.wheelHint}</figcaption>
         </figure>
 
-        {/* The four-way split only; numbers on hover/focus. */}
-        <ul className="grid gap-3" aria-label={t.categoriesTitle}>
-          {four.map((f) => {
-            const on = activeFamily === f.key;
-            return (
-              <li key={f.key}>
-                <button
-                  type="button"
-                  onMouseEnter={() => focus({ kind: 'family', key: f.key })}
-                  onFocus={() => focus({ kind: 'family', key: f.key })}
-                  onClick={() => focus({ kind: 'family', key: f.key })}
-                  className={`group flex w-full items-center gap-4 rounded-2xl px-4 py-4 text-left ring-1 transition-colors duration-300 ${on ? 'bg-white/[0.14] ring-white/40' : 'bg-white/[0.05] ring-white/10 hover:bg-white/[0.1]'}`}
-                >
-                  <span
-                    className="flex size-14 shrink-0 items-center justify-center rounded-2xl text-white shadow-[0_10px_22px_-12px_rgb(0_0_0/0.6)]"
-                    style={{ background: f.color }}
-                  >
-                    <Icon name={f.icon} size={28} />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[1.0625rem] font-bold">{t.families[f.key as FamilyKey]}</span>
-                    <span
-                      className={`block text-[0.8125rem] font-semibold text-sky tabular-nums transition-[opacity,max-height] duration-300 ${on ? 'max-h-6 opacity-100' : 'max-h-0 opacity-0 group-hover:max-h-6 group-hover:opacity-100'}`}
-                    >
-                      {fmt(t.familyCount, { n: nf.format(f.players) })} · {fmt(t.typesCount, { n: f.cats.length })}
-                    </span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        {/* Description of what is under the pointer: fixed height, only the content changes (no layout shift). */}
+        <div aria-live="polite" className="glass scrollbar-thin h-[15rem] overflow-y-auto p-5 sm:h-[13rem] sm:p-6 lg:h-[19rem]">
+          {box ? (
+            <div key={box.title} className="fade-in grid gap-3">
+              <div>
+                <p className="flex items-center gap-2.5 text-lg font-black">
+                  <span className="size-3 shrink-0 rounded-[4px]" style={{ background: box.color }} aria-hidden="true" />
+                  {box.title}
+                </p>
+                <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-white/85">{box.text}</p>
+                {box.meta && <p className="mt-2 text-[0.8125rem] font-bold text-sky">{box.meta}</p>}
+              </div>
+              <ExploreLink query={box.query} className="btn btn-light btn-sm w-fit">
+                {t.explore}
+                <Icon name="arrowRight" size={16} />
+              </ExploreLink>
+            </div>
+          ) : (
+            <p className="flex items-center gap-2 text-[0.9375rem] text-white/80">
+              <Icon name="info" size={18} className="text-sky" />
+              {t.hoverHint}
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );

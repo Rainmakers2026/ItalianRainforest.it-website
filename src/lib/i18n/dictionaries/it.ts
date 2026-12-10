@@ -35,8 +35,8 @@ const it = {
   },
   hero: {
     title: 'Mappa, Database e Infografica di Italian Rainforest',
-    titleLead: 'Italian Rainforest: Mappatura, Database e Infografica',
-    titleAccent: 'dell’ecosistema italiano dell’innovazione.',
+    titleLead: 'Mappa dell’ecosistema italiano',
+    titleAccent: 'dell’innovazione.',
     tagline: 'Chi c’è, dove lo trovi, come lo raggiungi.',
     lead: 'Qui trovi a tua disposizione, sempre aggiornati e liberamente scaricabili e integrabili, la **mappa, il database e l’infografica** degli abilitatori più rilevanti dell’ecosistema dell’innovazione italiano; creati da Rainmakers e dai suoi partner per decision maker, imprenditori e innovatori di qualsiasi nazione, per facilitare la crescita di nuove aziende innovative in Italia grazie al supporto di tutti.',
     ctaMap: 'Naviga la mappa',
@@ -60,7 +60,8 @@ const it = {
     paragraphs: [
       'Nasce come **giveback di Rainmakers al proprio ecosistema nazionale ma diventa subito sforzo collettivo di tutti gli abilitatori della Rainforest italiana**, che ringraziamo di cuore, perché siamo tutti profondamente convinti che nel mondo delle startup e dell’innovazione per ciascuno valga la filosofia **“ubuntu”**: **I am because we are.**',
     ],
-    pillarsTitle: 'Tutta la consapevolezza che serve a un founder di startup o un abilitatore dell’innovazione, italiano o straniero, in un unico posto.',
+    pillarsTitle:
+      'Tutta la consapevolezza che serve a un founder di startup o un abilitatore dell’innovazione, italiano o straniero, in un unico posto.',
     pillars: [
       {
         icon: 'users',
@@ -121,7 +122,8 @@ const it = {
       environmental: 'Ambientali',
     },
     familiesDefinition: {
-      personal: 'Fanno crescere le persone: UNIVERSITY COURSES, INFORMAL EDUCATION, MENTORS GROUPS, FOUNDERS GROUPS ed EVENTS / PRIZES AND AWARDS.',
+      personal:
+        'Fanno crescere le persone: UNIVERSITY COURSES, INFORMAL EDUCATION, MENTORS GROUPS, FOUNDERS GROUPS ed EVENTS / PRIZES AND AWARDS.',
       business:
         'Fanno nascere e crescere le imprese: PUBLIC INCUBATORS / ACCELERATORS, PRIVATE INCUBATORS / ACCELERATORS, VENTURE BUILDERS / STARTUP STUDIOS e VENTURE CLIENTS.',
       financial:
@@ -142,7 +144,8 @@ const it = {
     share: '{p}% dei player',
     explore: 'Vedi sulla mappa',
     wheelCenter: 'abilitatori',
-    wheelHint: 'Anello interno: le quattro categorie di abilitatori. Anello esterno: le tipologie di player per ciascuna categoria. Clicca per vederle sulla mappa.',
+    wheelHint:
+      'Anello interno: le quattro categorie di abilitatori. Anello esterno: le tipologie di player per ciascuna categoria. Clicca per vederle sulla mappa.',
     hoverHint: 'Passa sopra un abilitatore per leggerne la definizione e i numeri.',
   },
   forWhom: {
@@ -195,6 +198,9 @@ const it = {
     groups: { content: 'Content partner', media: 'Media partner' },
     ecosystemTitle: 'Ecosystem Partner',
     contributorsTitle: 'Personal contributor',
+    readBio: 'Leggi la bio',
+    readBioAria: 'Leggi la bio di {name}',
+    contributorLabel: 'Personal Contributor',
     photoSoon: 'Foto di {name} in arrivo',
     kindLabel: 'Tipologia',
     sinceLabel: 'Attivo dal',
@@ -287,6 +293,11 @@ const it = {
     downloadCsv: 'Scarica i risultati della mappa in CSV',
     exportAll: 'Tutti i player',
     categoriesHint: 'Passa sopra una tipologia per evidenziarne i player sulla mappa',
+    typesButton: 'Tipologie',
+    typesTitle: 'Legenda tipologie',
+    typesHint: 'Clicca per filtrare la mappa',
+    typesSelected: '{n} selezionate',
+    typesClear: 'Mostra tutte le tipologie',
   },
   database: {
     eyebrow: 'Database',
@@ -439,9 +450,29 @@ const it = {
     lastName: 'Cognome referente',
     email: 'Email referente',
     phone: 'Telefono referente',
+    stepChoose: 'Passo 1 di 2 · Scegli cosa vuoi fare',
+    stepForm: 'Passo 2 di 2',
+    chooseTitle: 'Vuoi aggiungere un player o modificarne uno?',
+    addTitle: 'Aggiungi un nuovo player',
+    addText: 'Segnala un’organizzazione che non è ancora presente nella mappa e nel database.',
+    addCta: 'Aggiungi',
+    editTitle: 'Modifica un player esistente',
+    editText: 'Correggi o aggiorna i dati di un’organizzazione già mappata (nome, sede, tipologia, sito…).',
+    editCta: 'Modifica',
+    changeChoice: 'Cambia scelta',
+    otherQuestion: 'Altro tipo di segnalazione?',
+    otherLink: 'Scrivici',
+    player: 'Player da modificare',
+    playerPlaceholder: 'Cerca nel database… (es. 2100 Ventures)',
+    playerLoading: 'Caricamento del database…',
+    playerNone: 'Nessun player trovato: puoi scrivere il nome completo.',
+    playerSuggestions: 'Player suggeriti',
+    fix: 'Cosa va corretto?',
+    fixPlaceholder: 'Indica il dato errato e quello corretto. Se puoi, aggiungi una fonte.',
     submit: 'Invia segnalazione',
     success: 'Grazie! La segnalazione è arrivata: la verificheremo prima della pubblicazione.',
     errors: {
+      player: 'Scegli il player da modificare.',
       org: 'Indica il nome dell’organizzazione.',
       details: 'Aggiungi qualche dettaglio (almeno 10 caratteri).',
       firstName: 'Inserisci il nome del referente.',
@@ -483,7 +514,8 @@ const it = {
       consent: 'Per inviare la richiesta devi prendere visione dell’informativa privacy.',
       generic: 'Qualcosa non ha funzionato. Riprova o scrivi a {email}.',
       rate: 'Troppe richieste ravvicinate. Riprova tra qualche minuto.',
-      unavailable: 'Il servizio non è disponibile in questo momento: la richiesta non è stata inviata. Riprova più tardi o scrivi a {email}.',
+      unavailable:
+        'Il servizio non è disponibile in questo momento: la richiesta non è stata inviata. Riprova più tardi o scrivi a {email}.',
     },
   },
   infographic: {

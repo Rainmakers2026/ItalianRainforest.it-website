@@ -25,6 +25,7 @@ const PATHS = {
   sortAsc: 'M12 19V5m0 0-5 5m5-5 5 5',
   sortDesc: 'M12 5v14m0 0-5-5m5 5 5-5',
   plus: 'M12 5v14M5 12h14',
+  edit: 'M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16v4Zm9.5-13.5 4 4',
   minus: 'M5 12h14',
   target: 'M12 3v3m0 12v3M3 12h3m12 0h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z',
   code: 'm8 8-4 4 4 4m8-8 4 4-4 4M14 5l-4 14',
@@ -47,9 +48,11 @@ const PATHS = {
   // Paper plane (Telegram-style), drawn as an outline like the other icons.
   telegram: 'M21 4 3 11l6 2.5M21 4l-3.5 16-8.5-6.5M21 4 9 13.5V19l3-3.5',
   // Speech bubble with a handset (WhatsApp-style), outline like the other icons.
-  whatsapp: 'M3.5 20.5l1.2-4.1A8.6 8.6 0 1 1 8 19.5l-4.5 1ZM9 8.2c-.3 3.6 3.2 7.1 6.8 6.8l.9-1.5-2-1.1-1 .8a4.6 4.6 0 0 1-2.1-2.1l.8-1-1.1-2L9 8.2Z',
+  whatsapp:
+    'M3.5 20.5l1.2-4.1A8.6 8.6 0 1 1 8 19.5l-4.5 1ZM9 8.2c-.3 3.6 3.2 7.1 6.8 6.8l.9-1.5-2-1.1-1 .8a4.6 4.6 0 0 1-2.1-2.1l.8-1-1.1-2L9 8.2Z',
   grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
-  handshake: 'm11 17 2 2a1.4 1.4 0 0 0 2-2m-2-2 2.5 2.5a1.4 1.4 0 0 0 2-2L14 12l-2.5 1.5a1.8 1.8 0 0 1-2.4-2.6L12.5 8 9 5 3 9v5l4 4m14-9-6-4-2.5 3M21 9v5l-2.5 2',
+  handshake:
+    'm11 17 2 2a1.4 1.4 0 0 0 2-2m-2-2 2.5 2.5a1.4 1.4 0 0 0 2-2L14 12l-2.5 1.5a1.8 1.8 0 0 1-2.4-2.6L12.5 8 9 5 3 9v5l4 4m14-9-6-4-2.5 3M21 9v5l-2.5 2',
 } as const;
 
 export type IconName = keyof typeof PATHS;
