@@ -933,7 +933,7 @@
               {
                 "type": "TEMPLATE",
                 "key": "arg1",
-                "value": "^(map_view|search_suggestion_open|explorer_view_switch|lead_gate_view|lead_signup|map_filter_used|map_category_hover|map_player_hover|map_player_open|contact_unlock_cta_click|contact_unlock_form_view|contact_unlock_submit|contact_unlock_success|database_view|database_search|database_filter_used|database_download_click|database_download_success|embed_code_view|embed_code_copy|language_switch|outbound_player_website|partner_open|partner_outbound|rainmakers_outbound|update_form_submit|update_form_success|newsletter_submit|newsletter_success|newsletter_confirm_landing|partner_form_view|partner_form_submit|partner_form_success|section_view|internal_link_click|button_click|contact_email_click|outbound_click|faq_open)$"
+                "value": "^(map_view|search_suggestion_open|explorer_view_switch|lead_gate_view|lead_signup|map_filter_used|map_category_hover|map_player_hover|map_player_open|database_view|database_search|database_filter_used|database_download_click|database_download_success|embed_code_view|embed_code_copy|language_switch|outbound_player_website|partner_open|partner_outbound|rainmakers_outbound|update_form_submit|update_form_success|newsletter_submit|newsletter_success|newsletter_confirm_landing|partner_form_view|partner_form_submit|partner_form_success|section_view|internal_link_click|button_click|contact_email_click|outbound_click|faq_open)$"
               }
             ]
           }
@@ -986,7 +986,7 @@
           {
             "type": "TEMPLATE",
             "key": "value",
-            "value": "G-XXXXXXXXXX"
+            "value": "G-ZS4QVSFVG6"
           }
         ]
       },

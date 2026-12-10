@@ -209,7 +209,7 @@ Before every push, all of these pass (fix the cause, never weaken a test):
 
 ## Google Tag Manager, GA4 and cookie banner (full text: `docs/gtm/README.md`)
 
-- Container `GTM-W99CBPLX` through `NEXT_PUBLIC_GTM_ID` (read at build; empty = no GTM, no banner), loaded with
+- Container `GTM-W99CBPLX` (GA4 `G-ZS4QVSFVG6`, stream `16519175452`) through `NEXT_PUBLIC_GTM_ID` (read at build; empty = no GTM, no banner), loaded with
   `@next/third-parties` in the root layout. Never on embeds nor on the newsletter token pages; no `<noscript>` iframe.
   `build:snapshot` / e2e blank it: tests never contact Google.
 - Consent Mode v2: `irf_environment`, then everything `denied` (except security_storage) before `gtm.js`; only the banner
