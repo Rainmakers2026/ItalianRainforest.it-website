@@ -7,6 +7,9 @@
  *     XLSX, every filter at once, exported rows = filtered results, master structure,
  *     public columns only (EXPORT_COLUMNS=public, definitive), CSV ↔ XLSX identical, file names;
  *   - the "Scarica database" dialog: counts, default choice, zero results, real downloads;
+ *   (downloads blocked — src/lib/features.ts, the shipped state when NEXT_PUBLIC_DOWNLOADS_ENABLED is
+ *   not "true" at build: instead, /api/download refuses every format with 403, nothing is recorded,
+ *   and map + database are visible on desktop and phone with no download control);
  *   - the Rainmakers OS master (data/source) is byte-identical before and after;
  *   - form submissions → Supabase, against a SIMULATED Supabase (tests/support/supabase-mock.ts
  *     served on a local port, fictitious data): every form and gated action lands in its
@@ -37,6 +40,8 @@ import { createSupabaseMock } from '../tests/support/supabase-mock.ts';
 const UI = en.database;
 const BTN = JSON.stringify(UI.downloadDatabase);
 const CONFIRM = JSON.stringify(UI.downloadDialog.confirm.split('{')[0]);
+/** Map and database downloads (src/lib/features.ts): must match the build being tested. */
+const DOWNLOADS = process.env.NEXT_PUBLIC_DOWNLOADS_ENABLED === 'true';
 
 const PORT = Number(process.env.E2E_PORT ?? 3210);
 const BASE = `http://localhost:${PORT}`;
@@ -473,8 +478,7 @@ try {
   );
 
   // ---------- 2. downloads over HTTP --------------------------------------------------
-  section('2. Downloads (production default: email-gated POST)');
-  check((await fetch(`${BASE}/api/download?scope=all`)).status === 405, 'GET without sign-up is refused (405)');
+  section(DOWNLOADS ? '2. Downloads (production default: email-gated POST)' : '2. Downloads blocked (map and database stay visible)');
   const master = (JSON.parse(readFileSync('data/snapshot/export-schema.json', 'utf8')) as { columns: string[] }).columns;
   // Definitive layout (EXPORT_COLUMNS=public): the approved public columns only, master order.
   const PUBLIC_COLS = [
@@ -491,85 +495,95 @@ try {
   ];
   const schema = master.filter((c) => PUBLIC_COLS.includes(c));
   const PRIVATE_COLS = [...RESERVED, 'LOGO', 'Pasted field 1'];
-  const combos = [
-    'scope=all',
-    '',
-    'region=lombardia',
-    'category=vc,incubator&region=lombardia',
-    'q=milano&region=lombardia&city=Milano',
-    'category=venture-builder,science-parks',
-    'industry=Fintech&status=unverified',
-    'q=zzzz-no-match',
-  ];
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date());
-  for (const q of combos) {
-    const all = q === 'scope=all';
-    const expected = all ? players : applyFilters(players, parseFilters(new URLSearchParams(q)));
-    const csvRes = await post({ format: 'csv', query: `${q}&page=3&pageSize=25` });
-    const csvBuf = Buffer.from(await csvRes.arrayBuffer());
-    const csv = parseCsv(csvBuf.toString('utf8').replace(/^\uFEFF/, ''));
-    const xlsxRes = await post({ format: 'xlsx', query: q });
-    const xlsx = xlsxGrid(Buffer.from(await xlsxRes.arrayBuffer()), schema.length);
-    const label = q || '(no filter)';
-    const name = (r: Response) => /filename="([^"]+)"/.exec(r.headers.get('content-disposition') ?? '')?.[1];
-    const stem = all ? 'Italian_Rainforest_Database' : 'Italian_Rainforest_Database_Filtered';
-    check(csvRes.ok && xlsxRes.ok, `[${label}] CSV and XLSX respond`);
-    check(
-      name(csvRes) === `${stem}_${today}.csv` && name(xlsxRes) === `${stem}_${today}.xlsx`,
-      `[${label}] file names ${name(csvRes)}, ${name(xlsxRes)}`,
-    );
-    check(csvBuf[0] === 0xef && csvBuf[1] === 0xbb && csvBuf[2] === 0xbf, `[${label}] CSV is UTF-8 with BOM`);
-    check(
-      sameJson(csv[0], schema) && sameJson(xlsx[0], schema),
-      `[${label}] header = public columns only (${schema.length}, master order)`,
-    );
-    check(
-      csv.length - 1 === expected.length &&
+  if (!DOWNLOADS) {
+    // Downloads blocked (src/lib/features.ts): every format refused, nothing recorded.
+    for (const q of ['scope=all&format=csv', 'scope=filtered&format=xlsx', 'region=lombardia&format=table'])
+      check((await fetch(`${BASE}/api/download?${q}`)).status === 403, `GET ${q} refused (403)`);
+    for (const format of ['csv', 'xlsx', 'table'])
+      check((await post({ format, query: 'scope=all' })).status === 403, `POST ${format} refused (403)`);
+    check(tbl('download_registrations').length === 0, 'blocked downloads: nothing recorded in download_registrations');
+  } else {
+    check((await fetch(`${BASE}/api/download?scope=all`)).status === 405, 'GET without sign-up is refused (405)');
+    const combos = [
+      'scope=all',
+      '',
+      'region=lombardia',
+      'category=vc,incubator&region=lombardia',
+      'q=milano&region=lombardia&city=Milano',
+      'category=venture-builder,science-parks',
+      'industry=Fintech&status=unverified',
+      'q=zzzz-no-match',
+    ];
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date());
+    for (const q of combos) {
+      const all = q === 'scope=all';
+      const expected = all ? players : applyFilters(players, parseFilters(new URLSearchParams(q)));
+      const csvRes = await post({ format: 'csv', query: `${q}&page=3&pageSize=25` });
+      const csvBuf = Buffer.from(await csvRes.arrayBuffer());
+      const csv = parseCsv(csvBuf.toString('utf8').replace(/^\uFEFF/, ''));
+      const xlsxRes = await post({ format: 'xlsx', query: q });
+      const xlsx = xlsxGrid(Buffer.from(await xlsxRes.arrayBuffer()), schema.length);
+      const label = q || '(no filter)';
+      const name = (r: Response) => /filename="([^"]+)"/.exec(r.headers.get('content-disposition') ?? '')?.[1];
+      const stem = all ? 'Italian_Rainforest_Database' : 'Italian_Rainforest_Database_Filtered';
+      check(csvRes.ok && xlsxRes.ok, `[${label}] CSV and XLSX respond`);
+      check(
+        name(csvRes) === `${stem}_${today}.csv` && name(xlsxRes) === `${stem}_${today}.xlsx`,
+        `[${label}] file names ${name(csvRes)}, ${name(xlsxRes)}`,
+      );
+      check(csvBuf[0] === 0xef && csvBuf[1] === 0xbb && csvBuf[2] === 0xbf, `[${label}] CSV is UTF-8 with BOM`);
+      check(
+        sameJson(csv[0], schema) && sameJson(xlsx[0], schema),
+        `[${label}] header = public columns only (${schema.length}, master order)`,
+      );
+      check(
+        csv.length - 1 === expected.length &&
+          sameJson(
+            csv.slice(1).map((r) => stripGuard(r[0]!)),
+            expected.map((p) => p.name),
+          ),
+        `[${label}] exported rows = filtered results (${expected.length}), no pagination`,
+      );
+      check(Number(csvRes.headers.get('x-row-count')) === expected.length, `[${label}] x-row-count = ${expected.length}`);
+      check(
         sameJson(
-          csv.slice(1).map((r) => stripGuard(r[0]!)),
-          expected.map((p) => p.name),
+          xlsx,
+          csv.map((r) => r.map(stripGuard)),
         ),
-      `[${label}] exported rows = filtered results (${expected.length}), no pagination`,
-    );
-    check(Number(csvRes.headers.get('x-row-count')) === expected.length, `[${label}] x-row-count = ${expected.length}`);
+        `[${label}] CSV and XLSX identical`,
+      );
+      const noPrivate =
+        PRIVATE_COLS.every((c) => !csv[0]!.includes(c) && !xlsx[0]!.includes(c)) && csv.every((r) => r.length === schema.length);
+      check(noPrivate, `[${label}] no private column in the file structure (CSV and XLSX)`);
+      check(!csv.slice(1).some((r) => r[schema.indexOf('MAIN TYPE')]!.trim().toUpperCase() === 'STARTUP'), `[${label}] no STARTUP row`);
+      check(leaks(csvBuf.toString('utf8')).length === 0, `[${label}] no reserved value in the file`);
+    }
+    const fullA = await (await post({ format: 'csv', query: 'scope=all' })).text();
+    const fullB = await (await post({ format: 'csv', query: 'scope=filtered' })).text();
+    check(fullA === fullB, 'with no filter the complete and filtered files coincide');
+    const table = (await (await post({ format: 'table', query: 'region=lombardia' })).json()) as { columns: string[]; rows: string[][] };
     check(
-      sameJson(
-        xlsx,
-        csv.map((r) => r.map(stripGuard)),
-      ),
-      `[${label}] CSV and XLSX identical`,
+      RESERVED.every((c) => !table.columns.includes(c)) && leaks(JSON.stringify(table)).length === 0,
+      'map PDF list (JSON): public columns only',
     );
-    const noPrivate =
-      PRIVATE_COLS.every((c) => !csv[0]!.includes(c) && !xlsx[0]!.includes(c)) && csv.every((r) => r.length === schema.length);
-    check(noPrivate, `[${label}] no private column in the file structure (CSV and XLSX)`);
-    check(!csv.slice(1).some((r) => r[schema.indexOf('MAIN TYPE')]!.trim().toUpperCase() === 'STARTUP'), `[${label}] no STARTUP row`);
-    check(leaks(csvBuf.toString('utf8')).length === 0, `[${label}] no reserved value in the file`);
+    const statuses: number[] = [];
+    for (let i = 0; i < 22; i++) statuses.push((await post({ format: 'table', query: 'q=zzzz-no-match' }, '10.250.0.1')).status);
+    check(
+      statuses.slice(0, 20).every((x) => x === 200) && statuses.slice(20).every((x) => x === 429),
+      'rate limit: the 21st download in 10 minutes from one client gets 429',
+    );
+    const dl = tbl('download_registrations');
+    check(
+      dl.length === downloadsOk && dl.every((r) => r.entry_type === 'EVENT' && r.privacy_policy_version === 'draft-2026-11'),
+      `every served download recorded once in download_registrations (${dl.length} = ${downloadsOk})`,
+    );
+    check(new Set(dl.map((r) => r.request_id)).size === dl.length, 'download events: no duplicate request_id');
+    const csvAll = dl.find((r) => r.download_scope === 'ALL' && r.file_format === 'CSV');
+    check(
+      !!csvAll && csvAll.row_count === players.length && csvAll.request_type === 'DOWNLOAD_CSV',
+      `complete CSV recorded with its exact row count (${String(csvAll?.row_count)})`,
+    );
   }
-  const fullA = await (await post({ format: 'csv', query: 'scope=all' })).text();
-  const fullB = await (await post({ format: 'csv', query: 'scope=filtered' })).text();
-  check(fullA === fullB, 'with no filter the complete and filtered files coincide');
-  const table = (await (await post({ format: 'table', query: 'region=lombardia' })).json()) as { columns: string[]; rows: string[][] };
-  check(
-    RESERVED.every((c) => !table.columns.includes(c)) && leaks(JSON.stringify(table)).length === 0,
-    'map PDF list (JSON): public columns only',
-  );
-  const statuses: number[] = [];
-  for (let i = 0; i < 22; i++) statuses.push((await post({ format: 'table', query: 'q=zzzz-no-match' }, '10.250.0.1')).status);
-  check(
-    statuses.slice(0, 20).every((x) => x === 200) && statuses.slice(20).every((x) => x === 429),
-    'rate limit: the 21st download in 10 minutes from one client gets 429',
-  );
-  const dl = tbl('download_registrations');
-  check(
-    dl.length === downloadsOk && dl.every((r) => r.entry_type === 'EVENT' && r.privacy_policy_version === 'draft-2026-11'),
-    `every served download recorded once in download_registrations (${dl.length} = ${downloadsOk})`,
-  );
-  check(new Set(dl.map((r) => r.request_id)).size === dl.length, 'download events: no duplicate request_id');
-  const csvAll = dl.find((r) => r.download_scope === 'ALL' && r.file_format === 'CSV');
-  check(
-    !!csvAll && csvAll.row_count === players.length && csvAll.request_type === 'DOWNLOAD_CSV',
-    `complete CSV recorded with its exact row count (${String(csvAll?.row_count)})`,
-  );
 
   // ---------- 2b. forms → Supabase over HTTP ------------------------------------------
   section('2b. Form submissions → Supabase (simulated, fictitious data)');
@@ -681,7 +695,10 @@ try {
   const failU = await postForm('/api/suggest', { ...sug, requestId: randomUUID() });
   const failD = await post({ format: 'csv', query: 'scope=all' });
   check(
-    failS.status === 503 && failU.status === 503 && failD.status === 503 && !failD.headers.get('content-disposition'),
+    failS.status === 503 &&
+      failU.status === 503 &&
+      failD.status === (DOWNLOADS ? 503 : 403) && // blocked downloads refuse before any write
+      !failD.headers.get('content-disposition'),
     'database unavailable: 503 everywhere, no fake success, no file',
   );
   supa.state.failOn = null;
@@ -777,7 +794,7 @@ try {
   );
 
   // ---------- 3. the dialog in a real browser -----------------------------------------
-  section('3. "Download database" dialog in headless Chrome (real downloads)');
+  section(DOWNLOADS ? '3. "Download database" dialog in headless Chrome (real downloads)' : '3. Headless Chrome: map and database visible, downloads blocked; forms');
   if (!CHROME) {
     check(false, 'Chrome not found (set CHROME_PATH)');
   } else {
@@ -889,130 +906,150 @@ try {
     const rowsOf = (file: { name: string; buf: Buffer }) =>
       file.name.endsWith('.csv') ? parseCsv(file.buf.toString('utf8').replace(/^\uFEFF/, '')) : xlsxGrid(file.buf, schema.length);
 
-    // a) no filter
-    supa.reset();
-    await openTab(`${BASE}/it#database`);
-    check(await openDialog(), `dialog opens from the ${BTN} button`);
-    let r = await radios();
-    check(r.find((x) => x.value === 'all')?.checked === true, 'no filter: complete database preselected');
-    check((await dialogText()).includes(`${nf(players.length)}`), `dialog shows the complete count (${nf(players.length)})`);
-    let file = await download('csv');
-    check(
-      !!file && file.name === `Italian_Rainforest_Database_${today}.csv` && rowsOf(file).length - 1 === players.length,
-      `complete CSV downloaded: ${file?.name} (${file ? rowsOf(file).length - 1 : 0} rows)`,
-    );
-    const ev = tbl('download_registrations');
-    check(
-      ev.length === 1 &&
-        ev[0]!.entry_type === 'EVENT' &&
-        ev[0]!.registration_id === REG_ID &&
-        ev[0]!.request_type === 'DOWNLOAD_BULK' &&
-        ev[0]!.row_count === players.length,
-      `UI download recorded once as EVENT linked to the sign-up (${ev.length} row)`,
-    );
-    check(
-      ev[0]?.page_path === '/it' && ev[0]?.page_section === 'database' && ev[0]?.cta === 'dialog_all_csv' && ev[0]?.locale === 'it',
-      `real provenance from the UI: ${ev[0]?.page_path} · ${ev[0]?.page_section} · ${ev[0]?.cta} · ${ev[0]?.locale} (explorer in English)`,
-    );
+    if (DOWNLOADS) {
+      // a) no filter
+      supa.reset();
+      await openTab(`${BASE}/it#database`);
+      check(await openDialog(), `dialog opens from the ${BTN} button`);
+      let r = await radios();
+      check(r.find((x) => x.value === 'all')?.checked === true, 'no filter: complete database preselected');
+      check((await dialogText()).includes(`${nf(players.length)}`), `dialog shows the complete count (${nf(players.length)})`);
+      let file = await download('csv');
+      check(
+        !!file && file.name === `Italian_Rainforest_Database_${today}.csv` && rowsOf(file).length - 1 === players.length,
+        `complete CSV downloaded: ${file?.name} (${file ? rowsOf(file).length - 1 : 0} rows)`,
+      );
+      const ev = tbl('download_registrations');
+      check(
+        ev.length === 1 &&
+          ev[0]!.entry_type === 'EVENT' &&
+          ev[0]!.registration_id === REG_ID &&
+          ev[0]!.request_type === 'DOWNLOAD_BULK' &&
+          ev[0]!.row_count === players.length,
+        `UI download recorded once as EVENT linked to the sign-up (${ev.length} row)`,
+      );
+      check(
+        ev[0]?.page_path === '/it' && ev[0]?.page_section === 'database' && ev[0]?.cta === 'dialog_all_csv' && ev[0]?.locale === 'it',
+        `real provenance from the UI: ${ev[0]?.page_path} · ${ev[0]?.page_section} · ${ev[0]?.cta} · ${ev[0]?.locale} (explorer in English)`,
+      );
 
-    // b) several filters at once, from the URL
-    const q = 'category=vc,incubator&region=lombardia';
-    const expected = applyFilters(players, parseFilters(new URLSearchParams(q)));
-    await openTab(`${BASE}/it?${q}#database`);
-    check(await openDialog(), `dialog opens with filters (${q})`);
-    r = await radios();
-    check(r.find((x) => x.value === 'filtered')?.checked === true, 'active filters: filtered download preselected');
-    check((await dialogText()).includes(`${nf(expected.length)}`), `dialog shows the filtered count (${expected.length})`);
-    file = await download('xlsx');
-    const grid = file ? rowsOf(file) : [];
-    check(
-      !!file &&
-        file.name === `Italian_Rainforest_Database_Filtered_${today}.xlsx` &&
-        grid.length - 1 === expected.length &&
-        sameJson(
-          grid.slice(1).map((x) => x[0]),
-          expected.map((p) => p.name),
-        ),
-      `filtered XLSX downloaded: ${file?.name} (${grid.length - 1} rows = ${expected.length} results on screen)`,
-    );
-    check(
-      sameJson(grid[0], schema) && PRIVATE_COLS.every((c) => !grid[0]!.includes(c)),
-      'XLSX from the UI: public header only, no private column',
-    );
+      // b) several filters at once, from the URL
+      const q = 'category=vc,incubator&region=lombardia';
+      const expected = applyFilters(players, parseFilters(new URLSearchParams(q)));
+      await openTab(`${BASE}/it?${q}#database`);
+      check(await openDialog(), `dialog opens with filters (${q})`);
+      r = await radios();
+      check(r.find((x) => x.value === 'filtered')?.checked === true, 'active filters: filtered download preselected');
+      check((await dialogText()).includes(`${nf(expected.length)}`), `dialog shows the filtered count (${expected.length})`);
+      file = await download('xlsx');
+      const grid = file ? rowsOf(file) : [];
+      check(
+        !!file &&
+          file.name === `Italian_Rainforest_Database_Filtered_${today}.xlsx` &&
+          grid.length - 1 === expected.length &&
+          sameJson(
+            grid.slice(1).map((x) => x[0]),
+            expected.map((p) => p.name),
+          ),
+        `filtered XLSX downloaded: ${file?.name} (${grid.length - 1} rows = ${expected.length} results on screen)`,
+      );
+      check(
+        sameJson(grid[0], schema) && PRIVATE_COLS.every((c) => !grid[0]!.includes(c)),
+        'XLSX from the UI: public header only, no private column',
+      );
 
-    // c) search typed in the UI, combined with the URL filters
-    await openTab(`${BASE}/it?${q}#database`);
-    await until(`!!document.querySelector('input[role="combobox"]')`, 30000);
-    await js(
-      `(() => { const i = document.querySelector('input[role="combobox"]'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(i, 'milano'); i.dispatchEvent(new Event('input', { bubbles: true })); })()`,
-    );
-    await wait(1500);
-    const expectedQ = applyFilters(players, parseFilters(new URLSearchParams(`${q}&q=milano`)));
-    check(await openDialog(), 'dialog opens with filters + search');
-    check((await dialogText()).includes(`${nf(expectedQ.length)}`), `filters + search: dialog count = ${expectedQ.length}`);
-    file = await download('csv');
-    check(
-      !!file && rowsOf(file).length - 1 === expectedQ.length,
-      `filters + search CSV: ${file ? rowsOf(file).length - 1 : 0} rows = ${expectedQ.length}`,
-    );
+      // c) search typed in the UI, combined with the URL filters
+      await openTab(`${BASE}/it?${q}#database`);
+      await until(`!!document.querySelector('input[role="combobox"]')`, 30000);
+      await js(
+        `(() => { const i = document.querySelector('input[role="combobox"]'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(i, 'milano'); i.dispatchEvent(new Event('input', { bubbles: true })); })()`,
+      );
+      await wait(1500);
+      const expectedQ = applyFilters(players, parseFilters(new URLSearchParams(`${q}&q=milano`)));
+      check(await openDialog(), 'dialog opens with filters + search');
+      check((await dialogText()).includes(`${nf(expectedQ.length)}`), `filters + search: dialog count = ${expectedQ.length}`);
+      file = await download('csv');
+      check(
+        !!file && rowsOf(file).length - 1 === expectedQ.length,
+        `filters + search CSV: ${file ? rowsOf(file).length - 1 : 0} rows = ${expectedQ.length}`,
+      );
 
-    // d) zero results
-    await openTab(`${BASE}/it?q=zzzz-no-match#database`);
-    check(await openDialog(), 'dialog opens with zero results');
-    r = await radios();
-    check(
-      r.find((x) => x.value === 'filtered')?.disabled === true && r.find((x) => x.value === 'all')?.checked === true,
-      'zero results: filtered disabled, complete selected',
-    );
-    check((await dialogText()).includes(UI.downloadDialog.noResults), 'zero results: explanatory message');
+      // d) zero results
+      await openTab(`${BASE}/it?q=zzzz-no-match#database`);
+      check(await openDialog(), 'dialog opens with zero results');
+      r = await radios();
+      check(
+        r.find((x) => x.value === 'filtered')?.disabled === true && r.find((x) => x.value === 'all')?.checked === true,
+        'zero results: filtered disabled, complete selected',
+      );
+      check((await dialogText()).includes(UI.downloadDialog.noResults), 'zero results: explanatory message');
 
-    // e) a NEW visitor on /en: the sign-up form opens first, then the download runs
-    supa.reset();
-    await openTab(`${BASE}/en#database`, false);
-    check(await openDialog(), 'new visitor: download dialog opens');
-    await js(`document.querySelector('dialog[open] input[type=radio][value=xlsx]').click()`);
-    await wait(200);
-    await js(`[...document.querySelectorAll('dialog[open] button')].find((b) => b.textContent.trim().startsWith(${CONFIRM})).click()`);
-    const gateOpen = await until(`!!document.querySelector('dialog[open] input[name=firstName]')`, 10000);
-    check(gateOpen, 'new visitor: the one-time sign-up form opens');
-    if (gateOpen) {
-      await wait(1800); // a person takes time to type (anti-bot: < 1.5 s is ignored)
-      const before = new Set(readdirSync(dlDir));
-      await js(`(() => {
-        const f = document.querySelector('dialog[open] input[name=firstName]').form;
-        f.querySelector('[name=firstName]').value = 'Gate';
-        f.querySelector('[name=lastName]').value = 'Visitor';
-        f.querySelector('[name=email]').value = 'gate.visitor@example.com';
-        f.querySelector('[name=consent]').click();
-        f.querySelector('[name=marketing]').click();
-        f.querySelector('button[type=submit]').click();
-      })()`);
-      let got = '';
-      for (let t = 0; t < 30000 && !got; t += 250) {
-        got = readdirSync(dlDir).find((n) => !before.has(n) && /^Italian_Rainforest_.*\.xlsx$/.test(n)) ?? '';
-        if (!got) await wait(250);
+      // e) a NEW visitor on /en: the sign-up form opens first, then the download runs
+      supa.reset();
+      await openTab(`${BASE}/en#database`, false);
+      check(await openDialog(), 'new visitor: download dialog opens');
+      await js(`document.querySelector('dialog[open] input[type=radio][value=xlsx]').click()`);
+      await wait(200);
+      await js(`[...document.querySelectorAll('dialog[open] button')].find((b) => b.textContent.trim().startsWith(${CONFIRM})).click()`);
+      const gateOpen = await until(`!!document.querySelector('dialog[open] input[name=firstName]')`, 10000);
+      check(gateOpen, 'new visitor: the one-time sign-up form opens');
+      if (gateOpen) {
+        await wait(1800); // a person takes time to type (anti-bot: < 1.5 s is ignored)
+        const before = new Set(readdirSync(dlDir));
+        await js(`(() => {
+          const f = document.querySelector('dialog[open] input[name=firstName]').form;
+          f.querySelector('[name=firstName]').value = 'Gate';
+          f.querySelector('[name=lastName]').value = 'Visitor';
+          f.querySelector('[name=email]').value = 'gate.visitor@example.com';
+          f.querySelector('[name=consent]').click();
+          f.querySelector('[name=marketing]').click();
+          f.querySelector('button[type=submit]').click();
+        })()`);
+        let got = '';
+        for (let t = 0; t < 30000 && !got; t += 250) {
+          got = readdirSync(dlDir).find((n) => !before.has(n) && /^Italian_Rainforest_.*\.xlsx$/.test(n)) ?? '';
+          if (!got) await wait(250);
+        }
+        check(!!got, `after sign-up the file is downloaded (${got})`);
+        const g = tbl('download_registrations');
+        const regRow = g.find((x) => x.entry_type === 'REGISTRATION');
+        const evRow = g.find((x) => x.entry_type === 'EVENT');
+        check(
+          g.length === 2 && !!regRow && !!evRow && evRow.registration_id === regRow.request_id,
+          `sign-up → REGISTRATION + download EVENT linked (${g.length} rows)`,
+        );
+        check(
+          regRow?.locale === 'en' &&
+            regRow?.page_path === '/en' &&
+            regRow?.page_section === 'database' &&
+            regRow?.cta === 'dialog_all_xlsx' &&
+            regRow?.request_type === 'DOWNLOAD_BULK',
+          `sign-up provenance: ${regRow?.page_path} · ${regRow?.page_section} · ${regRow?.cta} · ${regRow?.locale}`,
+        );
+        const n = tbl('newsletter_subscribers');
+        check(
+          n.length === 1 && n[0]!.email === 'gate.visitor@example.com' && n[0]!.source_form === 'DOWNLOAD_REGISTRATION',
+          'newsletter box ticked in the sign-up → newsletter_subscribers',
+        );
       }
-      check(!!got, `after sign-up the file is downloaded (${got})`);
-      const g = tbl('download_registrations');
-      const regRow = g.find((x) => x.entry_type === 'REGISTRATION');
-      const evRow = g.find((x) => x.entry_type === 'EVENT');
-      check(
-        g.length === 2 && !!regRow && !!evRow && evRow.registration_id === regRow.request_id,
-        `sign-up → REGISTRATION + download EVENT linked (${g.length} rows)`,
-      );
-      check(
-        regRow?.locale === 'en' &&
-          regRow?.page_path === '/en' &&
-          regRow?.page_section === 'database' &&
-          regRow?.cta === 'dialog_all_xlsx' &&
-          regRow?.request_type === 'DOWNLOAD_BULK',
-        `sign-up provenance: ${regRow?.page_path} · ${regRow?.page_section} · ${regRow?.cta} · ${regRow?.locale}`,
-      );
-      const n = tbl('newsletter_subscribers');
-      check(
-        n.length === 1 && n[0]!.email === 'gate.visitor@example.com' && n[0]!.source_form === 'DOWNLOAD_REGISTRATION',
-        'newsletter box ticked in the sign-up → newsletter_subscribers',
-      );
+    } else {
+      // Downloads blocked (src/lib/features.ts): map and database fully visible, no download control.
+      const noDownloadControl = `![...document.querySelectorAll('button')].some((b) => { const t = b.textContent.trim(); return t === ${BTN} || t.startsWith(${JSON.stringify(UI.downloadFiltered)}); }) && !document.querySelector('[data-download-status]')`;
+      await openTab(`${BASE}/it#database`);
+      const tableShown = await until(`!!document.querySelector('table caption') && document.querySelectorAll('table tbody tr').length > 0`, 45000);
+      await wait(1500);
+      check(tableShown && (await js<boolean>(noDownloadControl)), `database visible, no ${BTN} button`);
+      for (const [label, metrics] of [
+        ['desktop', null],
+        ['phone', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }],
+      ] as const) {
+        await openTab(`${BASE}/it?region=lombardia#map`);
+        if (metrics) await send('Emulation.setDeviceMetricsOverride', metrics);
+        const mapShown = await until(`!!document.querySelector('.maplibregl-canvas')`, 45000);
+        await wait(3000);
+        check(mapShown && (await js<boolean>(noDownloadControl)), `map visible on ${label}, no map download menu (PNG / PDF / CSV / Excel)`);
+        if (metrics) await send('Emulation.clearDeviceMetricsOverride');
+      }
     }
 
     // f) "Suggest an update" on /en, opened from the Contact section
@@ -1052,92 +1089,94 @@ try {
     check(tbl('newsletter_subscribers').length === 0, 'update form without newsletter box: no subscriber');
 
     // h) Regression of the four pre-newsletter fixes (signed-up visitor)
-    const mapReadyJs = `!![...document.querySelectorAll('button')].find((b) => b.textContent.trim().startsWith(${JSON.stringify(UI.downloadFiltered)}) && b.offsetParent && !b.disabled)`;
-    const openMenuItem = async (item: string) => {
-      await js(
-        `(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim().startsWith(${JSON.stringify(UI.downloadFiltered)}) && x.offsetParent); b.scrollIntoView({ block: 'center' }); b.click(); })()`,
-      );
-      await until(`!!document.querySelector('[role=menu]')`, 3000);
-      await js(
-        `[...document.querySelectorAll('[role=menu] [role=menuitem]')].find((x) => x.textContent.trim().startsWith(${JSON.stringify(item)})).click()`,
-      );
-    };
-    const waitFile = async (before: Set<string>, re: RegExp, ms = 45000) => {
-      for (let t = 0; t < ms; t += 250) {
-        const f = readdirSync(dlDir).find((n) => !before.has(n) && re.test(n) && !n.endsWith('.crdownload'));
-        if (f) return f;
-        await wait(250);
-      }
-      return '';
-    };
-    const pdfEvents = () => tbl('download_registrations').filter((r) => r.request_type === 'MAP_PDF');
-    const pngEvents = () => tbl('download_registrations').filter((r) => r.request_type === 'MAP_PNG');
-    // Fix 1 — desktop map PDF: one EVENT only once the file exists; none when it cannot be generated.
-    supa.reset();
-    await openTab(`${BASE}/it?region=lombardia#map`);
-    await until(mapReadyJs, 45000);
-    await js(`document.querySelector('.maplibregl-canvas')?.scrollIntoView({ block: 'center' })`);
-    await wait(6000);
-    let before = new Set(readdirSync(dlDir));
-    await openMenuItem(UI.formats.mapPdf);
-    const pdf = await waitFile(before, /^italian-rainforest-map-.*\.pdf$/);
-    await wait(1500);
-    const expectedRows = applyFilters(players, parseFilters(new URLSearchParams('region=lombardia'))).length;
-    check(
-      !!pdf &&
-        pdfEvents().length === 1 &&
-        pdfEvents()[0]!.row_count === expectedRows &&
-        String(pdfEvents()[0]!.filter_query).includes('region=lombardia'),
-      `fix 1: map PDF downloaded (${pdf}) → one MAP_PDF event with ${String(pdfEvents()[0]?.row_count)} rows = ${expectedRows}`,
-    );
-    await js(`HTMLCanvasElement.prototype.toBlob = function (cb) { cb(null); }`); // the map image cannot be produced
     const spy = `(() => { window.__req = []; const f = window.__origFetch ?? window.fetch; window.__origFetch = f; window.fetch = async (...a) => { const r = await f(...a); window.__req.push(r.status + ' ' + String(a[0]).replace(location.origin, '').slice(0, 40) + ' ' + (await r.clone().text()).slice(0, 60)); return r; }; })()`;
-    await js(spy);
-    // No pause on purpose: the "done" timer of the previous download must not hide this error.
-    before = new Set(readdirSync(dlDir));
-    await openMenuItem(UI.formats.mapPdf);
-    await until(`document.querySelector('[data-download-status=error]') !== null`, 15000);
-    await wait(1500);
-    check(pdfEvents().length === 1 && !(await waitFile(before, /\.pdf$/, 2000)), 'fix 1: map image failure → no MAP_PDF event, no file');
-    const statuses = await js<string>(
-      `[...document.querySelectorAll('[data-download-status]')].map((s) => s.dataset.downloadStatus + (s.offsetParent ? ':visible' : ':hidden') + ' ' + s.textContent.trim()).join(' | ')`,
-    );
-    check(
-      /error:visible/.test(statuses) && statuses.includes(en.download.error),
-      'fix 1: the error is shown to the visitor',
-      `${statuses} · requests: ${await js<string>(`JSON.stringify(window.__req)`)}`,
-    );
-    // Fix 2 — compact mobile toolbar: preparing / done / error states visible.
-    supa.reset();
-    await openTab(`${BASE}/it#map`);
-    await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
-    await until(mapReadyJs, 45000);
-    await js(`document.querySelector('.maplibregl-canvas')?.scrollIntoView({ block: 'center' })`);
-    await wait(6000);
-    before = new Set(readdirSync(dlDir));
-    await openMenuItem(UI.formats.mapPng);
-    const sawBusy = await until(
-      `document.querySelector('[data-download-status=busy]')?.offsetParent !== null && !!document.querySelector('[data-download-status=busy]')`,
-      8000,
-    );
-    const png = await waitFile(before, /^italian-rainforest-map-.*\.png$/);
-    const done = await until(
-      `(() => { const s = document.querySelector('[data-download-status=done]'); return !!s && !!s.offsetParent && s.textContent.includes(${JSON.stringify(en.download.success)}); })()`,
-      8000,
-    );
-    check(
-      sawBusy && done && !!png && pngEvents().length === 1,
-      `fix 2: phone toolbar shows "${en.download.preparing}" then "${en.download.success}" (${png})`,
-    );
-    await js(`HTMLCanvasElement.prototype.toBlob = function (cb) { cb(null); }`);
-    await wait(3800); // the "done" note clears
-    await openMenuItem(UI.formats.mapPng);
-    const err = await until(
-      `(() => { const s = document.querySelector('[data-download-status=error]'); return !!s && !!s.offsetParent && s.textContent.includes(${JSON.stringify(en.download.error)}); })()`,
-      15000,
-    );
-    check(err && pngEvents().length === 1, `fix 2: phone toolbar shows "${en.download.error}"; failed PNG not recorded`);
-    await send('Emulation.clearDeviceMetricsOverride');
+    if (DOWNLOADS) {
+      const mapReadyJs = `!![...document.querySelectorAll('button')].find((b) => b.textContent.trim().startsWith(${JSON.stringify(UI.downloadFiltered)}) && b.offsetParent && !b.disabled)`;
+      const openMenuItem = async (item: string) => {
+        await js(
+          `(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim().startsWith(${JSON.stringify(UI.downloadFiltered)}) && x.offsetParent); b.scrollIntoView({ block: 'center' }); b.click(); })()`,
+        );
+        await until(`!!document.querySelector('[role=menu]')`, 3000);
+        await js(
+          `[...document.querySelectorAll('[role=menu] [role=menuitem]')].find((x) => x.textContent.trim().startsWith(${JSON.stringify(item)})).click()`,
+        );
+      };
+      const waitFile = async (before: Set<string>, re: RegExp, ms = 45000) => {
+        for (let t = 0; t < ms; t += 250) {
+          const f = readdirSync(dlDir).find((n) => !before.has(n) && re.test(n) && !n.endsWith('.crdownload'));
+          if (f) return f;
+          await wait(250);
+        }
+        return '';
+      };
+      const pdfEvents = () => tbl('download_registrations').filter((r) => r.request_type === 'MAP_PDF');
+      const pngEvents = () => tbl('download_registrations').filter((r) => r.request_type === 'MAP_PNG');
+      // Fix 1 — desktop map PDF: one EVENT only once the file exists; none when it cannot be generated.
+      supa.reset();
+      await openTab(`${BASE}/it?region=lombardia#map`);
+      await until(mapReadyJs, 45000);
+      await js(`document.querySelector('.maplibregl-canvas')?.scrollIntoView({ block: 'center' })`);
+      await wait(6000);
+      let before = new Set(readdirSync(dlDir));
+      await openMenuItem(UI.formats.mapPdf);
+      const pdf = await waitFile(before, /^italian-rainforest-map-.*\.pdf$/);
+      await wait(1500);
+      const expectedRows = applyFilters(players, parseFilters(new URLSearchParams('region=lombardia'))).length;
+      check(
+        !!pdf &&
+          pdfEvents().length === 1 &&
+          pdfEvents()[0]!.row_count === expectedRows &&
+          String(pdfEvents()[0]!.filter_query).includes('region=lombardia'),
+        `fix 1: map PDF downloaded (${pdf}) → one MAP_PDF event with ${String(pdfEvents()[0]?.row_count)} rows = ${expectedRows}`,
+      );
+      await js(`HTMLCanvasElement.prototype.toBlob = function (cb) { cb(null); }`); // the map image cannot be produced
+      await js(spy);
+      // No pause on purpose: the "done" timer of the previous download must not hide this error.
+      before = new Set(readdirSync(dlDir));
+      await openMenuItem(UI.formats.mapPdf);
+      await until(`document.querySelector('[data-download-status=error]') !== null`, 15000);
+      await wait(1500);
+      check(pdfEvents().length === 1 && !(await waitFile(before, /\.pdf$/, 2000)), 'fix 1: map image failure → no MAP_PDF event, no file');
+      const statuses = await js<string>(
+        `[...document.querySelectorAll('[data-download-status]')].map((s) => s.dataset.downloadStatus + (s.offsetParent ? ':visible' : ':hidden') + ' ' + s.textContent.trim()).join(' | ')`,
+      );
+      check(
+        /error:visible/.test(statuses) && statuses.includes(en.download.error),
+        'fix 1: the error is shown to the visitor',
+        `${statuses} · requests: ${await js<string>(`JSON.stringify(window.__req)`)}`,
+      );
+      // Fix 2 — compact mobile toolbar: preparing / done / error states visible.
+      supa.reset();
+      await openTab(`${BASE}/it#map`);
+      await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+      await until(mapReadyJs, 45000);
+      await js(`document.querySelector('.maplibregl-canvas')?.scrollIntoView({ block: 'center' })`);
+      await wait(6000);
+      before = new Set(readdirSync(dlDir));
+      await openMenuItem(UI.formats.mapPng);
+      const sawBusy = await until(
+        `document.querySelector('[data-download-status=busy]')?.offsetParent !== null && !!document.querySelector('[data-download-status=busy]')`,
+        8000,
+      );
+      const png = await waitFile(before, /^italian-rainforest-map-.*\.png$/);
+      const done = await until(
+        `(() => { const s = document.querySelector('[data-download-status=done]'); return !!s && !!s.offsetParent && s.textContent.includes(${JSON.stringify(en.download.success)}); })()`,
+        8000,
+      );
+      check(
+        sawBusy && done && !!png && pngEvents().length === 1,
+        `fix 2: phone toolbar shows "${en.download.preparing}" then "${en.download.success}" (${png})`,
+      );
+      await js(`HTMLCanvasElement.prototype.toBlob = function (cb) { cb(null); }`);
+      await wait(3800); // the "done" note clears
+      await openMenuItem(UI.formats.mapPng);
+      const err = await until(
+        `(() => { const s = document.querySelector('[data-download-status=error]'); return !!s && !!s.offsetParent && s.textContent.includes(${JSON.stringify(en.download.error)}); })()`,
+        15000,
+      );
+      check(err && pngEvents().length === 1, `fix 2: phone toolbar shows "${en.download.error}"; failed PNG not recorded`);
+      await send('Emulation.clearDeviceMetricsOverride');
+    }
     // Fix 3 — embed code language = page language (IT / EN), still switchable.
     for (const [loc, other] of [
       ['it', 'en'],

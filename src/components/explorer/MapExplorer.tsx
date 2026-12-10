@@ -11,6 +11,7 @@ import { PlayerPanelPopup } from './PlayerDetail';
 import { PlayerList } from './PlayerList';
 import { PlayerPreviewCard } from './PlayerPreviewCard';
 import { DemoGeoBanner, EmptyState, ErrorState, LoadingState } from './States';
+import { downloadsEnabled } from '@/lib/features';
 import { MapDownloads } from './Downloads';
 import { ResultsCount, Toolbar } from './Toolbar';
 
@@ -95,7 +96,7 @@ export function MapExplorer({ height = 'min(84vh, calc(100dvh - var(--header-h) 
           <div className="sr-only">
             <ResultsCount />
           </div>
-          <MapDownloads compact />
+          {downloadsEnabled() && <MapDownloads compact />}
         </div>
       </div>
       <div className="px-3 pt-3 empty:hidden md:px-4">
@@ -138,7 +139,7 @@ export function MapExplorer({ height = 'min(84vh, calc(100dvh - var(--header-h) 
           {state === 'idle' ? <LoadingState label={t.map.loadingMap} /> : <MapCanvas />}
 
           {/* Desktop: download the filtered map (PNG) or its results (CSV). */}
-          {state === 'ready' && (
+          {state === 'ready' && downloadsEnabled() && (
             <div className="absolute top-3 left-3 z-10 hidden rounded-full bg-white/95 p-1 shadow-[var(--shadow-card)] ring-1 ring-line backdrop-blur-sm md:block">
               <MapDownloads />
             </div>

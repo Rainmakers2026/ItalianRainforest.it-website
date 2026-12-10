@@ -25,6 +25,7 @@ import { HeroForest } from '../visuals/HeroForest';
 import { countLabel, toneOf, ViewGlyph } from './Bits';
 import { ContactDrawer } from './ContactDrawer';
 import type { PreviewCopy } from './copy';
+import { downloadsEnabled } from '@/lib/features';
 import { ActiveFilters, FilterControls, QuickFilters } from './Filters';
 import { ContactCards, ContactTable } from './Results';
 import { EmptyPanel, ErrorPanel, ResultsSkeleton } from './States';
@@ -390,16 +391,18 @@ export function DatabasePreview({ t }: { t: PreviewCopy }) {
               ))}
             </div>
 
-            <button
-              type="button"
-              onClick={downloadCsv}
-              disabled={!ready || !results.length}
-              className="btn btn-primary btn-sm min-h-11 md:min-h-10"
-              title={fmt(t.downloadCsvHint, { n: results.length })}
-            >
-              <Icon name="download" size={16} />
-              <span className="sr-only sm:not-sr-only">{t.downloadCsv}</span>
-            </button>
+            {downloadsEnabled() && (
+              <button
+                type="button"
+                onClick={downloadCsv}
+                disabled={!ready || !results.length}
+                className="btn btn-primary btn-sm min-h-11 md:min-h-10"
+                title={fmt(t.downloadCsvHint, { n: results.length })}
+              >
+                <Icon name="download" size={16} />
+                <span className="sr-only sm:not-sr-only">{t.downloadCsv}</span>
+              </button>
+            )}
           </div>
 
           {!isDefaultQuery(query) && (

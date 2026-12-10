@@ -8,6 +8,7 @@ import { formatNumber, type Locale } from '@/lib/i18n/config';
 import { fmt } from '@/lib/i18n';
 import { Icon } from '../ui/Icon';
 import { Avatar } from './Avatar';
+import { downloadsEnabled } from '@/lib/features';
 import { DatabaseDownload } from './Downloads';
 import { useExplorer, useLoadWhenNear } from './ExplorerProvider';
 import { categoryColor, categoryName, locationLabel } from './labels';
@@ -152,7 +153,7 @@ export function DatabaseExplorer() {
         className="flex scroll-mt-[calc(var(--header-h)+8px)] flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3"
       >
         <ResultsCount />
-        <DatabaseDownload />
+        {downloadsEnabled() && <DatabaseDownload />}
       </div>
 
       {state === 'error' ? (

@@ -1,4 +1,5 @@
 import { getDataset, getExportColumns } from '@/lib/data/provider';
+import { downloadsEnabled } from '@/lib/features';
 import { buildExport, exportFilename, toCsv } from '@/lib/export';
 import {
   clientKey,
@@ -48,6 +49,8 @@ async function buildFile(query: string, format: Format) {
 }
 
 export async function POST(req: Request) {
+  // Downloads blocked (src/lib/features.ts): no file, no record.
+  if (!downloadsEnabled()) return json({ error: 'downloads_disabled' }, 403);
   if (!isSameOrigin(req)) return json({ error: 'forbidden' }, 403);
   if (rateLimited(`download:${clientKey(req)}`, 20)) return json({ error: 'rate' }, 429);
   const parsed = DownloadRequestSchema.safeParse(await req.json().catch(() => null));
@@ -66,6 +69,7 @@ export async function POST(req: Request) {
 }
 
 export async function GET(req: Request) {
+  if (!downloadsEnabled()) return json({ error: 'downloads_disabled' }, 403);
   if (downloadRequiresEmail()) return json({ error: 'email_required' }, 405);
   const url = new URL(req.url);
   if (rateLimited(`download:${clientKey(req)}`, 20)) return json({ error: 'rate' }, 429);
