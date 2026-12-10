@@ -26,6 +26,9 @@ function SearchBox({ source }: { source: Source }) {
   const listId = useId();
   const input = useRef<HTMLInputElement>(null);
   const committed = useRef(filters.q);
+  // The query this box committed from the user's typing: only that box reports the search
+  // (the map and the database each mount one, on the same shared query).
+  const typed = useRef<string | null>(null);
   const s = t.explorer.searchBox;
 
   // Keep in sync when the query changes elsewhere (other section, reset, back button).
@@ -39,6 +42,7 @@ function SearchBox({ source }: { source: Source }) {
   const commit = useCallback(
     (v: string) => {
       committed.current = v;
+      typed.current = v;
       setFilters({ q: v }, source);
     },
     [setFilters, source],
@@ -67,19 +71,24 @@ function SearchBox({ source }: { source: Source }) {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  // Search analytics without the query text itself (may contain personal data).
-  const resultsCount = results.length;
+  // Search analytics without the query text itself (may contain personal data): once per query the
+  // user typed in this box. Not for a query restored from the URL, set in the other section's box,
+  // or a result count that changed because of another filter.
+  const resultsCount = useRef(results.length);
   useEffect(() => {
-    if (!filters.q) return;
+    resultsCount.current = results.length;
+  }, [results.length]);
+  useEffect(() => {
+    if (!filters.q || typed.current !== filters.q) return;
     const h = setTimeout(
       () =>
         source === 'database'
-          ? track('database_search', { query_length: filters.q.length, results: resultsCount })
-          : track('map_filter_used', { filter: 'q', query_length: filters.q.length, results: resultsCount }),
+          ? track('database_search', { query_length: filters.q.length, results: resultsCount.current })
+          : track('map_filter_used', { filter: 'q', query_length: filters.q.length, results: resultsCount.current }),
       800,
     );
     return () => clearTimeout(h);
-  }, [filters.q, resultsCount, source]);
+  }, [filters.q, source]);
 
   const suggestions = useMemo(() => (value.trim() && value === filters.q ? searchSuggestions(results, filters.q) : []), [results, filters.q, value]);
   const showList = open && suggestions.length > 0;

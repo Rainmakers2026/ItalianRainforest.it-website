@@ -1166,6 +1166,8 @@ try {
         `[...document.querySelectorAll('#map-embed button')].some((b) => b.textContent.includes(${JSON.stringify((loc === 'it' ? it : en).share.copied)}))`,
         10000,
       );
+      // The copy is immediate; the signed-up visitor's EVENT is recorded right after it.
+      for (let i = 0; i < 40 && !tbl('sharing_is_caring_registrations').length; i++) await wait(250);
       const row = tbl('sharing_is_caring_registrations')[0];
       if (!row)
         console.log(
@@ -1187,6 +1189,28 @@ try {
         `fix 3: switched to ${other.toUpperCase()} on /${loc} → code and event (embed_locale ${String(row?.embed_locale)}, page locale ${String(row?.locale)})`,
       );
     }
+
+    // Sharing is caring without sign-up (owner request 2026-12-10): a new visitor sees the full code and
+    // copies it at once — no sign-up form, nothing recorded.
+    supa.reset();
+    await openTab(`${BASE}/it#map-embed`, false);
+    await until(`!!document.querySelector('#map-embed textarea')`, 45000);
+    const freeCode = await js<string>(`document.querySelector('#map-embed textarea').value`);
+    await js(
+      `[...document.querySelectorAll('#map-embed button')].find((b) => b.textContent.trim() === ${JSON.stringify(it.share.copy)}).click()`,
+    );
+    const freeCopied = await until(
+      `[...document.querySelectorAll('#map-embed button')].some((b) => b.textContent.includes(${JSON.stringify(it.share.copied)}))`,
+      10000,
+    );
+    await wait(500);
+    check(
+      freeCopied &&
+        freeCode.includes('/it/embed/map') &&
+        !(await js<boolean>(`!!document.querySelector('dialog[open]')`)) &&
+        tbl('sharing_is_caring_registrations').length === 0,
+      'embed code copied without sign-up: full code, no form, nothing recorded',
+    );
 
     // g) RAINFOREST RADAR form on /en (desktop), then the layout on a phone
     supa.reset();

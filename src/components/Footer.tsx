@@ -61,7 +61,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary['footer'] 
       </div>
       <div className="border-t border-line">
         <p className="container-irf pt-5 text-[0.8125rem] text-subtle">
-          <LicenseNote locale={locale} linkClassName="text-muted decoration-line hover:text-ink" />
+          <LicenseNote disclaimer locale={locale} linkClassName="text-muted decoration-line hover:text-ink" />
         </p>
         <div className="container-irf flex flex-col gap-2 py-5 text-[0.8125rem] text-subtle md:flex-row md:items-center md:justify-between">
           <p>{t.copyright}</p>

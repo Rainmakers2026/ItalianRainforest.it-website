@@ -39,60 +39,61 @@ export function PartnerGrid({
   return (
     <>
       {/* Media partner and Content partner (owner request 2026-12-09), each with its count. */}
-      {(['media', 'content'] as const).map((g, gi) => {
-        const list = partners.filter((p) => p.group === g);
-        if (!list.length) return null;
-        return (
-          <div key={g} className={`reveal ${gi ? 'mt-14' : 'mt-12'}`}>
-            <h3 className="flex items-center gap-3 text-sm font-extrabold tracking-[0.14em] text-savoia-700 uppercase">
-              {t.groups[g]}
-              <span className="rounded-full bg-savoia-50 px-2 py-0.5 text-xs tabular-nums">{list.length}</span>
-            </h3>
-            <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-              {list.map((p) => (
-                <li key={p.key}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setOpenKey(p.key);
-                      track('partner_open', { partner: p.key });
-                    }}
-                    aria-haspopup="dialog"
-                    aria-label={fmt(t.open, { name: p.name })}
-                    className="lift card group flex h-full w-full flex-col items-stretch overflow-hidden p-0 text-left"
-                  >
-                    <span className="flex h-28 items-center justify-center bg-white px-5">
-                      {p.logo ? (
-                        <img
-                          src={p.logo}
-                          alt=""
-                          width={p.w}
-                          height={p.h}
-                          loading="lazy"
-                          decoding="async"
-                          className={`${(p.w ?? 2) / (p.h ?? 1) < 1.5 ? 'max-h-20' : 'max-h-12'} w-auto max-w-[85%] object-contain`}
-                        />
-                      ) : (
-                        <span className="text-center text-lg leading-tight font-black tracking-[-0.01em] text-navy">{p.name}</span>
-                      )}
-                    </span>
-                    <span className="flex flex-1 flex-col gap-0.5 border-t border-line bg-mist/60 px-4 py-3">
-                      <span className="text-[0.9375rem] leading-snug font-bold text-ink">{p.name}</span>
-                      {p.kind && <span className="text-xs font-bold tracking-[0.1em] text-subtle uppercase">{p.kind[locale]}</span>}
-                    </span>
-                  </button>
-                </li>
-              ))}
-              {g === 'content' && (
-                <li className="flex min-h-40 flex-col items-center justify-center rounded-[var(--radius-card)] border border-dashed border-line-strong bg-sky-50/60 p-5 text-center">
-                  <span className="text-sm font-extrabold text-savoia-700">{t.moreTitle}</span>
-                  {t.moreText && <span className="mt-1 text-sm text-subtle">{t.moreText}</span>}
-                </li>
-              )}
-            </ul>
-          </div>
-        );
-      })}
+      {(['media', 'content'] as const)
+        .filter((g) => partners.some((p) => p.group === g))
+        .map((g, gi) => {
+          const list = partners.filter((p) => p.group === g);
+          return (
+            <div key={g} className={`reveal ${gi ? 'mt-14' : 'mt-12'}`}>
+              <h3 className="flex items-center gap-3 text-sm font-extrabold tracking-[0.14em] text-savoia-700 uppercase">
+                {t.groups[g]}
+                <span className="rounded-full bg-savoia-50 px-2 py-0.5 text-xs tabular-nums">{list.length}</span>
+              </h3>
+              <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+                {list.map((p) => (
+                  <li key={p.key}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpenKey(p.key);
+                        track('partner_open', { partner: p.key });
+                      }}
+                      aria-haspopup="dialog"
+                      aria-label={fmt(t.open, { name: p.name })}
+                      className="lift card group flex h-full w-full flex-col items-stretch overflow-hidden p-0 text-left"
+                    >
+                      <span className="flex h-28 items-center justify-center bg-white px-5">
+                        {p.logo ? (
+                          <img
+                            src={p.logo}
+                            alt=""
+                            width={p.w}
+                            height={p.h}
+                            loading="lazy"
+                            decoding="async"
+                            className={`${(p.w ?? 2) / (p.h ?? 1) < 1.5 ? 'max-h-20' : 'max-h-12'} w-auto max-w-[85%] object-contain`}
+                          />
+                        ) : (
+                          <span className="text-center text-lg leading-tight font-black tracking-[-0.01em] text-navy">{p.name}</span>
+                        )}
+                      </span>
+                      <span className="flex flex-1 flex-col gap-0.5 border-t border-line bg-mist/60 px-4 py-3">
+                        <span className="text-[0.9375rem] leading-snug font-bold text-ink">{p.name}</span>
+                        {p.kind && <span className="text-xs font-bold tracking-[0.1em] text-subtle uppercase">{p.kind[locale]}</span>}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+                {g === 'content' && (
+                  <li className="flex min-h-40 flex-col items-center justify-center rounded-[var(--radius-card)] border border-dashed border-line-strong bg-sky-50/60 p-5 text-center">
+                    <span className="text-sm font-extrabold text-savoia-700">{t.moreTitle}</span>
+                    {t.moreText && <span className="mt-1 text-sm text-subtle">{t.moreText}</span>}
+                  </li>
+                )}
+              </ul>
+            </div>
+          );
+        })}
 
       <div className="reveal mt-14">
         <h3 className="flex items-center gap-3 text-sm font-extrabold tracking-[0.14em] text-savoia-700 uppercase">

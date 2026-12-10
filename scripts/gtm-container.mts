@@ -1,13 +1,25 @@
 /**
  * Writes the importable GTM container (src/lib/gtm-container.ts) to docs/gtm/:
- *   npm run gtm:container                      → placeholder GA4 ID (G-XXXXXXXXXX)
- *   npm run gtm:container -- G-ABCDEF1234      → with the GA4 Measurement ID
+ *   npm run gtm:container                      → GA4 G-ZS4QVSFVG6 (GA4_MEASUREMENT_ID, the default)
+ *   npm run gtm:container -- G-ABC123DEF4      → explicit override with another Measurement ID
+ * The ID is validated first (assertMeasurementId): an invalid or placeholder ID writes nothing, exit 1.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { ANALYTICS_EVENTS } from '../src/lib/analytics.ts';
-import { buildContainer, CONTAINER_PATH, GA4_PLACEHOLDER } from '../src/lib/gtm-container.ts';
+import { assertMeasurementId, buildContainer, CONTAINER_PATH, GA4_MEASUREMENT_ID } from '../src/lib/gtm-container.ts';
 
-const id = process.argv[2]?.trim().toUpperCase() || GA4_PLACEHOLDER;
+const arg = process.argv[2]?.trim().toUpperCase();
+const id = arg || GA4_MEASUREMENT_ID;
+let json: string;
+try {
+  assertMeasurementId(id);
+  json = JSON.stringify(buildContainer(id), null, 2) + '\n';
+} catch (e) {
+  console.error(`${(e as Error).message}. Nothing written.`);
+  process.exit(1);
+}
 mkdirSync('docs/gtm', { recursive: true });
-writeFileSync(CONTAINER_PATH, JSON.stringify(buildContainer(id), null, 2) + '\n');
-console.log(`${CONTAINER_PATH} written (GA4 ${id === GA4_PLACEHOLDER ? 'placeholder' : id}, ${ANALYTICS_EVENTS.length} events).`);
+writeFileSync(CONTAINER_PATH, json);
+console.log(
+  `${CONTAINER_PATH} written (GA4 ${id}${id === GA4_MEASUREMENT_ID ? ', default' : ', OVERRIDE of the default ' + GA4_MEASUREMENT_ID}, ${ANALYTICS_EVENTS.length} events).`,
+);

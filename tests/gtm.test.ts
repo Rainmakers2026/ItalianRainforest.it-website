@@ -8,7 +8,16 @@ import { runInNewContext } from 'node:vm';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ANALYTICS_EVENTS, ANALYTICS_PARAMS } from '@/lib/analytics';
 import { CONSENT_STORAGE_KEY, consentDefaultScript, gtmEnvironment, gtmId, gtmLoadsOn, updateConsent } from '@/lib/gtm';
-import { ACTIVITY_REGEX, buildContainer, CLEAN_LOCATION_JS, CLEAN_REFERRER_JS, CONTAINER_PATH, GTM_PUBLIC_ID } from '@/lib/gtm-container';
+import {
+  ACTIVITY_REGEX,
+  assertMeasurementId,
+  buildContainer,
+  CLEAN_LOCATION_JS,
+  CLEAN_REFERRER_JS,
+  CONTAINER_PATH,
+  GA4_MEASUREMENT_ID,
+  GTM_PUBLIC_ID,
+} from '@/lib/gtm-container';
 
 type Cmd = { 0: string; 1: unknown; 2?: unknown; length: number };
 
@@ -19,7 +28,9 @@ function runConsentScript(stored: string | null, environment = 'preview') {
   runInNewContext(consentDefaultScript(environment), { window: w });
   const raw = (w.dataLayer ?? []) as unknown[];
   // gtag commands are `arguments` objects; plain objects are data pushes.
-  const cmds = raw.filter((c) => Object.prototype.toString.call(c) === '[object Arguments]').map((c) => Array.from(c as ArrayLike<unknown>));
+  const cmds = raw
+    .filter((c) => Object.prototype.toString.call(c) === '[object Arguments]')
+    .map((c) => Array.from(c as ArrayLike<unknown>));
   return Object.assign(cmds, { raw });
 }
 
@@ -79,7 +90,12 @@ describe('Consent Mode v2', () => {
     const cmds = runConsentScript(JSON.stringify({ v: 1, analytics: true, ads: false }));
     const i = cmds.findIndex((c) => c[1] === 'update');
     expect(i).toBeGreaterThan(0);
-    expect(cmds[i]![2]).toEqual({ analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    expect(cmds[i]![2]).toEqual({
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
   });
 
   it('ignores a malformed or foreign stored value', () => {
@@ -94,13 +110,26 @@ describe('consent banner choice', () => {
 
   it('stores the choice, updates consent (ads always denied) and carries the landing UTMs', () => {
     const store = new Map<string, string>();
-    const w = { dataLayer: [] as unknown[], localStorage: { setItem: (k: string, v: string) => store.set(k, v), getItem: (k: string) => store.get(k) ?? null } };
+    const w = {
+      dataLayer: [] as unknown[],
+      localStorage: { setItem: (k: string, v: string) => store.set(k, v), getItem: (k: string) => store.get(k) ?? null },
+    };
     vi.stubGlobal('window', w);
     updateConsent({ analytics: true, ads: false }, { utm_source: 'linkedin', utm_medium: 'social', other: 'x' });
     expect(JSON.parse(store.get(CONSENT_STORAGE_KEY)!)).toMatchObject({ v: 1, analytics: true, ads: false });
     const update = Array.from(w.dataLayer[0] as ArrayLike<unknown>);
-    expect(update).toEqual(['consent', 'update', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }]);
-    expect(w.dataLayer[1]).toEqual({ event: 'irf_consent_update', irf_consent_analytics: true, irf_consent_ads: false, irf_utm_source: 'linkedin', irf_utm_medium: 'social' });
+    expect(update).toEqual([
+      'consent',
+      'update',
+      { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' },
+    ]);
+    expect(w.dataLayer[1]).toEqual({
+      event: 'irf_consent_update',
+      irf_consent_analytics: true,
+      irf_consent_ads: false,
+      irf_utm_source: 'linkedin',
+      irf_utm_medium: 'social',
+    });
   });
 });
 
@@ -173,9 +202,48 @@ describe('GTM container (docs/gtm)', () => {
   const param = (t: { parameter: Param[] }, key: string) => t.parameter.find((p) => p.key === key)?.value;
 
   it('is the generator output, for container GTM-W99CBPLX (regenerate with npm run gtm:container)', () => {
-    const id = param(cv.variable.find((v: { name: string }) => v.name === 'GA4 Measurement ID'), 'value')!;
+    const id = param(
+      cv.variable.find((v: { name: string }) => v.name === 'GA4 Measurement ID'),
+      'value',
+    )!;
     expect(file).toEqual(buildContainer(id));
     expect(cv.container.publicId).toBe(GTM_PUBLIC_ID);
+  });
+
+  it('carries the confirmed GA4 Measurement ID G-ZS4QVSFVG6, which is also the generator default', () => {
+    expect(GA4_MEASUREMENT_ID).toBe('G-ZS4QVSFVG6');
+    expect(
+      param(
+        cv.variable.find((v: { name: string }) => v.name === 'GA4 Measurement ID'),
+        'value',
+      ),
+    ).toBe(GA4_MEASUREMENT_ID);
+    expect(buildContainer()).toEqual(file);
+    expect(JSON.stringify(file)).not.toMatch(/G-X{3,}/);
+  });
+
+  it('refuses placeholder or invalid Measurement IDs and accepts an explicit valid override', () => {
+    for (const bad of [
+      'G-XXXXXXXXXX',
+      'G-XXXX1234',
+      'G-AAAAAAAA',
+      'G-0000000000',
+      'G-ABCDEF1234',
+      'G-1234567890',
+      'G-TEST1234',
+      'G-ABC',
+      'G-zs4qvsfvg6',
+      'GTM-W99CBPLX',
+      'UA-12345-1',
+      'G-ZS4QVSFVG6 ',
+      '',
+      'G-ABC<script>',
+    ])
+      expect(() => buildContainer(bad), bad).toThrow();
+    expect(assertMeasurementId('G-ZS4QVSFVG6')).toBe('G-ZS4QVSFVG6');
+    const other = buildContainer('G-AB12CD34EF');
+    expect(JSON.stringify(other)).toContain('G-AB12CD34EF');
+    expect(JSON.stringify(other)).not.toContain(GA4_MEASUREMENT_ID);
   });
 
   it('triggers on every site event and nothing else', () => {
@@ -188,21 +256,26 @@ describe('GTM container (docs/gtm)', () => {
     expect(cv.tag.length).toBeGreaterThan(0);
     for (const t of cv.tag) {
       expect(['googtag', 'gaawe']).toContain(t.type);
-      expect(t.consentSettings).toEqual({ consentStatus: 'NEEDED', consentType: { type: 'LIST', list: [{ type: 'TEMPLATE', value: 'analytics_storage' }] } });
+      expect(t.consentSettings).toEqual({
+        consentStatus: 'NEEDED',
+        consentType: { type: 'LIST', list: [{ type: 'TEMPLATE', value: 'analytics_storage' }] },
+      });
     }
   });
 
   it('sends URLs without query string (search text, tokens) — only utm_* — and a clean referrer', () => {
     const loc = (href: string) => runInNewContext(`(${CLEAN_LOCATION_JS})()`, { location: new URL(href), URL });
-    expect(loc('https://www.italianrainforest.org/it?q=mario%20rossi&player=abc&utm_source=newsletter&utm_medium=email#map'))
-      .toBe('https://www.italianrainforest.org/it?utm_source=newsletter&utm_medium=email');
+    expect(loc('https://www.italianrainforest.org/it?q=mario%20rossi&player=abc&utm_source=newsletter&utm_medium=email#map')).toBe(
+      'https://www.italianrainforest.org/it?utm_source=newsletter&utm_medium=email',
+    );
     expect(loc('https://www.italianrainforest.org/en/privacy?t=secret-token')).toBe('https://www.italianrainforest.org/en/privacy');
     const ref = (r: string) => runInNewContext(`(${CLEAN_REFERRER_JS})()`, { document: { referrer: r }, URL });
     expect(ref('https://mail.example.com/inbox?u=someone@example.com#x')).toBe('https://mail.example.com/inbox');
     expect(ref('')).toBeUndefined();
     for (const t of cv.tag) {
-      const rows = (t.parameter.find((p: Param) => p.key === 'eventSettingsTable' || p.key === 'configSettingsTable') as { list: { map: Param[] }[] }).list
-        .map((row) => [row.map[0]!.value, row.map[1]!.value]);
+      const rows = (
+        t.parameter.find((p: Param) => p.key === 'eventSettingsTable' || p.key === 'configSettingsTable') as { list: { map: Param[] }[] }
+      ).list.map((row) => [row.map[0]!.value, row.map[1]!.value]);
       const location = rows.find(([k]) => k === 'page_location')?.[1];
       expect(location === '{{Page location (clean)}}' || location === '{{DLV - page_location}}').toBe(true);
     }

@@ -11,18 +11,17 @@ import { useExplorer } from './ExplorerProvider';
 
 /**
  * "Sharing is caring": copy-paste iframe for the map or the database, IT or EN.
- * The code is unlocked by the same one-time sign-up as the downloads.
+ * Free, no sign-up (owner request 2026-12-10). A visitor who already signed up (downloads) still
+ * gets the copy recorded as an EVENT of their registration, best effort: the copy never waits on it.
  */
 export function ShareEmbed({ kind }: { kind: 'map' | 'database' }) {
-  const { t, locale, requireLead } = useExplorer();
+  const { t, locale } = useExplorer();
   const profile = useLeadProfile();
-  const unlocked = !!profile;
   // Default language of the code = the language of the page the visitor is on (the explorer
   // itself is in English on both home pages); IT / EN stay selectable. The explorer is
   // loaded in the browser only (LazyExplorer), so reading the page here is hydration-safe.
   const [lang, setLang] = useState<Locale>(() => (typeof window === 'undefined' ? locale : pageLocale()));
   const [copied, setCopied] = useState(false);
-  const [failed, setFailed] = useState(false);
   const inFlight = useRef(false);
   const ref = useRef<HTMLDivElement>(null);
   const codeId = useId();
@@ -53,24 +52,11 @@ export function ShareEmbed({ kind }: { kind: 'map' | 'database' }) {
     return () => io.disconnect();
   }, [kind]);
 
-  /** Sign-up (first time) → copy. Each copy is recorded (sharing_is_caring_registrations, EVENT). */
-  const copy = (cta: string) => {
-    const ctx = { origin: originOf(`share_${kind}`, cta), embedKind: kind, embedLocale: lang };
-    requireLead('embed', (p) => void doCopy(p, ctx), ctx);
-  };
-  const doCopy = async (p: LeadProfile, ctx: { origin: Origin; embedKind: 'map' | 'database'; embedLocale: Locale }) => {
+  /** Copy, no sign-up. A signed-up visitor's copy is also recorded (sharing_is_caring_registrations, EVENT). */
+  const copy = async (cta: string) => {
     // One copy at a time: a double click never records two events.
     if (inFlight.current) return;
     inFlight.current = true;
-    setFailed(false);
-    try {
-      await recordGatedEvent(p, { reason: 'embed', requestId: newRequestId(), ...ctx });
-    } catch {
-      setFailed(true);
-      return;
-    } finally {
-      inFlight.current = false;
-    }
     try {
       await navigator.clipboard.writeText(code);
     } catch {
@@ -81,6 +67,15 @@ export function ShareEmbed({ kind }: { kind: 'map' | 'database' }) {
     setCopied(true);
     track('embed_code_copy', { kind, lang });
     setTimeout(() => setCopied(false), 2000);
+    if (profile) await record(profile, { origin: originOf(`share_${kind}`, cta), embedKind: kind, embedLocale: lang });
+    inFlight.current = false;
+  };
+  const record = async (p: LeadProfile, ctx: { origin: Origin; embedKind: 'map' | 'database'; embedLocale: Locale }) => {
+    try {
+      await recordGatedEvent(p, { reason: 'embed', requestId: newRequestId(), ...ctx });
+    } catch {
+      /* best effort: the code is already copied */
+    }
   };
 
   return (
@@ -117,27 +112,15 @@ export function ShareEmbed({ kind }: { kind: 'map' | 'database' }) {
         <textarea
           id={codeId}
           readOnly
-          value={unlocked ? code : code.replace(/src="[^"]+"/, 'src="https://…"')}
+          value={code}
           rows={3}
-          onFocus={(e) => (unlocked ? e.currentTarget.select() : copy('code_focus'))}
-          aria-describedby={unlocked ? undefined : `${codeId}-locked`}
-          className={`w-full resize-none rounded-xl bg-deep/70 p-3 font-mono text-[0.75rem] leading-relaxed text-sky ring-1 ring-white/15 ${unlocked ? '' : 'blur-[3px] select-none'}`}
+          onFocus={(e) => e.currentTarget.select()}
+          className="w-full resize-none rounded-xl bg-deep/70 p-3 font-mono text-[0.75rem] leading-relaxed text-sky ring-1 ring-white/15"
         />
-        {!unlocked && (
-          <p id={`${codeId}-locked`} className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-white/85">
-            <Icon name="lock" size={14} />
-            {t.share.locked}
-          </p>
-        )}
-        {failed && (
-          <p role="alert" className="mt-2 text-xs font-semibold text-white">
-            {t.share.copyError}
-          </p>
-        )}
         <div className="mt-3 flex flex-wrap gap-2">
-          <button type="button" onClick={() => copy(unlocked ? 'copy_button' : 'unlock_button')} className="btn btn-light btn-sm">
+          <button type="button" onClick={() => void copy('copy_button')} className="btn btn-light btn-sm">
             <Icon name={copied ? 'check' : 'copy'} size={16} />
-            <span aria-live="polite">{copied ? t.share.copied : unlocked ? t.share.copy : t.share.unlock}</span>
+            <span aria-live="polite">{copied ? t.share.copied : t.share.copy}</span>
           </button>
           <a href={path} target="_blank" rel="noopener" className="btn btn-ghost-dark btn-sm">
             <Icon name="external" size={16} />

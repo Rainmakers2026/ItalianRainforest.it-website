@@ -3,7 +3,7 @@ import { DATA_DISCLAIMER, LICENSE } from '@/lib/license';
 
 /**
  * The content licence sentence, with the link to the official licence. With `disclaimer`
- * (under the map / database only) the data disclaimer follows right below it. Inherits colour
+ * (in the footer only, owner request 2026-12-10) the data disclaimer follows right below it. Inherits colour
  * and size; valid inside a <p> or a <span>.
  */
 export function LicenseNote({

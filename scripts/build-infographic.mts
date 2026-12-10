@@ -156,7 +156,7 @@ async function build(locale: 'it' | 'en') {
     allPanels.push({ family: { key: 'other', color: '#6B7690' } as never, panels, top: top - 70 });
   }
   // Licence: the same sentence as the site, with the link to the official licence, wrapped.
-  // (The data disclaimer is shown under the map / database only.)
+  // (The data disclaimer is shown in the site footer only.)
   const licenseLines: string[] = [];
   for (const text of [licenseText(locale)]) {
     licenseLines.push('');

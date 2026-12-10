@@ -23,7 +23,6 @@ export type Partner = {
 };
 
 const ASSOCIATION: Text = { it: 'Associazione', en: 'Association' };
-const MEDIA: Text = { it: 'Media', en: 'Media' };
 
 /**
  * Ecosystem Partners of the initiative, in the order of the site copy (Google Doc "Italian
@@ -31,20 +30,7 @@ const MEDIA: Text = { it: 'Media', en: 'Media' };
  * Social Innovation Monitor: not published until the owner confirms (copy note).
  */
 export const PARTNERS: Partner[] = [
-  {
-    key: 'economyup',
-    group: 'media',
-    name: 'EconomyUp',
-    url: 'https://www.economyup.it/',
-    logo: '/partners/economyup.webp',
-    w: 480,
-    h: 116,
-    kind: MEDIA,
-    description: {
-      it: 'Media di riferimento per il mondo PMI e corporate interessate all’innovazione.',
-      en: 'The reference media outlet for SMEs and corporates interested in innovation.',
-    },
-  },
+  // Owner request 2026-12-10: only these partners (+ the "A breve nuovi partner!" card).
   { key: 'elis-open-italy', group: 'content', name: 'Elis Open Italy', kind: ASSOCIATION },
   {
     key: 'innovup',
@@ -77,31 +63,6 @@ export const PARTNERS: Partner[] = [
     },
   },
   {
-    // Logo provided by Rainmakers (upscaled to 1280 px, transparent corners).
-    key: 'junior-jedi',
-    group: 'content',
-    name: 'Junior Jedi',
-    logo: '/partners/junior-jedi.webp',
-    w: 1280,
-    h: 1280,
-    kind: ASSOCIATION,
-  },
-  {
-    key: 'startupbusiness',
-    group: 'media',
-    name: 'Startupbusiness',
-    url: 'https://www.startupbusiness.it/',
-    logo: '/partners/startupbusiness.webp',
-    w: 480,
-    h: 90,
-    kind: MEDIA,
-    since: 2009,
-    description: {
-      it: 'Media di riferimento dell’ecosistema startup e innovazione dal 2009.',
-      en: 'The reference media outlet for the startup and innovation ecosystem since 2009.',
-    },
-  },
-  {
     // Official logo from startupwiseguys.com (white SVG) in its black monochrome version, so it reads on the white card.
     key: 'startup-wise-guys',
     group: 'content',
@@ -111,17 +72,6 @@ export const PARTNERS: Partner[] = [
     w: 480,
     h: 155,
     kind: { it: 'Acceleratore', en: 'Accelerator' },
-  }, // Partners added by the owner 2026-12-09 (name, website and group as provided; logos provided by the owner,
-  // trimmed; federica.ai and Future Fashion without a logo; Future Fashion has no active website).
-  {
-    key: 'startup-dogs-podcast',
-    group: 'media',
-    name: 'Startup Dogs Podcast',
-    url: 'https://vois.fm/podcast/startup-dogs/',
-    logo: '/partners/startup-dogs-podcast.webp',
-    w: 640,
-    h: 640,
-    kind: MEDIA,
   },
   {
     key: 'the-bologna-gathering',
@@ -130,24 +80,6 @@ export const PARTNERS: Partner[] = [
     url: 'https://www.bolognagathering.com/',
     logo: '/partners/the-bologna-gathering.webp',
     w: 200,
-    h: 200,
-  },
-  {
-    key: 'startyouup',
-    group: 'content',
-    name: 'StartYouUp',
-    url: 'https://www.startyouup.eu/',
-    logo: '/partners/startyouup.webp',
-    w: 640,
-    h: 439,
-  },
-  {
-    key: 'open-advisory',
-    group: 'content',
-    name: 'Open Advisory',
-    url: 'https://www.openadvisory.eu/',
-    logo: '/partners/open-advisory.webp',
-    w: 195,
     h: 200,
   },
   {
@@ -160,72 +92,6 @@ export const PARTNERS: Partner[] = [
     h: 155,
   },
   {
-    key: 'lake-como-venture-lab',
-    group: 'content',
-    name: 'Lake Como Venture Lab',
-    url: 'https://lakecomoventurelab.com/',
-    logo: '/partners/lake-como-venture-lab.webp',
-    w: 480,
-    h: 135,
-  },
-  {
-    key: 'team-building-selvatico',
-    group: 'content',
-    name: 'Team Building Selvatico',
-    url: 'https://www.teambuildingselvatico.com/',
-    logo: '/partners/team-building-selvatico.webp',
-    w: 480,
-    h: 103,
-  },
-  { key: 'federica-ai', group: 'content', name: 'federica.ai', url: 'https://www.federica.ai/' },
-  {
-    key: 'hacking-talents',
-    group: 'content',
-    name: 'Hacking Talents',
-    url: 'https://www.linkedin.com/company/hacking-talents/',
-    logo: '/partners/hacking-talents.webp',
-    w: 156,
-    h: 126,
-  },
-  { key: 'sprint', group: 'content', name: 'Sprint Srl', url: 'https://in-sprint.com/', logo: '/partners/sprint.webp', w: 480, h: 171 },
-  {
-    key: 'lego-serious-play',
-    group: 'content',
-    name: 'LEGO® SERIOUS PLAY®',
-    url: 'https://www.lego.com/it-it/themes/serious-play',
-    logo: '/partners/lego-serious-play.webp',
-    w: 640,
-    h: 640,
-  },
-  {
-    key: 'aba-invest-in-austria',
-    group: 'content',
-    name: 'ABA - Invest in Austria',
-    url: 'https://investinaustria.at/',
-    logo: '/partners/aba-invest-in-austria.webp',
-    w: 480,
-    h: 164,
-  },
-  {
-    key: 'tpa-research',
-    group: 'content',
-    name: 'TPA Research',
-    url: 'https://www.tparesearch.com/',
-    logo: '/partners/tpa-research.webp',
-    w: 165,
-    h: 166,
-  },
-  { key: 'fasi', group: 'content', name: 'Fasi', url: 'https://www.fasi.it/', logo: '/partners/fasi.webp', w: 394, h: 120 },
-  {
-    key: 'aspen-institute',
-    group: 'content',
-    name: 'The Aspen Institute',
-    url: 'https://www.aspeninstitute.it/',
-    logo: '/partners/aspen-institute.webp',
-    w: 626,
-    h: 640,
-  },
-  {
     key: 'fondazione-pensiero-solido',
     group: 'content',
     name: 'Fondazione Pensiero Solido',
@@ -234,9 +100,6 @@ export const PARTNERS: Partner[] = [
     w: 480,
     h: 111,
   },
-  { key: 'vado-one', group: 'content', name: 'Vado.one', url: 'https://www.vado.one/', logo: '/partners/vado-one.webp', w: 170, h: 170 },
-  { key: 'future-fashion', group: 'content', name: 'Future Fashion' },
-  { key: 'calton', group: 'content', name: 'Calton', url: 'https://www.calton.io/', logo: '/partners/calton.webp', w: 95, h: 156 },
 ];
 
 /** Partners by infographic group (logo, or the name when no logo is available). */
@@ -259,6 +122,11 @@ const BIOS: Record<string, { it: string; en: string }> = {
   'Andrea Romoli': {
     it: 'Founder e Partner | Strategic Facilitator for CEOs e Leadership Teams presso Sprint Srl | Team Alignment, Complex Decisions and Organisational Change presso LEGO® SERIOUS PLAY®.',
     en: 'Founder and Partner | Strategic Facilitator for CEOs and Leadership Teams at Sprint Srl | Team Alignment, Complex Decisions and Organisational Change at LEGO® SERIOUS PLAY®.',
+  },
+  // Added by the owner 2026-12-10, photo straightened (eye line, 26.7°) and cropped to the face like the others.
+  'Antonio Palmieri': {
+    it: 'Presidente della Fondazione Pensiero Solido.',
+    en: 'President of Fondazione Pensiero Solido.',
   },
   'Emil Abirascid': {
     it: 'Founder e Director di Startupbusiness, Co-Founder presso Designtech, Advisor presso ABA - Invest in Austria (Austrian Business Agency), Professor presso Domus Academy, Contributor presso Wired Italia.',
