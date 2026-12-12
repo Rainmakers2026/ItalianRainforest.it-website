@@ -1,79 +1,55 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { CATEGORY_BY_KEY, CATEGORY_FAMILIES, RING_NAME_IT, type CategoryKey, type FamilyKey } from '@/lib/data/taxonomy';
 import type { Locale } from '@/lib/i18n/config';
+import { sentenceCase } from '@/lib/text';
 
 /**
  * The entrepreneur's ecosystem (four concentric layers of enablers), drawn in SVG so it
- * stays sharp at any size. Animation: the layers grow out from the centre one after
- * the other when the figure enters the view, the outer orbit turns slowly, and
- * hovering a layer (or its legend entry) brings it forward. Reduced motion: static.
+ * stays sharp at any size. Each layer is one family of the taxonomy and its slices are the
+ * player types (MAIN TYPE) of that family in the public dataset, largest first (owner request
+ * 2026-12-12). When a layer has no room for every name, the types with fewer players are left
+ * out of the figure, one at a time, until every remaining name fits its slice.
+ * Animation: the layers grow out from the centre one after the other when the figure enters
+ * the view, the outer orbit turns slowly, and hovering a layer (or its legend entry) brings it
+ * forward. Reduced motion: static.
  */
 type Ring = {
-  key: string;
+  key: FamilyKey;
   color: string;
   text: string;
   r0: number;
   r1: number;
   rot: number;
   label: Record<Locale, string>;
-  parts: Record<Locale, string[]>;
 };
 
 const RINGS: Ring[] = [
-  {
-    key: 'personal',
-    color: '#14304f',
-    text: '#ffffff',
-    r0: 70,
-    r1: 124,
-    rot: -40,
-    label: { it: 'Abilitatori personali', en: 'Personal enablers' },
-    parts: {
-      it: ['Formazione informale', 'Formazione formale', 'Mentori / Consulenti'],
-      en: ['Informal education', 'Formal education', 'Mentors / Advisors'],
-    },
-  },
-  {
-    key: 'business',
-    color: '#4b61d1',
-    text: '#ffffff',
-    r0: 128,
-    r1: 184,
-    rot: -10,
-    label: { it: 'Abilitatori di business', en: 'Business enablers' },
-    parts: {
-      it: ['Servizi professionali', 'Associazioni di networking', 'Incubatori'],
-      en: ['Professional services', 'Networking associations', 'Incubators'],
-    },
-  },
-  {
-    key: 'financial',
-    color: '#8a9ff0',
-    text: '#0f2440',
-    r0: 188,
-    r1: 238,
-    rot: 20,
-    label: { it: 'Abilitatori finanziari', en: 'Financial enablers' },
-    parts: {
-      it: ['Investitori equity', 'Programmi governativi & sovvenzioni', 'Banche', 'Finanza Micro-PMI & Crowdfunding'],
-      en: ['Equity investors', 'Government programmes & grants', 'Banks', 'Micro-SME finance & crowdfunding'],
-    },
-  },
-  {
-    key: 'environmental',
-    color: '#2596be',
-    text: '#ffffff',
-    r0: 242,
-    r1: 292,
-    rot: 5,
-    label: { it: 'Abilitatori ambientali', en: 'Environmental enablers' },
-    parts: {
-      it: ['Quadro normativo', 'Infrastrutture', 'Lobby e organizzazioni imprenditoriali', 'Media e cultura'],
-      en: ['Regulatory framework', 'Infrastructure', 'Lobbies & entrepreneurial organisations', 'Media & culture'],
-    },
-  },
+  { key: 'personal', color: '#14304f', text: '#ffffff', r0: 70, r1: 124, rot: -40, label: { it: 'Abilitatori personali', en: 'Personal enablers' } },
+  { key: 'business', color: '#4b61d1', text: '#ffffff', r0: 128, r1: 184, rot: -10, label: { it: 'Abilitatori di business', en: 'Business enablers' } },
+  { key: 'financial', color: '#8a9ff0', text: '#0f2440', r0: 188, r1: 238, rot: 20, label: { it: 'Abilitatori finanziari', en: 'Financial enablers' } },
+  { key: 'environmental', color: '#2596be', text: '#ffffff', r0: 242, r1: 292, rot: 5, label: { it: 'Abilitatori ambientali', en: 'Environmental enablers' } },
 ];
+
+/** Player type name in the figure: Italian ring name on the Italian page, else the official name; sentence case. */
+function typeName(key: CategoryKey, locale: Locale) {
+  return sentenceCase(locale === 'it' ? RING_NAME_IT[key] : CATEGORY_BY_KEY[key].label.en);
+}
+
+/** The player types of each family with players, largest first (ties: taxonomy order). */
+function typesByFamily(counts: Partial<Record<CategoryKey, number>>) {
+  return Object.fromEntries(
+    CATEGORY_FAMILIES.map((f) => [
+      f.key,
+      f.categories
+        .map((k, i) => ({ key: k, count: counts[k] ?? 0, i }))
+        .filter((c) => c.count > 0)
+        .sort((a, b) => b.count - a.count || a.i - b.i)
+        .map((c) => c.key),
+    ]),
+  ) as Record<FamilyKey, CategoryKey[]>;
+}
 
 const C = 300;
 const GAP = 0.018;
@@ -87,7 +63,26 @@ function labelPath(r: number, a0: number, a1: number) {
   return bottom ? `M${pt(r + 4, a1)}A${r} ${r} 0 ${large} 0 ${pt(r + 4, a0)}` : `M${pt(r - 4, a0)}A${r} ${r} 0 ${large} 1 ${pt(r - 4, a1)}`;
 }
 
-export function EcosystemRings({ locale, alt, centre }: { locale: Locale; alt: string; centre: string }) {
+export function EcosystemRings({
+  locale,
+  alt,
+  centre,
+  counts,
+}: {
+  locale: Locale;
+  alt: string;
+  centre: string;
+  /** Players per type in the public dataset (`computeStats().categoryCounts`). */
+  counts: Partial<Record<CategoryKey, number>>;
+}) {
+  const types = useMemo(() => typesByFamily(counts), [counts]);
+  // How many types each layer shows: all of them, then one fewer (the smallest) while a name doesn't fit.
+  const [shown, setShown] = useState<Record<FamilyKey, number>>(() => ({
+    personal: types.personal.length,
+    business: types.business.length,
+    financial: types.financial.length,
+    environmental: types.environmental.length,
+  }));
   const [on, setOn] = useState(false);
   const [hot, setHot] = useState<string | null>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -105,8 +100,10 @@ export function EcosystemRings({ locale, alt, centre }: { locale: Locale; alt: s
     return () => io.disconnect();
   }, []);
 
-  // Fit every label to its arc (shrink, then hide if it still doesn't fit).
+  // Fit every label to its arc (largest size that fits). A layer with a name that doesn't fit even
+  // at the smallest size drops its smallest type and is measured again.
   useEffect(() => {
+    const crowded = new Set<FamilyKey>();
     svg.current?.querySelectorAll<SVGTextElement>('text[data-fit]').forEach((t) => {
       const p = document.getElementById(t.dataset.fit!) as unknown as SVGPathElement | null;
       if (!p) return;
@@ -116,8 +113,18 @@ export function EcosystemRings({ locale, alt, centre }: { locale: Locale; alt: s
         return t.getComputedTextLength() <= room;
       });
       t.style.visibility = size ? 'visible' : 'hidden';
+      if (!size) crowded.add(t.dataset.ring as FamilyKey);
     });
-  }, [locale]);
+    if (!crowded.size) return;
+    const frame = requestAnimationFrame(() =>
+      setShown((prev) => {
+        const next = { ...prev };
+        for (const k of crowded) next[k] = Math.max(1, prev[k] - 1);
+        return Object.keys(next).some((k) => next[k as FamilyKey] !== prev[k as FamilyKey]) ? next : prev;
+      }),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [locale, shown]);
 
   return (
     <div ref={root} className={`eco-rings ${on ? 'is-on' : ''}`}>
@@ -147,7 +154,8 @@ export function EcosystemRings({ locale, alt, centre }: { locale: Locale; alt: s
         <g filter="url(#eco-shadow)">
           {[...RINGS].reverse().map((ring) => {
             const i = RINGS.indexOf(ring);
-            const parts = ring.parts[locale];
+            const parts = types[ring.key].slice(0, shown[ring.key]);
+            if (!parts.length) return null;
             const span = (2 * Math.PI) / parts.length;
             const rot = (ring.rot * Math.PI) / 180;
             const dim = hot && hot !== ring.key;
@@ -159,15 +167,16 @@ export function EcosystemRings({ locale, alt, centre }: { locale: Locale; alt: s
                 onMouseEnter={() => setHot(ring.key)}
                 onMouseLeave={() => setHot(null)}
               >
-                {parts.map((label, j) => {
+                {parts.map((key, j) => {
+                  const label = typeName(key, locale);
                   const a0 = rot + j * span + GAP;
                   const a1 = rot + (j + 1) * span - GAP;
                   const id = `eco-${ring.key}-${j}`;
                   return (
-                    <g key={label}>
+                    <g key={key}>
                       <path d={arc(ring.r0, ring.r1, a0, a1)} fill={ring.color} stroke="#ffffff" strokeWidth="2.5" />
                       <path id={id} d={labelPath((ring.r0 + ring.r1) / 2, a0, a1)} fill="none" />
-                      <text data-fit={id} fill={ring.text} fontWeight="700" style={{ visibility: 'hidden' }} pointerEvents="none">
+                      <text data-fit={id} data-ring={ring.key} fill={ring.text} fontWeight="700" style={{ visibility: 'hidden' }} pointerEvents="none">
                         <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">
                           {label}
                         </textPath>

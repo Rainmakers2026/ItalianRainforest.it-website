@@ -46,9 +46,12 @@ export function ExplorerHeader({
     <div className="reveal flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
       <div className="max-w-3xl">
         <p className="eyebrow text-sky">{eyebrow}</p>
-        <h2 id={id} className="h2 mt-3 text-white">
-          {title}{' '}
-          <span className="bg-[linear-gradient(120deg,#c9d7ff_0%,#9fe3f5_100%)] bg-clip-text text-transparent">{accent}</span>
+        {/* Mobile: two lines, title then accent, sized to the viewport (owner request 2026-12-12). */}
+        <h2 id={id} className="h2 mt-3 text-white max-md:text-[min(6.4vw,2rem)]">
+          <span className="max-md:block max-md:whitespace-nowrap">{title}</span>{' '}
+          <span className="bg-[linear-gradient(120deg,#c9d7ff_0%,#9fe3f5_100%)] bg-clip-text text-transparent max-md:block max-md:whitespace-nowrap">
+            {accent}
+          </span>
         </h2>
         <p className="lead mt-4 text-white/85">{lead}</p>
       </div>

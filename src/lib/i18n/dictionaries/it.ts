@@ -2,6 +2,8 @@
 const it = {
   meta: {
     title: 'Mappa, Database e Infografica di Italian Rainforest',
+    // og:title / twitter:title of the link preview (owner request 2026-12-12).
+    ogTitle: 'Italian Rainforest: Mappa, Database e Infografica dell’Innovazione italiana',
     description:
       'Investitori, incubatori, venture builder, parchi scientifici e tecnologici, istituzioni e molti altri ancora: tutti gli abilitatori dell’innovazione italiana in una mappa, un database e un’infografica gratuiti e aggiornati.',
     ogAlt: 'Italian Rainforest, la mappa viva dell’ecosistema italiano dell’innovazione',
@@ -172,7 +174,7 @@ const it = {
     ],
     centre: 'Imprenditore',
     imageAlt:
-      'Schema a cerchi concentrici: al centro l’imprenditore; intorno abilitatori personali (formazione formale e informale, mentori), di business (servizi professionali, incubatori, associazioni di networking), finanziari (investitori equity, banche, programmi governativi, finanza micro-PMI e crowdfunding) e ambientali (quadro normativo, infrastrutture, media e cultura, lobby e organizzazioni imprenditoriali).',
+      'Schema a cerchi concentrici: al centro l’imprenditore; intorno i quattro tipi di abilitatori (personali, di business, finanziari e ambientali), ciascuno con le principali tipologie di player del database.',
   },
   who: {
     title: 'CHI',
@@ -224,6 +226,8 @@ const it = {
     },
     category: 'Tipologia di player',
     allCategories: 'Tutte le tipologie',
+    categoriesSelected: '{n} tipologie',
+    clearCategories: 'Mostra tutte le tipologie',
     region: 'Regione',
     allRegions: 'Tutte le regioni',
     city: 'Città',
@@ -541,19 +545,19 @@ const it = {
     items: [
       {
         q: 'Cos’è Italian Rainforest?',
-        a: 'Italian Rainforest è la mappa, il database e l’infografica aperti dell’ecosistema italiano dell’innovazione. Raccoglie {active} abilitatori (investitori, incubatori, acceleratori, venture builder, parchi scientifici, istituzioni, associazioni, eventi, media, community e molto altro ancora) classificati in {categories} tipologie di player. È un progetto di giveback nato da Rainmakers e con il supporto di tutti gli ecosystem partner e gli individual contributor dell’iniziativa.',
+        a: 'Italian Rainforest è la mappatura dell’ecosistema italiano dell’innovazione. Raccoglie {active} abilitatori dell’ecosistema (investitori, incubatori, acceleratori, venture builder, parchi scientifici, istituzioni, associazioni, eventi, media, community e molto altro ancora) classificati in {categories} tipologie di player e rappresentati attraverso una mappa, un database e una infografica aperti e interattivi. È un progetto di giveback nato da Rainmakers e cresciuto con il supporto di tutti gli ecosystem partner e gli individual contributor dell’iniziativa.',
       },
       {
         q: 'Come posso contribuire al database?',
         a: 'Usa il modulo «Segnala un aggiornamento» oppure scrivi a {email}, indicando il nome dell’organizzazione e il dato da aggiungere o correggere.',
       },
       {
-        q: 'I dati sono gratuiti?',
+        q: 'I dati sono utilizzabili gratuitamente?',
         a: 'Sì. I contenuti di questo sito sono distribuiti secondo la licenza Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0) e possono essere liberamente utilizzati, condivisi e modificati, anche a fini commerciali, a condizione che venga citata la fonte (Italian Rainforest), indicata la licenza e segnalata ogni eventuale modifica. Navigare e filtrare mappa e database è libero; per scaricare i dati in CSV o Excel basta una registrazione gratuita, una sola volta.',
       },
       {
         q: 'Posso embeddare mappa o database sul mio sito?',
-        a: 'Sì. Mappa e database si incorporano con un codice iframe, da copiare nei box «Sharing is caring» dopo la registrazione gratuita. L’embed è disponibile in italiano e in inglese e si aggiorna da solo.',
+        a: 'Sì. Mappa e database si incorporano con un codice iframe e si possono copiare liberamente dai box «Sharing is caring». L’embed è disponibile in italiano e in inglese e si aggiorna da solo.',
       },
       {
         q: 'Chi può essere incluso?',
@@ -561,7 +565,7 @@ const it = {
       },
       {
         q: 'Come sono classificate le organizzazioni?',
-        a: 'Per tipologia di player, la colonna «Player type» del database. La classificazione ufficiale prevede {officialTypes} player type, sempre indicati con il nome inglese, raggruppati nei quattro tipi di abilitatori: {familyList}. Nel dettaglio: {categoryList}. Ogni organizzazione ha una sola tipologia, quella principale; oggi le {active} organizzazioni mappate rientrano in {categories} delle {officialTypes} tipologie, più {outside} in TO VERIFY (tipologia in verifica) o ABROAD (sede all’estero).',
+        a: 'Per tipologia di player, la colonna «Player type» del database. La classificazione ufficiale prevede {officialTypes} player type, sempre indicati con il nome inglese, raggruppati nei quattro tipi di abilitatori: {familyList}. Nel dettaglio: {categoryList}. Ogni organizzazione può essere classificata in più tipologie di player; oggi le {active} organizzazioni mappate rientrano in {categories} delle {officialTypes} tipologie, più {outside} in TO VERIFY (tipologia in verifica) o ABROAD (sede all’estero).',
       },
       {
         q: 'Come vengono verificati i dati?',

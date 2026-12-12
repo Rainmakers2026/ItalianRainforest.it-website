@@ -2,6 +2,7 @@ import { PROVINCES, REGIONS } from '@/lib/geo/territories';
 import type { Locale } from '@/lib/i18n/config';
 import type { PublicPlayer } from '@/lib/data/schema';
 import { CATEGORY_BY_KEY, type CategoryKey } from '@/lib/data/taxonomy';
+import { sentenceCase } from '@/lib/text';
 
 export const REGION_BY_SLUG = new Map(REGIONS.map((r) => [r.slug, r]));
 export const PROVINCE_BY_SLUG = new Map(PROVINCES.map((p) => [p.slug, p]));
@@ -23,6 +24,9 @@ export function locationLabel(p: PublicPlayer, locale: Locale): string | null {
 export const primaryCategory = (p: PublicPlayer): CategoryKey => p.categories[0]!;
 export const categoryColor = (k: CategoryKey) => CATEGORY_BY_KEY[k].color;
 export const categoryName = (k: CategoryKey, locale: Locale) => CATEGORY_BY_KEY[k].label[locale];
+
+/** A player type in sentence case, for the "All player types" filter and its chips (owner request 2026-12-12). */
+export const categoryFilterName = (k: CategoryKey, locale: Locale) => sentenceCase(categoryName(k, locale));
 
 
 export function initials(name: string) {

@@ -5,6 +5,8 @@ type Text = Record<Locale, string>;
 /** Infographic grouping of the partners with a logo: content partners (associations, observatories, …) and media partners. */
 export type PartnerGroup = 'content' | 'media';
 export const PARTNER_GROUPS: readonly PartnerGroup[] = ['content', 'media'];
+/** Partner boxes of the infographic (page, PNG, PDF): media partners only — the content partner box was removed (owner request 2026-12-12). */
+export const INFOGRAPHIC_PARTNER_GROUPS: readonly PartnerGroup[] = ['media'];
 
 export type Partner = {
   key: string;
@@ -31,7 +33,8 @@ const ASSOCIATION: Text = { it: 'Associazione', en: 'Association' };
  */
 export const PARTNERS: Partner[] = [
   // Owner request 2026-12-10: only these partners (+ the "A breve nuovi partner!" card).
-  { key: 'elis-open-italy', group: 'content', name: 'Elis Open Italy', kind: ASSOCIATION },
+  // Logo supplied by the owner on 2026-12-12.
+  { key: 'elis-open-italy', group: 'content', name: 'Elis Open Italy', logo: '/partners/elis-open-italy.webp', w: 480, h: 157, kind: ASSOCIATION },
   {
     key: 'innovup',
     group: 'content',

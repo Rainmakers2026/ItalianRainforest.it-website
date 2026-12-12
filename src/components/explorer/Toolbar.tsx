@@ -13,7 +13,7 @@ import { Icon } from '../ui/Icon';
 import { Avatar } from './Avatar';
 import { TypePalette, TypesFilter } from './CategoryBar';
 import { useExplorer } from './ExplorerProvider';
-import { categoryName, locationLabel, regionName } from './labels';
+import { categoryFilterName, categoryName, locationLabel, regionName } from './labels';
 
 type Source = 'map' | 'database';
 
@@ -261,6 +261,135 @@ function Select({
   );
 }
 
+/**
+ * Multiple choice dropdown (the "All player types" filter, owner request 2026-12-12): a pill
+ * button like the other selects that opens a list of checkboxes. Desktop: popover; in the
+ * mobile bottom sheet (`inline`) the list unfolds under the button. Escape or a click outside
+ * closes it. Same shared `filters.categories` as the type legend and the chips.
+ */
+function MultiSelect({
+  label,
+  values,
+  onChange,
+  options,
+  placeholder,
+  summary,
+  clearLabel,
+  inline = false,
+  className = '',
+}: {
+  label: string;
+  values: string[];
+  onChange: (v: string[]) => void;
+  options: { value: string; label: string }[];
+  placeholder: string;
+  /** Button text when more than one value is selected ("{n}" = how many). */
+  summary: string;
+  clearLabel: string;
+  inline?: boolean;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
+  const labelId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      setOpen(false);
+      button.current?.focus();
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const r = root.current;
+    const onFocusOut = () =>
+      requestAnimationFrame(() => {
+        const a = document.activeElement;
+        if (a && a !== document.body && !r?.contains(a)) setOpen(false);
+      });
+    window.addEventListener('keydown', onKey, true);
+    document.addEventListener('pointerdown', onDown);
+    r?.addEventListener('focusout', onFocusOut);
+    return () => {
+      window.removeEventListener('keydown', onKey, true);
+      document.removeEventListener('pointerdown', onDown);
+      r?.removeEventListener('focusout', onFocusOut);
+    };
+  }, [open]);
+
+  const selected = options.filter((o) => values.includes(o.value));
+  const text =
+    values.length === 0
+      ? placeholder
+      : values.length === 1
+        ? (selected[0]?.label.replace(/\s*\([^()]*\)$/, '') ?? placeholder)
+        : fmt(summary, { n: values.length });
+  const toggle = (v: string) => onChange(values.includes(v) ? values.filter((x) => x !== v) : [...values, v]);
+
+  return (
+    <div ref={root} className={`relative min-w-0 ${className}`}>
+      <span id={labelId} className="mb-1 block text-xs font-bold text-muted md:sr-only">
+        {label}
+      </span>
+      <button
+        ref={button}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        aria-labelledby={labelId}
+        aria-describedby={`${panelId}-value`}
+        onClick={() => setOpen((o) => !o)}
+        className={`field field-pill inline-flex items-center justify-between gap-2 pr-3 text-left ${values.length ? 'is-set' : ''}`}
+      >
+        <span id={`${panelId}-value`} className="truncate">
+          {text}
+        </span>
+        <Icon
+          name="chevronDown"
+          size={16}
+          className={`shrink-0 text-muted transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}
+        />
+      </button>
+      <div
+        id={panelId}
+        role="group"
+        aria-labelledby={labelId}
+        hidden={!open}
+        className={
+          inline
+            ? 'mt-2 rounded-2xl border border-line bg-white p-2'
+            : 'absolute top-full left-0 z-30 mt-2 max-h-[min(60vh,26rem)] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-white p-2 shadow-[var(--shadow-pop)]'
+        }
+      >
+        {options.map((o) => {
+          const on = values.includes(o.value);
+          return (
+            <label
+              key={o.value}
+              className={`flex min-h-10 cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-sm hover:bg-savoia-50 ${on ? 'font-semibold text-savoia-700' : 'text-ink'}`}
+            >
+              <input type="checkbox" className="size-4 shrink-0 accent-[var(--color-savoia)]" checked={on} onChange={() => toggle(o.value)} />
+              <span className="min-w-0">{o.label}</span>
+            </label>
+          );
+        })}
+        {values.length > 0 && (
+          <div className="mt-1 border-t border-line px-2.5 pt-2 pb-1">
+            <button type="button" className="text-[0.8125rem] font-bold text-savoia-700 underline underline-offset-4" onClick={() => onChange([])}>
+              {clearLabel}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function useFilterOptions() {
   const { players, filters, locale } = useExplorer();
   return useMemo(() => {
@@ -274,7 +403,7 @@ function useFilterOptions() {
     const order: CategoryKey[] = [...CATEGORY_FAMILIES.flatMap((f) => f.categories), 'other', 'unclassified', 'abroad'];
     const categories = order
       .filter((k) => categoryCounts.get(k) || filters.categories.includes(k))
-      .map((k) => ({ value: k, label: `${CATEGORY_BY_KEY[k].label[locale]} (${n(categoryCounts.get(k))})` }));
+      .map((k) => ({ value: k, label: `${categoryFilterName(k, locale)} (${n(categoryCounts.get(k))})` }));
     const regions = REGIONS.filter((r) => regionCounts.get(r.slug) || filters.region === r.slug)
       .map((r) => ({ value: r.slug, label: `${r[locale]} (${n(regionCounts.get(r.slug))})` }))
       .sort((a, b) => a.label.localeCompare(b.label, locale));
@@ -292,13 +421,16 @@ function FilterFields({ source, stacked }: { source: Source; stacked: boolean })
   const cls = stacked ? 'w-full' : 'w-[11rem]';
   return (
     <>
-      <Select
+      <MultiSelect
         className={cls}
         label={t.explorer.category}
-        value={filters.categories[0] ?? null}
-        onChange={(v) => setFilters({ categories: v ? [v as CategoryKey] : [] }, source)}
+        values={filters.categories}
+        onChange={(v) => setFilters({ categories: v as CategoryKey[] }, source)}
         options={o.categories}
         placeholder={t.explorer.allCategories}
+        summary={t.explorer.categoriesSelected}
+        clearLabel={t.explorer.clearCategories}
+        inline={stacked}
       />
       <Select
         className={cls}
@@ -327,7 +459,7 @@ function ActiveChips({ source }: { source: Source }) {
   for (const c of filters.categories)
     chips.push({
       key: `c-${c}`,
-      label: CATEGORY_BY_KEY[c].label[locale],
+      label: categoryFilterName(c, locale),
       remove: () => setFilters({ categories: filters.categories.filter((x) => x !== c) }, source),
     });
   if (filters.region)

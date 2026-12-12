@@ -31,13 +31,13 @@ export function homeMetadata(locale: Locale, stats: DatasetStats): Metadata {
     openGraph: {
       type: 'website',
       siteName: SITE.name,
-      title: t.title,
+      title: t.ogTitle,
       description,
       url: absoluteUrl(`/${locale}`),
       locale: OG_LOCALE[locale],
       alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
     },
-    twitter: { card: 'summary_large_image', title: t.title, description },
+    twitter: { card: 'summary_large_image', title: t.ogTitle, description },
     robots: robotsFor({ index: true, follow: true }),
   };
 }

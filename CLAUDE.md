@@ -401,8 +401,9 @@ Before every push, all of these pass (fix the cause, never weaken a test):
 - Validation before publishing (`assessLive`): ≥ 50 players, ≥ 85 % of the reference snapshot, no type
   with ≥ 10 players dropping to 0. Refused or failed read → last good dataset, else the snapshot; never
   an empty or partial dataset. Back-off after a failure.
-- Monthly statistics (KPIs, families, types, regions, infographic, FAQ numbers): frozen perimeter of the
-  month (Europe/Rome) ∩ current dataset (`src/lib/data/monthly.ts`; `npm run stats:monthly`). Map,
-  database, filters and their result counts are always current.
+- Statistics on the site (KPIs, counter, families, types, regions, ring charts, "Per chi" figure, infographic,
+  FAQ numbers, share image): the same current public dataset as map, database and filters, so every number
+  matches (owner request 2026-12-12). The frozen monthly perimeter (`src/lib/data/monthly.ts`,
+  `npm run stats:monthly`) no longer feeds the page or the share image; `/api/data/refresh` still reports it.
 - Checks: `npm run data:live-check` (real read, counts only). Local build / e2e on the snapshot:
   `npm run build:snapshot && npm run test:e2e` (the e2e blanks AIRTABLE_*).

@@ -4,6 +4,7 @@ import type { Dictionary } from './it';
 const en: Dictionary = {
   meta: {
     title: 'Italian Rainforest map, database and infographic',
+    ogTitle: 'Italian Rainforest: Map, Database and Infographic of Italian Innovation',
     description:
       'Investors, incubators, venture builders, science parks and institutions: {active} enablers of Italy’s innovation ecosystem in a free, up-to-date map, database and infographic.',
     ogAlt: 'Italian Rainforest, the living map of Italy’s innovation ecosystem',
@@ -171,7 +172,7 @@ const en: Dictionary = {
     ],
     centre: 'Entrepreneur',
     imageAlt:
-      'Concentric circles diagram: the entrepreneur at the centre, surrounded by personal enablers (formal and informal education, mentors and advisors), business enablers (professional services, incubators, networking associations), financial enablers (equity investors, banks, government programmes and grants, micro-SME finance and crowdfunding) and environmental enablers (regulatory framework, infrastructure, media and culture, lobbies and entrepreneurial organisations).',
+      'Concentric circles diagram: the entrepreneur at the centre, surrounded by the four kinds of enablers (personal, business, financial and environmental), each with the main player types of the database.',
   },
   who: {
     title: 'ABOUT',
@@ -223,6 +224,8 @@ const en: Dictionary = {
     },
     category: 'Player type',
     allCategories: 'All player types',
+    categoriesSelected: '{n} player types',
+    clearCategories: 'Show all player types',
     region: 'Region',
     allRegions: 'All regions',
     city: 'City',
@@ -540,7 +543,7 @@ const en: Dictionary = {
     items: [
       {
         q: 'What is Italian Rainforest?',
-        a: 'Italian Rainforest is the open map, database and infographic of Italy’s innovation ecosystem. It lists {active} enablers (investors, incubators, accelerators, venture builders, science parks, institutions, associations, events, media, communities and much more) across {categories} player types. It is a giveback project born at Rainmakers with the support of all the ecosystem partners and individual contributors of the initiative.',
+        a: 'Italian Rainforest is the mapping of Italy’s innovation ecosystem. It brings together {active} enablers of the ecosystem (investors, incubators, accelerators, venture builders, science parks, institutions, associations, events, media, communities and much more), classified into {categories} player types and presented through an open, interactive map, database and infographic. It is a giveback project born at Rainmakers and grown with the support of all the ecosystem partners and individual contributors of the initiative.',
       },
       {
         q: 'How can I contribute to the database?',
@@ -552,7 +555,7 @@ const en: Dictionary = {
       },
       {
         q: 'Can I embed the map or database on my site?',
-        a: 'Yes. Both can be embedded with an iframe code, available in the “Sharing is caring” boxes after the free sign-up. Embeds are available in English and Italian and update automatically.',
+        a: 'Yes. Both can be embedded with an iframe code, which can be freely copied from the “Sharing is caring” boxes. Embeds are available in English and Italian and update automatically.',
       },
       {
         q: 'Who can be listed?',
@@ -560,7 +563,7 @@ const en: Dictionary = {
       },
       {
         q: 'How are organisations categorised?',
-        a: 'By player type, the “Player type” column of the database. The official classification has {officialTypes} player types, always shown with their English name, grouped into the four kinds of enablers: {familyList}. In detail: {categoryList}. Each organisation has one type only, its main one; today the {active} organisations listed fall into {categories} of the {officialTypes} types, plus {outside} in TO VERIFY (type being verified) or ABROAD (based outside Italy).',
+        a: 'By player type, the “Player type” column of the database. The official classification has {officialTypes} player types, always shown with their English name, grouped into the four kinds of enablers: {familyList}. In detail: {categoryList}. Each organisation can be classified under more than one player type; today the {active} organisations listed fall into {categories} of the {officialTypes} types, plus {outside} in TO VERIFY (type being verified) or ABROAD (based outside Italy).',
       },
       {
         q: 'How is the data verified?',

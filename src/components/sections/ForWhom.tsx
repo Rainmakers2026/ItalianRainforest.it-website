@@ -1,10 +1,13 @@
+import type { DatasetStats } from '@/lib/data/stats';
 import type { Locale } from '@/lib/i18n/config';
 import type { Dictionary } from '@/lib/i18n';
 import { rich } from '@/lib/i18n/rich';
 import { EcosystemRings } from '../visuals/EcosystemRings';
 import { SectionHeader } from './SectionHeader';
 
-export function ForWhom({ t, locale }: { t: Dictionary['forWhom']; locale: Locale }) {
+export function ForWhom({ t, locale, stats }: { t: Dictionary['forWhom']; locale: Locale; stats: DatasetStats }) {
+  // Player types of the figure = MAIN TYPE counts of the public dataset (owner request 2026-12-12).
+  const counts = Object.fromEntries(stats.categoryCounts.map((c) => [c.key, c.count]));
   return (
     <section id="for-whom" aria-labelledby="for-whom-title" className="section section-sky relative overflow-hidden">
       <div className="container-irf">
@@ -12,7 +15,7 @@ export function ForWhom({ t, locale }: { t: Dictionary['forWhom']; locale: Local
 
         <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:gap-12">
           <figure className="mx-auto w-full max-w-[40rem]">
-            <EcosystemRings locale={locale} alt={t.imageAlt} centre={t.centre} />
+            <EcosystemRings locale={locale} alt={t.imageAlt} centre={t.centre} counts={counts} />
           </figure>
           <div>
             <ul className="grid gap-3">

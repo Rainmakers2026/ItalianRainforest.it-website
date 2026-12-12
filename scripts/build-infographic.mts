@@ -12,7 +12,7 @@ import { CATEGORY_BY_KEY, CATEGORY_FAMILIES, type CategoryKey } from '../src/lib
 import itDict from '../src/lib/i18n/dictionaries/it.ts';
 import enDict from '../src/lib/i18n/dictionaries/en.ts';
 import { licenseText } from '../src/lib/license.ts';
-import { PARTNER_GROUPS, partnersOf } from '../src/lib/partners.ts';
+import { INFOGRAPHIC_PARTNER_GROUPS, partnersOf } from '../src/lib/partners.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 type Logo = { src: string; onLight?: string | null; w: number; h: number; tone: 'light' | 'dark' };
@@ -107,14 +107,14 @@ async function build(locale: 'it' | 'en') {
   let y = M + 250;
   const families = CATEGORY_FAMILIES.map((f) => ({ f, keys: f.categories as readonly CategoryKey[] }));
   const allPanels: { family: (typeof families)[number]['f']; panels: Panel[]; top: number }[] = [];
-  // Partner panels (owner request 2026-12-09): after the four families, full width, stacked (content
-  // partners, then media partners), tiles wrapping onto as many rows as needed.
+  // Partner panels (owner request 2026-12-09): after the four families, full width, stacked (media
+  // partners only since 2026-12-12), tiles wrapping onto as many rows as needed.
   const P_TILE_W = 300;
   const P_TILE_H = 120;
   const placePartners = (top: number, right: number) => {
     let py = top;
-    return PARTNER_GROUPS.map((g) => partnersOf(g))
-      .map((items, i) => ({ g: PARTNER_GROUPS[i]!, items }))
+    return INFOGRAPHIC_PARTNER_GROUPS.map((g) => partnersOf(g))
+      .map((items, i) => ({ g: INFOGRAPHIC_PARTNER_GROUPS[i]!, items }))
       .filter(({ items }) => items.length)
       .map(({ g, items }) => {
         const P_COLS = Math.floor((right - M - PAD * 4 + GAP) / (P_TILE_W + GAP));

@@ -4,7 +4,7 @@ import type { PublicPlayer } from '@/lib/data/schema';
 import { CATEGORY_BY_KEY, CATEGORY_FAMILIES, type CategoryKey } from '@/lib/data/taxonomy';
 import { HTML_LANG, type Locale } from '@/lib/i18n/config';
 import { fmt, type Dictionary } from '@/lib/i18n';
-import { PARTNER_GROUPS, partnersOf, type Partner } from '@/lib/partners';
+import { INFOGRAPHIC_PARTNER_GROUPS, partnersOf, type Partner } from '@/lib/partners';
 import { OutboundLink } from '../OutboundLink';
 import { InfographicTracker } from './InfographicTracker';
 import { Icon, type IconName } from '../ui/Icon';
@@ -94,7 +94,7 @@ export function Infographic({
     .filter((g) => g.panels.length);
 
   // Partners of the initiative (owner request 2026-12-09): after the four enabler families, as full-width
-  // collapsible boxes like the category boxes above (content partners, then media partners), in the dark
+  // collapsible boxes like the category boxes above (media partners only since 2026-12-12), in the dark
   // Savoia blue. Logo linked to the website when known; the name when no logo is available.
   const partnerLogo = (p: Partner) =>
     p.logo ? (
@@ -112,7 +112,7 @@ export function Infographic({
     );
   const partnerRow = (
     <div className="reveal flex flex-wrap gap-x-4 gap-y-4">
-      {PARTNER_GROUPS.map((g) => {
+      {INFOGRAPHIC_PARTNER_GROUPS.map((g) => {
         const list = partnersOf(g);
         if (!list.length) return null;
         return (

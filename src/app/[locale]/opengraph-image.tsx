@@ -2,7 +2,6 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import geo from '../../../public/geo/italy-regions.json';
-import { getPublishedPlayers } from '@/lib/data/monthly';
 import { getDataset } from '@/lib/data/provider';
 import { computeStats } from '@/lib/data/stats';
 import { CATEGORY_BY_KEY, FAMILY_BY_KEY, type FamilyKey } from '@/lib/data/taxonomy';
@@ -11,8 +10,8 @@ import { getDictionary } from '@/lib/i18n';
 
 /**
  * Share image (link previews in chats and social networks): the real map of Italy with every
- * published player at its coordinates, coloured by family (public dataset, monthly perimeter — same
- * numbers as the site), radar rings, the official logo file (never redrawn) and Roboto (assets/fonts, OFL).
+ * published player at its coordinates, coloured by family (current public dataset — same
+ * numbers as the site, map and database), radar rings, the official logo file (never redrawn) and Roboto (assets/fonts, OFL).
  */
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
@@ -25,10 +24,11 @@ export function generateStaticParams() {
 const COPY: Record<Locale, { eyebrow: string; title: string; url: string }> = {
   it: {
     eyebrow: 'MAPPA · DATABASE · INFOGRAFICA',
-    title: 'L’ecosistema italiano dell’innovazione',
+    // Owner request 2026-12-12.
+    title: 'La mappatura dell’ecosistema dell’innovazione italiano.',
     url: 'italianrainforest.org',
   },
-  en: { eyebrow: 'MAP · DATABASE · INFOGRAPHIC', title: 'Italy’s innovation ecosystem', url: 'italianrainforest.org' },
+  en: { eyebrow: 'MAP · DATABASE · INFOGRAPHIC', title: 'The mapping of Italy’s innovation ecosystem.', url: 'italianrainforest.org' },
 };
 
 // Full-size art layer (map on the right) and projection: equirectangular, longitudes scaled by cos(42°).
@@ -48,8 +48,8 @@ export default async function OG({ params }: { params: Promise<{ locale: string 
   const t = getDictionary(l);
   const copy = COPY[l];
   const dataset = await getDataset();
-  const published = await getPublishedPlayers(dataset);
-  const stats = computeStats({ ...dataset, players: published.players, updatedAt: published.frozenAt });
+  // Same current public dataset as the page, map and database (owner request 2026-12-12).
+  const stats = computeStats(dataset);
   const [roboto500, roboto800, roboto900, logo] = await Promise.all([
     readFile(join(process.cwd(), 'assets', 'fonts', 'Roboto-500.ttf')),
     readFile(join(process.cwd(), 'assets', 'fonts', 'Roboto-800.ttf')),
@@ -58,7 +58,7 @@ export default async function OG({ params }: { params: Promise<{ locale: string 
   ]);
 
   // Players with a real position (never demo positions), coloured by family.
-  const dots = published.players
+  const dots = dataset.players
     .filter((p) => p.location?.source === 'data' && p.location.lat != null && p.location.lng != null)
     .map((p) => {
       const fam = CATEGORY_BY_KEY[p.categories[0]!]?.family as FamilyKey | undefined;
@@ -122,7 +122,7 @@ ${dots.map((d) => `<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="3.6"
         <img src={`data:image/png;base64,${logo}`} width={289} height={84} alt="Italian Rainforest" />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: 4, color: '#9fe3f5' }}>{copy.eyebrow}</div>
-          <div style={{ fontSize: 66, fontWeight: 900, lineHeight: 1.02, letterSpacing: -1 }}>{copy.title}</div>
+          <div style={{ fontSize: 56, fontWeight: 900, lineHeight: 1.04, letterSpacing: -1 }}>{copy.title}</div>
           <div style={{ display: 'flex', gap: 14, marginTop: 10 }}>
             {chip(stats.total, t.hero.statOrgs)}
             {chip(stats.categories, t.hero.statTypes)}

@@ -7970,6 +7970,24 @@
      "replaced": "/logos/players/71c32880e8a3d6b6.webp"
     }
    }
+  },
+  {
+   "source": "Owner upload 2026-12-12 (ELIS logo)",
+   "approvedOn": "2026-12-12",
+   "logos": {
+    "irf_2e3a10125d3185": {
+     "name": "Elis Innovation Hub",
+     "file": "ELIS-INNOVATION-HUB.webp",
+     "sha256": "296b5c6ca7d6de6728f2fbed26de647495820b38417a6d4a8d707056596041d6",
+     "replaced": "/logos/players/01d6f4fd40f7ff95.webp"
+    },
+    "irf_1678c180607465": {
+     "name": "Open Italy",
+     "file": "OPEN-ITALY.webp",
+     "sha256": "296b5c6ca7d6de6728f2fbed26de647495820b38417a6d4a8d707056596041d6",
+     "replaced": "/logos/players/01d6f4fd40f7ff95.webp"
+    }
+   }
   }
  ]
 }

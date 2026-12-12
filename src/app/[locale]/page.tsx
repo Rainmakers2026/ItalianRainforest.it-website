@@ -23,7 +23,6 @@ import { StatsCounter } from '@/components/sections/StatsCounter';
 import { What } from '@/components/sections/What';
 import { Who } from '@/components/sections/Who';
 import { Why } from '@/components/sections/Why';
-import { getPublishedPlayers } from '@/lib/data/monthly';
 import { getDataset } from '@/lib/data/provider';
 import { computeStats } from '@/lib/data/stats';
 import { formatDate, isLocale, type Locale } from '@/lib/i18n/config';
@@ -39,11 +38,11 @@ export const revalidate = 21600;
 async function load(locale: string) {
   if (!isLocale(locale)) notFound();
   const dataset = await getDataset();
-  // Statistics, KPIs, ring, FAQ numbers and infographic: the month's published perimeter
-  // (src/lib/data/monthly.ts). Map and database: the current dataset.
-  const published = await getPublishedPlayers(dataset);
-  const stats = computeStats({ ...dataset, players: published.players, updatedAt: published.frozenAt });
-  return { locale: locale as Locale, stats, players: published.players, datasetUpdatedAt: dataset.updatedAt, t: getDictionary(locale) };
+  // Statistics, KPIs, counter, ring, FAQ numbers and infographic: the same current public dataset
+  // as map and database, so every number on the page matches (owner request 2026-12-12; the
+  // monthly perimeter of src/lib/data/monthly.ts no longer feeds the page).
+  const stats = computeStats(dataset);
+  return { locale: locale as Locale, stats, players: dataset.players, datasetUpdatedAt: dataset.updatedAt, t: getDictionary(locale) };
 }
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
@@ -117,7 +116,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
         <Why t={t.why} stats={stats} />
         <How t={t.how} players={stats.regionCounts.lombardia ?? 0} locale={locale} />
         <What t={t.what} locale={locale} stats={stats} />
-        <ForWhom t={t.forWhom} locale={locale} />
+        <ForWhom t={t.forWhom} locale={locale} stats={stats} />
         <Who t={t.who} />
         <Newsletter t={t.newsletter} lead={t.lead} locale={locale} newsHref={`/${locale}/news`} />
         <section id="update" aria-labelledby="update-title" className="section bg-white">
